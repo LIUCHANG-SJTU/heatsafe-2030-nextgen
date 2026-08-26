@@ -1,0 +1,14 @@
+{
+  "variable": [
+    "2m_dewpoint_temperature",
+    "2m_temperature"
+  ],
+  "location": {
+    "longitude": 120.093,
+    "latitude": 30.211
+  },
+  "date": [
+    "2026-07-31/2026-07-31"
+  ],
+  "data_format": "netcdf"
+}

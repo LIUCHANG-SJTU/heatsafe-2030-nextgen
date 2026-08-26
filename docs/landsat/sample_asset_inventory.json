@@ -1,0 +1,387 @@
+{
+  "qa": {
+    "title": "Surface Temperature Quality Assessment Band",
+    "description": "Collection 2 Level-2 Quality Assessment Band (ST_QA) Surface Temperature Product",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "raster:bands": [
+      {
+        "unit": "kelvin",
+        "scale": 0.01,
+        "nodata": -9999,
+        "data_type": "int16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "ang": {
+    "title": "Angle Coefficients File",
+    "description": "Collection 2 Level-1 Angle Coefficients File",
+    "type": "text/plain",
+    "roles": [
+      "metadata"
+    ],
+    "raster:bands": null
+  },
+  "red": {
+    "title": "Red Band",
+    "description": "Collection 2 Level-2 Red Band (SR_B4) Surface Reflectance",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data",
+      "reflectance"
+    ],
+    "raster:bands": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "blue": {
+    "title": "Blue Band",
+    "description": "Collection 2 Level-2 Blue Band (SR_B2) Surface Reflectance",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data",
+      "reflectance"
+    ],
+    "raster:bands": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "drad": {
+    "title": "Downwelled Radiance Band",
+    "description": "Collection 2 Level-2 Downwelled Radiance Band (ST_DRAD) Surface Temperature Product",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "raster:bands": [
+      {
+        "unit": "watt/steradian/square_meter/micrometer",
+        "scale": 0.001,
+        "nodata": -9999,
+        "data_type": "int16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "emis": {
+    "title": "Emissivity Band",
+    "description": "Collection 2 Level-2 Emissivity Band (ST_EMIS) Surface Temperature Product",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "raster:bands": [
+      {
+        "unit": "emissivity coefficient",
+        "scale": 0.0001,
+        "nodata": -9999,
+        "data_type": "int16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "emsd": {
+    "title": "Emissivity Standard Deviation Band",
+    "description": "Collection 2 Level-2 Emissivity Standard Deviation Band (ST_EMSD) Surface Temperature Product",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "raster:bands": [
+      {
+        "unit": "emissivity coefficient",
+        "scale": 0.0001,
+        "nodata": -9999,
+        "data_type": "int16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "trad": {
+    "title": "Thermal Radiance Band",
+    "description": "Collection 2 Level-2 Thermal Radiance Band (ST_TRAD) Surface Temperature Product",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "raster:bands": [
+      {
+        "unit": "watt/steradian/square_meter/micrometer",
+        "scale": 0.001,
+        "nodata": -9999,
+        "data_type": "int16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "urad": {
+    "title": "Upwelled Radiance Band",
+    "description": "Collection 2 Level-2 Upwelled Radiance Band (ST_URAD) Surface Temperature Product",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "raster:bands": [
+      {
+        "unit": "watt/steradian/square_meter/micrometer",
+        "scale": 0.001,
+        "nodata": -9999,
+        "data_type": "int16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "atran": {
+    "title": "Atmospheric Transmittance Band",
+    "description": "Collection 2 Level-2 Atmospheric Transmittance Band (ST_ATRAN) Surface Temperature Product",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "raster:bands": [
+      {
+        "scale": 0.0001,
+        "nodata": -9999,
+        "data_type": "int16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "cdist": {
+    "title": "Cloud Distance Band",
+    "description": "Collection 2 Level-2 Cloud Distance Band (ST_CDIST) Surface Temperature Product",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "raster:bands": [
+      {
+        "unit": "kilometer",
+        "scale": 0.01,
+        "nodata": -9999,
+        "data_type": "int16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "green": {
+    "title": "Green Band",
+    "description": "Collection 2 Level-2 Green Band (SR_B3) Surface Reflectance",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data",
+      "reflectance"
+    ],
+    "raster:bands": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "nir08": {
+    "title": "Near Infrared Band 0.8",
+    "description": "Collection 2 Level-2 Near Infrared Band 0.8 (SR_B5) Surface Reflectance",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data",
+      "reflectance"
+    ],
+    "raster:bands": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "lwir11": {
+    "title": "Surface Temperature Band",
+    "description": "Collection 2 Level-2 Thermal Infrared Band (ST_B10) Surface Temperature",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data",
+      "temperature"
+    ],
+    "raster:bands": [
+      {
+        "unit": "kelvin",
+        "scale": 0.00341802,
+        "nodata": 0,
+        "offset": 149.0,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "swir16": {
+    "title": "Short-wave Infrared Band 1.6",
+    "description": "Collection 2 Level-2 Short-wave Infrared Band 1.6 (SR_B6) Surface Reflectance",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data",
+      "reflectance"
+    ],
+    "raster:bands": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "swir22": {
+    "title": "Short-wave Infrared Band 2.2",
+    "description": "Collection 2 Level-2 Short-wave Infrared Band 2.2 (SR_B7) Surface Reflectance",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data",
+      "reflectance"
+    ],
+    "raster:bands": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "coastal": {
+    "title": "Coastal/Aerosol Band",
+    "description": "Collection 2 Level-2 Coastal/Aerosol Band (SR_B1) Surface Reflectance",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data",
+      "reflectance"
+    ],
+    "raster:bands": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "mtl.txt": {
+    "title": "Product Metadata File (txt)",
+    "description": "Collection 2 Level-2 Product Metadata File (txt)",
+    "type": "text/plain",
+    "roles": [
+      "metadata"
+    ],
+    "raster:bands": null
+  },
+  "mtl.xml": {
+    "title": "Product Metadata File (xml)",
+    "description": "Collection 2 Level-2 Product Metadata File (xml)",
+    "type": "application/xml",
+    "roles": [
+      "metadata"
+    ],
+    "raster:bands": null
+  },
+  "mtl.json": {
+    "title": "Product Metadata File (json)",
+    "description": "Collection 2 Level-2 Product Metadata File (json)",
+    "type": "application/json",
+    "roles": [
+      "metadata"
+    ],
+    "raster:bands": null
+  },
+  "qa_pixel": {
+    "title": "Pixel Quality Assessment Band",
+    "description": "Collection 2 Level-1 Pixel Quality Assessment Band (QA_PIXEL)",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "cloud",
+      "cloud-shadow",
+      "snow-ice",
+      "water-mask"
+    ],
+    "raster:bands": [
+      {
+        "unit": "bit index",
+        "nodata": 1,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "qa_radsat": {
+    "title": "Radiometric Saturation and Terrain Occlusion Quality Assessment Band",
+    "description": "Collection 2 Level-1 Radiometric Saturation and Terrain Occlusion Quality Assessment Band (QA_RADSAT)",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "saturation"
+    ],
+    "raster:bands": [
+      {
+        "unit": "bit index",
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "qa_aerosol": {
+    "title": "Aerosol Quality Assessment Band",
+    "description": "Collection 2 Level-2 Aerosol Quality Assessment Band (SR_QA_AEROSOL) Surface Reflectance Product",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data-mask",
+      "water-mask"
+    ],
+    "raster:bands": [
+      {
+        "unit": "bit index",
+        "nodata": 1,
+        "data_type": "uint8",
+        "spatial_resolution": 30
+      }
+    ]
+  },
+  "tilejson": {
+    "title": "TileJSON with default rendering",
+    "description": null,
+    "type": "application/json",
+    "roles": [
+      "tiles"
+    ],
+    "raster:bands": null
+  },
+  "rendered_preview": {
+    "title": "Rendered preview",
+    "description": null,
+    "type": "image/png",
+    "roles": [
+      "overview"
+    ],
+    "raster:bands": null
+  }
+}
