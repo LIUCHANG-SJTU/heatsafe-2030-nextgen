@@ -58,6 +58,6 @@ FRONTEND_BUILD = PASS
 M4C_DATA_MUTATED = NO
 M4C1_DATA_MUTATED = NO
 SCIENCE_HASH_AUDIT = PASS; demo JSON and GeoJSON hashes unchanged from M5B pre-agent snapshot
-M5B_FINAL_GIT_SHA = pending checkpoint commit
+M5B_FINAL_GIT_SHA = 3e7cbc1
 READY_FOR_COMPETITION_AGENT = NO (real provider configuration required)
 READY_FOR_M5C_DESIGN = YES
