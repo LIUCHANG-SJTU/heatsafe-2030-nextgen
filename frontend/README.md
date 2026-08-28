@@ -18,6 +18,7 @@ npm run dev
 ```
 
 Set `VITE_API_BASE_URL` for a non-proxied API. Set `VITE_USE_FIXTURE=true` only for offline UI development; production defaults to `false` and never reads fixture data.
+For a local backend on a non-default port, set `VITE_DEV_API_PROXY_TARGET=http://localhost:8010` when starting Vite.
 
 ## Checks
 
