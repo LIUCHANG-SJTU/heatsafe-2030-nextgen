@@ -1,13 +1,13 @@
 # Data Sources and Acquisition Gates
 
-M0 performs no external download. Each adapter fails explicitly until its M1 preflight is completed. Every real download must be spatially and temporally bounded, cached under `data/raw`, and accompanied by a sidecar metadata JSON.
+M0 performs no external download. Each adapter fails explicitly until its M1 preflight is completed. Every automated real download must be spatially and temporally bounded, cached under `data/raw`, and accompanied by a sidecar metadata JSON.
 
 | Adapter | Dataset / candidate ID | Intended role | Source | M1 gate |
 |---|---|---|---|---|
 | ERA5-Land | `reanalysis-era5-land-timeseries` | REAL shared temporal anomaly and persistence | Copernicus CDS / ECMWF | M3B implemented as one nearest 0.1-degree grid point with 1991-2020 climatology, a 2026 event window, cache, checksums, and provenance. It is not presented as 250 m air temperature. |
 | Landsat ST | `landsat-c2-l2` | REAL intra-urban LST pattern | [USGS science source](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature), accessed through Microsoft Planetary Computer | M2 implemented with live STAC asset discovery, AOI QA screening, signed COG window reads, official scaling, cache, checksums and scene provenance. USGS is the dataset provider; Microsoft is the access service. |
 | WorldPop API v2 | API response `worldpop_R2025A_2026_100m` | REAL estimated total, 0-14, and 65+ population | [WorldPop API](https://api.worldpop.org/v2/) | M1 implemented with raw response caching, request budget, and per-grid API provenance. The API response does not prove a Hub ID/version/DOI mapping. |
-| WorldPop Hub raster | Hub `80688`, R2025A v1, DOI `10.5258/SOTON/WP00841` | Future production raster backend | [WorldPop record](https://hub.worldpop.org/geodata/summary?id=80688) | Stub only. The 49.4 GB national archive is not downloaded in M1. Hub provenance must remain separate from API provenance. |
+| WorldPop Hub raster | Hub `72928` / `80688`, R2025A v1, DOI `10.5258/SOTON/WP00839` / `10.5258/SOTON/WP00841` | M4C production raster backend | [Population record](https://hub.worldpop.org/geodata/summary?id=72928) / [age-sex record](https://hub.worldpop.org/geodata/summary?id=80688) | Manual browser ingest approved for 11 individual TIFF layers. The 49 GB age-sex archive is prohibited. Raster provenance remains separate from API provenance. |
 | Sentinel-2 L2A | `sentinel-2-l2a` | REAL NDVI / vegetation-coverage proxy | ESA/Copernicus science data, accessed through Microsoft Planetary Computer | M3A implemented with B04/B08 physical reflectance, SCL QA, nearest-neighbor SCL alignment, dual water semantics, bounded COG windows, cache, checksums, and scene provenance. Sentinel-2 is not used for LST. |
 
 ## Sidecar contract
@@ -28,6 +28,17 @@ M0 performs no external download. Each adapter fails explicitly until its M1 pre
 ```
 
 Processed artifacts must retain source IDs and checksums that resolve back to raw files. Raw files are immutable; a changed upstream artifact receives a new cache key and sidecar.
+
+## Large artifact acquisition policy
+
+External files in the hundreds-of-megabytes or gigabytes range are never
+downloaded automatically by project code, command-line download tools, GDAL,
+or Rasterio remote access. A user downloads each approved asset from its
+official page in a browser and places it in a dataset-specific `data/manual`
+directory. The pipeline may then perform offline filename, lineage, metadata,
+AOI coverage, small-window readability, file-size, and streaming-checksum
+validation. National source rasters are processed in place; only bounded AOI
+crops may be written under `data/raw`.
 
 ## M1 live result
 

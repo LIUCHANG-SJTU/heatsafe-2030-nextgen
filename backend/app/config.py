@@ -87,6 +87,12 @@ class Settings:
             / "data/processed/hazard/spatiotemporal_hazard_pilot_2026.json",
         )
     )
+    demo_artifact_path: Path = Path(
+        os.getenv(
+            "DEMO_ARTIFACT_PATH",
+            PROJECT_DIR / "data/processed/analysis/heatsafe_demo_v1_2026.json",
+        )
+    )
 
     def __post_init__(self) -> None:
         if self.data_mode not in {"FIXTURE", "MIXED", "REAL"}:

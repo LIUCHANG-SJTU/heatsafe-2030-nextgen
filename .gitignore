@@ -16,6 +16,8 @@ node_modules/
 frontend/dist/
 dist/
 data/cache/
+data/manual/worldpop/m4c/*
+!data/manual/worldpop/m4c/README.md
 *.tif
 *.tiff
 *.nc

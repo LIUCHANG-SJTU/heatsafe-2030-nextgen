@@ -15,7 +15,15 @@ from .models import (
     WorldPopQuery,
 )
 from .legacy import WorldPopAgeSexAdapter, WorldPopPopulationAdapter
-from .raster_backend import WorldPopRasterBackend
+from .raster_backend import (
+    WORLDPOP_AGESEX_DOI,
+    WORLDPOP_AGESEX_URLS,
+    WORLDPOP_POPULATION_DOI,
+    WORLDPOP_POPULATION_URL,
+    RasterWindowProbeResult,
+    WorldPopRasterBackend,
+    assess_range_response,
+)
 
 __all__ = [
     "PopulationConservationAudit",
@@ -32,9 +40,15 @@ __all__ = [
     "WorldPopGridPopulation",
     "WorldPopQuery",
     "WorldPopPopulationAdapter",
+    "WORLDPOP_AGESEX_DOI",
+    "WORLDPOP_AGESEX_URLS",
+    "WORLDPOP_POPULATION_DOI",
+    "WORLDPOP_POPULATION_URL",
+    "RasterWindowProbeResult",
     "WorldPopRasterBackend",
     "WorldPopRateLimited",
     "WorldPopTaskFailed",
     "parse_agesex_result",
+    "assess_range_response",
     "request_hash",
 ]

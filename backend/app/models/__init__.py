@@ -2,6 +2,7 @@ from .grid import ComponentModes, DataMode, GridCell, GridCollection, ModelStatu
 from .provenance import ProvenanceRecord
 from .landsat import CoverageQuality, LandsatArtifact, LandsatGridTemperature
 from .sentinel2 import AdaptiveCapacityProxy, SentinelGridVegetation, SentinelVegetationArtifact
+from .demo import DemoFeature, DemoFeatureCollection, DemoGrid, DemoGridDetail, DemoSummaryResponse
 
 __all__ = [
     "DataMode",
@@ -18,4 +19,9 @@ __all__ = [
     "AdaptiveCapacityProxy",
     "SentinelGridVegetation",
     "SentinelVegetationArtifact",
+    "DemoFeature",
+    "DemoFeatureCollection",
+    "DemoGrid",
+    "DemoGridDetail",
+    "DemoSummaryResponse",
 ]
