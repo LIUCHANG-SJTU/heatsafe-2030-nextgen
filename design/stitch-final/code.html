@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HeatSafe 2030 - 城市高温风险诊断与韧性决策可视化平台</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#8590a6",
+                      "tertiary": "#280c00",
+                      "surface-bright": "#f7f9fb",
+                      "on-tertiary-fixed": "#341100",
+                      "on-primary-fixed": "#111c2d",
+                      "surface-container-high": "#e6e8ea",
+                      "tertiary-fixed": "#ffdbca",
+                      "surface-dim": "#d8dadc",
+                      "outline": "#75777d",
+                      "primary-fixed": "#d8e3fb",
+                      "on-surface-variant": "#45474c",
+                      "inverse-primary": "#bcc7de",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#6cf8bb",
+                      "secondary": "#006c49",
+                      "on-error": "#ffffff",
+                      "background": "#f7f9fb",
+                      "on-secondary-fixed": "#002113",
+                      "primary-fixed-dim": "#bcc7de",
+                      "surface-container-highest": "#e0e3e5",
+                      "error": "#ba1a1a",
+                      "surface-container": "#eceef0",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#3c475a",
+                      "surface": "#f7f9fb",
+                      "surface-tint": "#545f73",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#783200",
+                      "inverse-surface": "#2d3133",
+                      "primary": "#091426",
+                      "tertiary-container": "#481b00",
+                      "on-tertiary-container": "#eb6905",
+                      "on-secondary-fixed-variant": "#005236",
+                      "primary-container": "#1e293b",
+                      "outline-variant": "#c5c6cd",
+                      "on-background": "#191c1e",
+                      "surface-container-low": "#f2f4f6",
+                      "secondary-fixed-dim": "#4edea3",
+                      "secondary-fixed": "#6ffbbe",
+                      "surface-variant": "#e0e3e5",
+                      "tertiary-fixed-dim": "#ffb690",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#191c1e",
+                      "on-secondary-container": "#00714d",
+                      "inverse-on-surface": "#eff1f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "container-padding": "24px",
+                      "card-gap": "20px",
+                      "gutter": "16px",
+                      "sidebar-width": "230px"
+              },
+              "fontFamily": {
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "JetBrains Mono"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          .glass-panel {
+              background: rgba(255, 255, 255, 0.85);
+              backdrop-filter: blur(16px);
+              -webkit-backdrop-filter: blur(16px);
+              border: 1px solid #E2E8F0;
+          }
+          .risk-gradient {
+              background: linear-gradient(90deg, #FDE047 0%, #F97316 50%, #DC2626 100%);
+          }
+          .custom-scrollbar::-webkit-scrollbar {
+              width: 6px;
+              height: 6px;
+          }
+          .custom-scrollbar::-webkit-scrollbar-track {
+              background: transparent;
+          }
+          .custom-scrollbar::-webkit-scrollbar-thumb {
+              background-color: #cbd5e1;
+              border-radius: 6px;
+          }
+          .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+              background-color: #94a3b8;
+          }
+      </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased h-screen overflow-hidden flex flex-col">
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-container-padding h-16 max-w-[1920px] mx-auto z-50 relative shrink-0">
+<div class="flex items-center gap-6">
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">HeatSafe 2030</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Urban Heat Resilience Command Center</p>
+</div>
+<nav class="hidden md:flex space-x-6 h-full items-end">
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1 font-bold" href="#">总览 Overview</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors pb-[6px]" href="#map">地图分析 Map</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors pb-[6px]" href="#hotspots">热点区域 Hotspots</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors pb-[6px]" href="#decomposition">风险驱动 Drivers</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors pb-[6px]" href="#data">数据与方法 Data</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm bg-surface-container-high px-2 py-1 rounded text-on-surface">REAL DATA</span>
+<span class="font-label-sm text-label-sm bg-primary text-on-primary px-2 py-1 rounded">HANGZHOU DEMO</span>
+<span class="font-label-sm text-label-sm border border-outline px-2 py-1 rounded text-on-surface-variant hidden lg:inline-block">M4C1 QA VERIFIED</span>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<aside class="w-sidebar-width bg-surface-container-low border-r border-outline-variant flex flex-col py-4 px-3 gap-2 shrink-0 h-full overflow-y-auto custom-scrollbar z-40 relative">
+<div class="mb-4 px-3">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">控制台</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Command Center</p>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<a class="bg-secondary-container text-on-secondary-container rounded-lg font-bold flex items-center px-3 py-2 gap-3 transition-transform duration-100 scale-[0.98]" href="#">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1;">layers</span>
+<span class="font-label-sm text-label-sm">地图分析 Map</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center px-3 py-2 gap-3 transition-all" href="#hotspots">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-label-sm text-label-sm">热点区域 Hotspots</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center px-3 py-2 gap-3 transition-all" href="#decomposition">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm">风险分析 Risk</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center px-3 py-2 gap-3 transition-all" href="#data">
+<span class="material-symbols-outlined">dataset</span>
+<span class="font-label-sm text-label-sm">数据源 Data</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-1 border-t border-outline-variant pt-2">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-2 rounded-lg hover:bg-primary-container transition-colors mb-2">Export Data</button>
+</div>
+</aside>
+<main class="flex-1 relative flex flex-col bg-surface-container-lowest overflow-y-auto custom-scrollbar scroll-smooth">
+<div class="relative z-10 flex flex-col p-container-padding gap-card-gap">
+<section class="glass-panel p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center shadow-sm">
+<div class="max-w-2xl">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">HeatSafe 2030</h2>
+<p class="font-body-md text-body-md text-on-surface-variant font-bold mb-1">城市高温风险诊断与韧性决策可视化平台</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Location: Hangzhou | Event Date: 2026-07-31 | Grid: 250m Resolution</p>
+</div>
+</section>
+<section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+<div class="glass-panel p-3 rounded-lg flex flex-col shadow-sm border-l-4 border-l-primary">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Total Grids 网格总数</span>
+<span class="font-headline-sm text-headline-sm text-primary">400</span>
+</div>
+<div class="glass-panel p-3 rounded-lg flex flex-col shadow-sm border-l-4 border-l-secondary">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Analyzable 有效分析网格</span>
+<span class="font-headline-sm text-headline-sm text-primary">315</span>
+</div>
+<div class="glass-panel p-3 rounded-lg flex flex-col shadow-sm border-l-4 border-l-outline">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Water Excluded 剔除水域</span>
+<span class="font-headline-sm text-headline-sm text-primary">85</span>
+</div>
+<div class="glass-panel p-3 rounded-lg flex flex-col shadow-sm border-l-4 border-l-primary">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Population 覆盖人口</span>
+<span class="font-headline-sm text-headline-sm text-primary">244,915.62</span>
+</div>
+<div class="glass-panel p-3 rounded-lg flex flex-col shadow-sm border-l-4 border-l-error">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Water-Excl Pop 水域影响人口</span>
+<span class="font-headline-sm text-headline-sm text-primary">0.182%</span>
+</div>
+<div class="glass-panel p-3 rounded-lg flex flex-col shadow-sm border-l-4 border-l-tertiary-container">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Temporal Severity 时间严重度</span>
+<span class="font-headline-sm text-headline-sm text-primary">0.5239</span>
+</div>
+</section>
+<div class="flex flex-col lg:flex-row gap-card-gap min-h-[600px]" id="map">
+<div class="flex-1 bg-[#1a202c] rounded-xl border border-outline-variant relative overflow-hidden shadow-inner group">
+<div class="absolute inset-0 grid grid-cols-20 grid-rows-20 gap-px p-4">
+<!-- Generate 400 grid cells with simulated data -->
+<!-- Row 1-5: Mixed water and land -->
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60 border-2 border-white shadow-[0_0_10px_rgba(255,255,255,0.8)] z-10 scale-110"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+<div class="bg-[#475569] opacity-60"></div><div class="bg-[#475569] opacity-60"></div><div class="bg-[#fef08a] opacity-60"></div><div class="bg-[#facc15] opacity-60"></div><div class="bg-[#fb923c] opacity-60"></div><div class="bg-[#f97316] opacity-60"></div><div class="bg-[#ea580c] opacity-60"></div><div class="bg-[#ef4444] opacity-60"></div><div class="bg-[#dc2626] opacity-60"></div><div class="bg-[#b91c1c] opacity-60"></div>
+</div>
+<div class="absolute top-4 left-4 w-64 glass-panel rounded-lg shadow-lg flex flex-col overflow-hidden border border-outline-variant">
+<div class="p-3 border-b border-outline-variant bg-surface">
+<h3 class="font-label-md text-label-md text-primary font-bold">图层控制 Layer Control</h3>
+</div>
+<div class="p-3 flex flex-col gap-2">
+<select class="w-full font-label-sm text-label-sm rounded border-outline-variant focus:ring-secondary focus:border-secondary">
+<option>Heat Risk (Composite) 热风险综合</option>
+<option>Hazard (LST) 危险性(地表温度)</option>
+<option>Exposure (Pop) 暴露度(人口)</option>
+<option>Vulnerability (Demo) 脆弱性</option>
+<option>Adaptive Capacity Gap 适应能力差距</option>
+<option>Population Density 人口密度</option>
+<option>LST Raw Data 原始地表温度</option>
+<option>Green Fraction 植被覆盖率</option>
+<option>Water Exclusion 水域掩膜</option>
+</select>
+<div class="mt-2">
+<div class="h-1.5 w-full rounded risk-gradient mb-1"></div>
+<div class="flex justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">Low Risk</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">High Risk</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-[340px] glass-panel rounded-xl shadow-sm flex flex-col overflow-hidden shrink-0">
+<div class="p-4 border-b border-outline-variant bg-surface-container-lowest">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Selected Grid ID 选中网格</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-mono mt-1 break-all">M4B-R-5EEC8B7710-G-R08-C12</h3>
+</div>
+<div class="p-4 flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-5">
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Heat Risk Score 综合评分</span>
+<span class="font-headline-lg text-headline-lg text-error">94.2</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-error h-2 rounded-full" style="width: 94.2%"></div>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold mb-3 border-b border-outline-variant pb-1">Components 风险组分</h4>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface">Hazard 危险性 (40%)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">37.6 pts</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5">
+<div class="bg-[#ea580c] h-1.5 rounded-full" style="width: 94%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface">Exposure 暴露度 (25%)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">23.0 pts</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5">
+<div class="bg-[#fb923c] h-1.5 rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface">Vulnerability 脆弱性 (20%)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">18.5 pts</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5">
+<div class="bg-[#facc15] h-1.5 rounded-full" style="width: 92.5%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface">Adaptive Gap 适应差距 (15%)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">15.1 pts</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5">
+<div class="bg-[#fef08a] h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold mb-3 border-b border-outline-variant pb-1">Raw Observations 原始数据</h4>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-low p-2 rounded">
+<span class="block font-label-sm text-label-sm text-on-surface-variant text-[10px]">LST Median 地表中位温度</span>
+<span class="font-label-md text-label-md font-bold">42.5°C</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded">
+<span class="block font-label-sm text-label-sm text-on-surface-variant text-[10px]">Pop 人口数</span>
+<span class="font-label-md text-label-md font-bold">1,250</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded">
+<span class="block font-label-sm text-label-sm text-on-surface-variant text-[10px]">Green Frac 植被比例</span>
+<span class="font-label-md text-label-md font-bold">12%</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded">
+<span class="block font-label-sm text-label-sm text-on-surface-variant text-[10px]">Water Frac 水体比例</span>
+<span class="font-label-md text-label-md font-bold">0%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-card-gap">
+<section class="glass-panel p-6 rounded-xl shadow-sm" id="hotspots">
+<div class="mb-4">
+<h3 class="font-headline-md text-headline-md text-primary">Top 10 Hotspots 热点区域排行</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Ranked by Composite Heat Risk Score</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-[10px] italic mt-1">Values shown in design preview; production values are loaded from API v1.</p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-3 bg-surface-container-highest rounded border-l-4 border-l-error">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-error w-6 text-center">1</span>
+<span class="font-label-md text-label-md font-mono">M4B-R-5EEC8B7710-G-R08-C12</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm bg-surface px-2 py-0.5 rounded border border-outline-variant text-[10px]">Hazard-Driven</span>
+<span class="font-headline-sm text-headline-sm font-bold w-12 text-right">94.2</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-high rounded border-l-4 border-l-[#ea580c]">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-[#ea580c] w-6 text-center">2</span>
+<span class="font-label-md text-label-md font-mono">M4B-R-5EEC8B7710-G-R08-C13</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm bg-surface px-2 py-0.5 rounded border border-outline-variant text-[10px]">Exposure-Driven</span>
+<span class="font-headline-sm text-headline-sm font-bold w-12 text-right">91.5</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded border-l-4 border-l-[#f97316]">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-[#f97316] w-6 text-center">3</span>
+<span class="font-label-md text-label-md font-mono">M4B-R-5EEC8B7710-G-R09-C12</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm bg-surface px-2 py-0.5 rounded border border-outline-variant text-[10px]">Hazard-Driven</span>
+<span class="font-headline-sm text-headline-sm font-bold w-12 text-right">88.7</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded border-l-4 border-l-outline">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-outline w-6 text-center">4</span>
+<span class="font-label-md text-label-md font-mono">M4B-R-5EEC8B7710-G-R09-C13</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm bg-surface px-2 py-0.5 rounded border border-outline-variant text-[10px]">Composite</span>
+<span class="font-headline-sm text-headline-sm font-bold w-12 text-right">86.2</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded border-l-4 border-l-outline">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-outline w-6 text-center">5</span>
+<span class="font-label-md text-label-md font-mono">M4B-R-5EEC8B7710-G-R10-C14</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm bg-surface px-2 py-0.5 rounded border border-outline-variant text-[10px]">Composite</span>
+<span class="font-headline-sm text-headline-sm font-bold w-12 text-right">84.5</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded border-l-4 border-l-outline">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-outline w-6 text-center">6</span>
+<span class="font-label-md text-label-md font-mono">M4B-R-5EEC8B7710-G-R10-C15</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm bg-surface px-2 py-0.5 rounded border border-outline-variant text-[10px]">Vulnerability-Driven</span>
+<span class="font-headline-sm text-headline-sm font-bold w-12 text-right">83.1</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded border-l-4 border-l-outline">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-outline w-6 text-center">7</span>
+<span class="font-label-md text-label-md font-mono">M4B-R-5EEC8B7710-G-R11-C12</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm bg-surface px-2 py-0.5 rounded border border-outline-variant text-[10px]">Exposure-Driven</span>
+<span class="font-headline-sm text-headline-sm font-bold w-12 text-right">82.4</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded border-l-4 border-l-outline">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-outline w-6 text-center">8</span>
+<span class="font-label-md text-label-md font-mono">M4B-R-5EEC8B7710-G-R11-C13</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm bg-surface px-2 py-0.5 rounded border border-outline-variant text-[10px]">Composite</span>
+<span class="font-headline-sm text-headline-sm font-bold w-12 text-right">81.9</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded border-l-4 border-l-outline">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-outline w-6 text-center">9</span>
+<span class="font-label-md text-label-md font-mono">M4B-R-5EEC8B7710-G-R12-C11</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm bg-surface px-2 py-0.5 rounded border border-outline-variant text-[10px]">Hazard-Driven</span>
+<span class="font-headline-sm text-headline-sm font-bold w-12 text-right">80.5</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded border-l-4 border-l-outline">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-outline w-6 text-center">10</span>
+<span class="font-label-md text-label-md font-mono">M4B-R-5EEC8B7710-G-R12-C12</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm bg-surface px-2 py-0.5 rounded border border-outline-variant text-[10px]">Composite</span>
+<span class="font-headline-sm text-headline-sm font-bold w-12 text-right">79.8</span>
+</div>
+</div>
+</div>
+</section>
+<section class="glass-panel p-6 rounded-xl shadow-sm" id="decomposition">
+<div class="mb-4">
+<h3 class="font-headline-md text-headline-md text-primary">Risk Decomposition 风险驱动模型</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Methodology framework for composite risk calculation</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-[10px] mt-1">Disclaimer: Risk values represent relative spatial variation within the current AOI, not absolute safety thresholds.</p>
+</div>
+<div class="bg-surface-container-high p-4 rounded-lg mb-4 text-center border border-outline-variant">
+<span class="font-label-md text-label-md font-bold text-primary block">Risk = 0.40 Hazard + 0.25 Exposure + 0.20 Vulnerability + 0.15 Adaptive Capacity Deficit</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant">
+<span class="font-label-md text-label-md font-bold text-[#ea580c] block mb-1">Hazard (H) 40%</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">结合 AOI 内地表温度空间排序与共享的 ERA5-Land 时间热严重度背景。</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant">
+<span class="font-label-md text-label-md font-bold text-[#fb923c] block mb-1">Exposure (E) 25%</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">Population density within the 250m grid cell exposed to hazard conditions.</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant">
+<span class="font-label-md text-label-md font-bold text-[#facc15] block mb-1">Vulnerability (V) 20%</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">基于老龄人口（65+）与儿童人口（0–14）占比构建的年龄结构脆弱性代理指标。</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant">
+<span class="font-label-md text-label-md font-bold text-[#ca8a04] block mb-1">Adaptive Capacity Deficit 15%</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">使用有效陆地像元中的植被覆盖比例作为适应能力代理指标。</p>
+</div>
+</div>
+</section>
+</div>
+<section class="glass-panel p-6 rounded-xl shadow-sm" id="data">
+<div class="mb-4">
+<h3 class="font-headline-md text-headline-md text-primary">Data Sources 数据源与方法</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Core datasets powering the HeatSafe 2030 spatial analysis</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant">
+<h4 class="font-label-md text-label-md font-bold mb-2">ERA5-Land</h4>
+<ul class="font-label-sm text-label-sm text-on-surface-variant space-y-1">
+<li><span class="font-bold">Metric:</span> 时间热背景 (Temporal heat context)</li>
+<li><span class="font-bold">Res:</span> ~9km</li>
+<li><span class="font-bold">Update:</span> Hourly</li>
+</ul>
+<p class="text-[10px] text-on-surface-variant mt-2 italic">ERA5-Land 仅提供整个 Demo AOI 共享的时间热背景，不人为制造 250 m 空间差异。</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant">
+<h4 class="font-label-md text-label-md font-bold mb-2">Landsat 9</h4>
+<ul class="font-label-sm text-label-sm text-on-surface-variant space-y-1">
+<li><span class="font-bold">Metric:</span> 地表温度 (LST)</li>
+<li><span class="font-bold">Res:</span> 100 m (Aggregated to 250 m)</li>
+<li><span class="font-bold">Update:</span> 16 Days</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant">
+<h4 class="font-label-md text-label-md font-bold mb-2">Sentinel-2</h4>
+<ul class="font-label-sm text-label-sm text-on-surface-variant space-y-1">
+<li><span class="font-bold">Metric:</span> NDVI / 植被比例 / 水体分类</li>
+<li><span class="font-bold">Res:</span> 10 m</li>
+<li><span class="font-bold">Update:</span> 5 Days</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant">
+<h4 class="font-label-md text-label-md font-bold mb-2">WorldPop 2026</h4>
+<ul class="font-label-sm text-label-sm text-on-surface-variant space-y-1">
+<li><span class="font-bold">Metric:</span> 人口与年龄结构</li>
+<li><span class="font-bold">Res:</span> Official R2025A 100 m raster</li>
+<li><span class="font-bold">Update:</span> Annual</li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<footer class="bg-surface-container-lowest border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-container-padding py-4 w-full max-w-[1920px] mx-auto shrink-0 z-50">
+<span class="font-label-md text-label-md font-black text-on-surface">© 2026 HeatSafe 2030 | Urban Heat Resilience Command Center | API v1 | Demo revision m4c1 | QA contract M4C1_CANONICAL_QA_V1</span>
+<div class="flex gap-4 mt-2 md:mt-0">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary" href="#">Methodology</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary" href="#">QA Contract</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary" href="#">Data Provenance</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary" href="#">Model Limitations</a>
+</div>
+</footer>
+</body></html>
