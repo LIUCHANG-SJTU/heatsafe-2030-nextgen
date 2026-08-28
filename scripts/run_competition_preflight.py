@@ -57,6 +57,7 @@ def main() -> int:
             "agent_enabled": status.get("enabled"),
             "provider_kind": status.get("provider_kind"),
             "model": status.get("model"),
+            "tool_count": len(status.get("tools", [])),
         })
         checks["grid_count"] = len(grids.get("features", []))
         demo_summary = demo.get("summary", {})
@@ -91,6 +92,20 @@ def main() -> int:
         failures.append("frontend_build")
     checks["ready"] = not failures
     checks["failures"] = failures
+    checks.update({
+        "GIT_SHA": checks["git_sha"],
+        "SCIENCE_HASH": checks.get("science_json_sha256"),
+        "API_V1": "PASS" if "api" not in failures else "FAIL",
+        "GRID_COUNT": checks.get("grid_count"),
+        "AGENT_ENABLED": checks.get("agent_enabled", False),
+        "PROVIDER": checks.get("provider_kind", "not_configured"),
+        "MODEL": checks.get("model", ""),
+        "TOOLS": checks.get("tool_count", 0),
+        "SCENARIO_SIMULATION": False,
+        "EXTERNAL_WEB": False,
+        "FRONTEND_BUILD": "PASS" if checks["frontend_build"] else "FAIL",
+        "READY": not failures,
+    })
     print(json.dumps({"COMPETITION_PREFLIGHT": "PASS" if not failures else "FAIL", **checks}, ensure_ascii=False, indent=2))
     return 0 if not failures else 1
 
