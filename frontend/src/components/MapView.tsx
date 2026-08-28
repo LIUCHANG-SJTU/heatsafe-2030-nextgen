@@ -5,9 +5,9 @@ import { fillColorExpression } from "../lib/mapStyles";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "../styles/map-tooltip.css";
 
-type Props = { grids: DemoGridCollection; metric: MetricKey; selectedId: string | null; onSelect: (id: string) => void };
+type Props = { grids: DemoGridCollection; metric: MetricKey; selectedId: string | null; agentHighlightIds?: string[]; onSelect: (id: string) => void };
 
-export function MapView({ grids, metric, selectedId, onSelect }: Props) {
+export function MapView({ grids, metric, selectedId, agentHighlightIds = [], onSelect }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
   const onSelectRef = useRef(onSelect); onSelectRef.current = onSelect;
@@ -21,6 +21,7 @@ export function MapView({ grids, metric, selectedId, onSelect }: Props) {
       map.addLayer({ id: "risk-grid-fill", type: "fill", source: "demo-grids", paint: { "fill-color": fillColorExpression("risk_score") as any, "fill-opacity": 0.88 } });
       map.addLayer({ id: "grid-outline", type: "line", source: "demo-grids", paint: { "line-color": "#ffffff", "line-width": 0.45, "line-opacity": 0.75 } });
       map.addLayer({ id: "selected-grid-outline", type: "line", source: "demo-grids", filter: ["==", ["get", "grid_id"], ""], paint: { "line-color": "#102039", "line-width": 3 } });
+      map.addLayer({ id: "agent-highlight-outline", type: "line", source: "demo-grids", filter: ["==", ["get", "grid_id"], ""], paint: { "line-color": "#16a6b6", "line-width": 2.2, "line-dasharray": [2, 1] } });
       map.setFilter("selected-grid-outline", ["==", ["get", "grid_id"], selectedRef.current || ""]);
       map.on("click", "risk-grid-fill", (event) => { const feature = event.features?.[0]; const id = feature?.properties?.grid_id; if (id) onSelectRef.current(String(id)); });
       map.on("mouseenter", "risk-grid-fill", () => { map.getCanvas().style.cursor = "pointer"; });
@@ -48,5 +49,9 @@ export function MapView({ grids, metric, selectedId, onSelect }: Props) {
     const map = mapRef.current; if (!map || !map.isStyleLoaded() || !map.getLayer("selected-grid-outline")) return;
     map.setFilter("selected-grid-outline", ["==", ["get", "grid_id"], selectedId || ""]);
   }, [selectedId]);
+  useEffect(() => {
+    const map = mapRef.current; if (!map || !map.isStyleLoaded() || !map.getLayer("agent-highlight-outline")) return;
+    map.setFilter("agent-highlight-outline", agentHighlightIds.length ? ["in", ["get", "grid_id"], ["literal", agentHighlightIds]] : ["==", ["get", "grid_id"], ""]);
+  }, [agentHighlightIds]);
   return <div ref={ref} className="map-canvas" aria-label="HeatSafe 250 metre risk grid map" />;
 }

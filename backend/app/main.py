@@ -4,6 +4,7 @@ from app import __version__
 from app.api.analysis import router as analysis_router
 from app.api.demo import router as demo_router
 from app.api.scenario import router as scenario_router
+from app.api.agent import router as agent_router
 from app.config import settings
 
 
@@ -19,6 +20,7 @@ app = FastAPI(
 app.include_router(analysis_router)
 app.include_router(demo_router)
 app.include_router(scenario_router)
+app.include_router(agent_router)
 
 
 @app.get("/health", tags=["system"])

@@ -1,43 +1,36 @@
 from __future__ import annotations
 
-import json
 from functools import lru_cache
-from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
 
 from app.config import settings
 from app.models.demo import DemoFeature, DemoFeatureCollection, DemoGridDetail, DemoSummaryResponse
+from app.services.demo_repository import DemoRepository
 
 
 router = APIRouter(prefix="/api/v1", tags=["demo"])
 
 
 @lru_cache(maxsize=1)
-def _load_demo() -> dict[str, Any]:
-    path: Path = settings.demo_artifact_path
-    if not path.exists():
-        raise FileNotFoundError(path)
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def _artifact() -> dict[str, Any]:
+def _repository() -> DemoRepository:
     try:
-        return _load_demo()
-    except (FileNotFoundError, json.JSONDecodeError) as error:
+        return DemoRepository(settings.demo_artifact_path)
+    except (FileNotFoundError, ValueError) as error:
         raise HTTPException(status_code=503, detail="demo production artifact unavailable") from error
 
 
 @router.get("/demo", response_model=DemoSummaryResponse)
 async def get_demo() -> DemoSummaryResponse:
-    artifact = _artifact()
+    artifact = _repository().get_summary()
     return DemoSummaryResponse(**{key: artifact[key] for key in DemoSummaryResponse.model_fields})
 
 
 @router.get("/demo/grids", response_model=DemoFeatureCollection)
 async def list_demo_grids() -> DemoFeatureCollection:
-    artifact = _artifact()
+    repository = _repository()
+    artifact = repository.get_summary()
     compact_keys = (
         "grid_id", "analysis_status", "analysis_reasons", "ranking_eligible", "landsat_quality_flag", "sentinel_quality_flag", "risk_score",
         "risk_percentile_within_aoi", "hazard_score", "exposure_score",
@@ -45,7 +38,7 @@ async def list_demo_grids() -> DemoFeatureCollection:
         "lst_median_c", "green_fraction_land", "water_fraction_grid", "primary_driver",
     )
     features = []
-    for grid in artifact["grids"]:
+    for grid in repository.iter_grids():
         properties = {key: grid.get(key) for key in compact_keys}
         properties.update({"H": grid.get("hazard_score"), "E": grid.get("exposure_score"), "V": grid.get("vulnerability_score"), "A": grid.get("adaptive_capacity_score")})
         features.append(DemoFeature(id=grid["grid_id"], geometry=grid["geometry"], properties=properties))
@@ -54,9 +47,11 @@ async def list_demo_grids() -> DemoFeatureCollection:
 
 @router.get("/demo/grids/{grid_id}", response_model=DemoGridDetail)
 async def get_demo_grid(grid_id: str) -> DemoGridDetail:
-    artifact = _artifact()
-    grid = next((item for item in artifact["grids"] if item["grid_id"] == grid_id), None)
-    if grid is None:
+    repository = _repository()
+    artifact = repository.get_summary()
+    try:
+        grid = repository.get_grid(grid_id)
+    except KeyError:
         raise HTTPException(status_code=404, detail="demo grid not found")
     provenance = {
         "source_ids": grid.get("source_ids", []),

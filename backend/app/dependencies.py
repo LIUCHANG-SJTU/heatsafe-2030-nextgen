@@ -2,6 +2,11 @@ from functools import lru_cache
 
 from app.agent.orchestrator import HeatSafeOrchestrator
 from app.config import settings
+from app.agent.config import agent_settings
+from app.agent.orchestrator_v1 import GroundedAgent
+from app.agent.providers.openai_compatible import OpenAICompatibleProvider
+from app.agent.query_service import HeatSafeQueryService
+from app.services.demo_repository import DemoRepository
 
 
 @lru_cache
@@ -19,3 +24,20 @@ def _get_orchestrator() -> HeatSafeOrchestrator:
 
 async def get_orchestrator() -> HeatSafeOrchestrator:
     return _get_orchestrator()
+
+
+@lru_cache(maxsize=1)
+def _get_demo_query_service() -> HeatSafeQueryService:
+    return HeatSafeQueryService(DemoRepository(settings.demo_artifact_path))
+
+
+@lru_cache(maxsize=1)
+def _get_grounded_agent() -> GroundedAgent:
+    provider = None
+    if agent_settings.configured and agent_settings.provider == "openai_compatible":
+        provider = OpenAICompatibleProvider(agent_settings.base_url, agent_settings.api_key, agent_settings.model, agent_settings.timeout_seconds)
+    return GroundedAgent(_get_demo_query_service(), provider=provider)
+
+
+async def get_grounded_agent() -> GroundedAgent:
+    return _get_grounded_agent()

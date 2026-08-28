@@ -4,6 +4,8 @@
 
 Start the API from `backend/` with `../.venv/bin/uvicorn app.main:app --reload --port 8000`, then start the frontend from `frontend/` with `npm install && npm run dev`. Open the Vite URL shown in the terminal. The dashboard consumes the frozen API v1 production artifact; it does not recompute M4C analysis in the browser.
 
+M5B adds the optional read-only HeatSafe Intelligence Agent. See [docs/AGENT_DEMO_SCRIPT.md](docs/AGENT_DEMO_SCRIPT.md) for the grounded demo flow. Scenario simulation remains reserved for M5C.
+
 **AI Agent for Urban Heat Resilience**
 
 HeatSafe 2030 is a decision-support system for evidence-backed urban heat risk analysis. M1 adds REAL WorldPop population, M2 adds REAL Landsat Surface Temperature, M3A adds REAL Sentinel-2 vegetation, and M3B adds a REAL shared ERA5-Land temporal context for a bounded Hangzhou engineering pilot.

@@ -1,0 +1,21 @@
+{
+  "baseline_sha": "ffb06269c1f253296ddca2bcaff07d4fd2739dae",
+  "demo_artifact_sha256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+  "demo_geojson_sha256": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec",
+  "api_responses": {
+    "GET /api/v1/demo": {
+      "normalized_sha256": "14181b126764644e758dfc6515c36ed585a90cee9b9f6aecc06f8178f6cb7761"
+    },
+    "GET /api/v1/demo/grids": {
+      "normalized_sha256": "5675b4833f4f068022deaebae0cc7393bfe6bc2befe769689ba412b63a19bf65"
+    },
+    "GET /api/v1/demo/grids/M4B-R-5EEC8B7710-G-R00-C00": {
+      "normalized_sha256": "e90a526f57b819a2adaec3f3ed8bce9c8a984ecaaa53b896772a8c86c5ebf509"
+    }
+  },
+  "counts": {
+    "total_grids": 400,
+    "analyzable_land": 315,
+    "non_urban_water": 85
+  }
+}
