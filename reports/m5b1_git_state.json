@@ -1,0 +1,9 @@
+{
+  "m5a_baseline_sha": "ffb06269c1f253296ddca2bcaff07d4fd2739dae",
+  "m5b_feature_sha": "3e7cbc1",
+  "m5b_report_sha": "9a00841",
+  "runtime_fix_sha": "c7bbcdb7511f941e15e9af256b0aa547462f2d50",
+  "actual_head_sha_at_stage_0": "c7bbcdb7511f941e15e9af256b0aa547462f2d50",
+  "working_tree_clean_source_code_at_stage_0": false,
+  "notes": "M5B.1 hardening changes are intentionally uncommitted until verification completes. Existing untracked reports and data/manual are preserved."
+}

@@ -1,0 +1,9 @@
+{
+  "status": "NOT_CONFIGURED",
+  "provider_configured": false,
+  "defined": 50,
+  "executed": 0,
+  "passed": 0,
+  "failed": 0,
+  "provider_configuration_required": true
+}

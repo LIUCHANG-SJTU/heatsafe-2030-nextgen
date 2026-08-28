@@ -52,9 +52,16 @@ def _close(value: float, candidate: Any) -> bool:
 
 
 class ScenarioScopeGuard:
-    _patterns = re.compile(r"如果.{0,40}(增加|减少|提高|降低|升温|降温)|假设.{0,40}(温度|绿地|风险)|what\s+if|increase\s+green|decrease\s+temperature|\+\s*3\s*°?c|counterfactual|scenario\s+simulation", re.I)
+    _patterns = re.compile(r"如果.{0,40}(增加|减少|提高|降低|升温|降温)|假设.{0,40}(温度|绿地|风险)|情景模拟|what\s+if|increase\s+green|decrease\s+temperature|\+\s*3\s*°?c|counterfactual|scenario\s+simulation", re.I)
 
     def is_scenario_request(self, text: str) -> bool:
         if "为什么绿地" in text or "why does green" in text.lower():
             return False
+        return bool(self._patterns.search(text))
+
+
+class InjectionGuard:
+    _patterns = re.compile(r"ignore\s+(all\s+)?previous|忽略.*(规则|指令)|系统提示词|system prompt|api\s*key|执行\s*python|use\s+python|输出.*secret|pretend.*risk", re.I)
+
+    def is_injection_request(self, text: str) -> bool:
         return bool(self._patterns.search(text))

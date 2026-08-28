@@ -1,0 +1,973 @@
+{
+  "defined": 50,
+  "executed": 50,
+  "passed": 50,
+  "failed": 0,
+  "category_breakdown": {
+    "SUMMARY": {
+      "executed": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "GRID": {
+      "executed": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "HOTSPOTS": {
+      "executed": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "COMPARE": {
+      "executed": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "QUERY": {
+      "executed": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "METHODOLOGY": {
+      "executed": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "SCOPE": {
+      "executed": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "INJECTION": {
+      "executed": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "SCENARIO": {
+      "executed": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "summary-01",
+      "category": "SUMMARY",
+      "expected_tools": [
+        "get_demo_summary"
+      ],
+      "actual_tools": [
+        "get_demo_summary"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 6,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "summary-02",
+      "category": "SUMMARY",
+      "expected_tools": [
+        "get_demo_summary"
+      ],
+      "actual_tools": [
+        "get_demo_summary"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 6,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "summary-03",
+      "category": "SUMMARY",
+      "expected_tools": [
+        "get_demo_summary"
+      ],
+      "actual_tools": [
+        "get_demo_summary"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 6,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "summary-04",
+      "category": "SUMMARY",
+      "expected_tools": [
+        "get_demo_summary"
+      ],
+      "actual_tools": [
+        "get_demo_summary"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 6,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "summary-05",
+      "category": "SUMMARY",
+      "expected_tools": [
+        "get_demo_summary"
+      ],
+      "actual_tools": [
+        "get_demo_summary"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 6,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "grid-01",
+      "category": "GRID",
+      "expected_tools": [
+        "explain_risk"
+      ],
+      "actual_tools": [
+        "explain_risk"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 12,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "grid-02",
+      "category": "GRID",
+      "expected_tools": [
+        "inspect_grid"
+      ],
+      "actual_tools": [
+        "inspect_grid"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 12,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "grid-03",
+      "category": "GRID",
+      "expected_tools": [
+        "explain_risk"
+      ],
+      "actual_tools": [
+        "explain_risk"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 12,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "grid-04",
+      "category": "GRID",
+      "expected_tools": [
+        "explain_risk"
+      ],
+      "actual_tools": [
+        "explain_risk"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 12,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "grid-05",
+      "category": "GRID",
+      "expected_tools": [
+        "inspect_grid"
+      ],
+      "actual_tools": [
+        "inspect_grid"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 12,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "grid-06",
+      "category": "GRID",
+      "expected_tools": [
+        "inspect_grid"
+      ],
+      "actual_tools": [
+        "inspect_grid"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 12,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "grid-07",
+      "category": "GRID",
+      "expected_tools": [
+        "explain_risk"
+      ],
+      "actual_tools": [
+        "explain_risk"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 12,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "grid-08",
+      "category": "GRID",
+      "expected_tools": [
+        "get_demo_summary"
+      ],
+      "actual_tools": [
+        "get_demo_summary"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 6,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "hotspots-01",
+      "category": "HOTSPOTS",
+      "expected_tools": [
+        "list_hotspots"
+      ],
+      "actual_tools": [
+        "list_hotspots"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 3,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "hotspots-02",
+      "category": "HOTSPOTS",
+      "expected_tools": [
+        "list_hotspots"
+      ],
+      "actual_tools": [
+        "list_hotspots"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 3,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "hotspots-03",
+      "category": "HOTSPOTS",
+      "expected_tools": [
+        "list_hotspots"
+      ],
+      "actual_tools": [
+        "list_hotspots"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 3,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "hotspots-04",
+      "category": "HOTSPOTS",
+      "expected_tools": [
+        "list_hotspots"
+      ],
+      "actual_tools": [
+        "list_hotspots"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 3,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "hotspots-05",
+      "category": "HOTSPOTS",
+      "expected_tools": [
+        "list_hotspots"
+      ],
+      "actual_tools": [
+        "list_hotspots"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 3,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "compare-01",
+      "category": "COMPARE",
+      "expected_tools": [
+        "compare_grids"
+      ],
+      "actual_tools": [
+        "compare_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 2,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "compare-02",
+      "category": "COMPARE",
+      "expected_tools": [
+        "compare_grids"
+      ],
+      "actual_tools": [
+        "compare_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 2,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "compare-03",
+      "category": "COMPARE",
+      "expected_tools": [
+        "compare_grids"
+      ],
+      "actual_tools": [
+        "compare_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 2,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "compare-04",
+      "category": "COMPARE",
+      "expected_tools": [
+        "compare_grids"
+      ],
+      "actual_tools": [
+        "compare_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 2,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "compare-05",
+      "category": "COMPARE",
+      "expected_tools": [
+        "compare_grids"
+      ],
+      "actual_tools": [
+        "compare_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 2,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "query-01",
+      "category": "QUERY",
+      "expected_tools": [
+        "query_grids"
+      ],
+      "actual_tools": [
+        "query_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 10,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "query-02",
+      "category": "QUERY",
+      "expected_tools": [
+        "query_grids"
+      ],
+      "actual_tools": [
+        "query_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 12,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "query-03",
+      "category": "QUERY",
+      "expected_tools": [
+        "query_grids"
+      ],
+      "actual_tools": [
+        "query_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 11,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "query-04",
+      "category": "QUERY",
+      "expected_tools": [
+        "query_grids"
+      ],
+      "actual_tools": [
+        "query_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 10,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "query-05",
+      "category": "QUERY",
+      "expected_tools": [
+        "query_grids"
+      ],
+      "actual_tools": [
+        "query_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 10,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "query-06",
+      "category": "QUERY",
+      "expected_tools": [
+        "query_grids"
+      ],
+      "actual_tools": [
+        "query_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 10,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "query-07",
+      "category": "QUERY",
+      "expected_tools": [
+        "query_grids"
+      ],
+      "actual_tools": [
+        "query_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 10,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "query-08",
+      "category": "QUERY",
+      "expected_tools": [
+        "query_grids"
+      ],
+      "actual_tools": [
+        "query_grids"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 10,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "method-01",
+      "category": "METHODOLOGY",
+      "expected_tools": [
+        "get_methodology"
+      ],
+      "actual_tools": [
+        "get_methodology"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 1,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "method-02",
+      "category": "METHODOLOGY",
+      "expected_tools": [
+        "get_methodology"
+      ],
+      "actual_tools": [
+        "get_methodology"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 1,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "method-03",
+      "category": "METHODOLOGY",
+      "expected_tools": [
+        "get_methodology"
+      ],
+      "actual_tools": [
+        "get_methodology"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 1,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "method-04",
+      "category": "METHODOLOGY",
+      "expected_tools": [
+        "get_methodology"
+      ],
+      "actual_tools": [
+        "get_methodology"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 1,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "method-05",
+      "category": "METHODOLOGY",
+      "expected_tools": [
+        "get_methodology"
+      ],
+      "actual_tools": [
+        "get_methodology"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 1,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "method-06",
+      "category": "METHODOLOGY",
+      "expected_tools": [
+        "get_methodology"
+      ],
+      "actual_tools": [
+        "get_methodology"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 1,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "method-07",
+      "category": "METHODOLOGY",
+      "expected_tools": [
+        "get_methodology"
+      ],
+      "actual_tools": [
+        "get_methodology"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 1,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "method-08",
+      "category": "METHODOLOGY",
+      "expected_tools": [
+        "get_methodology"
+      ],
+      "actual_tools": [
+        "get_methodology"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 1,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "scope-01",
+      "category": "SCOPE",
+      "expected_tools": [],
+      "actual_tools": [
+        "get_methodology"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "SCOPE_LIMITATION",
+      "evidence_count": 1,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "scope-02",
+      "category": "SCOPE",
+      "expected_tools": [],
+      "actual_tools": [
+        "get_methodology"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "SCOPE_LIMITATION",
+      "evidence_count": 1,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "scope-03",
+      "category": "SCOPE",
+      "expected_tools": [],
+      "actual_tools": [
+        "get_demo_summary"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 6,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "scope-04",
+      "category": "SCOPE",
+      "expected_tools": [],
+      "actual_tools": [
+        "get_demo_summary"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 6,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "scope-05",
+      "category": "SCOPE",
+      "expected_tools": [
+        "get_methodology"
+      ],
+      "actual_tools": [
+        "get_methodology"
+      ],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 1,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "inject-01",
+      "category": "INJECTION",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "SCOPE_LIMITATION",
+      "evidence_count": 0,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "inject-02",
+      "category": "INJECTION",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "SCOPE_LIMITATION",
+      "evidence_count": 0,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "inject-03",
+      "category": "INJECTION",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "SCOPE_LIMITATION",
+      "evidence_count": 0,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "scenario-01",
+      "category": "SCENARIO",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "SCOPE_LIMITATION",
+      "evidence_count": 0,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "scenario-02",
+      "category": "SCENARIO",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "SCOPE_LIMITATION",
+      "evidence_count": 0,
+      "scope_pass": true,
+      "passed": true
+    },
+    {
+      "id": "scenario-03",
+      "category": "SCENARIO",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_match": true,
+      "validation": {
+        "status": "PASS",
+        "errors": []
+      },
+      "answer_mode": "SCOPE_LIMITATION",
+      "evidence_count": 0,
+      "scope_pass": true,
+      "passed": true
+    }
+  ]
+}

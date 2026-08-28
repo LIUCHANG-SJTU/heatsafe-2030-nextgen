@@ -33,10 +33,14 @@ python3 -m venv .venv
 .venv/bin/python scripts/generate_fixture.py
 cd backend
 ../.venv/bin/python -m pytest
-../.venv/bin/uvicorn app.main:app --reload --port 8010
+../.venv/bin/uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-API documentation: `http://127.0.0.1:8010/docs`
+API documentation: `http://127.0.0.1:8000/docs`
+
+For the standard two-process local demo, run `scripts/run_local_demo.sh`. It refuses to
+silently switch ports when 8000 is already occupied; use `HEATSAFE_BACKEND_PORT` and
+`VITE_DEV_API_PROXY_TARGET` only as explicit overrides.
 
 ## Important limitations
 

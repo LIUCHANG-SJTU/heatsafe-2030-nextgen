@@ -48,3 +48,24 @@ PUBLIC_TOOL_DEFINITIONS = [
 
 def tool_names() -> list[str]:
     return [definition.name for definition in PUBLIC_TOOL_DEFINITIONS]
+
+
+def provider_tool_schemas() -> list[dict[str, object]]:
+    """Return provider-neutral function schemas without weakening Pydantic validation."""
+    return [
+        {
+            "type": "function",
+            "function": {
+                "name": definition.name,
+                "description": definition.description,
+                "parameters": definition.input_model.model_json_schema(),
+            },
+        }
+        for definition in PUBLIC_TOOL_DEFINITIONS
+    ]
+
+
+def finalizer_tool_schema() -> dict[str, object]:
+    from ..finalizer import GroundedAnswer
+
+    return {"type": "function", "function": {"name": "submit_grounded_answer", "description": "Finalize claims with evidence IDs.", "parameters": GroundedAnswer.model_json_schema()}}
