@@ -5,5 +5,7 @@
   "executed": 0,
   "passed": 0,
   "failed": 0,
+  "smoke_case_count": 10,
+  "full_eval_executed": false,
   "provider_configuration_required": true
 }

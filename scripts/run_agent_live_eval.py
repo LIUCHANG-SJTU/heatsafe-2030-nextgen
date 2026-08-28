@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import asyncio
+import sys
 from pathlib import Path
 from time import perf_counter
 from urllib.error import HTTPError, URLError
@@ -150,6 +152,19 @@ def main() -> int:
         return 2
     if not status.get("enabled"):
         print("LIVE_PROVIDER_STATUS=BACKEND_PROVIDER_DISABLED")
+        return 2
+    if os.getenv("HEATSAFE_AGENT_PROVIDER") != "openai_compatible":
+        print("LIVE_PROVIDER_STATUS=PROVIDER_PROTOCOL_UNSUPPORTED")
+        return 2
+    sys.path.insert(0, str(ROOT / "backend"))
+    from app.agent.config import agent_settings
+    from app.agent.providers.openai_compatible import OpenAICompatibleProvider
+    from app.agent.providers.qualification import qualify_provider_protocol
+
+    protocol = asyncio.run(qualify_provider_protocol(OpenAICompatibleProvider(agent_settings.base_url, agent_settings.api_key, agent_settings.model, agent_settings.timeout_seconds)))
+    if not (protocol.simple_completion and protocol.native_tool_calling and protocol.finalizer_support):
+        OUTPUT.write_text(json.dumps({"status": "TOOL_CALLING_UNSUPPORTED", "provider_protocol": protocol.as_dict(), "defined": len(cases), "executed": 0, "passed": 0, "failed": 0}, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("LIVE_PROVIDER_STATUS=TOOL_CALLING_UNSUPPORTED")
         return 2
     cases_by_id = {case["id"]: case for case in cases}
     smoke_ids = json.loads(SMOKE_PATH.read_text(encoding="utf-8"))
