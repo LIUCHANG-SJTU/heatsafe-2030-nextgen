@@ -6,7 +6,17 @@ BACKEND_PORT="${HEATSAFE_BACKEND_PORT:-8000}"
 FRONTEND_PORT="${HEATSAFE_FRONTEND_PORT:-5173}"
 API_TARGET="${VITE_DEV_API_PROXY_TARGET:-http://127.0.0.1:${BACKEND_PORT}}"
 
-if command -v ss >/dev/null 2>&1 && ss -ltn "sport = :${BACKEND_PORT}" | tail -n +2 | grep -q .; then
+port_in_use() {
+  if command -v ss >/dev/null 2>&1 && ss -H -ltn "sport = :${BACKEND_PORT}" 2>/dev/null | grep -q .; then
+    return 0
+  fi
+  if command -v lsof >/dev/null 2>&1 && lsof -nP -iTCP:"${BACKEND_PORT}" -sTCP:LISTEN 2>/dev/null | tail -n +2 | grep -q .; then
+    return 0
+  fi
+  return 1
+}
+
+if port_in_use; then
   echo "PORT_${BACKEND_PORT}_OCCUPIED"
   echo "Refusing to start a second backend; stop the known project process or set HEATSAFE_BACKEND_PORT explicitly."
   exit 2
