@@ -1,0 +1,11 @@
+{
+  "normal_query_routing_source": "PROVIDER_NATIVE_TOOL_CALLING",
+  "scenario_routing_source": "DETERMINISTIC_GUARD",
+  "injection_routing_source": "DETERMINISTIC_GUARD",
+  "provider_tool_schema_used": true,
+  "provider_tool_result_execution_supported": true,
+  "finalizer_execution_supported": true,
+  "deterministic_keyword_router_role": "FALLBACK_ONLY_WHEN_PROVIDER_PATH_FAILS",
+  "evidence_basis": "tool registry results over frozen DemoRepository",
+  "chain_of_thought_exposed": false
+}

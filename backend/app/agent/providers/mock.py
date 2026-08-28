@@ -14,7 +14,7 @@ class MockProvider:
         self._turns = turns or []
         self.calls: list[dict[str, Any]] = []
 
-    async def complete(self, messages: list[dict[str, str]], tools: list[dict[str, Any]], metadata: dict[str, Any]) -> ProviderTurn:
+    async def complete(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]], metadata: dict[str, Any]) -> ProviderTurn:
         self.calls.append({"messages": messages, "tools": tools, "metadata": metadata})
         if callable(self._turns):
             return self._turns(messages, tools, metadata)

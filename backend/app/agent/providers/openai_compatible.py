@@ -16,7 +16,7 @@ class OpenAICompatibleProvider:
     def __init__(self, base_url: str, api_key: str, model: str, timeout_seconds: float = 60) -> None:
         self.base_url, self.api_key, self.model, self.timeout_seconds = base_url.rstrip("/"), api_key, model, timeout_seconds
 
-    async def complete(self, messages: list[dict[str, str]], tools: list[dict[str, Any]], metadata: dict[str, Any]) -> ProviderTurn:
+    async def complete(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]], metadata: dict[str, Any]) -> ProviderTurn:
         started = time.perf_counter()
         payload: dict[str, Any] = {"model": self.model, "messages": messages, "temperature": 0.1, "tools": tools, "tool_choice": "auto"}
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}

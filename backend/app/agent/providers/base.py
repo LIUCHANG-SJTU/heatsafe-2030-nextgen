@@ -17,5 +17,5 @@ class LLMProvider(Protocol):
     name: str
     model: str
 
-    async def complete(self, messages: list[dict[str, str]], tools: list[dict[str, Any]], metadata: dict[str, Any]) -> ProviderTurn:
+    async def complete(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]], metadata: dict[str, Any]) -> ProviderTurn:
         ...

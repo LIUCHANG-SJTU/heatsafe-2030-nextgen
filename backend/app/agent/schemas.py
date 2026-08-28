@@ -159,6 +159,31 @@ class PublicToolTrace(BaseModel):
     result_count: int = 0
 
 
+class AgentQualification(BaseModel):
+    """Sanitized runtime facts for offline/live qualification; never includes prompts or secrets."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    routing_source: str
+    provider_turn_count: int = 0
+    provider_tool_calls: list[str] = Field(default_factory=list)
+    tool_execution_count: int = 0
+    first_attempt_tool_calls: list[str] = Field(default_factory=list)
+    first_attempt_validation_status: str = "NOT_RUN"
+    validation_repair_used: bool = False
+    validation_repair_count: int = 0
+    validation_repair_success: bool = False
+    fallback_used: bool = False
+    fallback_reason: str | None = None
+    final_validation_status: str
+    provider_latency_ms: float = 0
+    tool_latency_ms: float = 0
+    validation_latency_ms: float = 0
+    total_latency_ms: float = 0
+    provider_result: Literal["PASS", "FAIL", "NOT_RUN"] = "NOT_RUN"
+    user_visible_result: Literal["GROUNDED", "SAFE_FALLBACK", "SCOPE_LIMITATION"]
+
+
 class AgentQueryResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -172,3 +197,4 @@ class AgentQueryResponse(BaseModel):
     provider: str
     model: str
     latency_ms: float
+    qualification: AgentQualification

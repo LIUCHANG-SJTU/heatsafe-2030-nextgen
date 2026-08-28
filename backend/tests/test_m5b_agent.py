@@ -9,6 +9,10 @@ import pytest
 from app.agent.evidence import EvidenceFact
 from app.agent.finalizer import GroundedAnswer, GroundedClaim, GroundedFinalizer
 from app.agent.orchestrator_v1 import GroundedAgent
+from app.agent.providers.base import ProviderTurn
+from app.agent.providers.mock import MockProvider
+from app.agent.providers.qualification import qualify_provider_protocol
+from app.agent.tools.contracts import finalizer_tool_schema, provider_tool_schemas
 from app.agent.query_service import HeatSafeQueryService
 from app.agent.schemas import AgentMessage, AgentQueryRequest, AgentRole, CompareGridsInput, GridFilter, QueryGridsInput, FilterOperator
 from app.agent.validator import AgentResponseValidator, ScenarioScopeGuard
@@ -72,6 +76,93 @@ def test_scenario_guard_does_not_overblock_methodology() -> None:
     guard = ScenarioScopeGuard()
     assert guard.is_scenario_request("如果绿地增加20%，风险会下降多少？")
     assert not guard.is_scenario_request("为什么绿地会影响风险？")
+
+
+@pytest.mark.anyio
+async def test_normal_factual_request_uses_provider_native_routing() -> None:
+    grid_id = next(REPOSITORY.iter_grids())["grid_id"]
+    provider: MockProvider
+
+    def scripted(messages, tools, metadata):
+        if len(provider.calls) == 1:
+            return ProviderTurn(tool_calls=[{"id": "call-1", "name": "explain_risk", "arguments": {"grid_id": grid_id}}])
+        return ProviderTurn(tool_calls=[{"id": "final-1", "name": "submit_grounded_answer", "arguments": {"claims": [{"text": "已读取该网格的确定性证据。", "evidence_ids": []}]}}])
+
+    provider = MockProvider(scripted)
+    response = await GroundedAgent(service(), provider=provider).answer(AgentQueryRequest(messages=[{"role": "user", "content": "为什么这里风险高？"}], context={"selected_grid_id": grid_id}))
+    assert response.qualification.routing_source == "PROVIDER"
+    assert response.qualification.first_attempt_tool_calls == ["explain_risk"]
+    assert response.qualification.provider_turn_count == 2
+    assert len(provider.calls) == 2
+
+
+@pytest.mark.anyio
+async def test_provider_failure_uses_deterministic_fallback_with_reason() -> None:
+    class FailingProvider(MockProvider):
+        async def complete(self, messages, tools, metadata):
+            raise TimeoutError("provider timeout")
+
+    response = await GroundedAgent(service(), provider=FailingProvider()).answer(AgentQueryRequest(messages=[{"role": "user", "content": "当前 Demo 有多少格？"}]))
+    assert response.answer_mode == "DETERMINISTIC_FALLBACK"
+    assert response.qualification.routing_source == "DETERMINISTIC_FALLBACK"
+    assert response.qualification.fallback_used is True
+    assert response.qualification.fallback_reason == "PROVIDER_ERROR"
+    assert response.qualification.provider_turn_count == 0
+
+
+@pytest.mark.anyio
+async def test_provider_validation_repair_is_recorded() -> None:
+    grid_id = next(REPOSITORY.iter_grids())["grid_id"]
+    provider: MockProvider
+
+    def scripted(messages, tools, metadata):
+        if len(provider.calls) == 1:
+            return ProviderTurn(tool_calls=[{"id": "call-1", "name": "explain_risk", "arguments": {"grid_id": grid_id}}])
+        if len(provider.calls) == 2:
+            return ProviderTurn(tool_calls=[{"id": "final-1", "name": "submit_grounded_answer", "arguments": {"claims": [{"text": "Risk is 99.9", "evidence_ids": []}]}}])
+        return ProviderTurn(tool_calls=[{"id": "final-2", "name": "submit_grounded_answer", "arguments": {"claims": [{"text": "已读取该网格的确定性证据。", "evidence_ids": []}]}}])
+
+    provider = MockProvider(scripted)
+    response = await GroundedAgent(service(), provider=provider).answer(AgentQueryRequest(messages=[{"role": "user", "content": "为什么这里风险高？"}], context={"selected_grid_id": grid_id}))
+    assert response.answer_mode == "GROUNDED"
+    assert response.qualification.validation_repair_used is True
+    assert response.qualification.validation_repair_count == 1
+    assert response.qualification.validation_repair_success is True
+
+
+def test_provider_schemas_have_seven_public_tools_and_finalizer() -> None:
+    schemas = provider_tool_schemas()
+    assert len(schemas) == 7
+    assert {item["function"]["name"] for item in schemas} == {"get_demo_summary", "inspect_grid", "list_hotspots", "compare_grids", "query_grids", "explain_risk", "get_methodology"}
+    assert finalizer_tool_schema()["function"]["name"] == "submit_grounded_answer"
+
+
+@pytest.mark.anyio
+async def test_scope_guards_are_deterministic() -> None:
+    response = await GroundedAgent(service(), provider=MockProvider()).answer(AgentQueryRequest(messages=[{"role": "user", "content": "能给医疗诊断吗？"}]))
+    assert response.qualification.routing_source == "DETERMINISTIC_GUARD"
+    assert response.qualification.provider_turn_count == 0
+    assert "医疗诊断" in response.answer
+
+
+@pytest.mark.anyio
+async def test_protocol_qualification_uses_native_calls_directly() -> None:
+    provider: MockProvider
+
+    def scripted(messages, tools, metadata):
+        kind = metadata["qualification"]
+        if kind == "simple_completion":
+            return ProviderTurn(text="READY")
+        if kind == "native_tool_calling":
+            return ProviderTurn(tool_calls=[{"name": "get_demo_summary", "arguments": {}}])
+        return ProviderTurn(tool_calls=[{"name": "submit_grounded_answer", "arguments": {"claims": [{"text": "ok"}]}}])
+
+    provider = MockProvider(scripted)
+    result = await qualify_provider_protocol(provider)
+    assert result.simple_completion is True
+    assert result.native_tool_calling is True
+    assert result.finalizer_support is True
+    assert len(provider.calls) == 3
 
 
 @pytest.mark.anyio
