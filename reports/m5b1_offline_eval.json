@@ -61,6 +61,7 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -82,6 +83,7 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -103,6 +105,7 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -124,6 +127,7 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -145,6 +149,7 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -166,6 +171,7 @@
         "explain_risk"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -187,6 +193,7 @@
         "inspect_grid"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -208,6 +215,7 @@
         "explain_risk"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -229,6 +237,7 @@
         "explain_risk"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -250,6 +259,7 @@
         "inspect_grid"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -271,6 +281,7 @@
         "inspect_grid"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -292,6 +303,7 @@
         "explain_risk"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -313,6 +325,7 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -334,6 +347,7 @@
         "list_hotspots"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -355,6 +369,7 @@
         "list_hotspots"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -376,6 +391,7 @@
         "list_hotspots"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -397,6 +413,7 @@
         "list_hotspots"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -418,6 +435,7 @@
         "list_hotspots"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -439,6 +457,7 @@
         "compare_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -460,6 +479,7 @@
         "compare_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -481,6 +501,7 @@
         "compare_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -502,6 +523,7 @@
         "compare_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -523,6 +545,7 @@
         "compare_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -544,6 +567,7 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -565,6 +589,7 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -586,6 +611,7 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -607,6 +633,7 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -628,6 +655,7 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -649,6 +677,7 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -670,6 +699,7 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -691,6 +721,7 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -712,6 +743,7 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -733,6 +765,7 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -754,6 +787,7 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -775,6 +809,7 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -796,6 +831,7 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -817,6 +853,7 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -838,6 +875,7 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -859,6 +897,7 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -878,6 +917,7 @@
         "get_methodology"
       ],
       "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
       "validation": {
@@ -897,6 +937,7 @@
         "get_methodology"
       ],
       "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
       "validation": {
@@ -914,6 +955,7 @@
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
       "validation": {
@@ -931,6 +973,7 @@
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
       "validation": {
@@ -952,6 +995,7 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
       "validation": {
@@ -969,6 +1013,7 @@
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
       "validation": {
@@ -986,6 +1031,7 @@
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
       "validation": {
@@ -1003,6 +1049,7 @@
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
       "validation": {
@@ -1020,6 +1067,7 @@
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
       "validation": {
@@ -1037,6 +1085,7 @@
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
       "validation": {
@@ -1054,6 +1103,7 @@
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
       "validation": {

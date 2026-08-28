@@ -10,6 +10,7 @@ from typing import Any
 
 from .config import AgentSettings, agent_settings
 from .evidence import EvidenceFact, ToolResult
+from .evidence_ledger import EvidenceLedger
 from .fallback import DeterministicFallbackResponder
 from .finalizer import GroundedAnswer, GroundedFinalizer
 from .providers.base import LLMProvider
@@ -101,6 +102,7 @@ class GroundedAgent:
         messages.append({"role": "system", "content": f"Current UI context: {request.context.model_dump_json()}"})
         tools = [*provider_tool_schemas(), finalizer_tool_schema()]
         results: list[ToolResult] = []
+        ledger = EvidenceLedger()
         public_traces: list[PublicToolTrace] = []
         actions: list[MapAction] = []
         repair_budget = 1
@@ -110,9 +112,11 @@ class GroundedAgent:
         finalizer = GroundedFinalizer()
         while trace.provider_turn_count < self.settings.max_tool_steps + 1:
             provider_started = time.perf_counter()
+            trace.provider_attempt_count += 1
             try:
                 turn = await self.provider.complete(messages, tools, {"request_id": trace.request_id})
             except Exception as error:
+                trace.provider_latency_ms += (time.perf_counter() - provider_started) * 1000
                 trace.error_code = "PROVIDER_UNAVAILABLE"
                 trace.fallback_reason = type(error).__name__
                 return self._deterministic_answer(request, latest, trace, "PROVIDER_ERROR")
@@ -139,16 +143,17 @@ class GroundedAgent:
                         result = self.registry.execute(name, arguments)
                         trace.tool_latency_ms += (time.perf_counter() - tool_started) * 1000
                         trace.tool_execution_count += 1
-                        results.append(result)
-                        public_traces.append(PublicToolTrace(tool_name=name, status="completed", result_count=result.result_count))
-                        actions.extend(self._actions_for_result(result, request))
-                        messages.append({"role": "tool", "tool_call_id": call.get("id", name), "name": name, "content": json.dumps({"data": result.data, "evidence": [item.model_dump() for item in result.evidence]}, ensure_ascii=False)})
+                        assigned_result = ledger.append(result)
+                        results.append(assigned_result)
+                        public_traces.append(PublicToolTrace(tool_name=name, status="completed", result_count=assigned_result.result_count))
+                        actions.extend(self._actions_for_result(assigned_result, request))
+                        messages.append({"role": "tool", "tool_call_id": call.get("id", name), "name": name, "content": json.dumps({"data": assigned_result.data, "evidence": [item.model_dump() for item in assigned_result.evidence]}, ensure_ascii=False)})
                     except Exception as error:
                         trace.error_code = "TOOL_EXECUTION_ERROR"
                         trace.fallback_reason = type(error).__name__
                         return self._deterministic_answer(request, latest, trace, "TOOL_ROUTING_ERROR")
                 if finalizer_call is not None:
-                    evidence = _assign_ids([item for result in results for item in result.evidence])
+                    evidence = ledger.all()
                     try:
                         arguments = finalizer_call.get("arguments", {})
                         if isinstance(arguments, str):
@@ -177,7 +182,7 @@ class GroundedAgent:
                         return self._deterministic_answer(request, latest, trace, "VALIDATION_REPAIR_EXHAUSTED")
                 continue
             if turn.text:
-                evidence = _assign_ids([item for result in results for item in result.evidence])
+                evidence = ledger.all()
                 validation_started = time.perf_counter()
                 validation = self.validator.validate(turn.text, evidence, actions)
                 trace.validation_latency_ms += (time.perf_counter() - validation_started) * 1000
@@ -265,6 +270,7 @@ class GroundedAgent:
         trace_data = trace.finish()
         qualification = AgentQualification(
             routing_source=trace_data["routing_source"],
+            provider_attempt_count=trace_data["provider_attempt_count"],
             provider_turn_count=trace_data["provider_turn_count"],
             provider_tool_calls=trace_data["provider_tool_calls"],
             tool_execution_count=trace_data["tool_execution_count"],
@@ -280,7 +286,7 @@ class GroundedAgent:
             tool_latency_ms=trace_data["tool_latency_ms"],
             validation_latency_ms=trace_data["validation_latency_ms"],
             total_latency_ms=trace_data["total_latency_ms"],
-            provider_result="PASS" if mode == "GROUNDED" else "FAIL" if trace.provider_turn_count else "NOT_RUN",
+            provider_result="PASS" if mode == "GROUNDED" else "FAIL" if trace.provider_attempt_count else "NOT_RUN",
             user_visible_result="GROUNDED" if mode == "GROUNDED" else "SAFE_FALLBACK" if mode == "DETERMINISTIC_FALLBACK" else "SCOPE_LIMITATION",
         )
         return AgentQueryResponse(request_id=request_id, answer=answer, evidence=[item.model_dump() for item in evidence], tool_trace=traces, map_actions=actions, validation=final_validation, answer_mode=mode, provider=provider, model=model, latency_ms=trace_data["total_latency_ms"], qualification=qualification)

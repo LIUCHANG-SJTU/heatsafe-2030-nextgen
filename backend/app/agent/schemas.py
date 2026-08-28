@@ -165,6 +165,7 @@ class AgentQualification(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     routing_source: str
+    provider_attempt_count: int = 0
     provider_turn_count: int = 0
     provider_tool_calls: list[str] = Field(default_factory=list)
     tool_execution_count: int = 0

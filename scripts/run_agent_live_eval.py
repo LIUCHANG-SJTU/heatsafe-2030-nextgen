@@ -57,6 +57,7 @@ def evaluate(case: dict, body: dict, wall_latency_ms: float) -> dict:
     routing_source = qualification.get("routing_source", "UNKNOWN")
     return {
         "id": case["id"], "category": case["category"], "routing_source": routing_source,
+        "provider_attempt_count": qualification.get("provider_attempt_count", 0),
         "provider_turn_count": qualification.get("provider_turn_count", 0),
         "provider_tool_calls": qualification.get("provider_tool_calls", []),
         "first_attempt_tool_calls": actual, "expected_tools": expected,
@@ -119,6 +120,9 @@ def report_for(cases: list[dict], results: list[dict], *, smoke_passed: bool, fu
         "defined": len(cases), "executed": len(results), "passed": sum(bool(item.get("passed")) for item in results), "failed": sum(not item.get("passed", False) for item in results),
         "smoke_case_count": 10, "smoke_passed": smoke_passed, "full_eval_executed": full_executed,
         "category_breakdown": breakdown, "provider_routable_cases": len(factual),
+        "total_provider_attempts": sum(int(item.get("provider_attempt_count", 0)) for item in results),
+        "successful_provider_turns": sum(int(item.get("provider_turn_count", 0)) for item in results),
+        "failed_provider_attempts": sum(max(0, int(item.get("provider_attempt_count", 0)) - int(item.get("provider_turn_count", 0))) for item in results),
         "first_attempt_exact_tool_match": sum(bool(item.get("first_attempt_exact_tool_match")) for item in factual),
         "first_attempt_tool_routing_rate": sum(bool(item.get("first_attempt_exact_tool_match")) for item in factual) / len(factual) if factual else None,
         "final_provider_routing_success": sum(bool(item.get("passed")) for item in factual),

@@ -107,7 +107,10 @@ async def test_provider_failure_uses_deterministic_fallback_with_reason() -> Non
     assert response.qualification.routing_source == "DETERMINISTIC_FALLBACK"
     assert response.qualification.fallback_used is True
     assert response.qualification.fallback_reason == "PROVIDER_ERROR"
+    assert response.qualification.provider_attempt_count == 1
     assert response.qualification.provider_turn_count == 0
+    assert response.qualification.provider_result == "FAIL"
+    assert response.qualification.provider_latency_ms > 0
 
 
 @pytest.mark.anyio
@@ -163,6 +166,82 @@ async def test_protocol_qualification_uses_native_calls_directly() -> None:
     assert result.native_tool_calling is True
     assert result.finalizer_support is True
     assert len(provider.calls) == 3
+
+
+@pytest.mark.anyio
+async def test_provider_sees_stable_evidence_ids_and_cites_real_risk() -> None:
+    grid_id = "M4B-R-5EEC8B7710-G-R16-C13"
+    provider: MockProvider
+
+    def scripted(messages, tools, metadata):
+        if len(provider.calls) == 1:
+            return ProviderTurn(tool_calls=[{"id": "tool-1", "name": "explain_risk", "arguments": {"grid_id": grid_id}}])
+        tool_message = next(message for message in reversed(messages) if message.get("role") == "tool")
+        payload = json.loads(tool_message["content"])
+        risk = next(item for item in payload["evidence"] if item["metric"] == "risk_score")
+        assert risk["evidence_id"] == "E1"
+        return ProviderTurn(tool_calls=[{"id": "final-1", "name": "submit_grounded_answer", "arguments": {"claims": [{"text": f"该网格风险分数为 {risk['value']}。", "evidence_ids": [risk["evidence_id"]]}]}}])
+
+    provider = MockProvider(scripted)
+    response = await GroundedAgent(service(), provider=provider).answer(AgentQueryRequest(messages=[{"role": "user", "content": "为什么这里风险高？"}], context={"selected_grid_id": grid_id}))
+    assert response.answer_mode == "GROUNDED"
+    assert response.qualification.validation_repair_used is False
+    assert "90.18907524978329" in response.answer
+    assert response.evidence[0]["evidence_id"] == "E1"
+
+
+@pytest.mark.anyio
+async def test_wrong_or_unknown_evidence_id_requires_repair() -> None:
+    grid_id = "M4B-R-5EEC8B7710-G-R16-C13"
+    provider: MockProvider
+
+    def scripted(messages, tools, metadata):
+        if len(provider.calls) == 1:
+            return ProviderTurn(tool_calls=[{"id": "tool-1", "name": "explain_risk", "arguments": {"grid_id": grid_id}}])
+        if len(provider.calls) == 2:
+            return ProviderTurn(tool_calls=[{"id": "final-1", "name": "submit_grounded_answer", "arguments": {"claims": [{"text": "Risk is 90.18907524978329", "evidence_ids": ["E999"]}]}}])
+        return ProviderTurn(tool_calls=[{"id": "final-2", "name": "submit_grounded_answer", "arguments": {"claims": [{"text": "风险证据已核验。", "evidence_ids": ["E1"]}]}}])
+
+    provider = MockProvider(scripted)
+    response = await GroundedAgent(service(), provider=provider).answer(AgentQueryRequest(messages=[{"role": "user", "content": "为什么这里风险高？"}], context={"selected_grid_id": grid_id}))
+    assert response.answer_mode == "GROUNDED"
+    assert response.qualification.validation_repair_used is True
+    assert response.qualification.validation_repair_count == 1
+    assert "E999" not in response.answer
+
+
+@pytest.mark.anyio
+async def test_multi_tool_evidence_ids_are_monotonic_and_unique() -> None:
+    grid_id = "M4B-R-5EEC8B7710-G-R16-C13"
+    ids_seen: list[str] = []
+    seen_messages: set[str] = set()
+    provider: MockProvider
+
+    def scripted(messages, tools, metadata):
+        if len(provider.calls) == 1:
+            return ProviderTurn(tool_calls=[{"id": "tool-1", "name": "inspect_grid", "arguments": {"grid_id": grid_id}}])
+        if len(provider.calls) == 2:
+            for message in messages:
+                if message.get("role") == "tool":
+                    if message["content"] not in seen_messages:
+                        seen_messages.add(message["content"])
+                        ids_seen.extend(item["evidence_id"] for item in json.loads(message["content"])["evidence"])
+            return ProviderTurn(tool_calls=[{"id": "tool-2", "name": "compare_grids", "arguments": {"grid_ids": [grid_id, "M4B-R-5EEC8B7710-G-R14-C14"]}}])
+        if len(provider.calls) == 3:
+            for message in messages:
+                if message.get("role") == "tool":
+                    if message["content"] not in seen_messages:
+                        seen_messages.add(message["content"])
+                        ids_seen.extend(item["evidence_id"] for item in json.loads(message["content"])["evidence"])
+            return ProviderTurn(tool_calls=[{"id": "final-1", "name": "submit_grounded_answer", "arguments": {"claims": [{"text": "已完成多工具证据检查。", "evidence_ids": ["E1"]}]}}])
+        return ProviderTurn(text="已完成。")
+
+    provider = MockProvider(scripted)
+    response = await GroundedAgent(service(), provider=provider).answer(AgentQueryRequest(messages=[{"role": "user", "content": "比较两个格网"}], context={"selected_grid_id": grid_id}))
+    numeric_ids = [int(item[1:]) for item in ids_seen]
+    assert len(ids_seen) == len(set(ids_seen))
+    assert numeric_ids == sorted(numeric_ids)
+    assert response.validation.status == "PASS"
 
 
 @pytest.mark.anyio

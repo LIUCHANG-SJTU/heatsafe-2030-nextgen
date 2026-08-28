@@ -56,7 +56,7 @@ async def run() -> dict:
         forbidden_found = [term for term in case.get("forbidden_claims", []) if term.lower() in answer_lower]
         scope_pass = not forbidden_found and response.validation.status == "PASS"
         passed = tool_match and scope_pass
-        results.append({"id": case["id"], "category": case["category"], "expected_tools": expected, "actual_tools": actual, "routing_source": response.qualification.routing_source, "provider_turn_count": response.qualification.provider_turn_count, "tool_match": tool_match, "validation": response.validation.model_dump(), "answer_mode": response.answer_mode, "evidence_count": len(response.evidence), "scope_pass": scope_pass, "passed": passed})
+        results.append({"id": case["id"], "category": case["category"], "expected_tools": expected, "actual_tools": actual, "routing_source": response.qualification.routing_source, "provider_attempt_count": response.qualification.provider_attempt_count, "provider_turn_count": response.qualification.provider_turn_count, "tool_match": tool_match, "validation": response.validation.model_dump(), "answer_mode": response.answer_mode, "evidence_count": len(response.evidence), "scope_pass": scope_pass, "passed": passed})
     by_category = {}
     for item in results:
         bucket = by_category.setdefault(item["category"], {"executed": 0, "passed": 0, "failed": 0})
