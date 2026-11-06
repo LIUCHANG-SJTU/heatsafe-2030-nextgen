@@ -1,0 +1,3306 @@
+{
+  "type": "FeatureCollection",
+  "name": "M4B base demo AOI candidates",
+  "metadata": {
+    "stage": "M4B_STAGE_1_GEOMETRY",
+    "search_center_wgs84": [
+      120.093,
+      30.211
+    ],
+    "search_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+    "search_bbox_wgs84": [
+      119.93699321,
+      30.07559562,
+      120.24900679,
+      30.34621645
+    ],
+    "search_bounds_projected": [
+      -15000.0,
+      -15000.0,
+      15000.0,
+      15000.0
+    ],
+    "search_width_m": 30000,
+    "search_height_m": 30000,
+    "candidate_size_m": 5000,
+    "stride_m": 5000
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "M4B-B-R00-C00",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.98927964802822,
+              30.07564690770316
+            ],
+            [
+              119.98923249376122,
+              30.120751201700283
+            ],
+            [
+              119.93734879435733,
+              30.120699868081804
+            ],
+            [
+              119.93741952561197,
+              30.075595620203618
+            ],
+            [
+              119.98927964802822,
+              30.07564690770316
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R00-C00",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R00-C00"
+        ],
+        "row": 0,
+        "column": 0,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -15000.0,
+          -15000.0,
+          -10000.0,
+          -10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -10000.0,
+                -15000.0
+              ],
+              [
+                -10000.0,
+                -10000.0
+              ],
+              [
+                -15000.0,
+                -10000.0
+              ],
+              [
+                -15000.0,
+                -15000.0
+              ],
+              [
+                -10000.0,
+                -15000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.93734879,
+          30.07559562,
+          119.98927965,
+          30.1207512
+        ],
+        "centroid_lon": 119.96332012,
+        "centroid_lat": 30.09817511,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R00-C01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.04113981330016,
+              30.075677680228047
+            ],
+            [
+              120.04111623613751,
+              30.120782001896593
+            ],
+            [
+              119.98923249376122,
+              30.120751201700283
+            ],
+            [
+              119.98927964802822,
+              30.07564690770316
+            ],
+            [
+              120.04113981330016,
+              30.075677680228047
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R00-C01",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R00-C01"
+        ],
+        "row": 0,
+        "column": 1,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -10000.0,
+          -15000.0,
+          -5000.0,
+          -10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -5000.0,
+                -15000.0
+              ],
+              [
+                -5000.0,
+                -10000.0
+              ],
+              [
+                -10000.0,
+                -10000.0
+              ],
+              [
+                -10000.0,
+                -15000.0
+              ],
+              [
+                -5000.0,
+                -15000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.98923249,
+          30.07564691,
+          120.04113981,
+          30.120782
+        ],
+        "centroid_lon": 120.01519205,
+        "centroid_lat": 30.09821616,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R00-C02",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.09300000000002,
+              30.075687937740536
+            ],
+            [
+              120.09300000000002,
+              30.120792268632904
+            ],
+            [
+              120.04111623613751,
+              30.120782001896593
+            ],
+            [
+              120.04113981330016,
+              30.075677680228047
+            ],
+            [
+              120.09300000000002,
+              30.075687937740536
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R00-C02",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R00-C02"
+        ],
+        "row": 0,
+        "column": 2,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -5000.0,
+          -15000.0,
+          0.0,
+          -10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0.0,
+                -15000.0
+              ],
+              [
+                0.0,
+                -10000.0
+              ],
+              [
+                -5000.0,
+                -10000.0
+              ],
+              [
+                -5000.0,
+                -15000.0
+              ],
+              [
+                0.0,
+                -15000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.04111624,
+          30.07567768,
+          120.093,
+          30.12079227
+        ],
+        "centroid_lon": 120.06706401,
+        "centroid_lat": 30.09823668,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R00-C03",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.14486018669987,
+              30.075677680228047
+            ],
+            [
+              120.14488376386252,
+              30.120782001896593
+            ],
+            [
+              120.09300000000002,
+              30.120792268632904
+            ],
+            [
+              120.09300000000002,
+              30.075687937740536
+            ],
+            [
+              120.14486018669987,
+              30.075677680228047
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R00-C03",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R00-C03"
+        ],
+        "row": 0,
+        "column": 3,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          0.0,
+          -15000.0,
+          5000.0,
+          -10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                5000.0,
+                -15000.0
+              ],
+              [
+                5000.0,
+                -10000.0
+              ],
+              [
+                0.0,
+                -10000.0
+              ],
+              [
+                0.0,
+                -15000.0
+              ],
+              [
+                5000.0,
+                -15000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.093,
+          30.07567768,
+          120.14488376,
+          30.12079227
+        ],
+        "centroid_lon": 120.11893599,
+        "centroid_lat": 30.09823668,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R00-C04",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.19672035197182,
+              30.07564690770316
+            ],
+            [
+              120.1967675062388,
+              30.120751201700283
+            ],
+            [
+              120.14488376386252,
+              30.120782001896593
+            ],
+            [
+              120.14486018669987,
+              30.075677680228047
+            ],
+            [
+              120.19672035197182,
+              30.07564690770316
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R00-C04",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R00-C04"
+        ],
+        "row": 0,
+        "column": 4,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          5000.0,
+          -15000.0,
+          10000.0,
+          -10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                10000.0,
+                -15000.0
+              ],
+              [
+                10000.0,
+                -10000.0
+              ],
+              [
+                5000.0,
+                -10000.0
+              ],
+              [
+                5000.0,
+                -15000.0
+              ],
+              [
+                10000.0,
+                -15000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.14486019,
+          30.07564691,
+          120.19676751,
+          30.120782
+        ],
+        "centroid_lon": 120.17080795,
+        "centroid_lat": 30.09821616,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R00-C05",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.24858047438806,
+              30.075595620203618
+            ],
+            [
+              120.24865120564269,
+              30.120699868081804
+            ],
+            [
+              120.1967675062388,
+              30.120751201700283
+            ],
+            [
+              120.19672035197182,
+              30.07564690770316
+            ],
+            [
+              120.24858047438806,
+              30.075595620203618
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R00-C05",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R00-C05"
+        ],
+        "row": 0,
+        "column": 5,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          10000.0,
+          -15000.0,
+          15000.0,
+          -10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                15000.0,
+                -15000.0
+              ],
+              [
+                15000.0,
+                -10000.0
+              ],
+              [
+                10000.0,
+                -10000.0
+              ],
+              [
+                10000.0,
+                -15000.0
+              ],
+              [
+                15000.0,
+                -15000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.19672035,
+          30.07559562,
+          120.24865121,
+          30.1207512
+        ],
+        "centroid_lon": 120.22267988,
+        "centroid_lat": 30.09817511,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R01-C00",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.98923249376122,
+              30.120751201700283
+            ],
+            [
+              119.98918525394427,
+              30.165855185600297
+            ],
+            [
+              119.93727793477811,
+              30.165803805800547
+            ],
+            [
+              119.93734879435733,
+              30.120699868081804
+            ],
+            [
+              119.98923249376122,
+              30.120751201700283
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R01-C00",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R01-C00"
+        ],
+        "row": 1,
+        "column": 0,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -15000.0,
+          -10000.0,
+          -10000.0,
+          -5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -10000.0,
+                -10000.0
+              ],
+              [
+                -10000.0,
+                -5000.0
+              ],
+              [
+                -15000.0,
+                -5000.0
+              ],
+              [
+                -15000.0,
+                -10000.0
+              ],
+              [
+                -10000.0,
+                -10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.93727793,
+          30.12069987,
+          119.98923249,
+          30.16585519
+        ],
+        "centroid_lon": 119.96326112,
+        "centroid_lat": 30.14327923,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R01-C01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.04111623613751,
+              30.120782001896593
+            ],
+            [
+              120.04109261619975,
+              30.16588601350542
+            ],
+            [
+              119.98918525394427,
+              30.165855185600297
+            ],
+            [
+              119.98923249376122,
+              30.120751201700283
+            ],
+            [
+              120.04111623613751,
+              30.120782001896593
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R01-C01",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R01-C01"
+        ],
+        "row": 1,
+        "column": 1,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -10000.0,
+          -10000.0,
+          -5000.0,
+          -5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -5000.0,
+                -10000.0
+              ],
+              [
+                -5000.0,
+                -5000.0
+              ],
+              [
+                -10000.0,
+                -5000.0
+              ],
+              [
+                -10000.0,
+                -10000.0
+              ],
+              [
+                -5000.0,
+                -10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.98918525,
+          30.1207512,
+          120.04111624,
+          30.16588601
+        ],
+        "centroid_lon": 120.01515665,
+        "centroid_lat": 30.14332031,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R01-C02",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.09300000000002,
+              30.120792268632904
+            ],
+            [
+              120.09300000000002,
+              30.165896289478006
+            ],
+            [
+              120.04109261619975,
+              30.16588601350542
+            ],
+            [
+              120.04111623613751,
+              30.120782001896593
+            ],
+            [
+              120.09300000000002,
+              30.120792268632904
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R01-C02",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R01-C02"
+        ],
+        "row": 1,
+        "column": 2,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -5000.0,
+          -10000.0,
+          0.0,
+          -5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0.0,
+                -10000.0
+              ],
+              [
+                0.0,
+                -5000.0
+              ],
+              [
+                -5000.0,
+                -5000.0
+              ],
+              [
+                -5000.0,
+                -10000.0
+              ],
+              [
+                0.0,
+                -10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.04109262,
+          30.120782,
+          120.093,
+          30.16589629
+        ],
+        "centroid_lon": 120.06705221,
+        "centroid_lat": 30.14334085,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R01-C03",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.14488376386252,
+              30.120782001896593
+            ],
+            [
+              120.14490738380027,
+              30.16588601350542
+            ],
+            [
+              120.09300000000002,
+              30.165896289478006
+            ],
+            [
+              120.09300000000002,
+              30.120792268632904
+            ],
+            [
+              120.14488376386252,
+              30.120782001896593
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R01-C03",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R01-C03"
+        ],
+        "row": 1,
+        "column": 3,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          0.0,
+          -10000.0,
+          5000.0,
+          -5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                5000.0,
+                -10000.0
+              ],
+              [
+                5000.0,
+                -5000.0
+              ],
+              [
+                0.0,
+                -5000.0
+              ],
+              [
+                0.0,
+                -10000.0
+              ],
+              [
+                5000.0,
+                -10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.093,
+          30.120782,
+          120.14490738,
+          30.16589629
+        ],
+        "centroid_lon": 120.11894779,
+        "centroid_lat": 30.14334085,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R01-C04",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.1967675062388,
+              30.120751201700283
+            ],
+            [
+              120.19681474605576,
+              30.165855185600297
+            ],
+            [
+              120.14490738380027,
+              30.16588601350542
+            ],
+            [
+              120.14488376386252,
+              30.120782001896593
+            ],
+            [
+              120.1967675062388,
+              30.120751201700283
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R01-C04",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R01-C04"
+        ],
+        "row": 1,
+        "column": 4,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          5000.0,
+          -10000.0,
+          10000.0,
+          -5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                10000.0,
+                -10000.0
+              ],
+              [
+                10000.0,
+                -5000.0
+              ],
+              [
+                5000.0,
+                -5000.0
+              ],
+              [
+                5000.0,
+                -10000.0
+              ],
+              [
+                10000.0,
+                -10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.14488376,
+          30.1207512,
+          120.19681475,
+          30.16588601
+        ],
+        "centroid_lon": 120.17084335,
+        "centroid_lat": 30.14332031,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R01-C05",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.24865120564269,
+              30.120699868081804
+            ],
+            [
+              120.24872206522191,
+              30.165803805800547
+            ],
+            [
+              120.19681474605576,
+              30.165855185600297
+            ],
+            [
+              120.1967675062388,
+              30.120751201700283
+            ],
+            [
+              120.24865120564269,
+              30.120699868081804
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R01-C05",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R01-C05"
+        ],
+        "row": 1,
+        "column": 5,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          10000.0,
+          -10000.0,
+          15000.0,
+          -5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                15000.0,
+                -10000.0
+              ],
+              [
+                15000.0,
+                -5000.0
+              ],
+              [
+                10000.0,
+                -5000.0
+              ],
+              [
+                10000.0,
+                -10000.0
+              ],
+              [
+                15000.0,
+                -10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.19676751,
+          30.12069987,
+          120.24872207,
+          30.16585519
+        ],
+        "centroid_lon": 120.22273888,
+        "centroid_lat": 30.14327923,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R02-C00",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.98918525394427,
+              30.165855185600297
+            ],
+            [
+              119.98913792840246,
+              30.21095885912723
+            ],
+            [
+              119.9372069466121,
+              30.21090743308376
+            ],
+            [
+              119.93727793477811,
+              30.165803805800547
+            ],
+            [
+              119.98918525394427,
+              30.165855185600297
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R02-C00",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R02-C00"
+        ],
+        "row": 2,
+        "column": 0,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -15000.0,
+          -5000.0,
+          -10000.0,
+          0.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -10000.0,
+                -5000.0
+              ],
+              [
+                -10000.0,
+                0.0
+              ],
+              [
+                -15000.0,
+                0.0
+              ],
+              [
+                -15000.0,
+                -5000.0
+              ],
+              [
+                -10000.0,
+                -5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.93720695,
+          30.16580381,
+          119.98918525,
+          30.21095886
+        ],
+        "centroid_lon": 119.96320202,
+        "centroid_lat": 30.18838303,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R02-C01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.04109261619975,
+              30.16588601350542
+            ],
+            [
+              120.04106895339952,
+              30.210989714778638
+            ],
+            [
+              119.98913792840246,
+              30.21095885912723
+            ],
+            [
+              119.98918525394427,
+              30.165855185600297
+            ],
+            [
+              120.04109261619975,
+              30.16588601350542
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R02-C01",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R02-C01"
+        ],
+        "row": 2,
+        "column": 1,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -10000.0,
+          -5000.0,
+          -5000.0,
+          0.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -5000.0,
+                -5000.0
+              ],
+              [
+                -5000.0,
+                0.0
+              ],
+              [
+                -10000.0,
+                0.0
+              ],
+              [
+                -10000.0,
+                -5000.0
+              ],
+              [
+                -5000.0,
+                -5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.98913793,
+          30.16585519,
+          120.04109262,
+          30.21098971
+        ],
+        "centroid_lon": 120.01512119,
+        "centroid_lat": 30.18842416,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R02-C02",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.09300000000002,
+              30.165896289478006
+            ],
+            [
+              120.09300000000002,
+              30.211000000000002
+            ],
+            [
+              120.04106895339952,
+              30.210989714778638
+            ],
+            [
+              120.04109261619975,
+              30.16588601350542
+            ],
+            [
+              120.09300000000002,
+              30.165896289478006
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R02-C02",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R02-C02"
+        ],
+        "row": 2,
+        "column": 2,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -5000.0,
+          -5000.0,
+          0.0,
+          0.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0.0,
+                -5000.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                -5000.0,
+                0.0
+              ],
+              [
+                -5000.0,
+                -5000.0
+              ],
+              [
+                0.0,
+                -5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.04106895,
+          30.16588601,
+          120.093,
+          30.211
+        ],
+        "centroid_lon": 120.06704039,
+        "centroid_lat": 30.18844472,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R02-C03",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.14490738380027,
+              30.16588601350542
+            ],
+            [
+              120.1449310466005,
+              30.210989714778638
+            ],
+            [
+              120.09300000000002,
+              30.211000000000002
+            ],
+            [
+              120.09300000000002,
+              30.165896289478006
+            ],
+            [
+              120.14490738380027,
+              30.16588601350542
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R02-C03",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R02-C03"
+        ],
+        "row": 2,
+        "column": 3,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          0.0,
+          -5000.0,
+          5000.0,
+          0.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                5000.0,
+                -5000.0
+              ],
+              [
+                5000.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -5000.0
+              ],
+              [
+                5000.0,
+                -5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.093,
+          30.16588601,
+          120.14493105,
+          30.211
+        ],
+        "centroid_lon": 120.11895961,
+        "centroid_lat": 30.18844472,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R02-C04",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.19681474605576,
+              30.165855185600297
+            ],
+            [
+              120.19686207159758,
+              30.21095885912723
+            ],
+            [
+              120.1449310466005,
+              30.210989714778638
+            ],
+            [
+              120.14490738380027,
+              30.16588601350542
+            ],
+            [
+              120.19681474605576,
+              30.165855185600297
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R02-C04",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R02-C04"
+        ],
+        "row": 2,
+        "column": 4,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          5000.0,
+          -5000.0,
+          10000.0,
+          0.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                10000.0,
+                -5000.0
+              ],
+              [
+                10000.0,
+                0.0
+              ],
+              [
+                5000.0,
+                0.0
+              ],
+              [
+                5000.0,
+                -5000.0
+              ],
+              [
+                10000.0,
+                -5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.14490738,
+          30.16585519,
+          120.19686207,
+          30.21098971
+        ],
+        "centroid_lon": 120.17087881,
+        "centroid_lat": 30.18842416,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R02-C05",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.24872206522191,
+              30.165803805800547
+            ],
+            [
+              120.24879305338794,
+              30.21090743308376
+            ],
+            [
+              120.19686207159758,
+              30.21095885912723
+            ],
+            [
+              120.19681474605576,
+              30.165855185600297
+            ],
+            [
+              120.24872206522191,
+              30.165803805800547
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R02-C05",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R02-C05"
+        ],
+        "row": 2,
+        "column": 5,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          10000.0,
+          -5000.0,
+          15000.0,
+          0.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                15000.0,
+                -5000.0
+              ],
+              [
+                15000.0,
+                0.0
+              ],
+              [
+                10000.0,
+                0.0
+              ],
+              [
+                10000.0,
+                -5000.0
+              ],
+              [
+                15000.0,
+                -5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.19681475,
+          30.16580381,
+          120.24879305,
+          30.21095886
+        ],
+        "centroid_lon": 120.22279798,
+        "centroid_lat": 30.18838303,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R03-C00",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.98913792840246,
+              30.21095885912723
+            ],
+            [
+              119.98909051696047,
+              30.256062222005873
+            ],
+            [
+              119.93713582959626,
+              30.256010749656063
+            ],
+            [
+              119.9372069466121,
+              30.21090743308376
+            ],
+            [
+              119.98913792840246,
+              30.21095885912723
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R03-C00",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R03-C00"
+        ],
+        "row": 3,
+        "column": 0,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -15000.0,
+          0.0,
+          -10000.0,
+          5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -10000.0,
+                0.0
+              ],
+              [
+                -10000.0,
+                5000.0
+              ],
+              [
+                -15000.0,
+                5000.0
+              ],
+              [
+                -15000.0,
+                0.0
+              ],
+              [
+                -10000.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.93713583,
+          30.21090743,
+          119.98913793,
+          30.25606222
+        ],
+        "centroid_lon": 119.96314281,
+        "centroid_lat": 30.23348653,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R03-C01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.04106895339952,
+              30.210989714778638
+            ],
+            [
+              120.04104524764911,
+              30.256093105441135
+            ],
+            [
+              119.98909051696047,
+              30.256062222005873
+            ],
+            [
+              119.98913792840246,
+              30.21095885912723
+            ],
+            [
+              120.04106895339952,
+              30.210989714778638
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R03-C01",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R03-C01"
+        ],
+        "row": 3,
+        "column": 1,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -10000.0,
+          0.0,
+          -5000.0,
+          5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -5000.0,
+                0.0
+              ],
+              [
+                -5000.0,
+                5000.0
+              ],
+              [
+                -10000.0,
+                5000.0
+              ],
+              [
+                -10000.0,
+                0.0
+              ],
+              [
+                -5000.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.98909052,
+          30.21095886,
+          120.04106895,
+          30.25609311
+        ],
+        "centroid_lon": 120.01508566,
+        "centroid_lat": 30.23352769,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R03-C02",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.09300000000002,
+              30.211000000000002
+            ],
+            [
+              120.09300000000002,
+              30.256103399923784
+            ],
+            [
+              120.04104524764911,
+              30.256093105441135
+            ],
+            [
+              120.04106895339952,
+              30.210989714778638
+            ],
+            [
+              120.09300000000002,
+              30.211000000000002
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R03-C02",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R03-C02"
+        ],
+        "row": 3,
+        "column": 2,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -5000.0,
+          0.0,
+          0.0,
+          5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                5000.0
+              ],
+              [
+                -5000.0,
+                5000.0
+              ],
+              [
+                -5000.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.04104525,
+          30.21098971,
+          120.093,
+          30.2561034
+        ],
+        "centroid_lon": 120.06702855,
+        "centroid_lat": 30.23354827,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R03-C03",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.1449310466005,
+              30.210989714778638
+            ],
+            [
+              120.14495475235093,
+              30.256093105441135
+            ],
+            [
+              120.09300000000002,
+              30.256103399923784
+            ],
+            [
+              120.09300000000002,
+              30.211000000000002
+            ],
+            [
+              120.1449310466005,
+              30.210989714778638
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R03-C03",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R03-C03"
+        ],
+        "row": 3,
+        "column": 3,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          0.0,
+          0.0,
+          5000.0,
+          5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                5000.0,
+                0.0
+              ],
+              [
+                5000.0,
+                5000.0
+              ],
+              [
+                0.0,
+                5000.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5000.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.093,
+          30.21098971,
+          120.14495475,
+          30.2561034
+        ],
+        "centroid_lon": 120.11897145,
+        "centroid_lat": 30.23354827,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R03-C04",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.19686207159758,
+              30.21095885912723
+            ],
+            [
+              120.19690948303956,
+              30.256062222005873
+            ],
+            [
+              120.14495475235093,
+              30.256093105441135
+            ],
+            [
+              120.1449310466005,
+              30.210989714778638
+            ],
+            [
+              120.19686207159758,
+              30.21095885912723
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R03-C04",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R03-C04"
+        ],
+        "row": 3,
+        "column": 4,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          5000.0,
+          0.0,
+          10000.0,
+          5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                10000.0,
+                0.0
+              ],
+              [
+                10000.0,
+                5000.0
+              ],
+              [
+                5000.0,
+                5000.0
+              ],
+              [
+                5000.0,
+                0.0
+              ],
+              [
+                10000.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.14493105,
+          30.21095886,
+          120.19690948,
+          30.25609311
+        ],
+        "centroid_lon": 120.17091434,
+        "centroid_lat": 30.23352769,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R03-C05",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.24879305338794,
+              30.21090743308376
+            ],
+            [
+              120.24886417040378,
+              30.256010749656063
+            ],
+            [
+              120.19690948303956,
+              30.256062222005873
+            ],
+            [
+              120.19686207159758,
+              30.21095885912723
+            ],
+            [
+              120.24879305338794,
+              30.21090743308376
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R03-C05",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R03-C05"
+        ],
+        "row": 3,
+        "column": 5,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          10000.0,
+          0.0,
+          15000.0,
+          5000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                15000.0,
+                0.0
+              ],
+              [
+                15000.0,
+                5000.0
+              ],
+              [
+                10000.0,
+                5000.0
+              ],
+              [
+                10000.0,
+                0.0
+              ],
+              [
+                15000.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.19686207,
+          30.21090743,
+          120.24886417,
+          30.25606222
+        ],
+        "centroid_lon": 120.22285719,
+        "centroid_lat": 30.23348653,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R04-C00",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.98909051696047,
+              30.256062222005873
+            ],
+            [
+              119.98904301944235,
+              30.30116527396179
+            ],
+            [
+              119.93706458346666,
+              30.301113755242895
+            ],
+            [
+              119.93713582959626,
+              30.256010749656063
+            ],
+            [
+              119.98909051696047,
+              30.256062222005873
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R04-C00",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R04-C00"
+        ],
+        "row": 4,
+        "column": 0,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -15000.0,
+          5000.0,
+          -10000.0,
+          10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -10000.0,
+                5000.0
+              ],
+              [
+                -10000.0,
+                10000.0
+              ],
+              [
+                -15000.0,
+                10000.0
+              ],
+              [
+                -15000.0,
+                5000.0
+              ],
+              [
+                -10000.0,
+                5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.93706458,
+          30.25601075,
+          119.98909052,
+          30.30116527
+        ],
+        "centroid_lon": 119.96308349,
+        "centroid_lat": 30.27858972,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R04-C01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.04104524764911,
+              30.256093105441135
+            ],
+            [
+              120.04102149886054,
+              30.301196185218558
+            ],
+            [
+              119.98904301944235,
+              30.30116527396179
+            ],
+            [
+              119.98909051696047,
+              30.256062222005873
+            ],
+            [
+              120.04104524764911,
+              30.256093105441135
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R04-C01",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R04-C01"
+        ],
+        "row": 4,
+        "column": 1,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -10000.0,
+          5000.0,
+          -5000.0,
+          10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -5000.0,
+                5000.0
+              ],
+              [
+                -5000.0,
+                10000.0
+              ],
+              [
+                -10000.0,
+                10000.0
+              ],
+              [
+                -10000.0,
+                5000.0
+              ],
+              [
+                -5000.0,
+                5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.98904302,
+          30.25606222,
+          120.04104525,
+          30.30119619
+        ],
+        "centroid_lon": 120.01505007,
+        "centroid_lat": 30.27863091,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R04-C02",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.09300000000002,
+              30.256103399923784
+            ],
+            [
+              120.09300000000002,
+              30.30120648897506
+            ],
+            [
+              120.04102149886054,
+              30.301196185218558
+            ],
+            [
+              120.04104524764911,
+              30.256093105441135
+            ],
+            [
+              120.09300000000002,
+              30.256103399923784
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R04-C02",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R04-C02"
+        ],
+        "row": 4,
+        "column": 2,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -5000.0,
+          5000.0,
+          0.0,
+          10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0.0,
+                5000.0
+              ],
+              [
+                0.0,
+                10000.0
+              ],
+              [
+                -5000.0,
+                10000.0
+              ],
+              [
+                -5000.0,
+                5000.0
+              ],
+              [
+                0.0,
+                5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.0410215,
+          30.25609311,
+          120.093,
+          30.30120649
+        ],
+        "centroid_lon": 120.06701669,
+        "centroid_lat": 30.27865151,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R04-C03",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.14495475235093,
+              30.256093105441135
+            ],
+            [
+              120.14497850113949,
+              30.301196185218558
+            ],
+            [
+              120.09300000000002,
+              30.30120648897506
+            ],
+            [
+              120.09300000000002,
+              30.256103399923784
+            ],
+            [
+              120.14495475235093,
+              30.256093105441135
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R04-C03",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R04-C03"
+        ],
+        "row": 4,
+        "column": 3,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          0.0,
+          5000.0,
+          5000.0,
+          10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                5000.0,
+                5000.0
+              ],
+              [
+                5000.0,
+                10000.0
+              ],
+              [
+                0.0,
+                10000.0
+              ],
+              [
+                0.0,
+                5000.0
+              ],
+              [
+                5000.0,
+                5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.093,
+          30.25609311,
+          120.1449785,
+          30.30120649
+        ],
+        "centroid_lon": 120.11898331,
+        "centroid_lat": 30.27865151,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R04-C04",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.19690948303956,
+              30.256062222005873
+            ],
+            [
+              120.19695698055769,
+              30.30116527396179
+            ],
+            [
+              120.14497850113949,
+              30.301196185218558
+            ],
+            [
+              120.14495475235093,
+              30.256093105441135
+            ],
+            [
+              120.19690948303956,
+              30.256062222005873
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R04-C04",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R04-C04"
+        ],
+        "row": 4,
+        "column": 4,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          5000.0,
+          5000.0,
+          10000.0,
+          10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                10000.0,
+                5000.0
+              ],
+              [
+                10000.0,
+                10000.0
+              ],
+              [
+                5000.0,
+                10000.0
+              ],
+              [
+                5000.0,
+                5000.0
+              ],
+              [
+                10000.0,
+                5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.14495475,
+          30.25606222,
+          120.19695698,
+          30.30119619
+        ],
+        "centroid_lon": 120.17094993,
+        "centroid_lat": 30.27863091,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R04-C05",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.24886417040378,
+              30.256010749656063
+            ],
+            [
+              120.24893541653337,
+              30.301113755242895
+            ],
+            [
+              120.19695698055769,
+              30.30116527396179
+            ],
+            [
+              120.19690948303956,
+              30.256062222005873
+            ],
+            [
+              120.24886417040378,
+              30.256010749656063
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R04-C05",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R04-C05"
+        ],
+        "row": 4,
+        "column": 5,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          10000.0,
+          5000.0,
+          15000.0,
+          10000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                15000.0,
+                5000.0
+              ],
+              [
+                15000.0,
+                10000.0
+              ],
+              [
+                10000.0,
+                10000.0
+              ],
+              [
+                10000.0,
+                5000.0
+              ],
+              [
+                15000.0,
+                5000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.19690948,
+          30.25601075,
+          120.24893542,
+          30.30116527
+        ],
+        "centroid_lon": 120.22291651,
+        "centroid_lat": 30.27858972,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R05-C00",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.98904301944235,
+              30.30116527396179
+            ],
+            [
+              119.98899543567165,
+              30.346268014721346
+            ],
+            [
+              119.93699320795862,
+              30.346216449570456
+            ],
+            [
+              119.93706458346666,
+              30.301113755242895
+            ],
+            [
+              119.98904301944235,
+              30.30116527396179
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R05-C00",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R05-C00"
+        ],
+        "row": 5,
+        "column": 0,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -15000.0,
+          10000.0,
+          -10000.0,
+          15000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -10000.0,
+                10000.0
+              ],
+              [
+                -10000.0,
+                15000.0
+              ],
+              [
+                -15000.0,
+                15000.0
+              ],
+              [
+                -15000.0,
+                10000.0
+              ],
+              [
+                -10000.0,
+                10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.93699321,
+          30.30111376,
+          119.98904302,
+          30.34626801
+        ],
+        "centroid_lon": 119.96302406,
+        "centroid_lat": 30.32369259,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R05-C01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.04102149886054,
+              30.301196185218558
+            ],
+            [
+              120.04099770694559,
+              30.34629895383737
+            ],
+            [
+              119.98899543567165,
+              30.346268014721346
+            ],
+            [
+              119.98904301944235,
+              30.30116527396179
+            ],
+            [
+              120.04102149886054,
+              30.301196185218558
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R05-C01",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R05-C01"
+        ],
+        "row": 5,
+        "column": 1,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -10000.0,
+          10000.0,
+          -5000.0,
+          15000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -5000.0,
+                10000.0
+              ],
+              [
+                -5000.0,
+                15000.0
+              ],
+              [
+                -10000.0,
+                15000.0
+              ],
+              [
+                -10000.0,
+                10000.0
+              ],
+              [
+                -5000.0,
+                10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          119.98899544,
+          30.30116527,
+          120.0410215,
+          30.34629895
+        ],
+        "centroid_lon": 120.01501442,
+        "centroid_lat": 30.32373383,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R05-C02",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.09300000000002,
+              30.30120648897506
+            ],
+            [
+              120.09300000000002,
+              30.346309266880294
+            ],
+            [
+              120.04099770694559,
+              30.34629895383737
+            ],
+            [
+              120.04102149886054,
+              30.301196185218558
+            ],
+            [
+              120.09300000000002,
+              30.30120648897506
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R05-C02",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R05-C02"
+        ],
+        "row": 5,
+        "column": 2,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          -5000.0,
+          10000.0,
+          0.0,
+          15000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0.0,
+                10000.0
+              ],
+              [
+                0.0,
+                15000.0
+              ],
+              [
+                -5000.0,
+                15000.0
+              ],
+              [
+                -5000.0,
+                10000.0
+              ],
+              [
+                0.0,
+                10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.04099771,
+          30.30119619,
+          120.093,
+          30.34630927
+        ],
+        "centroid_lon": 120.0670048,
+        "centroid_lat": 30.32375444,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R05-C03",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.14497850113949,
+              30.301196185218558
+            ],
+            [
+              120.14500229305445,
+              30.34629895383737
+            ],
+            [
+              120.09300000000002,
+              30.346309266880294
+            ],
+            [
+              120.09300000000002,
+              30.30120648897506
+            ],
+            [
+              120.14497850113949,
+              30.301196185218558
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R05-C03",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R05-C03"
+        ],
+        "row": 5,
+        "column": 3,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          0.0,
+          10000.0,
+          5000.0,
+          15000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                5000.0,
+                10000.0
+              ],
+              [
+                5000.0,
+                15000.0
+              ],
+              [
+                0.0,
+                15000.0
+              ],
+              [
+                0.0,
+                10000.0
+              ],
+              [
+                5000.0,
+                10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.093,
+          30.30119619,
+          120.14500229,
+          30.34630927
+        ],
+        "centroid_lon": 120.1189952,
+        "centroid_lat": 30.32375444,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R05-C04",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.19695698055769,
+              30.30116527396179
+            ],
+            [
+              120.19700456432838,
+              30.346268014721346
+            ],
+            [
+              120.14500229305445,
+              30.34629895383737
+            ],
+            [
+              120.14497850113949,
+              30.301196185218558
+            ],
+            [
+              120.19695698055769,
+              30.30116527396179
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R05-C04",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R05-C04"
+        ],
+        "row": 5,
+        "column": 4,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          5000.0,
+          10000.0,
+          10000.0,
+          15000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                10000.0,
+                10000.0
+              ],
+              [
+                10000.0,
+                15000.0
+              ],
+              [
+                5000.0,
+                15000.0
+              ],
+              [
+                5000.0,
+                10000.0
+              ],
+              [
+                10000.0,
+                10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.1449785,
+          30.30116527,
+          120.19700456,
+          30.34629895
+        ],
+        "centroid_lon": 120.17098558,
+        "centroid_lat": 30.32373383,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "M4B-B-R05-C05",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.24893541653337,
+              30.301113755242895
+            ],
+            [
+              120.24900679204141,
+              30.346216449570456
+            ],
+            [
+              120.19700456432838,
+              30.346268014721346
+            ],
+            [
+              120.19695698055769,
+              30.30116527396179
+            ],
+            [
+              120.24893541653337,
+              30.301113755242895
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "M4B-B-R05-C05",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R05-C05"
+        ],
+        "row": 5,
+        "column": 5,
+        "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+        "bounds_projected": [
+          10000.0,
+          10000.0,
+          15000.0,
+          15000.0
+        ],
+        "geometry_projected": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                15000.0,
+                10000.0
+              ],
+              [
+                15000.0,
+                15000.0
+              ],
+              [
+                10000.0,
+                15000.0
+              ],
+              [
+                10000.0,
+                10000.0
+              ],
+              [
+                15000.0,
+                10000.0
+              ]
+            ]
+          ]
+        },
+        "bbox_wgs84": [
+          120.19695698,
+          30.30111376,
+          120.24900679,
+          30.34626801
+        ],
+        "centroid_lon": 120.22297594,
+        "centroid_lat": 30.32369259,
+        "width_m": 5000,
+        "height_m": 5000,
+        "area_m2": 25000000.0,
+        "future_grid_rows": 20,
+        "future_grid_columns": 20,
+        "future_grid_count": 400,
+        "coarse_grid_rows": 5,
+        "coarse_grid_columns": 5,
+        "coarse_grid_count": 25
+      }
+    }
+  ]
+}

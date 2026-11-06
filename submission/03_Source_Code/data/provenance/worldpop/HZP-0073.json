@@ -1,0 +1,47 @@
+{
+  "dataset": "worldpop_R2025A_2026_100m",
+  "provider": "WorldPop",
+  "source_type": "api",
+  "api_url": "https://api.worldpop.org/v2",
+  "endpoint": "/agesex",
+  "year": 2026,
+  "resolution": "100m",
+  "data_source": "worldpop_R2025A_2026_100m",
+  "license": "CC BY 4.0",
+  "grid_id": "HZP-0073",
+  "geometry_wgs84": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          120.08767871475098,
+          30.21539106054585
+        ],
+        [
+          120.08761228967697,
+          30.217644213995918
+        ],
+        [
+          120.08501789523699,
+          30.21758649702762
+        ],
+        [
+          120.08508437927912,
+          30.215333348769903
+        ],
+        [
+          120.08767871475098,
+          30.21539106054585
+        ]
+      ]
+    ]
+  },
+  "task_id": "dbdbfa02-ec08-49ad-9ffd-ef7419b14b8f",
+  "request_hash": "8665cd952870756741320675ba0093fd7a6faeebe13bb20f690fa4dbac3dff13",
+  "submitted_at": "2026-08-25T04:24:35.384608Z",
+  "retrieved_at": "2026-08-25T04:24:39.826935Z",
+  "raw_response_path": "/home/liuchang/Projects/heatsafe-2030/data/raw/worldpop/api/responses/8665cd952870756741320675ba0093fd7a6faeebe13bb20f690fa4dbac3dff13.json",
+  "checksum": "sha256:016da6f193ad39e34dc203593b8a063d2404c8503e90f872710c8860b6b3ffb4",
+  "data_mode": "REAL",
+  "provenance_note": "API provenance only; no asserted mapping to Hub id 80688, R2025A v1, or DOI 10.5258/SOTON/WP00841."
+}

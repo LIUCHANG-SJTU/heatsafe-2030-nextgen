@@ -1,0 +1,232 @@
+{
+  "data_mode": "REAL",
+  "population_description": "estimated population",
+  "provider": "WorldPop",
+  "api_url": "https://api.worldpop.org/v2",
+  "year": 2026,
+  "resolution": "100m",
+  "projected_crs": "EPSG:32651",
+  "pilot_bbox_wgs84": [
+    120.0796959,
+    30.19944578,
+    120.10630115,
+    30.22255317
+  ],
+  "grids": [
+    {
+      "grid_id": "HZP-0001",
+      "geometry_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.08295564171794,
+              30.199503558903046
+            ],
+            [
+              120.08288915137213,
+              30.201756708318797
+            ],
+            [
+              120.08029518460498,
+              30.201698925259507
+            ],
+            [
+              120.0803617338709,
+              30.199445781043703
+            ],
+            [
+              120.08295564171794,
+              30.199503558903046
+            ]
+          ]
+        ]
+      },
+      "centroid_lat": 30.20060125,
+      "centroid_lon": 120.08162543,
+      "projected_crs": "EPSG:32651",
+      "area_m2": 62500.0,
+      "population_total": 7.4,
+      "population_age_0_14": 0.8300000000000001,
+      "population_age_65_plus": 0.8300000000000001,
+      "data_source": "worldpop_R2025A_2026_100m",
+      "source_id": "worldpop:api:2026:100m:5df0c58b63554e9e64d1a530a1a4f400f985d2e8e60a9615a51a07b3cceb846e",
+      "task_id": "d1f540c9-2155-4055-be69-ef38afda243c",
+      "request_hash": "5df0c58b63554e9e64d1a530a1a4f400f985d2e8e60a9615a51a07b3cceb846e",
+      "raw_response_path": "/home/liuchang/Projects/heatsafe-2030/data/raw/worldpop/api/responses/5df0c58b63554e9e64d1a530a1a4f400f985d2e8e60a9615a51a07b3cceb846e.json",
+      "data_mode": "REAL"
+    },
+    {
+      "grid_id": "HZP-0002",
+      "geometry_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.08554955708551,
+              30.199561285550974
+            ],
+            [
+              120.0854831256605,
+              30.201814440162053
+            ],
+            [
+              120.08288915137213,
+              30.201756708318797
+            ],
+            [
+              120.08295564171794,
+              30.199503558903046
+            ],
+            [
+              120.08554955708551,
+              30.199561285550974
+            ]
+          ]
+        ]
+      },
+      "centroid_lat": 30.200659,
+      "centroid_lon": 120.08421937,
+      "projected_crs": "EPSG:32651",
+      "area_m2": 62500.0,
+      "population_total": 1.07,
+      "population_age_0_14": 0.1,
+      "population_age_65_plus": 0.13,
+      "data_source": "worldpop_R2025A_2026_100m",
+      "source_id": "worldpop:api:2026:100m:c8cdc2d6d8296f9d4d77a631aac2ddd3bf51a86b830ff05cf5618c268e0f9110",
+      "task_id": "42703240-b3ef-4e91-8d22-ffcb056cfda8",
+      "request_hash": "c8cdc2d6d8296f9d4d77a631aac2ddd3bf51a86b830ff05cf5618c268e0f9110",
+      "raw_response_path": "/home/liuchang/Projects/heatsafe-2030/data/raw/worldpop/api/responses/c8cdc2d6d8296f9d4d77a631aac2ddd3bf51a86b830ff05cf5618c268e0f9110.json",
+      "data_mode": "REAL"
+    },
+    {
+      "grid_id": "HZP-0003",
+      "geometry_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.08814347996694,
+              30.199618960986953
+            ],
+            [
+              120.08807710746348,
+              30.201872120788767
+            ],
+            [
+              120.0854831256605,
+              30.201814440162053
+            ],
+            [
+              120.08554955708551,
+              30.199561285550974
+            ],
+            [
+              120.08814347996694,
+              30.199618960986953
+            ]
+          ]
+        ]
+      },
+      "centroid_lat": 30.20071671,
+      "centroid_lon": 120.08681332,
+      "projected_crs": "EPSG:32651",
+      "area_m2": 62500.0,
+      "population_total": 0.0,
+      "population_age_0_14": 0.0,
+      "population_age_65_plus": 0.0,
+      "data_source": "worldpop_R2025A_2026_100m",
+      "source_id": "worldpop:api:2026:100m:d1e8040b4c2d7e7f791b9c11dfa9b64f8423b4ae8858dca44f25c327dae01f52",
+      "task_id": "feb3bdd0-c3fe-421e-a0cd-c62cbbb416a4",
+      "request_hash": "d1e8040b4c2d7e7f791b9c11dfa9b64f8423b4ae8858dca44f25c327dae01f52",
+      "raw_response_path": "/home/liuchang/Projects/heatsafe-2030/data/raw/worldpop/api/responses/d1e8040b4c2d7e7f791b9c11dfa9b64f8423b4ae8858dca44f25c327dae01f52.json",
+      "data_mode": "REAL"
+    },
+    {
+      "grid_id": "HZP-0004",
+      "geometry_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.0907374103556,
+              30.199676585210447
+            ],
+            [
+              120.09067109677437,
+              30.201929750198392
+            ],
+            [
+              120.08807710746348,
+              30.201872120788767
+            ],
+            [
+              120.08814347996694,
+              30.199618960986953
+            ],
+            [
+              120.0907374103556,
+              30.199676585210447
+            ]
+          ]
+        ]
+      },
+      "centroid_lat": 30.20077436,
+      "centroid_lon": 120.08940727,
+      "projected_crs": "EPSG:32651",
+      "area_m2": 62500.0,
+      "population_total": 0.0,
+      "population_age_0_14": 0.0,
+      "population_age_65_plus": 0.0,
+      "data_source": "worldpop_R2025A_2026_100m",
+      "source_id": "worldpop:api:2026:100m:48f5d3ddf169a569ce3c3165c2352c9a4dac24a76754382dd94b75e7c689b5fe",
+      "task_id": "0e6d2023-77ca-4fc9-bd16-88878680d8d9",
+      "request_hash": "48f5d3ddf169a569ce3c3165c2352c9a4dac24a76754382dd94b75e7c689b5fe",
+      "raw_response_path": "/home/liuchang/Projects/heatsafe-2030/data/raw/worldpop/api/responses/48f5d3ddf169a569ce3c3165c2352c9a4dac24a76754382dd94b75e7c689b5fe.json",
+      "data_mode": "REAL"
+    },
+    {
+      "grid_id": "HZP-0005",
+      "geometry_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.09333134824482,
+              30.19973415822093
+            ],
+            [
+              120.09326509358654,
+              30.201987328390405
+            ],
+            [
+              120.09067109677437,
+              30.201929750198392
+            ],
+            [
+              120.0907374103556,
+              30.199676585210447
+            ],
+            [
+              120.09333134824482,
+              30.19973415822093
+            ]
+          ]
+        ]
+      },
+      "centroid_lat": 30.20083196,
+      "centroid_lon": 120.09200124,
+      "projected_crs": "EPSG:32651",
+      "area_m2": 62500.0,
+      "population_total": 0.0,
+      "population_age_0_14": 0.0,
+      "population_age_65_plus": 0.0,
+      "data_source": "worldpop_R2025A_2026_100m",
+      "source_id": "worldpop:api:2026:100m:78a4c78d8bdbb2cad83d5009af4dd334447933e57686be6170581c8d4a8a3518",
+      "task_id": "7608b7cf-679d-40bc-8796-eb8ca1cdeba2",
+      "request_hash": "78a4c78d8bdbb2cad83d5009af4dd334447933e57686be6170581c8d4a8a3518",
+      "raw_response_path": "/home/liuchang/Projects/heatsafe-2030/data/raw/worldpop/api/responses/78a4c78d8bdbb2cad83d5009af4dd334447933e57686be6170581c8d4a8a3518.json",
+      "data_mode": "REAL"
+    }
+  ]
+}

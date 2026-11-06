@@ -95,3 +95,57 @@ export interface DemoGridDetail extends DemoGridProperties {
   provenance: Record<string, unknown>;
   temporal_context: Record<string, unknown> | null;
 }
+
+export type ActionFamily =
+  | "HEAT_EXPOSURE_MITIGATION"
+  | "POPULATION_EXPOSURE_MANAGEMENT"
+  | "VULNERABLE_POPULATION_PROTECTION"
+  | "ADAPTIVE_CAPACITY_ENHANCEMENT";
+
+export interface ActionGuidanceRef {
+  guidance_id: string;
+  organization_zh: string;
+  organization_en: string;
+  title_zh: string;
+  title_en: string;
+  year: number;
+  section_zh: string;
+  section_en: string;
+  url: string;
+}
+
+export interface ActionEvidenceRef {
+  evidence_id: string;
+  metric: string;
+  grid_id: string | null;
+  value: unknown;
+}
+
+export interface ActionCard {
+  priority_rank: number;
+  action_family: ActionFamily;
+  title_zh: string;
+  title_en: string;
+  recommended_actions_zh: string[];
+  recommended_actions_en: string[];
+  why_zh: string;
+  why_en: string;
+  signal_metric: string;
+  signal_points: number;
+  supporting_evidence: ActionEvidenceRef[];
+  guidance_ids: string[];
+  recommendation_status: "DECISION_SUPPORT_HEURISTIC";
+  effect_estimate: null;
+  limitation_zh: string;
+  limitation_en: string;
+}
+
+export interface GridActionPlan {
+  scope: "grid";
+  grid_id: string;
+  risk_score: number;
+  risk_scope: "RELATIVE_WITHIN_DEMO_AOI";
+  action_cards: ActionCard[];
+  guidance: ActionGuidanceRef[];
+  recommendation_status: "DECISION_SUPPORT_HEURISTIC";
+}

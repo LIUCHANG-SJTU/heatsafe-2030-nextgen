@@ -1,0 +1,438 @@
+{
+  "AOT": {
+    "title": "Aerosol optical thickness (AOT)",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 10.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      10980,
+      10980
+    ],
+    "proj:transform": [
+      10.0,
+      0.0,
+      199980.0,
+      0.0,
+      -10.0,
+      3400020.0
+    ]
+  },
+  "B01": {
+    "title": "Band 1 - Coastal aerosol - 60m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 60.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      1830,
+      1830
+    ],
+    "proj:transform": [
+      60.0,
+      0.0,
+      199980.0,
+      0.0,
+      -60.0,
+      3400020.0
+    ]
+  },
+  "B02": {
+    "title": "Band 2 - Blue - 10m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 10.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      10980,
+      10980
+    ],
+    "proj:transform": [
+      10.0,
+      0.0,
+      199980.0,
+      0.0,
+      -10.0,
+      3400020.0
+    ]
+  },
+  "B03": {
+    "title": "Band 3 - Green - 10m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 10.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      10980,
+      10980
+    ],
+    "proj:transform": [
+      10.0,
+      0.0,
+      199980.0,
+      0.0,
+      -10.0,
+      3400020.0
+    ]
+  },
+  "B04": {
+    "title": "Band 4 - Red - 10m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 10.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      10980,
+      10980
+    ],
+    "proj:transform": [
+      10.0,
+      0.0,
+      199980.0,
+      0.0,
+      -10.0,
+      3400020.0
+    ]
+  },
+  "B05": {
+    "title": "Band 5 - Vegetation red edge 1 - 20m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 20.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      5490,
+      5490
+    ],
+    "proj:transform": [
+      20.0,
+      0.0,
+      199980.0,
+      0.0,
+      -20.0,
+      3400020.0
+    ]
+  },
+  "B06": {
+    "title": "Band 6 - Vegetation red edge 2 - 20m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 20.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      5490,
+      5490
+    ],
+    "proj:transform": [
+      20.0,
+      0.0,
+      199980.0,
+      0.0,
+      -20.0,
+      3400020.0
+    ]
+  },
+  "B07": {
+    "title": "Band 7 - Vegetation red edge 3 - 20m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 20.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      5490,
+      5490
+    ],
+    "proj:transform": [
+      20.0,
+      0.0,
+      199980.0,
+      0.0,
+      -20.0,
+      3400020.0
+    ]
+  },
+  "B08": {
+    "title": "Band 8 - NIR - 10m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 10.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      10980,
+      10980
+    ],
+    "proj:transform": [
+      10.0,
+      0.0,
+      199980.0,
+      0.0,
+      -10.0,
+      3400020.0
+    ]
+  },
+  "B09": {
+    "title": "Band 9 - Water vapor - 60m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 60.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      1830,
+      1830
+    ],
+    "proj:transform": [
+      60.0,
+      0.0,
+      199980.0,
+      0.0,
+      -60.0,
+      3400020.0
+    ]
+  },
+  "B11": {
+    "title": "Band 11 - SWIR (1.6) - 20m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 20.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      5490,
+      5490
+    ],
+    "proj:transform": [
+      20.0,
+      0.0,
+      199980.0,
+      0.0,
+      -20.0,
+      3400020.0
+    ]
+  },
+  "B12": {
+    "title": "Band 12 - SWIR (2.2) - 20m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 20.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      5490,
+      5490
+    ],
+    "proj:transform": [
+      20.0,
+      0.0,
+      199980.0,
+      0.0,
+      -20.0,
+      3400020.0
+    ]
+  },
+  "B8A": {
+    "title": "Band 8A - Vegetation red edge 4 - 20m",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 20.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      5490,
+      5490
+    ],
+    "proj:transform": [
+      20.0,
+      0.0,
+      199980.0,
+      0.0,
+      -20.0,
+      3400020.0
+    ]
+  },
+  "SCL": {
+    "title": "Scene classfication map (SCL)",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 20.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      5490,
+      5490
+    ],
+    "proj:transform": [
+      20.0,
+      0.0,
+      199980.0,
+      0.0,
+      -20.0,
+      3400020.0
+    ]
+  },
+  "WVP": {
+    "title": "Water vapour (WVP)",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 10.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      10980,
+      10980
+    ],
+    "proj:transform": [
+      10.0,
+      0.0,
+      199980.0,
+      0.0,
+      -10.0,
+      3400020.0
+    ]
+  },
+  "visual": {
+    "title": "True color image",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "roles": [
+      "data"
+    ],
+    "gsd": 10.0,
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": [
+      10980,
+      10980
+    ],
+    "proj:transform": [
+      10.0,
+      0.0,
+      199980.0,
+      0.0,
+      -10.0,
+      3400020.0
+    ]
+  },
+  "safe-manifest": {
+    "title": "SAFE manifest",
+    "type": "application/xml",
+    "roles": [
+      "metadata"
+    ],
+    "gsd": "NOT_EXPOSED_BY_STAC",
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": "NOT_EXPOSED_BY_STAC",
+    "proj:transform": "NOT_EXPOSED_BY_STAC"
+  },
+  "granule-metadata": {
+    "title": "Granule metadata",
+    "type": "application/xml",
+    "roles": [
+      "metadata"
+    ],
+    "gsd": "NOT_EXPOSED_BY_STAC",
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": "NOT_EXPOSED_BY_STAC",
+    "proj:transform": "NOT_EXPOSED_BY_STAC"
+  },
+  "inspire-metadata": {
+    "title": "INSPIRE metadata",
+    "type": "application/xml",
+    "roles": [
+      "metadata"
+    ],
+    "gsd": "NOT_EXPOSED_BY_STAC",
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": "NOT_EXPOSED_BY_STAC",
+    "proj:transform": "NOT_EXPOSED_BY_STAC"
+  },
+  "product-metadata": {
+    "title": "Product metadata",
+    "type": "application/xml",
+    "roles": [
+      "metadata"
+    ],
+    "gsd": "NOT_EXPOSED_BY_STAC",
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": "NOT_EXPOSED_BY_STAC",
+    "proj:transform": "NOT_EXPOSED_BY_STAC"
+  },
+  "datastrip-metadata": {
+    "title": "Datastrip metadata",
+    "type": "application/xml",
+    "roles": [
+      "metadata"
+    ],
+    "gsd": "NOT_EXPOSED_BY_STAC",
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": "NOT_EXPOSED_BY_STAC",
+    "proj:transform": "NOT_EXPOSED_BY_STAC"
+  },
+  "tilejson": {
+    "title": "TileJSON with default rendering",
+    "type": "application/json",
+    "roles": [
+      "tiles"
+    ],
+    "gsd": "NOT_EXPOSED_BY_STAC",
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": "NOT_EXPOSED_BY_STAC",
+    "proj:transform": "NOT_EXPOSED_BY_STAC"
+  },
+  "rendered_preview": {
+    "title": "Rendered preview",
+    "type": "image/png",
+    "roles": [
+      "overview"
+    ],
+    "gsd": "NOT_EXPOSED_BY_STAC",
+    "raster:bands": "NOT_EXPOSED_BY_STAC",
+    "proj:epsg": "NOT_EXPOSED_BY_STAC",
+    "proj:shape": "NOT_EXPOSED_BY_STAC",
+    "proj:transform": "NOT_EXPOSED_BY_STAC"
+  }
+}

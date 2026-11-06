@@ -1,0 +1,440 @@
+{
+  "selection_method": "SATELLITE_BALANCE_MAXIMIN",
+  "worldpop_screening": "NOT_RUN",
+  "primary_demo_aoi": "NOT_SELECTED",
+  "candidates": [
+    {
+      "candidate_id": "M4B-B-R00-C02",
+      "phase": "BASE",
+      "source_candidate_ids": [
+        "M4B-B-R00-C02"
+      ],
+      "centroid_lon": 120.06706401,
+      "centroid_lat": 30.09823668,
+      "bbox_wgs84": [
+        120.04111624,
+        30.07567768,
+        120.093,
+        30.12079227
+      ],
+      "bounds_projected": [
+        -5000.0,
+        -15000.0,
+        0.0,
+        -10000.0
+      ],
+      "landsat": {
+        "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+        "acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+        "scene_coverage_fraction": 1.0,
+        "valid_fraction": 1.0,
+        "lst_p10": 38.65029260000003,
+        "lst_p50": 43.687599575000036,
+        "lst_p90": 50.01127837700004,
+        "lst_p90_p10_spread": 11.36098577700001
+      },
+      "sentinel": {
+        "selection_method": "SINGLE_SCENE",
+        "scene_ids": [
+          "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+        ],
+        "acquisition_times": [
+          "2026-07-31T02:35:51.025000+00:00"
+        ],
+        "minimum_time_difference_days": 0.003112746446759259,
+        "maximum_time_difference_days": 0.003112746446759259,
+        "valid_fraction": 1.0,
+        "water_fraction": 0.0407590752472157,
+        "ndvi_p90_p10_spread": 0.6905962674515888,
+        "green_p90_p10_spread": 0.7330776623376623,
+        "green_saturation_fraction": 0.2
+      },
+      "ranks": {
+        "lst_spread_rank": 0.703125,
+        "green_spread_rank": 0.71875,
+        "ndvi_spread_rank": 0.890625,
+        "non_saturation_rank": 0.578125
+      },
+      "satellite_balance_score": 0.578125
+    },
+    {
+      "candidate_id": "M4B-B-R01-C04",
+      "phase": "BASE",
+      "source_candidate_ids": [
+        "M4B-B-R01-C04"
+      ],
+      "centroid_lon": 120.17084335,
+      "centroid_lat": 30.14332031,
+      "bbox_wgs84": [
+        120.14488376,
+        30.1207512,
+        120.19681475,
+        30.16588601
+      ],
+      "bounds_projected": [
+        5000.0,
+        -10000.0,
+        10000.0,
+        -5000.0
+      ],
+      "landsat": {
+        "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+        "acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+        "scene_coverage_fraction": 1.0,
+        "valid_fraction": 1.0,
+        "lst_p10": 33.10472605100004,
+        "lst_p50": 44.276353520000015,
+        "lst_p90": 48.00660964700002,
+        "lst_p90_p10_spread": 14.901883595999976
+      },
+      "sentinel": {
+        "selection_method": "SINGLE_SCENE",
+        "scene_ids": [
+          "S2A_MSIL2A_20260802T024151_R089_T50RQU_20260802T092113"
+        ],
+        "acquisition_times": [
+          "2026-08-02T02:41:51.024000+00:00"
+        ],
+        "minimum_time_difference_days": 2.0072794015393516,
+        "maximum_time_difference_days": 2.0072794015393516,
+        "valid_fraction": 1.0,
+        "water_fraction": 0.120124,
+        "ndvi_p90_p10_spread": 0.6986228270177013,
+        "green_p90_p10_spread": 0.8979199999999999,
+        "green_saturation_fraction": 0.2075
+      },
+      "ranks": {
+        "lst_spread_rank": 0.84375,
+        "green_spread_rank": 0.875,
+        "ndvi_spread_rank": 0.921875,
+        "non_saturation_rank": 0.546875
+      },
+      "satellite_balance_score": 0.546875
+    },
+    {
+      "candidate_id": "M4B-R-5EEC8B7710",
+      "phase": "REFINED",
+      "source_candidate_ids": [
+        "M4B-B-R03-C04",
+        "M4B-B-R04-C03"
+      ],
+      "centroid_lon": 120.14495476,
+      "centroid_lat": 30.25609221,
+      "bbox_wgs84": [
+        120.11897145,
+        30.23352859,
+        120.17094993,
+        30.27865241
+      ],
+      "bounds_projected": [
+        2500.0,
+        2500.0,
+        7500.0,
+        7500.0
+      ],
+      "landsat": {
+        "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+        "acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+        "scene_coverage_fraction": 1.0,
+        "valid_fraction": 1.0,
+        "lst_p10": 34.62044702000003,
+        "lst_p50": 44.889888110000015,
+        "lst_p90": 49.72912082600004,
+        "lst_p90_p10_spread": 15.108673806000013
+      },
+      "sentinel": {
+        "selection_method": "SINGLE_SCENE",
+        "scene_ids": [
+          "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+        ],
+        "acquisition_times": [
+          "2026-07-31T02:35:51.025000+00:00"
+        ],
+        "minimum_time_difference_days": 0.003112746446759259,
+        "maximum_time_difference_days": 0.003112746446759259,
+        "valid_fraction": 1.0,
+        "water_fraction": 0.21159877116067713,
+        "ndvi_p90_p10_spread": 0.6597000616345019,
+        "green_p90_p10_spread": 0.9353599999999999,
+        "green_saturation_fraction": 0.22
+      },
+      "ranks": {
+        "lst_spread_rank": 0.859375,
+        "green_spread_rank": 0.90625,
+        "ndvi_spread_rank": 0.828125,
+        "non_saturation_rank": 0.5078125
+      },
+      "satellite_balance_score": 0.5078125
+    },
+    {
+      "candidate_id": "M4B-R-54198592E1",
+      "phase": "REFINED",
+      "source_candidate_ids": [
+        "M4B-B-R01-C04"
+      ],
+      "centroid_lon": 120.19676751,
+      "centroid_lat": 30.12075031,
+      "bbox_wgs84": [
+        120.17080795,
+        30.098176,
+        120.22273887,
+        30.14332121
+      ],
+      "bounds_projected": [
+        7500.0,
+        -12500.0,
+        12500.0,
+        -7500.0
+      ],
+      "landsat": {
+        "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+        "acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+        "scene_coverage_fraction": 1.0,
+        "valid_fraction": 1.0,
+        "lst_p10": 34.324275587000024,
+        "lst_p50": 43.06808345000002,
+        "lst_p90": 47.833999637000055,
+        "lst_p90_p10_spread": 13.509724050000031
+      },
+      "sentinel": {
+        "selection_method": "SINGLE_SCENE",
+        "scene_ids": [
+          "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+        ],
+        "acquisition_times": [
+          "2026-07-31T02:35:51.025000+00:00"
+        ],
+        "minimum_time_difference_days": 0.003112746446759259,
+        "maximum_time_difference_days": 0.003112746446759259,
+        "valid_fraction": 1.0,
+        "water_fraction": 0.12704762285737145,
+        "ndvi_p90_p10_spread": 0.7594210098180432,
+        "green_p90_p10_spread": 0.9155200000000001,
+        "green_saturation_fraction": 0.225
+      },
+      "ranks": {
+        "lst_spread_rank": 0.765625,
+        "green_spread_rank": 0.890625,
+        "ndvi_spread_rank": 1.0,
+        "non_saturation_rank": 0.4765625
+      },
+      "satellite_balance_score": 0.4765625
+    },
+    {
+      "candidate_id": "M4B-R-D648858C02",
+      "phase": "REFINED",
+      "source_candidate_ids": [
+        "M4B-B-R01-C04"
+      ],
+      "centroid_lon": 120.19681475,
+      "centroid_lat": 30.16585429,
+      "bbox_wgs84": [
+        120.17084335,
+        30.14328012,
+        120.22279798,
+        30.18842505
+      ],
+      "bounds_projected": [
+        7500.0,
+        -7500.0,
+        12500.0,
+        -2500.0
+      ],
+      "landsat": {
+        "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+        "acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+        "scene_coverage_fraction": 1.0,
+        "valid_fraction": 1.0,
+        "lst_p10": 39.420714308000036,
+        "lst_p50": 45.67774172,
+        "lst_p90": 49.29144336500004,
+        "lst_p90_p10_spread": 9.870729057000005
+      },
+      "sentinel": {
+        "selection_method": "SINGLE_SCENE",
+        "scene_ids": [
+          "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+        ],
+        "acquisition_times": [
+          "2026-07-31T02:35:51.025000+00:00"
+        ],
+        "minimum_time_difference_days": 0.003112746446759259,
+        "maximum_time_difference_days": 0.003112746446759259,
+        "valid_fraction": 1.0,
+        "water_fraction": 0.02849679791034149,
+        "ndvi_p90_p10_spread": 0.7330615629488707,
+        "green_p90_p10_spread": 0.73168,
+        "green_saturation_fraction": 0.1425
+      },
+      "ranks": {
+        "lst_spread_rank": 0.46875,
+        "green_spread_rank": 0.703125,
+        "ndvi_spread_rank": 0.96875,
+        "non_saturation_rank": 0.65625
+      },
+      "satellite_balance_score": 0.46875
+    },
+    {
+      "candidate_id": "M4B-B-R03-C04",
+      "phase": "BASE",
+      "source_candidate_ids": [
+        "M4B-B-R03-C04"
+      ],
+      "centroid_lon": 120.17091434,
+      "centroid_lat": 30.23352769,
+      "bbox_wgs84": [
+        120.14493105,
+        30.21095886,
+        120.19690948,
+        30.25609311
+      ],
+      "bounds_projected": [
+        5000.0,
+        0.0,
+        10000.0,
+        5000.0
+      ],
+      "landsat": {
+        "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+        "acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+        "scene_coverage_fraction": 1.0,
+        "valid_fraction": 1.0,
+        "lst_p10": 34.125346823000015,
+        "lst_p50": 44.994137720000026,
+        "lst_p90": 49.73441875700001,
+        "lst_p90_p10_spread": 15.609071933999992
+      },
+      "sentinel": {
+        "selection_method": "SINGLE_SCENE",
+        "scene_ids": [
+          "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+        ],
+        "acquisition_times": [
+          "2026-07-31T02:35:51.025000+00:00"
+        ],
+        "minimum_time_difference_days": 0.003112746446759259,
+        "maximum_time_difference_days": 0.003112746446759259,
+        "valid_fraction": 1.0,
+        "water_fraction": 0.17257145142902858,
+        "ndvi_p90_p10_spread": 0.6850766823525124,
+        "green_p90_p10_spread": 0.95696,
+        "green_saturation_fraction": 0.245
+      },
+      "ranks": {
+        "lst_spread_rank": 0.875,
+        "green_spread_rank": 0.921875,
+        "ndvi_spread_rank": 0.859375,
+        "non_saturation_rank": 0.4296875
+      },
+      "satellite_balance_score": 0.4296875
+    },
+    {
+      "candidate_id": "M4B-B-R04-C03",
+      "phase": "BASE",
+      "source_candidate_ids": [
+        "M4B-B-R04-C03"
+      ],
+      "centroid_lon": 120.11898331,
+      "centroid_lat": 30.27865151,
+      "bbox_wgs84": [
+        120.093,
+        30.25609311,
+        120.1449785,
+        30.30120649
+      ],
+      "bounds_projected": [
+        0.0,
+        5000.0,
+        5000.0,
+        10000.0
+      ],
+      "landsat": {
+        "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+        "acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+        "scene_coverage_fraction": 1.0,
+        "valid_fraction": 1.0,
+        "lst_p10": 39.28023368600003,
+        "lst_p50": 46.54506429500002,
+        "lst_p90": 49.18685195300003,
+        "lst_p90_p10_spread": 9.906618266999999
+      },
+      "sentinel": {
+        "selection_method": "SINGLE_SCENE",
+        "scene_ids": [
+          "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+        ],
+        "acquisition_times": [
+          "2026-07-31T02:35:51.025000+00:00"
+        ],
+        "minimum_time_difference_days": 0.003112746446759259,
+        "maximum_time_difference_days": 0.003112746446759259,
+        "valid_fraction": 0.9775,
+        "water_fraction": 0.010094454376984807,
+        "ndvi_p90_p10_spread": 0.6170300357667379,
+        "green_p90_p10_spread": 0.56352,
+        "green_saturation_fraction": 0.12276214833759591
+      },
+      "ranks": {
+        "lst_spread_rank": 0.5,
+        "green_spread_rank": 0.3984375,
+        "ndvi_spread_rank": 0.6875,
+        "non_saturation_rank": 0.75
+      },
+      "satellite_balance_score": 0.3984375
+    },
+    {
+      "candidate_id": "M4B-B-R03-C01",
+      "phase": "BASE",
+      "source_candidate_ids": [
+        "M4B-B-R03-C01"
+      ],
+      "centroid_lon": 120.01508566,
+      "centroid_lat": 30.23352769,
+      "bbox_wgs84": [
+        119.98909052,
+        30.21095886,
+        120.04106895,
+        30.25609311
+      ],
+      "bounds_projected": [
+        -10000.0,
+        0.0,
+        -5000.0,
+        5000.0
+      ],
+      "landsat": {
+        "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+        "acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+        "scene_coverage_fraction": 1.0,
+        "valid_fraction": 1.0,
+        "lst_p10": 38.89023760400003,
+        "lst_p50": 44.587393340000034,
+        "lst_p90": 48.109321148000014,
+        "lst_p90_p10_spread": 9.219083543999986
+      },
+      "sentinel": {
+        "selection_method": "SINGLE_SCENE",
+        "scene_ids": [
+          "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+        ],
+        "acquisition_times": [
+          "2026-07-31T02:35:51.025000+00:00"
+        ],
+        "minimum_time_difference_days": 0.003112746446759259,
+        "maximum_time_difference_days": 0.003112746446759259,
+        "valid_fraction": 1.0,
+        "water_fraction": 0.001344,
+        "ndvi_p90_p10_spread": 0.6522734564753645,
+        "green_p90_p10_spread": 0.57472,
+        "green_saturation_fraction": 0.2325
+      },
+      "ranks": {
+        "lst_spread_rank": 0.390625,
+        "green_spread_rank": 0.453125,
+        "ndvi_spread_rank": 0.8125,
+        "non_saturation_rank": 0.453125
+      },
+      "satellite_balance_score": 0.390625
+    }
+  ]
+}

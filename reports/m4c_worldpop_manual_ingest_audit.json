@@ -1,0 +1,588 @@
+{
+  "m4c_status": "READY_FOR_LOCAL_RASTER_PROCESSING",
+  "manual_worldpop_ingest": "PASS",
+  "manual_download_strategy": "PASS",
+  "worldpop_backend": "LOCAL_MANUAL_RASTER",
+  "manual_directory": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c",
+  "required_file_count": 11,
+  "present_file_count": 11,
+  "valid_file_count": 11,
+  "missing_files": [],
+  "invalid_files": [],
+  "network_downloads": 0,
+  "ready_for_local_raster_processing": true,
+  "files": [
+    {
+      "purpose": "TOTAL_POPULATION",
+      "age_code": null,
+      "age_semantics": "all ages, both sexes",
+      "filename": "chn_pop_2026_CN_100m_R2025A_v1.tif",
+      "manual_source_path": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c/chn_pop_2026_CN_100m_R2025A_v1.tif",
+      "official_page": "https://hub.worldpop.org/geodata/summary?id=72928",
+      "doi": "10.5258/SOTON/WP00839",
+      "exists": true,
+      "regular_file": true,
+      "file_size": 920795037,
+      "sha256": "ca74e52f5862ddcc90ba0e2b5a31159c2d407af68664b2bc29d55e72b8b5248f",
+      "geotiff": {
+        "status": "PASS",
+        "checks": {
+          "driver_geotiff": true,
+          "single_band": true,
+          "crs_wgs84": true,
+          "resolution_3_arc_second": true,
+          "north_up": true,
+          "dimensions_positive": true,
+          "numeric_dtype": true,
+          "nodata_defined": true,
+          "aoi_covered": true,
+          "aoi_test_window_readable": true
+        },
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.00083333333,
+          0.00083333333
+        ],
+        "width": 73530,
+        "height": 45337,
+        "bounds": [
+          73.49999898600001,
+          15.780000272880002,
+          134.7749987409,
+          53.560833455090005
+        ],
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": -99999.0,
+        "compression": "lzw",
+        "aoi_test_window_shape": [
+          54,
+          62
+        ],
+        "aoi_test_window_valid_pixels": 2581
+      },
+      "status": "PASS"
+    },
+    {
+      "purpose": "AGE_0_14",
+      "age_code": "00",
+      "age_semantics": "0 to 12 months, both sexes",
+      "filename": "chn_t_00_2026_CN_100m_R2025A_v1.tif",
+      "manual_source_path": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c/chn_t_00_2026_CN_100m_R2025A_v1.tif",
+      "official_page": "https://hub.worldpop.org/geodata/summary?id=80688",
+      "doi": "10.5258/SOTON/WP00841",
+      "exists": true,
+      "regular_file": true,
+      "file_size": 913487731,
+      "sha256": "6c06bb1907f2a52934777475c103adc0742b0d77b8392862d4818ecfa7fd2195",
+      "geotiff": {
+        "status": "PASS",
+        "checks": {
+          "driver_geotiff": true,
+          "single_band": true,
+          "crs_wgs84": true,
+          "resolution_3_arc_second": true,
+          "north_up": true,
+          "dimensions_positive": true,
+          "numeric_dtype": true,
+          "nodata_defined": true,
+          "aoi_covered": true,
+          "aoi_test_window_readable": true
+        },
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.00083333333,
+          0.00083333333
+        ],
+        "width": 73530,
+        "height": 45337,
+        "bounds": [
+          73.49999898600001,
+          15.780000272880002,
+          134.7749987409,
+          53.560833455090005
+        ],
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": -99999.0,
+        "compression": "lzw",
+        "aoi_test_window_shape": [
+          54,
+          62
+        ],
+        "aoi_test_window_valid_pixels": 2581
+      },
+      "status": "PASS"
+    },
+    {
+      "purpose": "AGE_0_14",
+      "age_code": "01",
+      "age_semantics": "1 to 4 years, both sexes",
+      "filename": "chn_t_01_2026_CN_100m_R2025A_v1.tif",
+      "manual_source_path": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c/chn_t_01_2026_CN_100m_R2025A_v1.tif",
+      "official_page": "https://hub.worldpop.org/geodata/summary?id=80688",
+      "doi": "10.5258/SOTON/WP00841",
+      "exists": true,
+      "regular_file": true,
+      "file_size": 918302359,
+      "sha256": "06f3340abc91eede6e7e8333a9d28709980a47d63be149c85d06475330f948c3",
+      "geotiff": {
+        "status": "PASS",
+        "checks": {
+          "driver_geotiff": true,
+          "single_band": true,
+          "crs_wgs84": true,
+          "resolution_3_arc_second": true,
+          "north_up": true,
+          "dimensions_positive": true,
+          "numeric_dtype": true,
+          "nodata_defined": true,
+          "aoi_covered": true,
+          "aoi_test_window_readable": true
+        },
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.00083333333,
+          0.00083333333
+        ],
+        "width": 73530,
+        "height": 45337,
+        "bounds": [
+          73.49999898600001,
+          15.780000272880002,
+          134.7749987409,
+          53.560833455090005
+        ],
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": -99999.0,
+        "compression": "lzw",
+        "aoi_test_window_shape": [
+          54,
+          62
+        ],
+        "aoi_test_window_valid_pixels": 2581
+      },
+      "status": "PASS"
+    },
+    {
+      "purpose": "AGE_0_14",
+      "age_code": "05",
+      "age_semantics": "5 to 9 years, both sexes",
+      "filename": "chn_t_05_2026_CN_100m_R2025A_v1.tif",
+      "manual_source_path": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c/chn_t_05_2026_CN_100m_R2025A_v1.tif",
+      "official_page": "https://hub.worldpop.org/geodata/summary?id=80688",
+      "doi": "10.5258/SOTON/WP00841",
+      "exists": true,
+      "regular_file": true,
+      "file_size": 919175711,
+      "sha256": "0a2ec06698e4326109949a5e0fe178caf501e1d2ea48e34c530bb0082ed68d78",
+      "geotiff": {
+        "status": "PASS",
+        "checks": {
+          "driver_geotiff": true,
+          "single_band": true,
+          "crs_wgs84": true,
+          "resolution_3_arc_second": true,
+          "north_up": true,
+          "dimensions_positive": true,
+          "numeric_dtype": true,
+          "nodata_defined": true,
+          "aoi_covered": true,
+          "aoi_test_window_readable": true
+        },
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.00083333333,
+          0.00083333333
+        ],
+        "width": 73530,
+        "height": 45337,
+        "bounds": [
+          73.49999898600001,
+          15.780000272880002,
+          134.7749987409,
+          53.560833455090005
+        ],
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": -99999.0,
+        "compression": "lzw",
+        "aoi_test_window_shape": [
+          54,
+          62
+        ],
+        "aoi_test_window_valid_pixels": 2581
+      },
+      "status": "PASS"
+    },
+    {
+      "purpose": "AGE_0_14",
+      "age_code": "10",
+      "age_semantics": "10 to 14 years, both sexes",
+      "filename": "chn_t_10_2026_CN_100m_R2025A_v1.tif",
+      "manual_source_path": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c/chn_t_10_2026_CN_100m_R2025A_v1.tif",
+      "official_page": "https://hub.worldpop.org/geodata/summary?id=80688",
+      "doi": "10.5258/SOTON/WP00841",
+      "exists": true,
+      "regular_file": true,
+      "file_size": 919391151,
+      "sha256": "205d263121ccbe180ff2ba9859625bbed4fa81d0f9614f077000558b2217f1f6",
+      "geotiff": {
+        "status": "PASS",
+        "checks": {
+          "driver_geotiff": true,
+          "single_band": true,
+          "crs_wgs84": true,
+          "resolution_3_arc_second": true,
+          "north_up": true,
+          "dimensions_positive": true,
+          "numeric_dtype": true,
+          "nodata_defined": true,
+          "aoi_covered": true,
+          "aoi_test_window_readable": true
+        },
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.00083333333,
+          0.00083333333
+        ],
+        "width": 73530,
+        "height": 45337,
+        "bounds": [
+          73.49999898600001,
+          15.780000272880002,
+          134.7749987409,
+          53.560833455090005
+        ],
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": -99999.0,
+        "compression": "lzw",
+        "aoi_test_window_shape": [
+          54,
+          62
+        ],
+        "aoi_test_window_valid_pixels": 2581
+      },
+      "status": "PASS"
+    },
+    {
+      "purpose": "AGE_65_PLUS",
+      "age_code": "65",
+      "age_semantics": "65 to 69 years, both sexes",
+      "filename": "chn_t_65_2026_CN_100m_R2025A_v1.tif",
+      "manual_source_path": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c/chn_t_65_2026_CN_100m_R2025A_v1.tif",
+      "official_page": "https://hub.worldpop.org/geodata/summary?id=80688",
+      "doi": "10.5258/SOTON/WP00841",
+      "exists": true,
+      "regular_file": true,
+      "file_size": 919235949,
+      "sha256": "5e2ded313e823b092056928a2c4ec9f94e030e0bf3be0cd8d440e8fa528cc78a",
+      "geotiff": {
+        "status": "PASS",
+        "checks": {
+          "driver_geotiff": true,
+          "single_band": true,
+          "crs_wgs84": true,
+          "resolution_3_arc_second": true,
+          "north_up": true,
+          "dimensions_positive": true,
+          "numeric_dtype": true,
+          "nodata_defined": true,
+          "aoi_covered": true,
+          "aoi_test_window_readable": true
+        },
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.00083333333,
+          0.00083333333
+        ],
+        "width": 73530,
+        "height": 45337,
+        "bounds": [
+          73.49999898600001,
+          15.780000272880002,
+          134.7749987409,
+          53.560833455090005
+        ],
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": -99999.0,
+        "compression": "lzw",
+        "aoi_test_window_shape": [
+          54,
+          62
+        ],
+        "aoi_test_window_valid_pixels": 2581
+      },
+      "status": "PASS"
+    },
+    {
+      "purpose": "AGE_65_PLUS",
+      "age_code": "70",
+      "age_semantics": "70 to 74 years, both sexes",
+      "filename": "chn_t_70_2026_CN_100m_R2025A_v1.tif",
+      "manual_source_path": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c/chn_t_70_2026_CN_100m_R2025A_v1.tif",
+      "official_page": "https://hub.worldpop.org/geodata/summary?id=80688",
+      "doi": "10.5258/SOTON/WP00841",
+      "exists": true,
+      "regular_file": true,
+      "file_size": 919229473,
+      "sha256": "9512af2c01771f0ca256a39c49fc05b105dd1d5d9b6cae3f8d35b1c600a74fd9",
+      "geotiff": {
+        "status": "PASS",
+        "checks": {
+          "driver_geotiff": true,
+          "single_band": true,
+          "crs_wgs84": true,
+          "resolution_3_arc_second": true,
+          "north_up": true,
+          "dimensions_positive": true,
+          "numeric_dtype": true,
+          "nodata_defined": true,
+          "aoi_covered": true,
+          "aoi_test_window_readable": true
+        },
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.00083333333,
+          0.00083333333
+        ],
+        "width": 73530,
+        "height": 45337,
+        "bounds": [
+          73.49999898600001,
+          15.780000272880002,
+          134.7749987409,
+          53.560833455090005
+        ],
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": -99999.0,
+        "compression": "lzw",
+        "aoi_test_window_shape": [
+          54,
+          62
+        ],
+        "aoi_test_window_valid_pixels": 2581
+      },
+      "status": "PASS"
+    },
+    {
+      "purpose": "AGE_65_PLUS",
+      "age_code": "75",
+      "age_semantics": "75 to 79 years, both sexes",
+      "filename": "chn_t_75_2026_CN_100m_R2025A_v1.tif",
+      "manual_source_path": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c/chn_t_75_2026_CN_100m_R2025A_v1.tif",
+      "official_page": "https://hub.worldpop.org/geodata/summary?id=80688",
+      "doi": "10.5258/SOTON/WP00841",
+      "exists": true,
+      "regular_file": true,
+      "file_size": 918825329,
+      "sha256": "aca11a6a4281f1d84da8de9a763893cea951da01ced09acadf94cf139c0b70cd",
+      "geotiff": {
+        "status": "PASS",
+        "checks": {
+          "driver_geotiff": true,
+          "single_band": true,
+          "crs_wgs84": true,
+          "resolution_3_arc_second": true,
+          "north_up": true,
+          "dimensions_positive": true,
+          "numeric_dtype": true,
+          "nodata_defined": true,
+          "aoi_covered": true,
+          "aoi_test_window_readable": true
+        },
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.00083333333,
+          0.00083333333
+        ],
+        "width": 73530,
+        "height": 45337,
+        "bounds": [
+          73.49999898600001,
+          15.780000272880002,
+          134.7749987409,
+          53.560833455090005
+        ],
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": -99999.0,
+        "compression": "lzw",
+        "aoi_test_window_shape": [
+          54,
+          62
+        ],
+        "aoi_test_window_valid_pixels": 2581
+      },
+      "status": "PASS"
+    },
+    {
+      "purpose": "AGE_65_PLUS",
+      "age_code": "80",
+      "age_semantics": "80 to 84 years, both sexes",
+      "filename": "chn_t_80_2026_CN_100m_R2025A_v1.tif",
+      "manual_source_path": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c/chn_t_80_2026_CN_100m_R2025A_v1.tif",
+      "official_page": "https://hub.worldpop.org/geodata/summary?id=80688",
+      "doi": "10.5258/SOTON/WP00841",
+      "exists": true,
+      "regular_file": true,
+      "file_size": 917939641,
+      "sha256": "561f3e9e245ca2da521629a9d975c9a05394d1696657cbe1bf14c72e4e591f97",
+      "geotiff": {
+        "status": "PASS",
+        "checks": {
+          "driver_geotiff": true,
+          "single_band": true,
+          "crs_wgs84": true,
+          "resolution_3_arc_second": true,
+          "north_up": true,
+          "dimensions_positive": true,
+          "numeric_dtype": true,
+          "nodata_defined": true,
+          "aoi_covered": true,
+          "aoi_test_window_readable": true
+        },
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.00083333333,
+          0.00083333333
+        ],
+        "width": 73530,
+        "height": 45337,
+        "bounds": [
+          73.49999898600001,
+          15.780000272880002,
+          134.7749987409,
+          53.560833455090005
+        ],
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": -99999.0,
+        "compression": "lzw",
+        "aoi_test_window_shape": [
+          54,
+          62
+        ],
+        "aoi_test_window_valid_pixels": 2581
+      },
+      "status": "PASS"
+    },
+    {
+      "purpose": "AGE_65_PLUS",
+      "age_code": "85",
+      "age_semantics": "85 to 89 years, both sexes",
+      "filename": "chn_t_85_2026_CN_100m_R2025A_v1.tif",
+      "manual_source_path": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c/chn_t_85_2026_CN_100m_R2025A_v1.tif",
+      "official_page": "https://hub.worldpop.org/geodata/summary?id=80688",
+      "doi": "10.5258/SOTON/WP00841",
+      "exists": true,
+      "regular_file": true,
+      "file_size": 915315015,
+      "sha256": "0c1153374fb6b7d42613053ddba287a9337c04a6f18c8fd47ffd24c56701e156",
+      "geotiff": {
+        "status": "PASS",
+        "checks": {
+          "driver_geotiff": true,
+          "single_band": true,
+          "crs_wgs84": true,
+          "resolution_3_arc_second": true,
+          "north_up": true,
+          "dimensions_positive": true,
+          "numeric_dtype": true,
+          "nodata_defined": true,
+          "aoi_covered": true,
+          "aoi_test_window_readable": true
+        },
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.00083333333,
+          0.00083333333
+        ],
+        "width": 73530,
+        "height": 45337,
+        "bounds": [
+          73.49999898600001,
+          15.780000272880002,
+          134.7749987409,
+          53.560833455090005
+        ],
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": -99999.0,
+        "compression": "lzw",
+        "aoi_test_window_shape": [
+          54,
+          62
+        ],
+        "aoi_test_window_valid_pixels": 2581
+      },
+      "status": "PASS"
+    },
+    {
+      "purpose": "AGE_65_PLUS",
+      "age_code": "90",
+      "age_semantics": "90 years and over, both sexes",
+      "filename": "chn_t_90_2026_CN_100m_R2025A_v1.tif",
+      "manual_source_path": "/home/liuchang/Projects/heatsafe-2030/data/manual/worldpop/m4c/chn_t_90_2026_CN_100m_R2025A_v1.tif",
+      "official_page": "https://hub.worldpop.org/geodata/summary?id=80688",
+      "doi": "10.5258/SOTON/WP00841",
+      "exists": true,
+      "regular_file": true,
+      "file_size": 910100143,
+      "sha256": "b6fba54ec39e4258d319e817edbe916f4fd85da1b2f130f0caba3d1a3d767ef2",
+      "geotiff": {
+        "status": "PASS",
+        "checks": {
+          "driver_geotiff": true,
+          "single_band": true,
+          "crs_wgs84": true,
+          "resolution_3_arc_second": true,
+          "north_up": true,
+          "dimensions_positive": true,
+          "numeric_dtype": true,
+          "nodata_defined": true,
+          "aoi_covered": true,
+          "aoi_test_window_readable": true
+        },
+        "driver": "GTiff",
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.00083333333,
+          0.00083333333
+        ],
+        "width": 73530,
+        "height": 45337,
+        "bounds": [
+          73.49999898600001,
+          15.780000272880002,
+          134.7749987409,
+          53.560833455090005
+        ],
+        "band_count": 1,
+        "dtype": "float32",
+        "nodata": -99999.0,
+        "compression": "lzw",
+        "aoi_test_window_shape": [
+          54,
+          62
+        ],
+        "aoi_test_window_valid_pixels": 2581
+      },
+      "status": "PASS"
+    }
+  ]
+}

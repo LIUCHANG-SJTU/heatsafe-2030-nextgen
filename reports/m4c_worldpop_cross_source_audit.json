@@ -1,0 +1,7 @@
+{
+  "raster_population_total": 244915.61877045897,
+  "m4b_api_1km_population_total": 260958.43,
+  "m4b_api_whole_population_total": 260958.44,
+  "raster_vs_api_cell_relative_difference": 0.06147650117890817,
+  "raster_vs_api_whole_relative_difference": 0.06147653714338971
+}

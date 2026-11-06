@@ -1,0 +1,36 @@
+{
+  "asset_library_status": "ORGANIZER_OFFICIAL_ASSETS_READY",
+  "team_name": "热韧智行",
+  "generated_at": "2026-09-04T14:34:54Z",
+  "ppt_modified": false,
+  "organizations": {
+    "UNSD": {
+      "status": "OFFICIAL_UNSD_LOCKUP_EXTRACTED",
+      "source_url": "https://unstats.un.org/iswghs/events/measuring-prosperity-seminar/S3B-1-UNSD-INE-Chile-Collaborative-of-Admin-Data-and-Chile.pdf",
+      "usable_logo_assets": 1,
+      "extraction": "page 1 embedded image object xref 6; no screenshot or reconstruction"
+    },
+    "GlobalHub": {
+      "status": "OFFICIAL_ASSETS_READY",
+      "source_url": "https://unbdc.stats.gov.cn/",
+      "usable_logo_assets": 2
+    },
+    "ZhejiangLab": {
+      "status": "OFFICIAL_ASSETS_READY",
+      "source_url": "https://en.zhejianglab.com/index.html",
+      "usable_logo_assets": 2
+    },
+    "UNDatathon2026": {
+      "status": "INDEPENDENT_OFFICIAL_EVENT_LOGO_NOT_FOUND",
+      "source_url": "https://unbdc.stats.gov.cn/qtlm/bm_2026/index.html?signUpId=17",
+      "usable_logo_assets": 0
+    }
+  },
+  "reference_pdfs": [
+    "reports/基于人工智能模型的复杂地形多模态遥感影像自动解译分类研究.pdf",
+    "reports/实地样本驱动的多模态AI模型异构融合赋能土地利用可持续发展研究.pdf",
+    "reports/农业样方作物与AI识别与统计.pdf"
+  ],
+  "reference_policy": "Layout reference only; no organizer logo was cropped or extracted from these PDFs.",
+  "next_gate": "Use the three organizer identities as independent objects; represent the 2026 competition name as text because no independent event logo was found."
+}

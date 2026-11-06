@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from app.action.service import ActionRecommendationService
 from app.agent.orchestrator import HeatSafeOrchestrator
 from app.config import settings
 from app.agent.config import agent_settings
@@ -35,9 +36,25 @@ def _get_demo_query_service() -> HeatSafeQueryService:
 def _get_grounded_agent() -> GroundedAgent:
     provider = None
     if agent_settings.configured and agent_settings.provider == "openai_compatible":
-        provider = OpenAICompatibleProvider(agent_settings.base_url, agent_settings.api_key, agent_settings.model, agent_settings.timeout_seconds)
+        provider = OpenAICompatibleProvider(
+            agent_settings.base_url,
+            agent_settings.api_key,
+            agent_settings.model,
+            agent_settings.timeout_seconds,
+            agent_settings.max_output_tokens,
+            agent_settings.thinking_mode,
+        )
     return GroundedAgent(_get_demo_query_service(), provider=provider)
 
 
 async def get_grounded_agent() -> GroundedAgent:
     return _get_grounded_agent()
+
+
+@lru_cache(maxsize=1)
+def _get_action_recommendation_service() -> ActionRecommendationService:
+    return ActionRecommendationService(_get_demo_query_service())
+
+
+async def get_action_recommendation_service() -> ActionRecommendationService:
+    return _get_action_recommendation_service()

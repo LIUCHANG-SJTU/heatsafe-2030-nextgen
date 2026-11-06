@@ -1,0 +1,69 @@
+{
+  "M5D1_STATUS": "PASS",
+  "I18N_FRONTEND": "PASS",
+  "I18N_AGENT_BACKEND": "PASS",
+  "ACTION_CARD_BILINGUAL": "PASS",
+  "RISK_MAP_SCALE": "PASS",
+  "LANGUAGE_PERSISTENCE": "PASS",
+  "PROJECTOR_READABILITY": "PASS",
+  "ACTION_INTELLIGENCE_VISIBILITY": "PASS",
+  "SECRET_PACKAGING_HYGIENE": "PASS",
+  "BACKEND_TESTS": "425/425 PASS",
+  "OFFLINE_AGENT_EVAL": "50/50 PASS",
+  "FRONTEND_TESTS": "29/29 PASS",
+  "FRONTEND_BUILD": "PASS",
+  "SCIENCE_HASH_AUDIT": "PASS",
+  "SECRET_AUDIT": "PASS",
+  "MANUAL_ZH_SANITY": "PASS",
+  "MANUAL_EN_SANITY": "PASS",
+  "READY_FOR_M5D_FINAL_DEMO_POLISH": "YES",
+  "TDD_RED_VERIFIED": true,
+  "TDD_GREEN_VERIFIED": true,
+  "science_hashes": {
+    "data/processed/analysis/heatsafe_demo_v1_2026.json": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+    "data/processed/analysis/heatsafe_demo_v1_2026.geojson": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec"
+  },
+  "visual_audit": {
+    "desktop_horizontal_overflow": false,
+    "mobile_390_horizontal_overflow": false,
+    "english_visible_cjk_count": 0,
+    "selected_grid_action_card_count": 3,
+    "priority_one_visible_in_selected_panel": true,
+    "agent_answer_visible": true,
+    "agent_evidence_cards_visible": true,
+    "map_risk_domain": [0, 50, 70, 85, 100],
+    "excluded_water_color": "#8496aa"
+  },
+  "manual_sanity": {
+    "zh_action_question": "Grounded Chinese action priorities rendered with Evidence",
+    "en_action_question": "Grounded English action priorities rendered with Evidence",
+    "zh_effect_boundary": "Chinese SCOPE_LIMITATION; API validation PASS",
+    "en_effect_boundary": "English SCOPE_LIMITATION; API validation PASS"
+  },
+  "secret_packaging": {
+    "local_env_tracked": false,
+    "local_env_deleted": false,
+    "source_archive_secret_scan": "PASS",
+    "packaging_script": "scripts/package_competition_source.sh",
+    "rotation_note": "Rotate the Agent key if a real .env was ever shared outside a trusted local workflow."
+  },
+  "screenshots": [
+    "reports/screenshots/m5d1_zh_desktop_overview.png",
+    "reports/screenshots/m5d1_zh_selected_actions.png",
+    "reports/screenshots/m5d1_en_desktop_overview.png",
+    "reports/screenshots/m5d1_en_selected_actions.png",
+    "reports/screenshots/m5d1_zh_agent_drawer.png",
+    "reports/screenshots/m5d1_en_agent_drawer.png",
+    "reports/screenshots/m5d1_en_mobile_selected.png"
+  ],
+  "justified_invariant_copy": [
+    "HeatSafe 2030, WorldPop, Landsat, Sentinel-2, ERA5-Land, WHO, UN-Habitat",
+    "API, QA, LST, NDVI, REAL, PRELIMINARY_HEURISTIC",
+    "grid IDs, Evidence IDs, metric keys, QA contract and revision codes"
+  ],
+  "remaining_m5d_items": [
+    "Final competition demo choreography and presenter-path polish",
+    "Optional production bundle splitting; current Vite bundle-size warning is non-blocking",
+    "Final projector and venue-device rehearsal"
+  ]
+}

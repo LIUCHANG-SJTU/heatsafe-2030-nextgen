@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "threshold": 0.5,
+  "total_grids": 400,
+  "analyzable_land_grids": 315,
+  "water_excluded_grids": 85,
+  "mixed_land_water_grids": 45,
+  "water_excluded_population": 446.29048353533176,
+  "water_excluded_population_fraction": 0.001822221407421167,
+  "water_grids_with_population_ge_1": [
+    "M4B-R-5EEC8B7710-G-R00-C08",
+    "M4B-R-5EEC8B7710-G-R00-C11",
+    "M4B-R-5EEC8B7710-G-R01-C09",
+    "M4B-R-5EEC8B7710-G-R01-C10",
+    "M4B-R-5EEC8B7710-G-R01-C11",
+    "M4B-R-5EEC8B7710-G-R02-C05",
+    "M4B-R-5EEC8B7710-G-R02-C11",
+    "M4B-R-5EEC8B7710-G-R03-C01",
+    "M4B-R-5EEC8B7710-G-R03-C05",
+    "M4B-R-5EEC8B7710-G-R03-C11",
+    "M4B-R-5EEC8B7710-G-R05-C03",
+    "M4B-R-5EEC8B7710-G-R05-C12",
+    "M4B-R-5EEC8B7710-G-R07-C13",
+    "M4B-R-5EEC8B7710-G-R08-C05",
+    "M4B-R-5EEC8B7710-G-R08-C08",
+    "M4B-R-5EEC8B7710-G-R08-C13",
+    "M4B-R-5EEC8B7710-G-R09-C14",
+    "M4B-R-5EEC8B7710-G-R10-C07",
+    "M4B-R-5EEC8B7710-G-R10-C08",
+    "M4B-R-5EEC8B7710-G-R10-C13",
+    "M4B-R-5EEC8B7710-G-R11-C12"
+  ]
+}

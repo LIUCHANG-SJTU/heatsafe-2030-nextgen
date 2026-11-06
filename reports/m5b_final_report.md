@@ -67,11 +67,18 @@ SCIENCE_HASH_AUDIT = PASS; demo JSON and GeoJSON hashes unchanged from M5B pre-a
 M5B_FEATURE_SHA = 3e7cbc1
 M5B_REPORT_SHA = 9a00841
 M5B_RUNTIME_FIX_SHA = c7bbcdb7511f941e15e9af256b0aa547462f2d50
-M5B1_FINAL_GIT_SHA = c7bbcdb7511f941e15e9af256b0aa547462f2d50 (pre-hardening baseline; final handoff SHA recorded below)
+M5B1_FINAL_GIT_SHA = a366e970b5a1e146ac369da7fa6e6f3d9a26b254 (current HEAD at report generation)
 M5B1_STATUS = WAITING_FOR_PROVIDER_CONFIGURATION
 READY_FOR_COMPETITION_AGENT = NO (real provider configuration required)
 READY_FOR_M5C_DESIGN = YES
 M5C = NOT_RUN
+
+M5B1A_STATUS = PASS
+M5B1_CODE_SHA = a366e970b5a1e146ac369da7fa6e6f3d9a26b254
+M5B1A_REPORT = reports/m5b1a_final_report.md
+M5B1B_STATUS = PASS
+M5B1B_REPORT = reports/m5b1b_final_report.md
+M5B1B_CODE_SHA = a366e970b5a1e146ac369da7fa6e6f3d9a26b254
 
 ## M5B.1 Qualification Status
 
@@ -89,4 +96,4 @@ COMPETITION_PREFLIGHT = FAIL (provider not configured; API preflight is fail-clo
 DETERMINISTIC_FALLBACK = PASS
 SCIENCE_HASH_AUDIT = PASS; M4C/M4C1 JSON and GeoJSON unchanged
 
-The offline harness actually executed all 50 cases. No live provider calls were made because the four required `HEATSAFE_AGENT_*` variables were absent. `M5B1_FINAL_GIT_SHA` is finalized in the handoff after the hardening commit; this report deliberately does not claim provider qualification.
+The offline harness actually executed all 50 cases. No live provider calls were made because the four required `HEATSAFE_AGENT_*` variables were absent. The report was regenerated against the current hardening HEAD; the provider qualification gate remains open.

@@ -1,0 +1,18 @@
+{
+  "artifact_hashes": {
+    "data/processed/analysis/heatsafe_demo_v1_2026.json": "b31051f183e364bdcc20667b01be2844e3be101babda54fd80eb68938b6d2e60",
+    "data/processed/analysis/heatsafe_demo_v1_2026.geojson": "68f3e3ab549ab303fccba7bfa0fb60149377924ba888869759c8302331e573f0",
+    "data/processed/analysis/heatsafe_demo_v1_2026.parquet": "82d104bfe767de3670dc06e3c63572e6f23f262fc8078942f4230ded5e11101a",
+    "reports/m4c_final_report.json": "c3796a6b8fb2876b0ea9b188aabcba8bda5a8e4dbf192842989b42eef25f2ea0",
+    "frontend/fixtures/demo_api_v1/demo.json": "b3bdfdd014375960eabc27f26a320ef8fc35c53167fd374743b9372866082b03",
+    "frontend/fixtures/demo_api_v1/grids.geojson": "68f3e3ab549ab303fccba7bfa0fb60149377924ba888869759c8302331e573f0",
+    "frontend/fixtures/demo_api_v1/grid_detail_example.json": "9b1b37520173e345267df7896acca9730e07728e5cefd2874253a0d41c392497"
+  },
+  "git_head": "2b09a13ee9a5e2492b95e81c587adaac2f3b6589",
+  "baseline_counts": {
+    "total": 400,
+    "analyzable": 53,
+    "water": 85,
+    "insufficient_quality": 262
+  }
+}

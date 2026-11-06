@@ -1,0 +1,21 @@
+Organization: Zhejiang Lab / 之江实验室
+Official URL: https://en.zhejianglab.com/index.html
+Downloaded: 2026-09-04T14:34:54Z
+
+Asset: original/home_navbar_logo_s.png
+Source URL: https://en.zhejianglab.com/images/home_navbar_logo_s.png
+Source type: official website static asset
+Format: PNG, 288 x 96, RGBA
+Transparent: yes
+Use: color identity for light backgrounds
+Processing: none; byte-identical copy in processed/zhejiang_lab_color_transparent_official.png
+
+Asset: original/home_footer_logo_n.png
+Source URL: https://en.zhejianglab.com/images/home_footer_logo_n.png
+Source type: official website static asset
+Format: PNG, 396 x 130, RGBA
+Transparent: yes
+Use: white identity for dark backgrounds
+Processing: none; byte-identical copy in processed/zhejiang_lab_white_transparent_official.png
+
+No colors, proportions, typography, or clear space were altered.

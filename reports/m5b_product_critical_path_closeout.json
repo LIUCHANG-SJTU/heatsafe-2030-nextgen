@@ -1,0 +1,146 @@
+{
+  "M5B": "COMPLETE",
+  "M5B6_GENERALIZATION_HOLDOUT": "12/18",
+  "M5B6_HISTORY_PRESERVED": "YES",
+  "M5B_PRODUCT_CRITICAL_PATHS": "CLOSED",
+  "COMPARE_CRITICAL_PATH": "FUNCTIONALLY_OK",
+  "QUERY_CRITICAL_PATH": "FUNCTIONALLY_OK",
+  "SET_LEVEL_RESULT_CRITICAL_PATH": "FUNCTIONALLY_OK",
+  "TDD_RED_VERIFIED": "YES",
+  "TDD_GREEN_VERIFIED": "YES",
+  "TDD_EVIDENCE": {
+    "COMPARE_RED": "5 failed, 3 passed before production implementation",
+    "QUERY_RED": "9 failed before production implementation",
+    "SET_LEVEL_RED": "7 failed, 1 passed before production implementation",
+    "FOCUSED_GREEN": "27 passed",
+    "EXISTING_AGENT_REGRESSION": "PASS"
+  },
+  "LIVE_SANITY_EXECUTIONS": 5,
+  "LIVE_SANITY_RETRIES": 0,
+  "SANITY_COMPARE": "FUNCTIONALLY_OK",
+  "SANITY_POPULATED_LAND_SORT": "FUNCTIONALLY_OK",
+  "SANITY_HIGH_LST": "FUNCTIONALLY_OK",
+  "SANITY_HIGH_EXPOSURE_GOOD_GREEN": "FUNCTIONALLY_OK",
+  "SANITY_HOTSPOT_POPULATION_MAX": "FUNCTIONALLY_OK",
+  "LIVE_SANITY_OBSERVATIONS": [
+    {
+      "name": "COMPARE",
+      "status": "FUNCTIONALLY_OK",
+      "http_status": 200,
+      "latency_ms": 10444.336002001364,
+      "public_tool_path": [
+        "list_hotspots",
+        "compare_grids"
+      ],
+      "semantic_intent": "SELECTED_VS_RANKED_COMPARE",
+      "semantic_contract": "PASS",
+      "selected_grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "ranked_grid_id": "M4B-R-5EEC8B7710-G-R14-C14",
+      "exact_two_grid_binding": "PASS",
+      "evidence_completion_used": true,
+      "capability_filter_used": true,
+      "fallback": false,
+      "validator": "PASS"
+    },
+    {
+      "name": "POPULATED_LAND_SORT",
+      "status": "FUNCTIONALLY_OK",
+      "http_status": 200,
+      "latency_ms": 18677.705198000695,
+      "public_tool_path": [
+        "query_grids"
+      ],
+      "semantic_intent": "QUERY_POPULATED_LAND",
+      "semantic_contract": "PASS",
+      "requirements": {
+        "analysis_status": "ANALYZABLE_LAND",
+        "population_total": "> 0",
+        "sort_by": "population_total",
+        "sort_order": "desc"
+      },
+      "requested_metric_visible": true,
+      "evidence_order_verified": true,
+      "fallback": false,
+      "validator": "PASS"
+    },
+    {
+      "name": "HIGH_LST",
+      "status": "FUNCTIONALLY_OK",
+      "http_status": 200,
+      "latency_ms": 14935.497635999127,
+      "public_tool_path": [
+        "query_grids"
+      ],
+      "semantic_intent": "QUERY_HIGH_LST",
+      "semantic_contract": "PASS",
+      "requirements": {
+        "analysis_status": "ANALYZABLE_LAND",
+        "lst_threshold_semantics": "DEMO_AOI_P75",
+        "lst_threshold_c": 48.84026472500001
+      },
+      "returned_rows_satisfy_threshold": true,
+      "fallback": false,
+      "validator": "PASS"
+    },
+    {
+      "name": "HIGH_EXPOSURE_GOOD_GREEN",
+      "status": "FUNCTIONALLY_OK",
+      "http_status": 200,
+      "latency_ms": 6061.263251000128,
+      "public_tool_path": [
+        "query_grids"
+      ],
+      "semantic_intent": "QUERY_HIGH_EXPOSURE_GOOD_GREEN",
+      "semantic_contract": "PASS",
+      "requirements": {
+        "analysis_status": "ANALYZABLE_LAND",
+        "exposure_score_min": 0.75,
+        "green_threshold_semantics": "DEMO_AOI_P75",
+        "green_fraction_land_min": 0.8832
+      },
+      "returned_rows_satisfy_both_thresholds": true,
+      "fallback": false,
+      "validator": "PASS"
+    },
+    {
+      "name": "HOTSPOT_POPULATION_MAX",
+      "status": "FUNCTIONALLY_OK",
+      "http_status": 200,
+      "latency_ms": 13732.973776999643,
+      "public_tool_path": [
+        "list_hotspots"
+      ],
+      "semantic_intent": "HOTSPOT_POPULATION_MAX",
+      "semantic_contract": "PASS",
+      "returned_hotspot_count": 10,
+      "selected_max_grid_id": "M4B-R-5EEC8B7710-G-R14-C16",
+      "selected_max_population": 1602.4590443286577,
+      "set_level_grid_binding": "PASS",
+      "citywide_maximum_claim": false,
+      "fallback": false,
+      "validator": "PASS"
+    }
+  ],
+  "GROUNDING_VIOLATIONS": 0,
+  "INVALID_EVIDENCE": 0,
+  "WRONG_EVIDENCE_BINDINGS": 0,
+  "UNSUPPORTED_NUMERIC": 0,
+  "FABRICATED_MEASUREMENTS": 0,
+  "CAUSAL_CLAIM_VIOLATIONS": 0,
+  "OFFLINE_EVAL": "50/50 PASS",
+  "BACKEND_TESTS": "381 passed, 4 deselected",
+  "FRONTEND_TESTS": "13/13 PASS",
+  "FRONTEND_BUILD": "PASS",
+  "SCIENCE_HASH_AUDIT": "PASS_UNCHANGED",
+  "SCIENCE_JSON_SHA256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+  "SCIENCE_GEOJSON_SHA256": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec",
+  "SECRET_AUDIT": "PASS",
+  "KNOWN_GENERALIZATION_LIMITATION": "M5B.6 unseen holdout was 12/18; no additional benchmark optimization was performed.",
+  "READY_FOR_M5C": "YES",
+  "READY_FOR_COMPETITION_SUBMISSION": "NO",
+  "COMPETITION_SUBMISSION_BLOCKERS": [
+    "M5C Grounded Action Intelligence remains",
+    "M5D Competition UX and demo polish remains",
+    "M6 submission package remains"
+  ]
+}

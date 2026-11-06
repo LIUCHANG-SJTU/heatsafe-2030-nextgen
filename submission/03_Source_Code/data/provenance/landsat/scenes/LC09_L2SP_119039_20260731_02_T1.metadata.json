@@ -1,0 +1,71 @@
+{
+  "dataset": "Landsat Collection 2 Level-2",
+  "dataset_provider": "U.S. Geological Survey",
+  "access_service": "Microsoft Planetary Computer",
+  "collection": "landsat-c2-l2",
+  "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+  "product_id": "LC09_L2SP_119039_20260731_20260801_02_T1",
+  "platform": "landsat-9",
+  "acquisition_datetime": "2026-07-31T02:31:22.083707Z",
+  "stac_item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_119039_20260731_02_T1",
+  "st_asset_key": "lwir11",
+  "qa_asset_key": "qa_pixel",
+  "st_qa_asset_key": "qa",
+  "source_geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          120.10630115,
+          30.19944578
+        ],
+        [
+          120.10630115,
+          30.22255317
+        ],
+        [
+          120.0796959,
+          30.22255317
+        ],
+        [
+          120.0796959,
+          30.19944578
+        ],
+        [
+          120.10630115,
+          30.19944578
+        ]
+      ]
+    ]
+  },
+  "pilot_bbox": [
+    120.0796959,
+    30.19944578,
+    120.10630115,
+    30.22255317
+  ],
+  "source_crs": "EPSG:32650",
+  "source_resolution": [
+    30.0,
+    30.0
+  ],
+  "asset_gsd": 100.0,
+  "scale": 0.00341802,
+  "offset": 149.0,
+  "nodata": 0.0,
+  "qa_mask_policy": "Exclude QA_PIXEL bits 0-5: fill, dilated cloud, cirrus, cloud, cloud shadow, snow.",
+  "water_mask_policy": "KEEP",
+  "aggregation_method": "Pixel-center polygon mask; valid pixels aggregated to the 250 m HeatSafe grid.",
+  "retrieved_at": "2026-08-25T05:42:11.066132Z",
+  "raw_artifacts": {
+    "stac_item": "data/raw/landsat/planetary_computer/stac/LC09_L2SP_119039_20260731_02_T1.item.json",
+    "st_window": "data/raw/landsat/planetary_computer/windows/LC09_L2SP_119039_20260731_02_T1.lwir11.tif",
+    "qa_window": "data/raw/landsat/planetary_computer/windows/LC09_L2SP_119039_20260731_02_T1.qa_pixel.tif"
+  },
+  "checksums": {
+    "stac_item": "sha256:89b1b7600942fbe6cf5f7dfbc9540b1391595e5c7fdf7754892a0febd837b738",
+    "st_window": "sha256:582e81d8d5e5caca5d03914400efb4179da59f5adf1b942557ac5758d1b298e2",
+    "qa_window": "sha256:39ea0cdc3d9cd7887dcf7718dbd638a2fb805a8482e03818f1475c94387c3c57"
+  },
+  "data_mode": "REAL"
+}

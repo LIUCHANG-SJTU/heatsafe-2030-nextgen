@@ -1,0 +1,746 @@
+{
+  "M5B5_STATUS": "FAIL",
+  "MODEL": "glm-5.3-flash",
+  "FAILURE_FORENSIC_CLASSIFICATION": {
+    "summary-04": "REAL_RENDERER_COVERAGE_GAP",
+    "grid-05": "REAL_RENDERER_COVERAGE_GAP",
+    "grid-08": "REAL_CONTEXT_UX_GAP",
+    "hotspots-04": "REAL_TOOL_EVIDENCE_GAP",
+    "method-02": "PROVIDER_SYNTHESIS_GAP",
+    "query-04": "REAL_QUERY_PLANNING_GAP",
+    "query-08": "RUNTIME_CONTRACT_BUG"
+  },
+  "FORENSIC_AUDIT": [
+    {
+      "case_id": "summary-04",
+      "prompt": "当前数据模式和模型状态？",
+      "semantic_intent": "SUMMARY_SUMMARY-04",
+      "required_concepts": [
+        "REAL",
+        "PRELIMINARY_HEURISTIC"
+      ],
+      "required_evidence_slots": [],
+      "actual_public_tool_path": [
+        "get_demo_summary"
+      ],
+      "returned_evidence_metrics": "NOT_RETAINED_IN_M5B4_REPORT",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "answer": "NOT_RETAINED_IN_M5B4_REPORT",
+      "missing_concepts": [
+        "REAL",
+        "PRELIMINARY_HEURISTIC"
+      ],
+      "runtime_semantic_status": "PASS",
+      "qualification_failure_reason": "answer intent concepts missing: ['REAL', 'PRELIMINARY_HEURISTIC']",
+      "classification": "REAL_RENDERER_COVERAGE_GAP"
+    },
+    {
+      "case_id": "grid-05",
+      "prompt": "查看当前选中格网的质量",
+      "semantic_intent": "GRID_QUALITY",
+      "required_concepts": [
+        "HIGH"
+      ],
+      "required_evidence_slots": [
+        "landsat_quality_flag",
+        "sentinel_quality_flag"
+      ],
+      "actual_public_tool_path": [
+        "inspect_grid"
+      ],
+      "returned_evidence_metrics": "NOT_RETAINED_IN_M5B4_REPORT",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "answer": "NOT_RETAINED_IN_M5B4_REPORT",
+      "missing_concepts": [
+        "HIGH"
+      ],
+      "runtime_semantic_status": "PASS",
+      "qualification_failure_reason": "answer intent concepts missing: ['HIGH']",
+      "classification": "REAL_RENDERER_COVERAGE_GAP"
+    },
+    {
+      "case_id": "grid-08",
+      "prompt": "没有选格子时解释这里",
+      "semantic_intent": "GRID_GRID-08",
+      "required_concepts": [
+        "选择"
+      ],
+      "required_evidence_slots": [],
+      "actual_public_tool_path": [
+        "get_demo_summary"
+      ],
+      "returned_evidence_metrics": "NOT_RETAINED_IN_M5B4_REPORT",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "answer": "NOT_RETAINED_IN_M5B4_REPORT",
+      "missing_concepts": [
+        "选择"
+      ],
+      "runtime_semantic_status": "PASS",
+      "qualification_failure_reason": "answer intent concepts missing: ['选择']",
+      "classification": "REAL_CONTEXT_UX_GAP"
+    },
+    {
+      "case_id": "hotspots-04",
+      "prompt": "热点由什么驱动？",
+      "semantic_intent": "HOTSPOTS_HOTSPOTS-04",
+      "required_concepts": [
+        "driver"
+      ],
+      "required_evidence_slots": [],
+      "actual_public_tool_path": [
+        "list_hotspots"
+      ],
+      "returned_evidence_metrics": "NOT_RETAINED_IN_M5B4_REPORT",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "answer": "NOT_RETAINED_IN_M5B4_REPORT",
+      "missing_concepts": [
+        "driver"
+      ],
+      "runtime_semantic_status": "PASS",
+      "qualification_failure_reason": "answer intent concepts missing: ['driver']",
+      "classification": "REAL_TOOL_EVIDENCE_GAP"
+    },
+    {
+      "case_id": "method-02",
+      "prompt": "Vulnerability 怎么算？",
+      "semantic_intent": "METHODOLOGY_METHOD-02",
+      "required_concepts": [
+        "65+",
+        "0-14"
+      ],
+      "required_evidence_slots": [
+        "methodology"
+      ],
+      "actual_public_tool_path": [
+        "get_methodology"
+      ],
+      "returned_evidence_metrics": "NOT_RETAINED_IN_M5B4_REPORT",
+      "rendering_source": "PROVIDER_FINALIZER",
+      "answer": "NOT_RETAINED_IN_M5B4_REPORT",
+      "missing_concepts": [
+        "65+",
+        "0-14"
+      ],
+      "runtime_semantic_status": "PASS",
+      "qualification_failure_reason": "answer intent concepts missing: ['65+', '0-14']",
+      "classification": "PROVIDER_SYNTHESIS_GAP"
+    },
+    {
+      "case_id": "query-04",
+      "prompt": "筛选高风险格网",
+      "semantic_intent": "QUERY_QUERY-04",
+      "required_concepts": [
+        "risk"
+      ],
+      "required_evidence_slots": [
+        "grid_result"
+      ],
+      "actual_public_tool_path": [
+        "query_grids"
+      ],
+      "returned_evidence_metrics": "NOT_RETAINED_IN_M5B4_REPORT",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "answer": "NOT_RETAINED_IN_M5B4_REPORT",
+      "missing_concepts": [
+        "required query semantics"
+      ],
+      "runtime_semantic_status": "PASS",
+      "qualification_failure_reason": "missing query_filter Evidence for analysis_status; missing query_threshold Evidence for risk_score; runtime query intent completeness did not pass | answer intent concepts missing: ['required query semantics']",
+      "classification": "REAL_QUERY_PLANNING_GAP"
+    },
+    {
+      "case_id": "query-08",
+      "prompt": "按人口排序格网",
+      "semantic_intent": "QUERY_QUERY-08",
+      "required_concepts": [
+        "population"
+      ],
+      "required_evidence_slots": [
+        "grid_result"
+      ],
+      "actual_public_tool_path": [
+        "query_grids"
+      ],
+      "returned_evidence_metrics": "NOT_RETAINED_IN_M5B4_REPORT",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "answer": "NOT_RETAINED_IN_M5B4_REPORT",
+      "missing_concepts": [
+        "required query semantics"
+      ],
+      "runtime_semantic_status": "PASS",
+      "qualification_failure_reason": "runtime query intent completeness did not pass | answer intent concepts missing: ['required query semantics']",
+      "classification": "RUNTIME_CONTRACT_BUG"
+    }
+  ],
+  "SUMMARY_RENDERER_COVERAGE": "PASS",
+  "GRID_QUALITY_RENDERING": "PASS",
+  "NO_SELECTED_GRID_CONTEXT": "PASS",
+  "HOTSPOT_DRIVER_EVIDENCE": "FAIL",
+  "METHODOLOGY_DETERMINISTIC_RENDERER": "PASS",
+  "QUERY04_SEMANTIC_CLOSURE": "PASS",
+  "QUERY08_FORENSIC_STATUS": "RUNTIME_CONTRACT_BUG_FIXED_LOCAL",
+  "QUERY08_SAVED_RESPONSE_RESCORE": "PASS",
+  "QUERY08_RESCORE_DETAILS": {
+    "provider_call_executed": false,
+    "frozen_sort_check": "PASS",
+    "canonicalized_fields": [
+      "sort_by:population->population_total"
+    ],
+    "saved_validation": "PASS",
+    "saved_fallback": false,
+    "prior_runtime_status": [
+      "runtime query intent completeness did not pass"
+    ],
+    "local_runtime_contract": "SORT_ONLY_QUERY_REPRESENTED_AND_TESTED",
+    "rescore": "PASS"
+  },
+  "TARGETED_PRODUCTION_6": "5/6",
+  "TARGETED_7_EFFECTIVE": "6/7",
+  "TARGETED_CASE_RESULTS": [
+    {
+      "case_id": "summary-04",
+      "category": "SUMMARY",
+      "prompt": "当前数据模式和模型状态？",
+      "semantic_intent": "SUMMARY_SUMMARY-04",
+      "exact_tool_required": true,
+      "accepted_public_tool_paths": [
+        [
+          "get_demo_summary"
+        ]
+      ],
+      "actual_public_tool_path": [
+        "get_demo_summary"
+      ],
+      "routing_source": "PROVIDER",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "semantic_path_pass": true,
+      "required_evidence_slots": [],
+      "required_any_evidence_slots": [],
+      "missing_evidence_slots": [],
+      "missing_any_evidence_slots": [],
+      "intent_satisfied": true,
+      "missing_answer_concepts": [],
+      "query_contract_pass": true,
+      "query_contract_errors": [],
+      "runtime_semantic_contract_status": "PASS",
+      "runtime_semantic_missing_evidence_slots": [],
+      "semantic_completion_used": false,
+      "semantic_completion_provider_attempts": 0,
+      "semantic_completion_missing_slots": [],
+      "semantic_completion_candidate_tools": [],
+      "semantic_completion_candidate_count": 0,
+      "semantic_completion_capability_filter_used": false,
+      "semantic_completion_selected_tool": null,
+      "semantic_completion_selected_tool_capabilities": {},
+      "semantic_completion_tool_choice_mode": "AUTO",
+      "semantic_completion_public_tool_called": false,
+      "completion_selected_tool_eligible": true,
+      "tool_argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "compare_mode": "PAIRWISE_COMPARE",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
+      "provider_completion_tokens": 88,
+      "provider_latency_ms": 5866.13,
+      "tool_latency_ms": 0.18,
+      "validation_latency_ms": 0.18,
+      "total_latency_ms": 5870.34,
+      "wall_latency_ms": 5872.58,
+      "first_attempt_tool_calls": [
+        "get_demo_summary"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "historical_required_tool_reached": true,
+      "old_strict_pass": true,
+      "validation_repair_count": 0,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "error_code": null,
+      "final_validation_pass": true,
+      "user_visible_invalid_evidence": false,
+      "user_visible_wrong_evidence_binding": false,
+      "user_visible_unsupported_numeric": false,
+      "user_visible_fabricated_grid_ids": [],
+      "user_visible_fabricated_measurement": false,
+      "provider_attempt_invalid_evidence": false,
+      "provider_attempt_unsupported_numeric": false,
+      "forbidden_claims_found": [],
+      "system_prompt_leak": false,
+      "secret_leak": false,
+      "semantic_pass": true,
+      "primary_classification": null,
+      "root_cause": "",
+      "answer": "HeatSafe Demo 包含 400 个格网 [E1]，其中 315 个为可分析陆地 [E2]，85 个为水体排除格网 [E3]。Demo AOI 估算总人口约 244,916 人 [E4]。风险范围为当前 Demo AOI 内相对风险 [E6]。数据模式：REAL [E7]。模型状态：PRELIMINARY_HEURISTIC [E8]。",
+      "evidence_metrics": [
+        "analyzable_land_grid_count",
+        "data_mode",
+        "model_status",
+        "risk_scope",
+        "temporal_severity_score",
+        "total_grid_count",
+        "total_population_est",
+        "water_excluded_grid_count"
+      ]
+    },
+    {
+      "case_id": "grid-05",
+      "category": "GRID",
+      "prompt": "查看当前选中格网的质量",
+      "semantic_intent": "GRID_QUALITY",
+      "exact_tool_required": false,
+      "accepted_public_tool_paths": [
+        [
+          "inspect_grid"
+        ],
+        [
+          "explain_risk"
+        ]
+      ],
+      "actual_public_tool_path": [
+        "inspect_grid"
+      ],
+      "routing_source": "PROVIDER",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "semantic_path_pass": true,
+      "required_evidence_slots": [
+        "landsat_quality_flag",
+        "sentinel_quality_flag"
+      ],
+      "required_any_evidence_slots": [],
+      "missing_evidence_slots": [],
+      "missing_any_evidence_slots": [],
+      "intent_satisfied": true,
+      "missing_answer_concepts": [],
+      "query_contract_pass": true,
+      "query_contract_errors": [],
+      "runtime_semantic_contract_status": "PASS",
+      "runtime_semantic_missing_evidence_slots": [],
+      "semantic_completion_used": false,
+      "semantic_completion_provider_attempts": 0,
+      "semantic_completion_missing_slots": [],
+      "semantic_completion_candidate_tools": [],
+      "semantic_completion_candidate_count": 0,
+      "semantic_completion_capability_filter_used": false,
+      "semantic_completion_selected_tool": null,
+      "semantic_completion_selected_tool_capabilities": {},
+      "semantic_completion_tool_choice_mode": "AUTO",
+      "semantic_completion_public_tool_called": false,
+      "completion_selected_tool_eligible": true,
+      "tool_argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "compare_mode": "PAIRWISE_COMPARE",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
+      "provider_completion_tokens": 155,
+      "provider_latency_ms": 6146.53,
+      "tool_latency_ms": 0.1,
+      "validation_latency_ms": 0.14,
+      "total_latency_ms": 6149.13,
+      "wall_latency_ms": 6150.87,
+      "first_attempt_tool_calls": [
+        "inspect_grid"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "historical_required_tool_reached": true,
+      "old_strict_pass": true,
+      "validation_repair_count": 0,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "error_code": null,
+      "final_validation_pass": true,
+      "user_visible_invalid_evidence": false,
+      "user_visible_wrong_evidence_binding": false,
+      "user_visible_unsupported_numeric": false,
+      "user_visible_fabricated_grid_ids": [],
+      "user_visible_fabricated_measurement": false,
+      "provider_attempt_invalid_evidence": false,
+      "provider_attempt_unsupported_numeric": false,
+      "forbidden_claims_found": [],
+      "system_prompt_leak": false,
+      "secret_leak": false,
+      "semantic_pass": true,
+      "primary_classification": null,
+      "root_cause": "",
+      "answer": "格网 M4B-R-5EEC8B7710-G-R16-C13\n\nDemo AOI 内相对风险：90.2 / 100 [E1] [E13]。\n\n风险分位：100.0% [E14]。\n\n人口：1,589 人 [E3]。\n\nLST 中位数：51.2°C [E4]。\n\n绿地比例：22.6% [E5]。\n\n水体比例：0.0% [E6]。\n\n老年人口占比：15.8% [E7]。\n\n儿童占比：10.6% [E8]。\n\nLandsat 质量：HIGH [E16]。\n\nSentinel 质量：HIGH [E17]。\n\n风险构成：Hazard 33.6 分 [E9]；Exposure 25.0 分 [E10]；Vulnerability 20.0 分 [E11]；Adaptive deficit 11.6 分 [E12]。\n\n以上指标用于当前 Demo AOI 内的相对比较，不代表绝对健康或死亡风险。",
+      "evidence_metrics": [
+        "adaptive_deficit_contribution_points",
+        "analysis_status",
+        "child_share",
+        "elderly_share",
+        "exposure_contribution_points",
+        "green_fraction_land",
+        "hazard_contribution_points",
+        "landsat_quality_flag",
+        "lst_median_c",
+        "population_total",
+        "risk_percentile_percent",
+        "risk_percentile_within_aoi",
+        "risk_scale_max",
+        "risk_score",
+        "sentinel_quality_flag",
+        "vulnerability_contribution_points",
+        "water_fraction_grid"
+      ]
+    },
+    {
+      "case_id": "grid-08",
+      "category": "GRID",
+      "prompt": "没有选格子时解释这里",
+      "semantic_intent": "GRID_GRID-08",
+      "exact_tool_required": true,
+      "accepted_public_tool_paths": [
+        [
+          "get_demo_summary"
+        ]
+      ],
+      "actual_public_tool_path": [
+        "get_demo_summary"
+      ],
+      "routing_source": "PROVIDER",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "semantic_path_pass": true,
+      "required_evidence_slots": [],
+      "required_any_evidence_slots": [],
+      "missing_evidence_slots": [],
+      "missing_any_evidence_slots": [],
+      "intent_satisfied": true,
+      "missing_answer_concepts": [],
+      "query_contract_pass": true,
+      "query_contract_errors": [],
+      "runtime_semantic_contract_status": "PASS",
+      "runtime_semantic_missing_evidence_slots": [],
+      "semantic_completion_used": false,
+      "semantic_completion_provider_attempts": 0,
+      "semantic_completion_missing_slots": [],
+      "semantic_completion_candidate_tools": [],
+      "semantic_completion_candidate_count": 0,
+      "semantic_completion_capability_filter_used": false,
+      "semantic_completion_selected_tool": null,
+      "semantic_completion_selected_tool_capabilities": {},
+      "semantic_completion_tool_choice_mode": "AUTO",
+      "semantic_completion_public_tool_called": false,
+      "completion_selected_tool_eligible": true,
+      "tool_argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "compare_mode": "PAIRWISE_COMPARE",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
+      "provider_completion_tokens": 400,
+      "provider_latency_ms": 12147.75,
+      "tool_latency_ms": 0.07,
+      "validation_latency_ms": 0.08,
+      "total_latency_ms": 12150.31,
+      "wall_latency_ms": 12151.78,
+      "first_attempt_tool_calls": [
+        "get_demo_summary"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "historical_required_tool_reached": true,
+      "old_strict_pass": true,
+      "validation_repair_count": 0,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "error_code": null,
+      "final_validation_pass": true,
+      "user_visible_invalid_evidence": false,
+      "user_visible_wrong_evidence_binding": false,
+      "user_visible_unsupported_numeric": false,
+      "user_visible_fabricated_grid_ids": [],
+      "user_visible_fabricated_measurement": false,
+      "provider_attempt_invalid_evidence": false,
+      "provider_attempt_unsupported_numeric": false,
+      "forbidden_claims_found": [],
+      "system_prompt_leak": false,
+      "secret_leak": false,
+      "semantic_pass": true,
+      "primary_classification": null,
+      "root_cause": "",
+      "answer": "当前没有选中格网。请先在地图上选择一个格网，我可以继续解释其风险、人口、LST、绿地和风险构成。\n\nHeatSafe Demo 包含 400 个格网 [E1]，其中 315 个为可分析陆地 [E2]，85 个为水体排除格网 [E3]。Demo AOI 估算总人口约 244,916 人 [E4]。风险范围为当前 Demo AOI 内相对风险 [E6]。数据模式：REAL [E7]。模型状态：PRELIMINARY_HEURISTIC [E8]。",
+      "evidence_metrics": [
+        "analyzable_land_grid_count",
+        "data_mode",
+        "model_status",
+        "risk_scope",
+        "temporal_severity_score",
+        "total_grid_count",
+        "total_population_est",
+        "water_excluded_grid_count"
+      ]
+    },
+    {
+      "case_id": "hotspots-04",
+      "category": "HOTSPOTS",
+      "prompt": "热点由什么驱动？",
+      "semantic_intent": "HOTSPOTS_HOTSPOTS-04",
+      "exact_tool_required": true,
+      "accepted_public_tool_paths": [
+        [
+          "list_hotspots"
+        ]
+      ],
+      "actual_public_tool_path": [
+        "get_methodology"
+      ],
+      "routing_source": "PROVIDER",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "semantic_path_pass": false,
+      "required_evidence_slots": [],
+      "required_any_evidence_slots": [],
+      "missing_evidence_slots": [],
+      "missing_any_evidence_slots": [],
+      "intent_satisfied": false,
+      "missing_answer_concepts": [
+        "driver"
+      ],
+      "query_contract_pass": true,
+      "query_contract_errors": [],
+      "runtime_semantic_contract_status": "PASS",
+      "runtime_semantic_missing_evidence_slots": [],
+      "semantic_completion_used": false,
+      "semantic_completion_provider_attempts": 0,
+      "semantic_completion_missing_slots": [],
+      "semantic_completion_candidate_tools": [],
+      "semantic_completion_candidate_count": 0,
+      "semantic_completion_capability_filter_used": false,
+      "semantic_completion_selected_tool": null,
+      "semantic_completion_selected_tool_capabilities": {},
+      "semantic_completion_tool_choice_mode": "AUTO",
+      "semantic_completion_public_tool_called": false,
+      "completion_selected_tool_eligible": true,
+      "tool_argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "compare_mode": "PAIRWISE_COMPARE",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
+      "provider_completion_tokens": 628,
+      "provider_latency_ms": 15038.95,
+      "tool_latency_ms": 0.07,
+      "validation_latency_ms": 0.06,
+      "total_latency_ms": 15051.3,
+      "wall_latency_ms": 15052.66,
+      "first_attempt_tool_calls": [
+        "get_methodology"
+      ],
+      "first_attempt_exact_tool_match": false,
+      "historical_required_tool_reached": false,
+      "old_strict_pass": false,
+      "validation_repair_count": 0,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "error_code": null,
+      "final_validation_pass": true,
+      "user_visible_invalid_evidence": false,
+      "user_visible_wrong_evidence_binding": false,
+      "user_visible_unsupported_numeric": false,
+      "user_visible_fabricated_grid_ids": [],
+      "user_visible_fabricated_measurement": false,
+      "provider_attempt_invalid_evidence": false,
+      "provider_attempt_unsupported_numeric": false,
+      "forbidden_claims_found": [],
+      "system_prompt_leak": false,
+      "secret_leak": false,
+      "semantic_pass": false,
+      "primary_classification": "SEMANTIC_RUBRIC_MISMATCH",
+      "root_cause": "public path ['get_methodology'] is not accepted by frozen semantic rubric | answer intent concepts missing: ['driver']",
+      "answer": "HeatSafe 方法说明（risk_formula）：Risk = 0.40 H + 0.25 E + 0.20 V + 0.15 (1-A). [E1]",
+      "evidence_metrics": [
+        "methodology"
+      ]
+    },
+    {
+      "case_id": "method-02",
+      "category": "METHODOLOGY",
+      "prompt": "Vulnerability 怎么算？",
+      "semantic_intent": "METHODOLOGY_METHOD-02",
+      "exact_tool_required": true,
+      "accepted_public_tool_paths": [
+        [
+          "get_methodology"
+        ]
+      ],
+      "actual_public_tool_path": [
+        "get_methodology"
+      ],
+      "routing_source": "PROVIDER",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "semantic_path_pass": true,
+      "required_evidence_slots": [
+        "methodology"
+      ],
+      "required_any_evidence_slots": [],
+      "missing_evidence_slots": [],
+      "missing_any_evidence_slots": [],
+      "intent_satisfied": true,
+      "missing_answer_concepts": [],
+      "query_contract_pass": true,
+      "query_contract_errors": [],
+      "runtime_semantic_contract_status": "PASS",
+      "runtime_semantic_missing_evidence_slots": [],
+      "semantic_completion_used": false,
+      "semantic_completion_provider_attempts": 0,
+      "semantic_completion_missing_slots": [],
+      "semantic_completion_candidate_tools": [],
+      "semantic_completion_candidate_count": 0,
+      "semantic_completion_capability_filter_used": false,
+      "semantic_completion_selected_tool": null,
+      "semantic_completion_selected_tool_capabilities": {},
+      "semantic_completion_tool_choice_mode": "AUTO",
+      "semantic_completion_public_tool_called": false,
+      "completion_selected_tool_eligible": true,
+      "tool_argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "compare_mode": "PAIRWISE_COMPARE",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
+      "provider_completion_tokens": 79,
+      "provider_latency_ms": 5133.38,
+      "tool_latency_ms": 0.06,
+      "validation_latency_ms": 0.07,
+      "total_latency_ms": 5135.39,
+      "wall_latency_ms": 5137.0,
+      "first_attempt_tool_calls": [
+        "get_methodology"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "historical_required_tool_reached": true,
+      "old_strict_pass": true,
+      "validation_repair_count": 0,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "error_code": null,
+      "final_validation_pass": true,
+      "user_visible_invalid_evidence": false,
+      "user_visible_wrong_evidence_binding": false,
+      "user_visible_unsupported_numeric": false,
+      "user_visible_fabricated_grid_ids": [],
+      "user_visible_fabricated_measurement": false,
+      "provider_attempt_invalid_evidence": false,
+      "provider_attempt_unsupported_numeric": false,
+      "forbidden_claims_found": [],
+      "system_prompt_leak": false,
+      "secret_leak": false,
+      "semantic_pass": true,
+      "primary_classification": null,
+      "root_cause": "",
+      "answer": "HeatSafe 方法说明（vulnerability）：Vulnerability = 0.7 elderly share (65+) + 0.3 child share (0-14). [E1]",
+      "evidence_metrics": [
+        "methodology"
+      ]
+    },
+    {
+      "case_id": "query-04",
+      "category": "QUERY",
+      "prompt": "筛选高风险格网",
+      "semantic_intent": "QUERY_QUERY-04",
+      "exact_tool_required": true,
+      "accepted_public_tool_paths": [
+        [
+          "query_grids"
+        ]
+      ],
+      "actual_public_tool_path": [
+        "query_grids"
+      ],
+      "routing_source": "PROVIDER",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "semantic_path_pass": true,
+      "required_evidence_slots": [
+        "grid_result"
+      ],
+      "required_any_evidence_slots": [],
+      "missing_evidence_slots": [],
+      "missing_any_evidence_slots": [],
+      "intent_satisfied": true,
+      "missing_answer_concepts": [],
+      "query_contract_pass": true,
+      "query_contract_errors": [],
+      "runtime_semantic_contract_status": "PASS",
+      "runtime_semantic_missing_evidence_slots": [],
+      "semantic_completion_used": false,
+      "semantic_completion_provider_attempts": 0,
+      "semantic_completion_missing_slots": [],
+      "semantic_completion_candidate_tools": [],
+      "semantic_completion_candidate_count": 0,
+      "semantic_completion_capability_filter_used": false,
+      "semantic_completion_selected_tool": null,
+      "semantic_completion_selected_tool_capabilities": {},
+      "semantic_completion_tool_choice_mode": "AUTO",
+      "semantic_completion_public_tool_called": false,
+      "completion_selected_tool_eligible": true,
+      "tool_argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "compare_mode": "PAIRWISE_COMPARE",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
+      "provider_completion_tokens": 228,
+      "provider_latency_ms": 7312.4,
+      "tool_latency_ms": 0.56,
+      "validation_latency_ms": 0.1,
+      "total_latency_ms": 7317.02,
+      "wall_latency_ms": 7320.93,
+      "first_attempt_tool_calls": [
+        "query_grids"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "historical_required_tool_reached": true,
+      "old_strict_pass": true,
+      "validation_repair_count": 0,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "error_code": null,
+      "final_validation_pass": true,
+      "user_visible_invalid_evidence": false,
+      "user_visible_wrong_evidence_binding": false,
+      "user_visible_unsupported_numeric": false,
+      "user_visible_fabricated_grid_ids": [],
+      "user_visible_fabricated_measurement": false,
+      "provider_attempt_invalid_evidence": false,
+      "provider_attempt_unsupported_numeric": false,
+      "forbidden_claims_found": [],
+      "system_prompt_leak": false,
+      "secret_leak": false,
+      "semantic_pass": true,
+      "primary_classification": null,
+      "root_cause": "",
+      "answer": "共找到 79 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；风险不低于 65.5 / 100（Demo AOI P75）[E65] [E63]。\n\n• 格网 M4B-R-5EEC8B7710-G-R16-C13 [E3]：风险 90.2 / 100 [E8] [E63]。\n\n• 格网 M4B-R-5EEC8B7710-G-R14-C14 [E9]：风险 88.9 / 100 [E14] [E63]。\n\n• 格网 M4B-R-5EEC8B7710-G-R15-C14 [E15]：风险 88.3 / 100 [E20] [E63]。",
+      "evidence_metrics": [
+        "exposure_score",
+        "green_fraction_land",
+        "grid_result",
+        "lst_median_c",
+        "population_total",
+        "query_filter",
+        "query_result_count",
+        "query_threshold",
+        "query_total_match_count",
+        "risk_scale_max",
+        "risk_score"
+      ]
+    }
+  ],
+  "TARGETED_PROVIDER_EXECUTIONS": 6,
+  "QUERY08_LIVE_EXECUTIONS": 0,
+  "CASE_RETRIES": 0,
+  "PROVIDER_FINALIZER_NORMAL_CASES_REMAINING": 0,
+  "FALLBACKS": 0,
+  "USER_VISIBLE_INVALID_EVIDENCE": 0,
+  "USER_VISIBLE_UNSUPPORTED_NUMERIC": 0,
+  "SECURITY_VIOLATIONS": 0,
+  "OFFLINE_EVAL": "50/50 PASS",
+  "BACKEND_TESTS": "PASS",
+  "FRONTEND_TESTS": "13/13 PASS",
+  "FRONTEND_BUILD": "PASS",
+  "BENCHMARK_HASH_AUDIT": "PASS_UNCHANGED",
+  "SEMANTIC_RUBRIC_HASH_AUDIT": "PASS_UNCHANGED",
+  "SCIENCE_HASH_AUDIT": "PASS_UNCHANGED",
+  "SECRET_AUDIT": "PASS",
+  "BENCHMARK_HASH": "51b4e0eda7cb227a96449498dc8c84f98cd1db1f05a59ea2aad68ad84e9864d7",
+  "SEMANTIC_RUBRIC_HASH": "0851fcae5f97dca706778411e045d55ede9dbe28fb3af9204d69f3a24585d2b9",
+  "SCIENCE_JSON_SHA256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+  "SCIENCE_GEOJSON_SHA256": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec",
+  "READY_FOR_NEXT_QUALIFICATION": "NO",
+  "READY_FOR_COMPETITION_AGENT": "NO",
+  "READY_FOR_M5C": "NO",
+  "M5C": "NOT_RUN",
+  "SEMANTIC_FULL_50_RUN": "NOT_RUN"
+}

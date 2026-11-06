@@ -15,4 +15,10 @@ describe("demo API client", () => {
     await expect(demoApi.summary()).rejects.toThrow("unavailable");
     vi.unstubAllGlobals();
   });
+  it("loads a grounded action plan for a grid", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ grid_id: "GRID-1", action_cards: [] }), { status: 200 })));
+    expect((await demoApi.actionsForGrid("GRID-1")).grid_id).toBe("GRID-1");
+    expect(fetch).toHaveBeenCalledWith("/api/v1/actions/grid/GRID-1");
+    vi.unstubAllGlobals();
+  });
 });

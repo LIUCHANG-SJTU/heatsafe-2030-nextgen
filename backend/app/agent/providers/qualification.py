@@ -7,6 +7,7 @@ from typing import Any
 from ..tools.contracts import finalizer_tool_schema, provider_tool_schemas
 from ..finalizer import GroundedAnswer
 from .base import LLMProvider
+from .base import ToolChoiceMode
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,54 @@ class ProviderQualification:
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+@dataclass(frozen=True)
+class RequiredToolChoiceQualification:
+    supported: bool
+    selected_tool: str | None = None
+    latency_ms: float = 0
+    error: str | None = None
+
+    def as_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+async def qualify_required_tool_choice(provider: LLMProvider) -> RequiredToolChoiceQualification:
+    """Verify generic required mode without naming or executing a business tool."""
+    import time
+
+    tools = provider_tool_schemas()
+    public_names = {str(item["function"]["name"]) for item in tools}
+    started = time.perf_counter()
+    try:
+        turn = await provider.complete(
+            [
+                {
+                    "role": "system",
+                    "content": "Protocol capability check only. Select exactly one available public function. Do not answer with text.",
+                },
+                {"role": "user", "content": "Select an available function now."},
+            ],
+            tools,
+            {
+                "qualification": "generic_required_tool_choice",
+                "tool_choice_mode": ToolChoiceMode.REQUIRED,
+            },
+        )
+        selected = next((str(call.get("name")) for call in turn.tool_calls if call.get("name") in public_names), None)
+        return RequiredToolChoiceQualification(
+            supported=selected is not None,
+            selected_tool=selected,
+            latency_ms=(time.perf_counter() - started) * 1000,
+            error=None if selected is not None else "NO_PUBLIC_TOOL_CALL",
+        )
+    except Exception as error:
+        return RequiredToolChoiceQualification(
+            supported=False,
+            latency_ms=(time.perf_counter() - started) * 1000,
+            error=f"{type(error).__name__}:{str(error)[:240]}",
+        )
 
 
 async def qualify_provider_protocol(provider: LLMProvider) -> ProviderQualification:
@@ -55,9 +104,15 @@ async def qualify_provider_protocol(provider: LLMProvider) -> ProviderQualificat
     try:
         started = time.perf_counter()
         finalizer_turn = await provider.complete(
-            [{"role": "user", "content": "Submit a grounded answer with no unsupported claims."}],
+            [
+                {"role": "system", "content": "You must call submit_grounded_answer. Use only the supplied evidence and cite its exact evidence_id."},
+                {"role": "user", "content": "Evidence: [{\"evidence_id\":\"E1\",\"metric\":\"risk_score\",\"value\":42.5,\"grid_id\":\"qualification-grid\"}]. Submit one grounded claim that cites E1."},
+            ],
             [finalizer_tool_schema()],
-            {"qualification": "finalizer_support"},
+            {
+                "qualification": "finalizer_support",
+                "tool_choice": {"type": "function", "function": {"name": "submit_grounded_answer"}},
+            },
         )
         timings.append((time.perf_counter() - started) * 1000)
         finalizer = False

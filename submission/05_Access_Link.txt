@@ -1,0 +1,9 @@
+HeatSafe 2030
+
+Public Access: NOT DEPLOYED - replace before final submission
+Default language: 中文
+Recommended browser: Chrome / Edge
+Agent: deterministic fallback ready; live provider requires server-side configuration
+Scenario simulation: disabled
+External web access: disabled
+Data: public datasets only

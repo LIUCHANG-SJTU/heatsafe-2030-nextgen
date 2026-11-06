@@ -1,0 +1,20 @@
+{
+  "data_mode": "REAL",
+  "dataset_id": "reanalysis-era5-land-timeseries",
+  "requested_coordinate": [
+    120.093,
+    30.211
+  ],
+  "returned_coordinate": [
+    120.09999999999746,
+    30.200000000000998
+  ],
+  "time_start": "2026-07-31T00:00:00+00:00",
+  "time_end": "2026-07-31T23:00:00+00:00",
+  "time_count": 24,
+  "temperature_units": "K",
+  "dewpoint_units": "K",
+  "air_temperature_c_min": 25.721154785156273,
+  "air_temperature_c_max": 35.12069091796877,
+  "checksum": "sha256:ba6e38b93bf741e10df55d4803b20698fa38fadf24717173944fed7765da09d0"
+}

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "before": {
+    "total": 400,
+    "analyzable": 53,
+    "water": 85,
+    "insufficient": 262,
+    "population_represented_by_analyzable": 40885.56236692159
+  },
+  "after": {
+    "total": 400,
+    "analyzable": 315,
+    "water": 85,
+    "insufficient_landsat": 0,
+    "insufficient_sentinel": 0,
+    "insufficient_both": 0,
+    "population_represented_by_analyzable": 244469.32828692364
+  },
+  "new_analyzable_grid_count": 262,
+  "removed_analyzable_grid_count": 0,
+  "common_analyzable_count": 53,
+  "common_grid_risk_spearman": 0.9980648282535074,
+  "common_grid_risk_mae": 1.0621368547466552,
+  "common_grid_risk_max_diff": 3.6403212342442117,
+  "top10_overlap": 1,
+  "raw_value_integrity": "PASS: frozen source hashes and raw fields are unchanged; only QA eligibility and derived normalization/risk changed",
+  "water_rule_unchanged": true
+}

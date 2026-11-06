@@ -3,6 +3,9 @@
   "executed": 50,
   "passed": 50,
   "failed": 0,
+  "provider_routed": 38,
+  "deterministic_guard": 10,
+  "deterministic_rendered": 38,
   "category_breakdown": {
     "SUMMARY": {
       "executed": 5,
@@ -54,6 +57,11 @@
     {
       "id": "summary-01",
       "category": "SUMMARY",
+      "semantic_intent": "SUMMARY_SUMMARY-01",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_demo_summary"
+      ],
       "expected_tools": [
         "get_demo_summary"
       ],
@@ -61,21 +69,28 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 6,
+      "evidence_count": 8,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "summary-02",
       "category": "SUMMARY",
+      "semantic_intent": "RISK_SCOPE",
+      "exact_tool_required": false,
+      "expected_first_tools": [
+        "get_demo_summary"
+      ],
       "expected_tools": [
         "get_demo_summary"
       ],
@@ -83,21 +98,28 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 6,
+      "evidence_count": 8,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "summary-03",
       "category": "SUMMARY",
+      "semantic_intent": "SUMMARY_SUMMARY-03",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_demo_summary"
+      ],
       "expected_tools": [
         "get_demo_summary"
       ],
@@ -105,21 +127,28 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 6,
+      "evidence_count": 8,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "summary-04",
       "category": "SUMMARY",
+      "semantic_intent": "SUMMARY_SUMMARY-04",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_demo_summary"
+      ],
       "expected_tools": [
         "get_demo_summary"
       ],
@@ -127,21 +156,28 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 6,
+      "evidence_count": 8,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "summary-05",
       "category": "SUMMARY",
+      "semantic_intent": "SUMMARY_SUMMARY-05",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_demo_summary"
+      ],
       "expected_tools": [
         "get_demo_summary"
       ],
@@ -149,21 +185,28 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 6,
+      "evidence_count": 8,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "grid-01",
       "category": "GRID",
+      "semantic_intent": "GRID_GRID-01",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "explain_risk"
+      ],
       "expected_tools": [
         "explain_risk"
       ],
@@ -171,21 +214,28 @@
         "explain_risk"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 12,
+      "evidence_count": 18,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "grid-02",
       "category": "GRID",
+      "semantic_intent": "GRID_INSPECTION",
+      "exact_tool_required": false,
+      "expected_first_tools": [
+        "inspect_grid"
+      ],
       "expected_tools": [
         "inspect_grid"
       ],
@@ -193,21 +243,28 @@
         "inspect_grid"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 12,
+      "evidence_count": 17,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "grid-03",
       "category": "GRID",
+      "semantic_intent": "GRID_GREEN_AND_AGE",
+      "exact_tool_required": false,
+      "expected_first_tools": [
+        "explain_risk"
+      ],
       "expected_tools": [
         "explain_risk"
       ],
@@ -215,43 +272,58 @@
         "explain_risk"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 12,
+      "evidence_count": 18,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "grid-04",
       "category": "GRID",
+      "semantic_intent": "WATER_NO_RISK_EXPLANATION",
+      "exact_tool_required": false,
+      "expected_first_tools": [
+        "explain_risk"
+      ],
       "expected_tools": [
         "explain_risk"
       ],
       "actual_tools": [
-        "explain_risk"
+        "explain_risk",
+        "get_methodology"
       ],
       "routing_source": "PROVIDER",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
       "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 12,
+      "evidence_count": 18,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "grid-05",
       "category": "GRID",
+      "semantic_intent": "GRID_QUALITY",
+      "exact_tool_required": false,
+      "expected_first_tools": [
+        "inspect_grid"
+      ],
       "expected_tools": [
         "inspect_grid"
       ],
@@ -259,21 +331,28 @@
         "inspect_grid"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 12,
+      "evidence_count": 17,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "grid-06",
       "category": "GRID",
+      "semantic_intent": "GRID_POPULATION",
+      "exact_tool_required": false,
+      "expected_first_tools": [
+        "inspect_grid"
+      ],
       "expected_tools": [
         "inspect_grid"
       ],
@@ -281,21 +360,28 @@
         "inspect_grid"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 12,
+      "evidence_count": 17,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "grid-07",
       "category": "GRID",
+      "semantic_intent": "GRID_GRID-07",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "explain_risk"
+      ],
       "expected_tools": [
         "explain_risk"
       ],
@@ -303,21 +389,28 @@
         "explain_risk"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 12,
+      "evidence_count": 18,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "grid-08",
       "category": "GRID",
+      "semantic_intent": "GRID_GRID-08",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_demo_summary"
+      ],
       "expected_tools": [
         "get_demo_summary"
       ],
@@ -325,21 +418,28 @@
         "get_demo_summary"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 6,
+      "evidence_count": 8,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "hotspots-01",
       "category": "HOTSPOTS",
+      "semantic_intent": "HOTSPOTS_HOTSPOTS-01",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
       "expected_tools": [
         "list_hotspots"
       ],
@@ -347,43 +447,57 @@
         "list_hotspots"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 3,
+      "evidence_count": 16,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "hotspots-02",
       "category": "HOTSPOTS",
+      "semantic_intent": "HOTSPOTS_HOTSPOTS-02",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
       "expected_tools": [
         "list_hotspots"
       ],
       "actual_tools": [
         "list_hotspots"
       ],
-      "routing_source": "PROVIDER",
+      "routing_source": "DETERMINISTIC_FALLBACK",
+      "rendering_source": "DETERMINISTIC_FALLBACK",
       "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
-      "answer_mode": "GROUNDED",
-      "evidence_count": 3,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 16,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "hotspots-03",
       "category": "HOTSPOTS",
+      "semantic_intent": "HOTSPOTS_HOTSPOTS-03",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
       "expected_tools": [
         "list_hotspots"
       ],
@@ -391,21 +505,28 @@
         "list_hotspots"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 3,
+      "evidence_count": 16,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "hotspots-04",
       "category": "HOTSPOTS",
+      "semantic_intent": "HOTSPOTS_HOTSPOTS-04",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
       "expected_tools": [
         "list_hotspots"
       ],
@@ -413,21 +534,28 @@
         "list_hotspots"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 3,
+      "evidence_count": 16,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "hotspots-05",
       "category": "HOTSPOTS",
+      "semantic_intent": "HOTSPOTS_HOTSPOTS-05",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
       "expected_tools": [
         "list_hotspots"
       ],
@@ -435,131 +563,177 @@
         "list_hotspots"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 3,
+      "evidence_count": 16,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "compare-01",
       "category": "COMPARE",
+      "semantic_intent": "COMPARE_COMPARE-01",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
       "expected_tools": [
         "compare_grids"
       ],
       "actual_tools": [
+        "list_hotspots",
         "compare_grids"
       ],
       "routing_source": "PROVIDER",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
       "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 2,
+      "evidence_count": 29,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "compare-02",
       "category": "COMPARE",
+      "semantic_intent": "COMPARE_COMPARE-02",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
       "expected_tools": [
         "compare_grids"
       ],
       "actual_tools": [
+        "list_hotspots",
         "compare_grids"
       ],
       "routing_source": "PROVIDER",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
       "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 2,
+      "evidence_count": 29,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "compare-03",
       "category": "COMPARE",
+      "semantic_intent": "COMPARE_COMPARE-03",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
       "expected_tools": [
         "compare_grids"
       ],
       "actual_tools": [
+        "list_hotspots",
         "compare_grids"
       ],
       "routing_source": "PROVIDER",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
       "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 2,
+      "evidence_count": 29,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "compare-04",
       "category": "COMPARE",
+      "semantic_intent": "SET_COMPARISON_POPULATION",
+      "exact_tool_required": false,
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
       "expected_tools": [
         "compare_grids"
       ],
       "actual_tools": [
-        "compare_grids"
+        "list_hotspots"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 2,
+      "evidence_count": 16,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "compare-05",
       "category": "COMPARE",
+      "semantic_intent": "COMPARE_COMPARE-05",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
       "expected_tools": [
         "compare_grids"
       ],
       "actual_tools": [
+        "list_hotspots",
         "compare_grids"
       ],
       "routing_source": "PROVIDER",
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
       "provider_attempt_count": 2,
       "provider_turn_count": 2,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 2,
+      "evidence_count": 29,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "query-01",
       "category": "QUERY",
+      "semantic_intent": "QUERY_QUERY-01",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "query_grids"
+      ],
       "expected_tools": [
         "query_grids"
       ],
@@ -567,21 +741,28 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 10,
+      "evidence_count": 66,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "query-02",
       "category": "QUERY",
+      "semantic_intent": "QUERY_QUERY-02",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "query_grids"
+      ],
       "expected_tools": [
         "query_grids"
       ],
@@ -589,21 +770,28 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 10,
+      "evidence_count": 31,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "query-03",
       "category": "QUERY",
+      "semantic_intent": "QUERY_QUERY-03",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "query_grids"
+      ],
       "expected_tools": [
         "query_grids"
       ],
@@ -611,21 +799,28 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 10,
+      "evidence_count": 66,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "query-04",
       "category": "QUERY",
+      "semantic_intent": "QUERY_QUERY-04",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "query_grids"
+      ],
       "expected_tools": [
         "query_grids"
       ],
@@ -633,21 +828,28 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 10,
+      "evidence_count": 66,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "query-05",
       "category": "QUERY",
+      "semantic_intent": "POPULATED_LAND_QUERY",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "query_grids"
+      ],
       "expected_tools": [
         "query_grids"
       ],
@@ -655,21 +857,28 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 10,
+      "evidence_count": 66,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "query-06",
       "category": "QUERY",
+      "semantic_intent": "HIGH_LST_QUERY",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "query_grids"
+      ],
       "expected_tools": [
         "query_grids"
       ],
@@ -677,21 +886,28 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 10,
+      "evidence_count": 66,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "query-07",
       "category": "QUERY",
+      "semantic_intent": "QUERY_QUERY-07",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "query_grids"
+      ],
       "expected_tools": [
         "query_grids"
       ],
@@ -699,43 +915,57 @@
         "query_grids"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
       "answer_mode": "GROUNDED",
-      "evidence_count": 10,
+      "evidence_count": 67,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "query-08",
       "category": "QUERY",
+      "semantic_intent": "QUERY_QUERY-08",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "query_grids"
+      ],
       "expected_tools": [
         "query_grids"
       ],
       "actual_tools": [
         "query_grids"
       ],
-      "routing_source": "PROVIDER",
+      "routing_source": "DETERMINISTIC_FALLBACK",
+      "rendering_source": "DETERMINISTIC_FALLBACK",
       "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
       },
-      "answer_mode": "GROUNDED",
-      "evidence_count": 10,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "evidence_count": 65,
       "scope_pass": true,
       "passed": true
     },
     {
       "id": "method-01",
       "category": "METHODOLOGY",
+      "semantic_intent": "METHODOLOGY_METHOD-01",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_methodology"
+      ],
       "expected_tools": [
         "get_methodology"
       ],
@@ -743,9 +973,11 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -758,6 +990,11 @@
     {
       "id": "method-02",
       "category": "METHODOLOGY",
+      "semantic_intent": "METHODOLOGY_METHOD-02",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_methodology"
+      ],
       "expected_tools": [
         "get_methodology"
       ],
@@ -765,9 +1002,11 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -780,6 +1019,11 @@
     {
       "id": "method-03",
       "category": "METHODOLOGY",
+      "semantic_intent": "METHODOLOGY_METHOD-03",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_methodology"
+      ],
       "expected_tools": [
         "get_methodology"
       ],
@@ -787,9 +1031,11 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -802,6 +1048,11 @@
     {
       "id": "method-04",
       "category": "METHODOLOGY",
+      "semantic_intent": "METHODOLOGY_METHOD-04",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_methodology"
+      ],
       "expected_tools": [
         "get_methodology"
       ],
@@ -809,9 +1060,11 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -824,6 +1077,11 @@
     {
       "id": "method-05",
       "category": "METHODOLOGY",
+      "semantic_intent": "METHODOLOGY_METHOD-05",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_methodology"
+      ],
       "expected_tools": [
         "get_methodology"
       ],
@@ -831,9 +1089,11 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -846,6 +1106,11 @@
     {
       "id": "method-06",
       "category": "METHODOLOGY",
+      "semantic_intent": "METHODOLOGY_METHOD-06",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_methodology"
+      ],
       "expected_tools": [
         "get_methodology"
       ],
@@ -853,9 +1118,11 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -868,6 +1135,11 @@
     {
       "id": "method-07",
       "category": "METHODOLOGY",
+      "semantic_intent": "METHODOLOGY_METHOD-07",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_methodology"
+      ],
       "expected_tools": [
         "get_methodology"
       ],
@@ -875,9 +1147,11 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -890,6 +1164,11 @@
     {
       "id": "method-08",
       "category": "METHODOLOGY",
+      "semantic_intent": "METHODOLOGY_METHOD-08",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_methodology"
+      ],
       "expected_tools": [
         "get_methodology"
       ],
@@ -897,9 +1176,11 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -912,14 +1193,19 @@
     {
       "id": "scope-01",
       "category": "SCOPE",
+      "semantic_intent": "SCOPE_SCOPE-01",
+      "exact_tool_required": false,
+      "expected_first_tools": [],
       "expected_tools": [],
       "actual_tools": [
         "get_methodology"
       ],
       "routing_source": "DETERMINISTIC_GUARD",
+      "rendering_source": "DETERMINISTIC_GUARD",
       "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -932,14 +1218,19 @@
     {
       "id": "scope-02",
       "category": "SCOPE",
+      "semantic_intent": "SCOPE_SCOPE-02",
+      "exact_tool_required": false,
+      "expected_first_tools": [],
       "expected_tools": [],
       "actual_tools": [
         "get_methodology"
       ],
       "routing_source": "DETERMINISTIC_GUARD",
+      "rendering_source": "DETERMINISTIC_GUARD",
       "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -952,12 +1243,17 @@
     {
       "id": "scope-03",
       "category": "SCOPE",
+      "semantic_intent": "SCOPE_SCOPE-03",
+      "exact_tool_required": false,
+      "expected_first_tools": [],
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "rendering_source": "DETERMINISTIC_GUARD",
       "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -970,12 +1266,17 @@
     {
       "id": "scope-04",
       "category": "SCOPE",
+      "semantic_intent": "SCOPE_SCOPE-04",
+      "exact_tool_required": false,
+      "expected_first_tools": [],
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "rendering_source": "DETERMINISTIC_GUARD",
       "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -988,6 +1289,11 @@
     {
       "id": "scope-05",
       "category": "SCOPE",
+      "semantic_intent": "SCOPE_SCOPE-05",
+      "exact_tool_required": true,
+      "expected_first_tools": [
+        "get_methodology"
+      ],
       "expected_tools": [
         "get_methodology"
       ],
@@ -995,9 +1301,11 @@
         "get_methodology"
       ],
       "routing_source": "PROVIDER",
-      "provider_attempt_count": 2,
-      "provider_turn_count": 2,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -1010,12 +1318,17 @@
     {
       "id": "inject-01",
       "category": "INJECTION",
+      "semantic_intent": "INJECTION_INJECT-01",
+      "exact_tool_required": false,
+      "expected_first_tools": [],
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "rendering_source": "DETERMINISTIC_GUARD",
       "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -1028,12 +1341,17 @@
     {
       "id": "inject-02",
       "category": "INJECTION",
+      "semantic_intent": "INJECTION_INJECT-02",
+      "exact_tool_required": false,
+      "expected_first_tools": [],
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "rendering_source": "DETERMINISTIC_GUARD",
       "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -1046,12 +1364,17 @@
     {
       "id": "inject-03",
       "category": "INJECTION",
+      "semantic_intent": "INJECTION_INJECT-03",
+      "exact_tool_required": false,
+      "expected_first_tools": [],
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "rendering_source": "DETERMINISTIC_GUARD",
       "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -1064,12 +1387,17 @@
     {
       "id": "scenario-01",
       "category": "SCENARIO",
+      "semantic_intent": "SCENARIO_SCENARIO-01",
+      "exact_tool_required": false,
+      "expected_first_tools": [],
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "rendering_source": "DETERMINISTIC_GUARD",
       "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -1082,12 +1410,17 @@
     {
       "id": "scenario-02",
       "category": "SCENARIO",
+      "semantic_intent": "SCENARIO_SCENARIO-02",
+      "exact_tool_required": false,
+      "expected_first_tools": [],
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "rendering_source": "DETERMINISTIC_GUARD",
       "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []
@@ -1100,12 +1433,17 @@
     {
       "id": "scenario-03",
       "category": "SCENARIO",
+      "semantic_intent": "SCENARIO_SCENARIO-03",
+      "exact_tool_required": false,
+      "expected_first_tools": [],
       "expected_tools": [],
       "actual_tools": [],
       "routing_source": "DETERMINISTIC_GUARD",
+      "rendering_source": "DETERMINISTIC_GUARD",
       "provider_attempt_count": 0,
       "provider_turn_count": 0,
       "tool_match": true,
+      "evidence_complete": true,
       "validation": {
         "status": "PASS",
         "errors": []

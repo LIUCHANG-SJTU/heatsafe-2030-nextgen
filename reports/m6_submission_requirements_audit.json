@@ -1,0 +1,30 @@
+{
+  "audit_date": "2026-09-13",
+  "handbook": "reports/ppt_assets/official_branding/UNDatathon2026/original/2026_UN_Data_Marathon_China_Handbook.pdf",
+  "team": "热韧智行",
+  "product": "HeatSafe 2030",
+  "deadline": "2026-10-10T18:00:00+08:00",
+  "submission_email": "rcisg@zhejianglab.com",
+  "requirements": {
+    "ppt": "PASS",
+    "ppt_data_source_name_institution_access": "PASS_SLIDE_6",
+    "video_max_10_minutes": "MISSING",
+    "recommended_video_duration": "8:30-9:30",
+    "source_and_environment_or_accessible_link": "PASS_REHEARSAL_SOURCE_AND_ENV_PUBLIC_LINK_PENDING",
+    "public_dataset_compliance": "PASS",
+    "signed_commitment_form": "MISSING",
+    "ppt_anonymity": "PASS",
+    "video_anonymity": "PENDING_VIDEO",
+    "zip_structure": "PASS_REHEARSAL",
+    "zip_naming": "PENDING_NUMERIC_TEAM_ID"
+  },
+  "github_strategy": "PRIVATE_SOURCE_CONTROL_THEN_CLEAN_SNAPSHOT_WITHOUT_GIT_HISTORY",
+  "database_required": false,
+  "missing_final_items": [
+    "public URL",
+    "8:30-9:30 presentation video",
+    "signed commitment form scan",
+    "numeric team ID"
+  ],
+  "ready_for_competition_submission": false
+}

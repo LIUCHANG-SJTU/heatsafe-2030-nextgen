@@ -1,0 +1,24 @@
+Organization: United Nations Statistics Division (UNSD)
+Official URL: https://unstats.un.org/unsdwebsite/
+Downloaded: 2026-09-04
+Result: OFFICIAL_UNSD_LOCKUP_EXTRACTED
+
+Primary source PDF:
+https://unstats.un.org/iswghs/events/measuring-prosperity-seminar/S3B-1-UNSD-INE-Chile-Collaborative-of-Admin-Data-and-Chile.pdf
+
+Extracted object:
+original/United_Nations_DESA_Statistics_Division_lockup_xref6.png
+Format: PNG, 963 x 141, RGB
+PDF location: page 1, image object xref 6
+Content: complete "United Nations | DESA Statistics Division" lockup
+Extraction: original embedded image bytes via PDF object extraction
+Processing: none; byte-identical copy in processed/
+Transparent: no; official white background retained
+
+Cross-check sources:
+https://unstats.un.org/sdgs/files/meetings/vnr-workshop-dec2023/4a_Good%20practices_data%20storytelling_viz_VNR%20workshop%20Ankara.pdf
+https://unstats.un.org/UNSDWebsite/statistics/2019-UNSD-Brochure.pdf
+
+No page screenshot, OCR, AI redraw, emblem reconstruction, font replacement,
+recoloring, stretching, or user-PDF extraction was used. The three source PDFs
+are retained under original/ for provenance.

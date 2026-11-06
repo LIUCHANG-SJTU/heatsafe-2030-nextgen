@@ -1,0 +1,684 @@
+{
+  "processing_contract": "M4B_SATELLITE_V1",
+  "landsat_scene_id": "LC09_L2SP_119039_20260731_02_T1",
+  "sentinel_scene_ids": [
+    "S2A_MSIL2A_20260802T024151_R089_T50RQU_20260802T092113",
+    "S2A_MSIL2A_20260802T024151_R089_T51RTP_20260802T092113",
+    "S2C_MSIL2A_20260731T023551_R089_T50RQU_20260731T060913",
+    "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+  ],
+  "sentinel_selection_by_candidate": {
+    "M4B-B-R00-C00": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R01-C00": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T50RQU_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R02-C00": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2A_MSIL2A_20260802T024151_R089_T50RQU_20260802T092113"
+      ],
+      "acquisition_times": [
+        "2026-08-02T02:41:51.024000+00:00"
+      ]
+    },
+    "M4B-B-R03-C00": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T50RQU_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R04-C00": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T50RQU_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R05-C00": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T50RQU_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-432FCBF41B": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-C4E0833071": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-29FCF413D7": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R00-C01": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T50RQU_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R01-C01": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R02-C01": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-7A957A2FBD": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R03-C01": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-AE7C839E14": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R04-C01": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R05-C01": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-5716C09F52": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-5A9D9F7F36": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-F52753ABE3": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-6CBCE914B5": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-92FEC796FF": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R00-C02": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-4DF6905EB2": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R01-C02": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R02-C02": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R03-C02": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R04-C02": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R05-C02": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T50RQU_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-513AD2603C": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2A_MSIL2A_20260802T024151_R089_T51RTP_20260802T092113"
+      ],
+      "acquisition_times": [
+        "2026-08-02T02:41:51.024000+00:00"
+      ]
+    },
+    "M4B-R-B84DC9ACC2": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T50RQU_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-86CFD3F3C4": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-E39B7A20A5": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-B5B0F7B39D": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R00-C03": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2A_MSIL2A_20260802T024151_R089_T50RQU_20260802T092113"
+      ],
+      "acquisition_times": [
+        "2026-08-02T02:41:51.024000+00:00"
+      ]
+    },
+    "M4B-B-R01-C03": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R02-C03": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R03-C03": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-D25AD03C62": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R04-C03": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-38A6823166": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R05-C03": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-9FB8624E5C": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2A_MSIL2A_20260802T024151_R089_T50RQU_20260802T092113"
+      ],
+      "acquisition_times": [
+        "2026-08-02T02:41:51.024000+00:00"
+      ]
+    },
+    "M4B-R-ACFC6CC723": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2A_MSIL2A_20260802T024151_R089_T50RQU_20260802T092113"
+      ],
+      "acquisition_times": [
+        "2026-08-02T02:41:51.024000+00:00"
+      ]
+    },
+    "M4B-R-9567D8B36A": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2A_MSIL2A_20260802T024151_R089_T51RTP_20260802T092113"
+      ],
+      "acquisition_times": [
+        "2026-08-02T02:41:51.024000+00:00"
+      ]
+    },
+    "M4B-R-50625BF4EA": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-FEB1B6F2F1": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-5EEC8B7710": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-A46C360350": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-DAFB350B56": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R00-C04": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-E499EAD154": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2A_MSIL2A_20260802T024151_R089_T50RQU_20260802T092113"
+      ],
+      "acquisition_times": [
+        "2026-08-02T02:41:51.024000+00:00"
+      ]
+    },
+    "M4B-B-R01-C04": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2A_MSIL2A_20260802T024151_R089_T50RQU_20260802T092113"
+      ],
+      "acquisition_times": [
+        "2026-08-02T02:41:51.024000+00:00"
+      ]
+    },
+    "M4B-R-A54ABCA1F8": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R02-C04": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-5DBE753D06": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R03-C04": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-492F854297": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R04-C04": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R05-C04": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T50RQU_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-54198592E1": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-02C6CD8BFA": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-D648858C02": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-4D85E0C9C0": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-9FD2C55DB2": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-R-78F5836E8B": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R00-C05": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R01-C05": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R02-C05": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    },
+    "M4B-B-R03-C05": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2A_MSIL2A_20260802T024151_R089_T51RTP_20260802T092113"
+      ],
+      "acquisition_times": [
+        "2026-08-02T02:41:51.024000+00:00"
+      ]
+    },
+    "M4B-B-R04-C05": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2A_MSIL2A_20260802T024151_R089_T51RTP_20260802T092113"
+      ],
+      "acquisition_times": [
+        "2026-08-02T02:41:51.024000+00:00"
+      ]
+    },
+    "M4B-B-R05-C05": {
+      "method": "SINGLE_SCENE",
+      "scene_ids": [
+        "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+      ],
+      "acquisition_times": [
+        "2026-07-31T02:35:51.025000+00:00"
+      ]
+    }
+  },
+  "raw_window_checksums": {
+    "data/raw/demo_aoi_selection/satellite/windows/landsat-bba8545fc4f352811d41e40db2a031f3b60b74347cbce33ef2eb9caaebe4c593.tif": "sha256:7de8a0ad8783ece389668981a789b2a3246ba041d0d0f4c2f77d56beea0d2fda",
+    "data/raw/demo_aoi_selection/satellite/windows/landsat-f865c756620254ccd8b3d13be090b4dd1a32ccbac2d610becdd78754d6e30463.tif": "sha256:6c0c2f7283a3960db66f56bc87f9bbbe44a5c821a860131831fda188e2bcb2d5",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-0a6bebf1dd3054985b4a3b3a533cfa22908ef56839f6b22919a3ff520d744216.tif": "sha256:78c302363637a2fa81bd890d3090e14717483512b8fb64ac5f5b1000994086fb",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-0b7d48c9e967f305b7c0ba9ea35c08d6f52108b6383feb87ec449b7814750e0a.tif": "sha256:8340e71b5d117e7b716f9ef557eee70bf2b2a0236cab9b44da814a0f7a0975bb",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-1b13d26adccd3d47b3fe161a8256fb73ceed741dcdf4eb70f3ade2350a47aa10.tif": "sha256:78f91b6d1f7e8fdcf3ffe0aef94c1795fa58572302b50c7693c2ca5decbb3b10",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-2272a05b68c81544f840cff319a0df8d0490ac877ae69ebc8ab9441d1f5111e2.tif": "sha256:9adafed1e9221e0a513bd1716d5f1f234663ca09ff54a5a79a805d5bc8bd81ba",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-2853066859bc4246a7d2fc0fb23b4925daec4b7d4306db8cb45ace27dcfc6736.tif": "sha256:6e611e2dec2317fb843094854e4fe983d40d669ed9ba152deefc75a1d82f14ab",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-2f7e8a567635ab7f7fa562715d45ea78fee25a2f1a7cf45988f81ad4bd873321.tif": "sha256:e0734d247b5d9571c7f965386e4ca81248875584d1b93e3499b4b71c877657fb",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-494bffc5c3653ecf7356d989686e6119dfe9c54d63c56fb6caaf3d0cdc3c47c2.tif": "sha256:b25f42a85ebc331ea275fb964a823d785347b981c3866dad2bde88a3bf6f368c",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-5b8d749c19522697762583b90ba46ff4fb3d6cf8efd0f5edb06f014a217cac38.tif": "sha256:7b31d2993fed4dd9a6d73f2e03b41bc684c91e51aa491bd664e1d6cb97b074dc",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-6c543bb3b695d3d1cce25948211b6ebc18b724ffd271c88dd8c49d706dbb612f.tif": "sha256:31ee04e023b100c5d93b05971fbe7f0969b5461cad231afb1bca9658f1d92ad2",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-8b6e177753b3d449f76c32739be2053457de774c37786e2b8e4b2ee8d8775281.tif": "sha256:0016f8bd708ab005117a2447acd966e8c612e27262cdd6658b2ea6cd2dc02453",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-a142ddf7192d9b683303251d8ec55893c23e9262497b8c74b15fadf71daf365a.tif": "sha256:204fd313f6b2591294a4f4c4d963f3f6ca481f170eb6b63f341b89555a3f6576",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-aefb13318c9871536437a19b920b3167912501007042364ea525f690aa5ccebb.tif": "sha256:582f1a02806736930bb835ad881a9cfbca80368b319888ab895e4df5754ea5ec",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-b736df418841f8b656e3388ee5d06a86fbabbd0e723794fa919e13fa46c57a54.tif": "sha256:680b75a26b64c5e0a06210b4bead516fc9a31db6417f19aa34cea7a5e56b863a",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-ba1a4be353c10b8f4bf81ff57c3f8d5d6d88c486e496939d6f1a48fbb1c1a9d1.tif": "sha256:0db78fc853a7ebfb27cef285d52ce3ea95f6b5fec18ad4508e6c4153511c6f11",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-bf491590f27b17a16ff92eb85c565fc3a4dc2e9cd082f659d486c3b1eafd3e5a.tif": "sha256:d6052cf64634c79c57311290a732f251f10646f9fa7a51e685f54dbd9e232c65",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-c992691fd2ccf77bb39bef622b6e58d093db8d668c8bf815827d15e41fd7aa33.tif": "sha256:29e7f2a1ac281c4b3c69dd821d70e125feb1a54e368b6fa5fe8d0263cd1ac8f4",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-e75c94edafbde447325b4b39ae1edc70d458c18007931994c68f0f504dd78bb4.tif": "sha256:296fd55b071bf94a0971b548702d15fa6dd70a6a79ec86d7bd162e58da4a383c",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-eea30c2301ea8082f3eb1097c757385a607654d56ba75cec8b8ec9c8c0a45d03.tif": "sha256:d22b8f14cbd7a51c12e15235c40b6d08854886a604ee36ea9b2b7568fbae3346",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-f151cc0f4f9817a41c86f15ce8331a1c2b3f7bce493c71fb92869ae304f14cd4.tif": "sha256:df2adc3474a11d37a145bc14626839bce8686934785218fbf4c033fb0d04f916",
+    "data/raw/demo_aoi_selection/satellite/windows/sentinel-ff3cf2d4bfd201ad5c7689bd4994fc897184b2589ca21df4940f3c1a19aed6e7.tif": "sha256:67c0a9fcf6f75bf108c97e187dc2cbbecfd62b2bb7c3464646d4bf8fb75d88ce"
+  }
+}

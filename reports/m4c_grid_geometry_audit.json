@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "candidate_id": "M4B-R-5EEC8B7710",
+  "grid_count": 400,
+  "cell_area_m2_min": 62499.99999933163,
+  "cell_area_m2_max": 62500.00000083759,
+  "union_area_m2": 24999999.999998875,
+  "total_area_m2": 25000000.0,
+  "no_overlap": true
+}

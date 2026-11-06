@@ -1,0 +1,13 @@
+Event: 2026 United Nations Data Marathon China
+Official registration URL: https://unbdc.stats.gov.cn/qtlm/bm_2026/index.html?signUpId=17
+Official handbook URL: https://unbdc.stats.gov.cn/qtlm/bm_2026/202608/P020260807335629807779.pdf
+Downloaded: 2026-09-04T14:34:54Z
+Handbook SHA-256: 1f7f9cdc3d516f457476d573376c3d33f0001e6debd5eb98cae033f2ae14215c
+Result: INDEPENDENT_OFFICIAL_EVENT_LOGO_NOT_FOUND
+
+The registration page and 15-page official handbook were inspected. They
+confirm the event name and organizers but do not expose a standalone 2026 event
+logo asset. No 2025 mark was relabeled, no event logo was recreated, and no
+logo was cropped from the user-supplied reference decks.
+
+The retained PDF and HTML snapshot are provenance records only.

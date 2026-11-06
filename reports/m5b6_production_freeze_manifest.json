@@ -1,0 +1,124 @@
+{
+  "M5B6_PRODUCTION_FREEZE": "FROZEN",
+  "ROOT": "backend/app/agent/",
+  "INCLUDED_SUFFIXES": [
+    ".py",
+    ".txt"
+  ],
+  "FILE_COUNT": 28,
+  "FILES": [
+    {
+      "path": "backend/app/agent/__init__.py",
+      "sha256": "5cac035ecb6cf5d9605e36110ca6ad00d8164df437a55c631cb465a5ff00a543"
+    },
+    {
+      "path": "backend/app/agent/config.py",
+      "sha256": "b45dcd008fb463eea5fcf9c8b82af3059b3ac1ed0b685618b72b85864d27d57b"
+    },
+    {
+      "path": "backend/app/agent/evidence.py",
+      "sha256": "caef8d86a9732a1ef562f7fc3107f6e6bee3fe498ae3105b67a08a56e7690e9e"
+    },
+    {
+      "path": "backend/app/agent/evidence_ledger.py",
+      "sha256": "9f3c5f94304b1d8ea572a893d2b2c740cc8a43abf5f40f87bc57e6a03eeb8735"
+    },
+    {
+      "path": "backend/app/agent/fallback.py",
+      "sha256": "aa5c5625ef8b60848f62a9a5acf9483dc21def6da53c73b57a92fcfecf0268dd"
+    },
+    {
+      "path": "backend/app/agent/finalizer.py",
+      "sha256": "8f7b572ebd57868f8ad63eea281cc797ee432ba7f15e576135e0fbc6780206f5"
+    },
+    {
+      "path": "backend/app/agent/orchestrator.py",
+      "sha256": "7ae7241867f9e2faffb5265228f0e5636b739182c01a0c825bad045a07f31985"
+    },
+    {
+      "path": "backend/app/agent/orchestrator_v1.py",
+      "sha256": "61eb8d74bb78ff91acc826c55035f7e0cdfc23f8cbf8e1dfeaa1ab6bdb9030f9"
+    },
+    {
+      "path": "backend/app/agent/planner.py",
+      "sha256": "38ed427c667d2532402d6f0cf89563ef05bcb818c80a8731220230ded252fa57"
+    },
+    {
+      "path": "backend/app/agent/prompts/system_v1.txt",
+      "sha256": "268e6ccfda4fa9aa74061e453aea1f613c1daf103877fa7380ee63bdd8df8b4f"
+    },
+    {
+      "path": "backend/app/agent/providers/__init__.py",
+      "sha256": "7556b20f65f5369e2b26b801986457744091441aaf22fecf123ba25d5a86d7c3"
+    },
+    {
+      "path": "backend/app/agent/providers/base.py",
+      "sha256": "ba62d545e899fa6adfa20bc0c04a8a4ef9dfcdb7762e75d5420f7b6ff13d50ed"
+    },
+    {
+      "path": "backend/app/agent/providers/mock.py",
+      "sha256": "1dcc01ab1e5329a0823b265d9e743627d08666687d8896bfedc37b509bae76ed"
+    },
+    {
+      "path": "backend/app/agent/providers/openai_compatible.py",
+      "sha256": "0be19a4de7db5dae51ef4a4c437b43546681176416ec8ce02748a0b949ee6fb8"
+    },
+    {
+      "path": "backend/app/agent/providers/qualification.py",
+      "sha256": "b237310e4d64a4279c4ff5c87deb65a582ffb64fc20bcec5a061d0cefe9e9294"
+    },
+    {
+      "path": "backend/app/agent/query_service.py",
+      "sha256": "c4f0dd58379ba21ed7c914b5c4661919b89194e7f571442f96d636ad3ef4a5cc"
+    },
+    {
+      "path": "backend/app/agent/render_arbitration.py",
+      "sha256": "e9dedabcbdf78a91b55ce592f39864306cc60c23bbc2fd7aa26b6be5f99a3991"
+    },
+    {
+      "path": "backend/app/agent/renderer.py",
+      "sha256": "5a9db5a23f9e3e8d09eeda78cc31d5d3e25db929909740b332e959c22cdb59f4"
+    },
+    {
+      "path": "backend/app/agent/schemas.py",
+      "sha256": "60fb227bcf9989f083cf20527f48d821472c45caf93471ed57ca3f58c401b810"
+    },
+    {
+      "path": "backend/app/agent/semantic_contract.py",
+      "sha256": "9fc7814b0d29d898974568a5098e823116f8e7608ebc49c11d46e67808d6d0ca"
+    },
+    {
+      "path": "backend/app/agent/semantic_policy.py",
+      "sha256": "bf08d54fffc81ec40e00d99aaf82471ec6b61aab50e695b5943d39b9c26f5a31"
+    },
+    {
+      "path": "backend/app/agent/tool_capabilities.py",
+      "sha256": "1901dad5c9766cf7b2e0669f341ef617398f8f792aa02022a36602bde952e3a0"
+    },
+    {
+      "path": "backend/app/agent/tools/__init__.py",
+      "sha256": "7f66b6e5861fddff8772c73a5f4e4cb38fb93a8ac045008f7db40c434d8bfaa0"
+    },
+    {
+      "path": "backend/app/agent/tools/contracts.py",
+      "sha256": "d953d32ca40ae5f61c487eaf2f295561cde185ed076236e64835fe86cb7e3937"
+    },
+    {
+      "path": "backend/app/agent/tools/registry.py",
+      "sha256": "f69524477182106990c291f55c29723d7b1d1ca7a1baeacc3c73a93e103d188d"
+    },
+    {
+      "path": "backend/app/agent/tracing.py",
+      "sha256": "f0dc4bb0bde9ab1af11c33dc1a9d63d05cd71243fb264338031417ffb6aef6f5"
+    },
+    {
+      "path": "backend/app/agent/validator.py",
+      "sha256": "08487c31369b57ed23ca727aeaa54d6c51be76cce487423017e769d2f5c2464c"
+    },
+    {
+      "path": "backend/app/agent/verifier.py",
+      "sha256": "42f16717493036518c059d44051efb6ae4a5f0ce384f353e7bc2490b525288da"
+    }
+  ],
+  "M5B6_PRODUCTION_IMPLEMENTATION_SHA256": "d95dc3e9520dd1078d013dd992eb11f8a259c91b5c26cac3c0d011525469e9e0"
+}

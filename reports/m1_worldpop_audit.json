@@ -1,0 +1,29 @@
+{
+  "pilot_bbox": [
+    120.0796959,
+    30.19944578,
+    120.10630115,
+    30.22255317
+  ],
+  "projected_crs": "EPSG:32651",
+  "grid_count": 100,
+  "total_population_sum": 1077.22,
+  "population_age_0_14_sum": 119.75,
+  "population_age_65_plus_sum": 119.91,
+  "whole_area_population": 1154.94,
+  "population_conservation_absolute_difference": 77.72000000000003,
+  "population_conservation_relative_difference": 0.06729353905830608,
+  "population_conservation_status": "OBSERVED_DIFFERENCE",
+  "population_conservation_note": "Grid totals are retained without scaling. Differences may arise from the API's raster-pixel inclusion and polygon-boundary behavior because the 250 m projected grid is not aligned to the underlying 100 m raster.",
+  "successful_tasks": 101,
+  "failed_tasks": 0,
+  "cached_tasks": 5,
+  "http_request_count": 303,
+  "http_request_count_this_run": 286,
+  "data_source": "worldpop_R2025A_2026_100m",
+  "year": 2026,
+  "resolution": "100m",
+  "license": "CC BY 4.0",
+  "data_mode_population": "REAL",
+  "data_mode_analysis": "MIXED"
+}

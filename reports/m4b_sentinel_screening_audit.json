@@ -1,0 +1,34 @@
+{
+  "initial_window": [
+    "2026-07-21",
+    "2026-08-10"
+  ],
+  "extended_window": [
+    "2026-07-01",
+    "2026-08-30"
+  ],
+  "extended_window_used": false,
+  "initial_scenes_discovered": 12,
+  "extended_scenes_discovered": 0,
+  "selected_scene_ids": [
+    "S2A_MSIL2A_20260802T024151_R089_T50RQU_20260802T092113",
+    "S2A_MSIL2A_20260802T024151_R089_T51RTP_20260802T092113",
+    "S2C_MSIL2A_20260731T023551_R089_T50RQU_20260731T060913",
+    "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+  ],
+  "base_qa_eligible_candidates": 36,
+  "qa_gate": 0.9,
+  "water_gate": 0.25,
+  "green_ndvi_threshold": 0.3,
+  "scl_resampling": "nearest",
+  "network_reads": 0,
+  "cache_hits": 25,
+  "initial_acquisition_accounting": {
+    "landsat_window_network_reads": 2,
+    "sentinel_stac_network_reads": 1,
+    "sentinel_window_network_reads": 20,
+    "sentinel_metadata_network_reads": 2,
+    "sentinel_total_network_reads": 23,
+    "note": "Observed across the initial acquisition attempts before the first fully completed cache replay. Interrupted attempts retained valid atomic cache artifacts."
+  }
+}

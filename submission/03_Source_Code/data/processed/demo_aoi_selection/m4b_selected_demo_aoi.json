@@ -1,0 +1,93 @@
+{
+  "candidate_id": "M4B-R-5EEC8B7710",
+  "selection_method": "PARETO_MAXIMIN_DEMO_SUITABILITY",
+  "event": {
+    "date": "2026-07-31",
+    "landsat_scene_id": "LC09_L2SP_119039_20260731_02_T1",
+    "landsat_acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+    "era5_reference_time": "2026-07-31T03:00:00+00:00",
+    "temporal_context_id": "era5-temporal:pilot_v1:2026-07-31T03Z"
+  },
+  "geometry": {
+    "projected_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+    "bounds_projected": [
+      2500.0,
+      2500.0,
+      7500.0,
+      7500.0
+    ],
+    "bbox_wgs84": [
+      120.11897145,
+      30.23352859,
+      120.17094993,
+      30.27865241
+    ],
+    "geometry_wgs84": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            120.1709143343919,
+            30.233528586643313
+          ],
+          [
+            120.17094992526121,
+            30.278631810313072
+          ],
+          [
+            120.11898331203571,
+            30.278652408545895
+          ],
+          [
+            120.11897144840277,
+            30.233549166341014
+          ],
+          [
+            120.1709143343919,
+            30.233528586643313
+          ]
+        ]
+      ]
+    },
+    "centroid_lon": 120.14495476,
+    "centroid_lat": 30.25609221,
+    "width_m": 5000,
+    "height_m": 5000
+  },
+  "future_grid": {
+    "resolution_m": 250,
+    "rows": 20,
+    "columns": 20,
+    "grid_count": 400
+  },
+  "metrics": {
+    "population_total_est": 260958.43,
+    "population_whole_area": 260958.44,
+    "population_density_per_km2": 10438.3372,
+    "lst_p90_p10_spread_c": 15.108673806000013,
+    "green_p90_p10_spread": 0.9353599999999999,
+    "ndvi_p90_p10_spread": 0.6597000616345019,
+    "vulnerability_share_spread": 0.03770450108419693,
+    "populated_cell_fraction": 0.96,
+    "water_fraction": 0.21159877116067713,
+    "landsat_valid_fraction": 1.0,
+    "sentinel_valid_fraction": 1.0,
+    "exposure_vulnerability_correlation_all": 0.2546153846153845,
+    "exposure_vulnerability_correlation_populated": 0.1573913043478261,
+    "population_conservation_error": 3.832027816120155e-08
+  },
+  "ranks": {
+    "population": 0.6,
+    "thermal": 0.8,
+    "vegetation": 0.8,
+    "vulnerability": 1.0
+  },
+  "pareto_front": 1,
+  "demo_balance_score": 0.6,
+  "explanation_labels": [
+    "STRONG_THERMAL_CONTRAST",
+    "STRONG_GREEN_CONTRAST",
+    "STRONG_VULNERABILITY_VARIATION",
+    "EXCELLENT_SATELLITE_COVERAGE"
+  ]
+}

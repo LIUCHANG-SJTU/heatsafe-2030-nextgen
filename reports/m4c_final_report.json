@@ -1,0 +1,79 @@
+{
+  "m4c_status": "PASS",
+  "primary_demo_aoi": "M4B-R-5EEC8B7710",
+  "grid_count": 400,
+  "worldpop_backend": "LOCAL_MANUAL_RASTER",
+  "raster_population_total": 244915.61877045897,
+  "m4b_api_1km_population_total": 260958.43,
+  "m4b_api_whole_population_total": 260958.44,
+  "raster_internal_conservation_error": 0.0,
+  "raster_vs_api_cell_error": 0.06147650117890817,
+  "raster_vs_api_whole_error": 0.06147653714338971,
+  "total_population": 244915.61877045897,
+  "population_0_14_total": 26240.39081355174,
+  "population_65_plus_total": 29749.676407566272,
+  "analyzable_land_grids": 315,
+  "non_urban_water_grids": 85,
+  "water_excluded_population": 446.29048353533176,
+  "water_excluded_population_fraction": 0.001822221407421167,
+  "risk_scope": "RELATIVE_WITHIN_DEMO_AOI",
+  "data_mode": "REAL",
+  "model_status": "PRELIMINARY_HEURISTIC",
+  "top_10_hotspots": [
+    {
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "risk_score": 90.18907524978329,
+      "population_total": 1589.32998904636
+    },
+    {
+      "grid_id": "M4B-R-5EEC8B7710-G-R14-C14",
+      "risk_score": 88.93290636846251,
+      "population_total": 1485.2093402256717
+    },
+    {
+      "grid_id": "M4B-R-5EEC8B7710-G-R15-C14",
+      "risk_score": 88.31625944271596,
+      "population_total": 1533.3561293755356
+    },
+    {
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C14",
+      "risk_score": 88.01756769162579,
+      "population_total": 1435.0498065163338
+    },
+    {
+      "grid_id": "M4B-R-5EEC8B7710-G-R13-C14",
+      "risk_score": 87.61261910169318,
+      "population_total": 1275.9835615807485
+    },
+    {
+      "grid_id": "M4B-R-5EEC8B7710-G-R14-C16",
+      "risk_score": 87.09618408905871,
+      "population_total": 1602.4590443286577
+    },
+    {
+      "grid_id": "M4B-R-5EEC8B7710-G-R13-C16",
+      "risk_score": 86.89742279798216,
+      "population_total": 1294.4737764039482
+    },
+    {
+      "grid_id": "M4B-R-5EEC8B7710-G-R14-C15",
+      "risk_score": 85.89332965921808,
+      "population_total": 1424.4550844449159
+    },
+    {
+      "grid_id": "M4B-R-5EEC8B7710-G-R15-C13",
+      "risk_score": 85.86390415277484,
+      "population_total": 1466.9104112990485
+    },
+    {
+      "grid_id": "M4B-R-5EEC8B7710-G-R14-C19",
+      "risk_score": 85.45226796203563,
+      "population_total": 839.2453401517371
+    }
+  ],
+  "api_version": "v1",
+  "ready_for_stitch": true,
+  "cache_replay": "PASS",
+  "source_hash_audit": "PASS",
+  "all_regressions": "PASS"
+}

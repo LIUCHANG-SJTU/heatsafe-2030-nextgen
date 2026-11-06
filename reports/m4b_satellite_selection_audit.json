@@ -1,0 +1,39 @@
+{
+  "M4B_STATUS": "IN_PROGRESS",
+  "stages": {
+    "stage_1_geometry": "PASS",
+    "stage_2_landsat": "PASS",
+    "stage_3_sentinel": "PASS",
+    "stage_4_satellite_gate": "PASS",
+    "stage_5_refinement": "PASS",
+    "stage_6_dedup": "PASS",
+    "stage_7_top8": "PASS"
+  },
+  "base_candidate_count": 36,
+  "base_satellite_eligible": 34,
+  "top5_base_for_refinement": [
+    "M4B-B-R00-C02",
+    "M4B-B-R01-C04",
+    "M4B-B-R04-C03",
+    "M4B-B-R03-C04",
+    "M4B-B-R03-C01"
+  ],
+  "refinement_windows_generated": 41,
+  "deduplicated_total_candidates": 72,
+  "final_satellite_eligible": 65,
+  "satellite_top8": [
+    "M4B-B-R00-C02",
+    "M4B-B-R01-C04",
+    "M4B-R-5EEC8B7710",
+    "M4B-R-54198592E1",
+    "M4B-R-D648858C02",
+    "M4B-B-R03-C04",
+    "M4B-B-R04-C03",
+    "M4B-B-R03-C01"
+  ],
+  "worldpop_screening": "NOT_RUN",
+  "primary_demo_aoi": "NOT_SELECTED",
+  "risk_used_for_selection": false,
+  "population_used_for_selection": false,
+  "source_hash_audit": "PASS"
+}

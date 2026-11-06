@@ -1,0 +1,21 @@
+Organization: United Nations Global Hub on Big Data and Data Science for Official Statistics
+Official URL: https://unbdc.stats.gov.cn/
+Downloaded: 2026-09-04T14:34:54Z
+
+Asset: original/header_title.png
+Source URL: https://unbdc.stats.gov.cn/images/header_title.png
+Source type: official website static asset
+Format: PNG, 916 x 184, RGBA
+Transparent: yes
+Use: white identity for dark backgrounds
+Processing: none; byte-identical copy in processed/global_hub_white_transparent_official.png
+
+Asset: original/logoActive.jpg
+Source URL: https://unbdc.stats.gov.cn/images/logoActive.jpg
+Source type: official website static asset
+Format: JPEG, 459 x 93, RGB
+Transparent: no; official white background retained
+Use: dark identity for white backgrounds
+Processing: none; byte-identical copy in processed/global_hub_color_on_white_official.jpg
+
+No colors, proportions, typography, or clear space were altered.

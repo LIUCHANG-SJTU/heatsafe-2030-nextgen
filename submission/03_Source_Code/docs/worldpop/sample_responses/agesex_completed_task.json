@@ -1,0 +1,283 @@
+{
+  "request_hash": "5df0c58b63554e9e64d1a530a1a4f400f985d2e8e60a9615a51a07b3cceb846e",
+  "task_id": "d1f540c9-2155-4055-be69-ef38afda243c",
+  "submitted_at": "2026-08-25T04:18:49.591488+00:00",
+  "retrieved_at": "2026-08-25T04:19:09.405533+00:00",
+  "result": {
+    "agesex_pyramid": [
+      {
+        "class": "00",
+        "age": "0 to 1",
+        "female": 0.02,
+        "male": 0.02
+      },
+      {
+        "class": "01",
+        "age": "1 to 5",
+        "female": 0.08,
+        "male": 0.09
+      },
+      {
+        "class": "05",
+        "age": "5 to 10",
+        "female": 0.15,
+        "male": 0.17
+      },
+      {
+        "class": "10",
+        "age": "10 to 15",
+        "female": 0.14,
+        "male": 0.16
+      },
+      {
+        "class": "15",
+        "age": "15 to 20",
+        "female": 0.24,
+        "male": 0.27
+      },
+      {
+        "class": "20",
+        "age": "20 to 25",
+        "female": 0.39,
+        "male": 0.46
+      },
+      {
+        "class": "25",
+        "age": "25 to 30",
+        "female": 0.32,
+        "male": 0.4
+      },
+      {
+        "class": "30",
+        "age": "30 to 35",
+        "female": 0.27,
+        "male": 0.31
+      },
+      {
+        "class": "35",
+        "age": "35 to 40",
+        "female": 0.4,
+        "male": 0.41
+      },
+      {
+        "class": "40",
+        "age": "40 to 45",
+        "female": 0.28,
+        "male": 0.3
+      },
+      {
+        "class": "45",
+        "age": "45 to 50",
+        "female": 0.18,
+        "male": 0.2
+      },
+      {
+        "class": "50",
+        "age": "50 to 55",
+        "female": 0.2,
+        "male": 0.21
+      },
+      {
+        "class": "55",
+        "age": "55 to 60",
+        "female": 0.24,
+        "male": 0.24
+      },
+      {
+        "class": "60",
+        "age": "60 to 65",
+        "female": 0.23,
+        "male": 0.2
+      },
+      {
+        "class": "65",
+        "age": "65 to 70",
+        "female": 0.14,
+        "male": 0.12
+      },
+      {
+        "class": "70",
+        "age": "70 to 75",
+        "female": 0.13,
+        "male": 0.11
+      },
+      {
+        "class": "75",
+        "age": "75 to 80",
+        "female": 0.08,
+        "male": 0.06
+      },
+      {
+        "class": "80",
+        "age": "80 and over",
+        "female": 0.05,
+        "male": 0.04
+      },
+      {
+        "class": "85",
+        "age": "85 and over",
+        "female": 0.04,
+        "male": 0.03
+      },
+      {
+        "class": "90",
+        "age": "90 and over",
+        "female": 0.02,
+        "male": 0.01
+      }
+    ],
+    "total_population": 7.4,
+    "area_km2": 0.0624,
+    "data_year": 2026,
+    "data_source": "worldpop_R2025A_2026_100m",
+    "age_range": [
+      0,
+      90
+    ],
+    "sex": "both",
+    "resolution": "100m",
+    "processing_time_ms": 7409
+  },
+  "raw_task_status": {
+    "task_id": "d1f540c9-2155-4055-be69-ef38afda243c",
+    "status": "success",
+    "progress": 100.0,
+    "stage": "Completed",
+    "result": {
+      "agesex_pyramid": [
+        {
+          "class": "00",
+          "age": "0 to 1",
+          "female": 0.02,
+          "male": 0.02
+        },
+        {
+          "class": "01",
+          "age": "1 to 5",
+          "female": 0.08,
+          "male": 0.09
+        },
+        {
+          "class": "05",
+          "age": "5 to 10",
+          "female": 0.15,
+          "male": 0.17
+        },
+        {
+          "class": "10",
+          "age": "10 to 15",
+          "female": 0.14,
+          "male": 0.16
+        },
+        {
+          "class": "15",
+          "age": "15 to 20",
+          "female": 0.24,
+          "male": 0.27
+        },
+        {
+          "class": "20",
+          "age": "20 to 25",
+          "female": 0.39,
+          "male": 0.46
+        },
+        {
+          "class": "25",
+          "age": "25 to 30",
+          "female": 0.32,
+          "male": 0.4
+        },
+        {
+          "class": "30",
+          "age": "30 to 35",
+          "female": 0.27,
+          "male": 0.31
+        },
+        {
+          "class": "35",
+          "age": "35 to 40",
+          "female": 0.4,
+          "male": 0.41
+        },
+        {
+          "class": "40",
+          "age": "40 to 45",
+          "female": 0.28,
+          "male": 0.3
+        },
+        {
+          "class": "45",
+          "age": "45 to 50",
+          "female": 0.18,
+          "male": 0.2
+        },
+        {
+          "class": "50",
+          "age": "50 to 55",
+          "female": 0.2,
+          "male": 0.21
+        },
+        {
+          "class": "55",
+          "age": "55 to 60",
+          "female": 0.24,
+          "male": 0.24
+        },
+        {
+          "class": "60",
+          "age": "60 to 65",
+          "female": 0.23,
+          "male": 0.2
+        },
+        {
+          "class": "65",
+          "age": "65 to 70",
+          "female": 0.14,
+          "male": 0.12
+        },
+        {
+          "class": "70",
+          "age": "70 to 75",
+          "female": 0.13,
+          "male": 0.11
+        },
+        {
+          "class": "75",
+          "age": "75 to 80",
+          "female": 0.08,
+          "male": 0.06
+        },
+        {
+          "class": "80",
+          "age": "80 and over",
+          "female": 0.05,
+          "male": 0.04
+        },
+        {
+          "class": "85",
+          "age": "85 and over",
+          "female": 0.04,
+          "male": 0.03
+        },
+        {
+          "class": "90",
+          "age": "90 and over",
+          "female": 0.02,
+          "male": 0.01
+        }
+      ],
+      "total_population": 7.4,
+      "area_km2": 0.0624,
+      "data_year": 2026,
+      "data_source": "worldpop_R2025A_2026_100m",
+      "age_range": [
+        0,
+        90
+      ],
+      "sex": "both",
+      "resolution": "100m",
+      "processing_time_ms": 7409
+    },
+    "error": null
+  }
+}

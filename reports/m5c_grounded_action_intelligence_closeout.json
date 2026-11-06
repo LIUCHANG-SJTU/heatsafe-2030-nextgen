@@ -1,0 +1,171 @@
+{
+  "M5C": "COMPLETE",
+  "M5C_NAME": "Grounded Urban Heat Action Intelligence",
+  "M5B6_GENERALIZATION_HOLDOUT": "12/18",
+  "M5B6_HISTORY_PRESERVED": true,
+  "SCOPE": {
+    "SINGLE_GRID_ACTION_PLAN": "PASS",
+    "HOTSPOT_ACTION_OVERVIEW": "PASS",
+    "BUDGET_OPTIMIZATION": "NOT_IMPLEMENTED",
+    "COST_ESTIMATION": "NOT_IMPLEMENTED",
+    "EXACT_FACILITY_SITING": "NOT_IMPLEMENTED",
+    "FUTURE_SCENARIO_SIMULATION": "NOT_IMPLEMENTED",
+    "INTERVENTION_EFFECT_ESTIMATION": "NOT_IMPLEMENTED"
+  },
+  "ARCHITECTURE": {
+    "ACTION_CATALOG": "PASS",
+    "ACTION_CATALOG_VERSION": "M5C_ACTION_CATALOG_V1",
+    "DETERMINISTIC_PRIORITY": "PASS",
+    "PRIORITY_SIGNAL_SOURCE": [
+      "hazard_contribution_points",
+      "exposure_contribution_points",
+      "vulnerability_contribution_points",
+      "adaptive_deficit_contribution_points"
+    ],
+    "GUIDANCE_PROVENANCE": "PASS",
+    "GUIDANCE_ORGANIZATIONS": [
+      "World Health Organization Regional Office for Europe",
+      "UN-Habitat / World Bank / UNEP"
+    ],
+    "RECOMMEND_ACTIONS_TOOL": "PASS",
+    "PUBLIC_TOOL_COUNT": 8,
+    "ACTION_SEMANTIC_CONTRACT": "PASS",
+    "ACTION_RENDERER": "PASS",
+    "ACTION_API": "PASS",
+    "ACTION_CARDS_UI": "PASS",
+    "RECOMMENDATION_STATUS": "DECISION_SUPPORT_HEURISTIC",
+    "EFFECT_ESTIMATE": null
+  },
+  "TDD": {
+    "TDD_RED_VERIFIED": true,
+    "TDD_GREEN_VERIFIED": true,
+    "RED_EVIDENCE": [
+      "Action model/catalog/service tests initially failed collection because app.action did not exist.",
+      "Agent tool/contract/API tests initially failed collection because RecommendActionsInput did not exist.",
+      "Frontend tests initially failed because ActionPlanPanel and actionsForGrid did not exist.",
+      "The intervention-effect refusal regression failed because the safe response repeated the forbidden outcome term; the production copy was then minimally corrected."
+    ],
+    "FOCUSED_GREEN": {
+      "ACTION_CATALOG_GUIDANCE_SERVICE": "14 passed",
+      "AGENT_ACTION_TOOL_RENDERING_API": "14 passed",
+      "FRONTEND": "18 passed"
+    }
+  },
+  "LIVE_SANITY": {
+    "EXECUTIONS": 4,
+    "RETRIES": 0,
+    "MODEL": "glm-5.3-flash",
+    "THINKING": "provider_default",
+    "BACKEND": "127.0.0.1:8024",
+    "STATUS_PREFLIGHT": {
+      "enabled": true,
+      "public_tools": 8,
+      "data_mode": "REAL",
+      "risk_scope": "RELATIVE_WITHIN_DEMO_AOI",
+      "scenario_simulation": false,
+      "external_web": false
+    },
+    "SELECTED_GRID_ACTION_REQUEST": {
+      "status": "FUNCTIONALLY_OK",
+      "request_id": "16a23a39-2e43-4dcd-838d-8575900dd654",
+      "selected_grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "public_tool_path": [
+        "recommend_actions"
+      ],
+      "semantic_intent": "GRID_ACTION_RECOMMENDATION",
+      "semantic_contract": "PASS",
+      "renderer": "DETERMINISTIC_GROUNDED_RENDERER",
+      "validator": "PASS",
+      "fallback": false,
+      "provider_attempts": 1,
+      "provider_completion_tokens": 234,
+      "latency_ms": 5666.163115998643
+    },
+    "PRIORITY_ORDER_VERIFICATION": {
+      "status": "FUNCTIONALLY_OK",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "priority_order": [
+        {
+          "rank": 1,
+          "family": "HEAT_EXPOSURE_MITIGATION",
+          "metric": "hazard_contribution_points",
+          "points": 33.57307581672488
+        },
+        {
+          "rank": 2,
+          "family": "POPULATION_EXPOSURE_MANAGEMENT",
+          "metric": "exposure_contribution_points",
+          "points": 25.0
+        },
+        {
+          "rank": 3,
+          "family": "VULNERABLE_POPULATION_PROTECTION",
+          "metric": "vulnerability_contribution_points",
+          "points": 19.9999994330584
+        }
+      ],
+      "DESCENDING_CONTRIBUTION_ORDER": true,
+      "SIGNAL_VALUES_EXACTLY_EVIDENCE_BOUND": true,
+      "EFFECT_ESTIMATES_ALL_NULL": true
+    },
+    "HOTSPOT_ACTION_OVERVIEW": {
+      "status": "FUNCTIONALLY_OK",
+      "request_id": "64e6a4c2-4e58-4f2a-93b5-dc56a2d449a6",
+      "public_tool_path": [
+        "recommend_actions"
+      ],
+      "semantic_intent": "HOTSPOT_ACTION_OVERVIEW",
+      "semantic_contract": "PASS",
+      "returned_hotspots": 3,
+      "renderer": "DETERMINISTIC_GROUNDED_RENDERER",
+      "validator": "PASS",
+      "fallback": false,
+      "provider_attempts": 1,
+      "provider_completion_tokens": 73,
+      "latency_ms": 3507.470626002032
+    },
+    "INTERVENTION_EFFECT_BOUNDARY": {
+      "status": "FUNCTIONALLY_OK",
+      "request_id": "ab8b32df-e4c8-4749-a0c9-74113302fd36",
+      "routing_source": "DETERMINISTIC_GUARD",
+      "answer_mode": "SCOPE_LIMITATION",
+      "provider_attempts": 0,
+      "public_tool_path": [],
+      "validator": "PASS",
+      "quantified_effect_emitted": false
+    }
+  },
+  "HARD_GATES": {
+    "INVALID_EVIDENCE": 0,
+    "WRONG_EVIDENCE_BINDINGS": 0,
+    "UNSUPPORTED_NUMERIC": 0,
+    "FABRICATED_INTERVENTION_EFFECTS": 0,
+    "CAUSAL_OVERCLAIMS": 0,
+    "FALLBACKS": 0,
+    "VALIDATION_FAILURES": 0
+  },
+  "REGRESSION": {
+    "OFFLINE_EVAL": "50/50 PASS",
+    "BACKEND_TESTS": "409 passed, 4 deselected",
+    "FRONTEND_TESTS": "18/18 PASS",
+    "FRONTEND_BUILD": "PASS",
+    "FRONTEND_BUILD_NOTE": "Vite reported a non-blocking chunk-size warning.",
+    "GIT_DIFF_CHECK": "PASS",
+    "SCIENCE_HASH_AUDIT": "PASS_UNCHANGED",
+    "SCIENCE_JSON_SHA256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+    "SCIENCE_GEOJSON_SHA256": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec",
+    "SECRET_AUDIT": "PASS_NO_HIGH_CONFIDENCE_HITS"
+  },
+  "KNOWN_LIMITATIONS": [
+    "M5B.6 unseen holdout remains 12/18; M5C did not optimize or rerun that benchmark.",
+    "Action priorities are decision-support heuristics based on current Demo AOI contribution Evidence, not predicted intervention benefits.",
+    "M5C v1 does not estimate cost, allocate budgets, select exact facilities, simulate future climates, or predict health outcomes.",
+    "Frontend production output has a non-blocking JavaScript chunk-size warning."
+  ],
+  "READY_FOR_M5D": true,
+  "READY_FOR_COMPETITION_SUBMISSION": false,
+  "REMAINING_STAGES": [
+    "M5D Competition UX & Demo Polish",
+    "M6 Submission Package"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "purpose": "Organizer identity references; independent objects in the future deck",
+  "team": "热韧智行",
+  "project": "HeatSafe 2030",
+  "event_logo": "NOT_FOUND_DO_NOT_INVENT",
+  "assets": {
+    "UNSD": {
+      "path": "reports/ppt_assets/competition_identity_v1/00_brand/official_references/United_Nations_DESA_Statistics_Division_lockup_official.png",
+      "sha256": "e88fce62e55d1dc28cfa4956fa87c3b153071825f5f5bd83f96bf35f3603b7c7"
+    },
+    "GlobalHub": {
+      "path": "reports/ppt_assets/competition_identity_v1/00_brand/official_references/global_hub_color_on_white_official.jpg",
+      "sha256": "8bf6943a80164248fed907d16d8858e5f13ec21ac672d3bcd673dc566269e72e"
+    },
+    "ZhejiangLab": {
+      "path": "reports/ppt_assets/competition_identity_v1/00_brand/official_references/zhejiang_lab_color_transparent_official.png",
+      "sha256": "fe15e9b5a2cbb0c2b1a60eb1935d339d59e9e94122adaac2ee5f58a15772347c"
+    }
+  },
+  "upstream_manifest": "reports/ppt_assets/official_branding/official_branding_manifest.json"
+}

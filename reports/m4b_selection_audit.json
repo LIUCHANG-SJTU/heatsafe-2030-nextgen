@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "selection_method": "PARETO_MAXIMIN_DEMO_SUITABILITY",
+  "risk_used_for_selection": false,
+  "selector_contract": "extra_forbid",
+  "ranked_candidates": [
+    {
+      "candidate_id": "M4B-B-R01-C04",
+      "population_density_per_km2": 3787.2619999999997,
+      "lst_p90_p10_spread_c": 14.901883595999976,
+      "green_p90_p10_spread": 0.8979199999999999,
+      "vulnerability_share_spread": 0.03316034350652941,
+      "populated_cell_fraction": 1.0,
+      "water_fraction": 0.120124,
+      "landsat_valid_fraction": 1.0,
+      "sentinel_valid_fraction": 1.0,
+      "satellite_balance_score": 0.546875,
+      "population_rank": 0.0,
+      "thermal_rank": 0.6,
+      "vegetation_rank": 0.6,
+      "vulnerability_rank": 0.8,
+      "pareto_front": 2,
+      "demo_balance_score": 0.0,
+      "explanation_labels": [
+        "STRONG_VULNERABILITY_VARIATION",
+        "EXCELLENT_SATELLITE_COVERAGE"
+      ]
+    },
+    {
+      "candidate_id": "M4B-R-5EEC8B7710",
+      "population_density_per_km2": 10438.3372,
+      "lst_p90_p10_spread_c": 15.108673806000013,
+      "green_p90_p10_spread": 0.9353599999999999,
+      "vulnerability_share_spread": 0.03770450108419693,
+      "populated_cell_fraction": 0.96,
+      "water_fraction": 0.21159877116067713,
+      "landsat_valid_fraction": 1.0,
+      "sentinel_valid_fraction": 1.0,
+      "satellite_balance_score": 0.5078125,
+      "population_rank": 0.6,
+      "thermal_rank": 0.8,
+      "vegetation_rank": 0.8,
+      "vulnerability_rank": 1.0,
+      "pareto_front": 1,
+      "demo_balance_score": 0.6,
+      "explanation_labels": [
+        "STRONG_THERMAL_CONTRAST",
+        "STRONG_GREEN_CONTRAST",
+        "STRONG_VULNERABILITY_VARIATION",
+        "EXCELLENT_SATELLITE_COVERAGE"
+      ]
+    },
+    {
+      "candidate_id": "M4B-R-D648858C02",
+      "population_density_per_km2": 5495.0064,
+      "lst_p90_p10_spread_c": 9.870729057000005,
+      "green_p90_p10_spread": 0.73168,
+      "vulnerability_share_spread": 0.017112360485359704,
+      "populated_cell_fraction": 1.0,
+      "water_fraction": 0.02849679791034149,
+      "landsat_valid_fraction": 1.0,
+      "sentinel_valid_fraction": 1.0,
+      "satellite_balance_score": 0.46875,
+      "population_rank": 0.4,
+      "thermal_rank": 0.2,
+      "vegetation_rank": 0.4,
+      "vulnerability_rank": 0.4,
+      "pareto_front": 2,
+      "demo_balance_score": 0.2,
+      "explanation_labels": [
+        "LOW_WATER_DOMINANCE",
+        "EXCELLENT_SATELLITE_COVERAGE"
+      ]
+    },
+    {
+      "candidate_id": "M4B-B-R03-C04",
+      "population_density_per_km2": 10852.9296,
+      "lst_p90_p10_spread_c": 15.609071933999992,
+      "green_p90_p10_spread": 0.95696,
+      "vulnerability_share_spread": 0.000146335555195512,
+      "populated_cell_fraction": 1.0,
+      "water_fraction": 0.17257145142902858,
+      "landsat_valid_fraction": 1.0,
+      "sentinel_valid_fraction": 1.0,
+      "satellite_balance_score": 0.4296875,
+      "population_rank": 0.8,
+      "thermal_rank": 1.0,
+      "vegetation_rank": 1.0,
+      "vulnerability_rank": 0.0,
+      "pareto_front": 1,
+      "demo_balance_score": 0.0,
+      "explanation_labels": [
+        "HIGH_POPULATION_DENSITY",
+        "STRONG_THERMAL_CONTRAST",
+        "STRONG_GREEN_CONTRAST",
+        "EXCELLENT_SATELLITE_COVERAGE"
+      ]
+    },
+    {
+      "candidate_id": "M4B-B-R04-C03",
+      "population_density_per_km2": 15436.696399999999,
+      "lst_p90_p10_spread_c": 9.906618266999999,
+      "green_p90_p10_spread": 0.56352,
+      "vulnerability_share_spread": 0.018436377390963668,
+      "populated_cell_fraction": 1.0,
+      "water_fraction": 0.010094454376984807,
+      "landsat_valid_fraction": 1.0,
+      "sentinel_valid_fraction": 0.9775,
+      "satellite_balance_score": 0.3984375,
+      "population_rank": 1.0,
+      "thermal_rank": 0.4,
+      "vegetation_rank": 0.0,
+      "vulnerability_rank": 0.6,
+      "pareto_front": 1,
+      "demo_balance_score": 0.0,
+      "explanation_labels": [
+        "HIGH_POPULATION_DENSITY",
+        "LOW_WATER_DOMINANCE",
+        "EXCELLENT_SATELLITE_COVERAGE"
+      ]
+    },
+    {
+      "candidate_id": "M4B-B-R03-C01",
+      "population_density_per_km2": 4825.88,
+      "lst_p90_p10_spread_c": 9.219083543999986,
+      "green_p90_p10_spread": 0.57472,
+      "vulnerability_share_spread": 0.011857922629908799,
+      "populated_cell_fraction": 1.0,
+      "water_fraction": 0.001344,
+      "landsat_valid_fraction": 1.0,
+      "sentinel_valid_fraction": 1.0,
+      "satellite_balance_score": 0.390625,
+      "population_rank": 0.2,
+      "thermal_rank": 0.0,
+      "vegetation_rank": 0.2,
+      "vulnerability_rank": 0.2,
+      "pareto_front": 3,
+      "demo_balance_score": 0.0,
+      "explanation_labels": [
+        "LOW_WATER_DOMINANCE",
+        "EXCELLENT_SATELLITE_COVERAGE"
+      ]
+    }
+  ],
+  "top3": [
+    "M4B-R-5EEC8B7710",
+    "M4B-B-R04-C03",
+    "M4B-B-R03-C04"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "method": "FRACTIONAL_AREA_COUNT_TRANSFER",
+  "source_crs": "EPSG:4326",
+  "target_crs": "+proj=aeqd +lat_0=30.211 +lon_0=120.093 +datum=WGS84 +units=m +type=crs",
+  "source_pixels": 3348,
+  "source_valid_pixels": 2581,
+  "target_cells": 400,
+  "nonzero_weights": 4537,
+  "weights_sum_by_source_not_exceeding_one": true
+}

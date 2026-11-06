@@ -36,6 +36,7 @@ export interface AgentMessage {
 }
 
 export interface AgentContext {
+  locale: "zh-CN" | "en";
   selected_grid_id?: string | null;
   active_layer?: string | null;
   focused_hotspot_id?: string | null;

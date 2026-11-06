@@ -69,7 +69,7 @@ def main() -> int:
             failures.append("analyzable_land_count")
         if checks["water_count"] != 85:
             failures.append("water_count")
-        if len(status.get("tools", [])) != 7:
+        if len(status.get("tools", [])) != 8:
             failures.append("tools")
         if status.get("scenario_simulation") is not False:
             failures.append("scenario_simulation")

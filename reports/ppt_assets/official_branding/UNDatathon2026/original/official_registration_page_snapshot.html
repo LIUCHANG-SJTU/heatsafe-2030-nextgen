@@ -1,0 +1,528 @@
+<!-- 简体中文用zh-Hans 英文版用en-US -->
+ <html lang="zh-Hans"><head>
+  <meta charset="utf-8">
+  <!-- seo优化 -->
+  <meta name="title" content="">
+  <meta name="keywords" content="">
+  <meta name="description" content="">
+
+  <meta name="renderer" content="webkit|ie-comp|ie-stand">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="format-detection" content="email=no">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>报名</title>
+  <script src="../../images/applicatelatest.js"></script>
+  <script>
+    window.topBgGlobal = "";  // 顶部导航背景图片
+  </script>
+<link rel="icon" pre-href="$assetsPublicPathfavicon.ico"></head>
+
+<body>
+  <div class="seo_content">
+    <!-- 
+     此处填写seo优化代码
+     通常直接用 “置标” 填写需要被抓取到的服务端渲染内容
+     注：该区域不会显示在页面上
+     -->
+  </div>
+  <div class="body_container">
+    <!--
+ * @Author: Qian.qianchen
+ * @Date: 2021-05-28 15:23:22
+ * @LastEditors: 刘东明
+ * @Description: 公共头部静态文件 
+ * @FilePath: \unpublicstations\src\header\header.shtml
+-->
+<html>
+
+<head>
+  <link rel="stylesheet" href="" pre-href="$assetsPublicPathiconfont.css">
+  <script src="/images/header.js"></script>
+</head>
+
+<body>
+  <div id="commHeader" class="header"></div>
+  <script>
+    new header("#commHeader", {
+      userInfo: [
+       {
+          text: "登录",
+          url: "https://unbdc.stats.gov.cn/qtlm/login/",
+        },
+        {
+          text: "注册",
+          url: "https://unbdc.stats.gov.cn/qtlm/register/",
+        }, 
+      ],
+      emailUrl: "https://unbdc.stats.gov.cn/qtlm/myCollect/", // 登录状态下点击顶部邮箱进入的页面
+      headerLogo:window.assetsPublicPath + "header_title.png",//透明
+      headerLogoWhite:window.assetsPublicPath + "logoActive.jpg",//白底
+      topBg: window.topBgGlobal,
+      
+      navList: [
+        {
+          text: "首页", // 导航标题
+          url: "/", // 跳转路径
+          target: '_self', // 跳转方式
+          expand: false, // pad端和手机端二级导航是否展开，没有二级导航无效
+          children: [] // 二级导航,不填就不显示下拉
+        },
+        
+          {
+            text: "关于我们",
+            url: "https://unbdc.stats.gov.cn/gywm_4202/",
+            target: '_self',
+            expand: false, // pad端和手机端二级导航是否展开，没有二级导航无效
+            children: [
+            
+            {
+              text: "组织架构",
+              url: "https://unbdc.stats.gov.cn/gywm_4202/zzjg/",
+              target: '_self',
+            },
+            
+            {
+              text: "行动与使命",
+              url: "https://unbdc.stats.gov.cn/gywm_4202/xdysm/",
+              target: '_self',
+            },
+            
+            {
+              text: "大事记",
+              url: "https://unbdc.stats.gov.cn/gywm_4202/dsj/",
+              target: '_self',
+            },
+            
+            ]
+          },
+        
+          {
+            text: "新闻",
+            url: "https://unbdc.stats.gov.cn/xw/",
+            target: '_self',
+            expand: false, // pad端和手机端二级导航是否展开，没有二级导航无效
+            children: [
+            
+            ]
+          },
+        
+          {
+            text: "创新与成果",
+            url: "https://unbdc.stats.gov.cn/cxycg/",
+            target: '_self',
+            expand: false, // pad端和手机端二级导航是否展开，没有二级导航无效
+            children: [
+            
+            {
+              text: "成果集锦",
+              url: "https://unbdc.stats.gov.cn/cxycg/qtcxyyxm/",
+              target: '_self',
+            },
+            
+            {
+              text: "共同富裕",
+              url: "https://unbdc.stats.gov.cn/cxycg/gtfy/",
+              target: '_self',
+            },
+            
+            {
+              text: "价格统计",
+              url: "https://unbdc.stats.gov.cn/cxycg/jgtj/",
+              target: '_self',
+            },
+            
+            {
+              text: "农业遥感",
+              url: "https://unbdc.stats.gov.cn/cxycg/nyyg/",
+              target: '_self',
+            },
+            
+            {
+              text: "人口统计",
+              url: "https://unbdc.stats.gov.cn/cxycg/rktj/",
+              target: '_self',
+            },
+            
+            ]
+          },
+        
+          {
+            text: "国际交流与合作",
+            url: "https://unbdc.stats.gov.cn/gjjlyhz/",
+            target: '_self',
+            expand: false, // pad端和手机端二级导航是否展开，没有二级导航无效
+            children: [
+            
+            {
+              text: "全球中心对外交流",
+              url: "https://unbdc.stats.gov.cn/gjjlyhz/qyzxhzxm/",
+              target: '_self',
+            },
+            
+            {
+              text: "联合国统计基本原则",
+              url: "https://unbdc.stats.gov.cn/gjjlyhz/gjsjjsqxm/",
+              target: '_self',
+            },
+            
+            ]
+          },
+        
+        
+          {
+            text: "能力建设",
+            url: "https://unbdc.stats.gov.cn/nljs/",
+            target: '_self',
+            expand: false, // pad端和手机端二级导航是否展开，没有二级导航无效
+            children: [
+            
+            {
+              text: "大数据国际研讨班",
+              url: "https://unbdc.stats.gov.cn/nljs/dsjgjytb/",
+              target: '_self',
+            },
+            
+            {
+              text: "联合国黑客松比赛",
+              url: "https://unbdc.stats.gov.cn/nljs/lhghksbs/",
+              target: '_self',
+            },
+            
+            {
+              text: "在线培训",
+              url: "https://unbdc.stats.gov.cn/nljs/zxpx/",
+              target: '_self',
+            },
+            
+            ]
+          },
+        
+        
+          {
+            text: "走进中国",
+            url: "https://unbdc.stats.gov.cn/zjzg/",
+            target: '_self',
+            expand: false, // pad端和手机端二级导航是否展开，没有二级导航无效
+            children: [
+            
+            {
+              text: "数字中国印象",
+              url: "https://unbdc.stats.gov.cn/zjzg/szzgyx/",
+              target: '_self',
+            },
+            
+            ]
+          },
+        
+        
+          {
+            text: "专题",
+            url: "https://unbdc.stats.gov.cn/zt/",
+            target: '_self',
+            expand: false, // pad端和手机端二级导航是否展开，没有二级导航无效
+            children: [
+            
+            {
+              text: "国际统计数据",
+              url: "https://unbdc.stats.gov.cn/zt/gjtjsj/",
+              target: '_self',
+            },
+            
+            
+            {
+              text: "联合国世界数据论坛",
+              url: "https://unstats.un.org/unsd/undataforum/index.html",
+              target: '_blank',
+            },
+            
+            
+            {
+              text: "数系列研究成果在线体验",
+              url: "https://unbdc.stats.gov.cn/zt/sxlyjcgzxty/",
+              target: '_self',
+            },
+            
+            {
+              text: "专家库",
+              url: "https://unbdc.stats.gov.cn/zt/zjk/",
+              target: '_self',
+            },
+            
+            ]
+          },
+        
+      ],
+      langUrl: "/en/", // 切换中英文
+      searchUrl: "https://unbdc.stats.gov.cn/qtlm/newsSearch/", // 搜索
+      mounted: function () {
+        var $el = $(this.$el);
+         $(".header_top .first_part .user_info").css("dispaly","none");
+      }
+    });
+  </script>
+</body>
+
+</html>
+    <div id="app"></div>
+    <!--
+ * @Author: Qian.qianchen
+ * @Date: 2021-05-28 15:47:58
+ * @LastEditors: 陈菲菲
+ * @Description: 公共底部静态页面
+ * @FilePath: \unpublicstations\src\footer\footer.shtml
+-->
+<html>
+
+<head>
+  <script src="/images/footer.js"></script>
+</head>
+
+<body>
+  <div id="footer" class="footer"></div>
+  <script>
+    new footer("#footer", {
+      iconList: [
+        {
+          text: "电话：0571-89190507",
+          imgUrl: window.assetsPublicPath + "footer_icon1.png",
+          // url: "#",
+          // target: "_self",
+        },
+        {
+          text: "邮箱：zjzdglc@stats.gov.cn",
+          imgUrl: window.assetsPublicPath + "footer_icon2.png",
+          // url: "#",
+          // target: "_self",
+        },
+        {
+        text: "单位地址：杭州市西湖区天目山路323号<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;浙江国调大厦",
+        imgUrl: window.assetsPublicPath + "footer_icon4.png",
+        },
+        {
+          text: "给我们建议",
+          imgUrl: window.assetsPublicPath + "footer_icon3.png",
+          url: "https://unbdc.stats.gov.cn/qtlm/yjhjy/",
+          target: "_self",
+        },
+      ],
+      footerList: [
+        {
+          title: "关于我们",
+          twoLine: false,//是否呈两列显示
+          children: [
+            
+              {
+                text: "组织架构",
+                url: "https://unbdc.stats.gov.cn/gywm_4202/zzjg/",
+                target: "_self",
+              },
+            
+              {
+                text: "行动与使命",
+                url: "https://unbdc.stats.gov.cn/gywm_4202/xdysm/",
+                target: "_self",
+              },
+            
+              {
+                text: "大事记",
+                url: "https://unbdc.stats.gov.cn/gywm_4202/dsj/",
+                target: "_self",
+              },
+            
+          ]
+        },
+        {
+          title: "相关机构",
+          twoLine: false,//是否呈两列显示
+          children: [
+            
+              {
+                text: "联合国大数据全球平台",
+                url: "https://unstats.un.org/bigdata/",
+                target: "_blank",
+              },
+            
+              {
+                text: "联合国大数据全球平台巴西区域中心",
+                url: "https://hub.ibge.gov.br/",
+                target: "_blank",
+              },
+            
+              {
+                text: "联合国大数据全球平台卢旺达区域中心",
+                url: "https://unstats.un.org/bigdata/regional-hubs.cshtml#rwanda",
+                target: "_blank",
+              },
+            
+              {
+                text: "联合国大数据全球平台阿拉伯联合酋长国区域中心",
+                url: "https://unstats.un.org/bigdata/regional-hubs.cshtml#uae",
+                target: "_blank",
+              },
+            
+          ]
+        },
+        {
+          title: "友情链接",
+          twoLine: true,//是否呈两列显示
+          children: [
+            
+              {
+                text: "阿里研究院",
+                url: "http://www.aliresearch.com/cn/index",
+                target: "_blank",
+              },
+            
+              {
+                text: "腾讯研究院",
+                url: "https://www.tisi.org/",
+                target: "_blank",
+              },
+            
+              {
+                text: "之江实验室",
+                url: "https://www.zhejianglab.com/",
+                target: "_blank",
+              },
+            
+              {
+                text: "浪潮集团",
+                url: "https://www.inspur.com/lcjtww/gylc32/2315125/index.html",
+                target: "_blank",
+              },
+            
+              {
+                text: "浙江大学",
+                url: "https://www.zju.edu.cn/",
+                target: "_blank",
+              },
+            
+              {
+                text: "贵州财经大学",
+                url: "https://www.gufe.edu.cn/",
+                target: "_blank",
+              },
+            
+              {
+                text: "中国人民大学统计学院",
+                url: "http://stat.ruc.edu.cn/",
+                target: "_blank",
+              },
+            
+          ]
+        },
+      ],
+      singleTextList: {
+        title: "<p style='white-space:nowrap;'>联合国统计大数据和</p>数据科学全球中心",
+        copy: "Copyright © Zhejiang Provincial Center for Big Data Application in Statistics All Rights Reserved",
+      },
+      copyright: {
+      
+        text: "版权声明",
+        url: "https://unbdc.stats.gov.cn/qtlm/bqsm/202208/t20220810_576.html",
+        target: "_blank",
+      
+      },
+      userLink: {
+      
+        text: "使用帮助",
+        url: "https://unbdc.stats.gov.cn/qtlm/sybz/202208/t20220810_577.html",
+        target: "_blank",
+      
+      },
+      numberObj1: {
+        text: "备案号：浙ICP备17023767号-7",
+        url: "https://beian.miit.gov.cn",
+        target: "_blank",
+      },
+      numberObj2: {
+        text: "浙公网安备：33010602012950号",
+        url: "https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33010602012950",
+        target: "_blank",
+      },
+    });
+  </script>
+</body>
+
+</html>
+  </div>
+  <script>
+    new applicatelatest("#app", {
+
+      pdfName:'2026联合国数据马拉松中国赛手册.pdf',
+      pdfDesc: "2026联合国数据马拉松中国赛手册.pdf",
+      pdf: "./202608/P020260807335629807779.pdf",//点击下载资源
+
+      //选题方向描述 暂时不确定是下拉还是手动输入 该字段暂时不填
+      // optionsTeamNum: [
+      //   {
+      //     value: '粮食安全',
+      //     label: '粮食安全',
+      //   },
+      //   {
+      //     value: '城市治理',
+      //     label: '城市治理',
+      //   },
+      //   {
+      //     value: '环境监测',
+      //     label: '环境监测',
+      //   },
+      // ],
+     //学历下拉 新增
+      optionsEducation: [{
+        value: "大专以下",
+        label: "大专以下",
+      },
+      {
+        value: "大专",
+        label: "大专",
+      },
+      {
+        value: "本科",
+        label: "本科",
+      },
+      {
+        value: "硕士",
+        label: "硕士",
+      },
+      {
+        value: "博士",
+        label: "博士",
+      },
+      ],
+      // 面包屑
+      location: [{
+        title: "首页",
+        url: "/",
+        target: "_self"
+      },
+      {
+        title: "报名",
+        url: "https://unbdc.stats.gov.cn/qtlm/bm_2026/",
+        target: "_self"
+      },
+      ],
+      titleObj: {
+        title: "活动详情",
+        lineColorIcon: "white",
+      },
+      messageObj: {
+        title: "活动报名",
+        lineColorIcon: "red",
+      },
+      afterSuccess: "/", //报名成功后的跳转链接
+      // 编辑完成的参数
+      editSuccess: {
+        url: "https://unbdc.stats.gov.cn/qtlm/myRegistration/", // 我的报名页面url，编辑完成之后跳转
+        target: "_self",
+      },
+      homePageUrl: "/", // 首页的地址（未登录跳转的地址）
+      mounted: function () {
+
+      }
+    });
+  </script>
+
+
+</body></html>

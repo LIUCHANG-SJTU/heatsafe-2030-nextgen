@@ -1,0 +1,65 @@
+{
+  "M5D_STATUS": "COMPLETE",
+  "M5D2_STATUS": "PASS",
+  "PUBLIC_PRODUCT_NOMENCLATURE": "PASS",
+  "PRESENTER_PATH": "PASS",
+  "ACTION_INTELLIGENCE_CTA": "PASS",
+  "AGENT_DISCOVERABILITY": "PASS",
+  "PROJECTOR_READABILITY": "PASS",
+  "RESPONSIVE_LAYOUT": "PASS",
+  "MOBILE_MAP_LAYOUT": "PASS",
+  "BACKEND_TESTS": "425/425 PASS",
+  "OFFLINE_AGENT_EVAL": "50/50 PASS",
+  "FRONTEND_TESTS": "32/32 PASS",
+  "FRONTEND_BUILD": "PASS",
+  "SCIENCE_HASH_AUDIT": "PASS",
+  "SECRET_AUDIT": "PASS",
+  "GIT_DIFF_CHECK": "PASS",
+  "TDD_RED_VERIFIED": true,
+  "TDD_GREEN_VERIFIED": true,
+  "LIVE_SANITY_RETRIES": 0,
+  "MANUAL_ZH_COMPARE": "FUNCTIONALLY_OK",
+  "MANUAL_ZH_ACTIONS": "FUNCTIONALLY_OK",
+  "MANUAL_ZH_EFFECT_BOUNDARY": "FUNCTIONALLY_OK",
+  "MANUAL_EN_COMPARE": "FUNCTIONALLY_OK",
+  "MANUAL_EN_ACTIONS": "FUNCTIONALLY_OK",
+  "MANUAL_EN_EFFECT_BOUNDARY": "FUNCTIONALLY_OK",
+  "M5B6_GENERALIZATION_HOLDOUT": "12/18",
+  "M5B6_HISTORY_PRESERVED": "YES",
+  "READY_FOR_M6": "YES",
+  "READY_FOR_COMPETITION_SUBMISSION": "NO",
+  "submission_blocker": "M6 submission package, presentation, video, SDG impact narrative, and venue rehearsal remain.",
+  "science_hashes": {
+    "data/processed/analysis/heatsafe_demo_v1_2026.json": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+    "data/processed/analysis/heatsafe_demo_v1_2026.geojson": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec"
+  },
+  "responsive_audit": {
+    "1920x1080": { "horizontal_overflow": false, "agent_entry_visible": true, "action_shortcut_present": true },
+    "1440x900": { "horizontal_overflow": false, "agent_entry_visible": true, "action_shortcut_present": true },
+    "1366x768": { "horizontal_overflow": false, "agent_entry_visible": true, "action_shortcut_present": true },
+    "390x844": { "horizontal_overflow": false, "agent_entry_visible": true, "action_shortcut_present": true, "map_frame_width_px": 360, "map_canvas_width_px": 358 }
+  },
+  "live_sanity": {
+    "zh_compare": "Selected grid and rank-2 grid resolved; grounded differences; validation PASS.",
+    "zh_actions": "recommend_actions returned three deterministic priorities with Evidence and guidance; validation PASS.",
+    "zh_effect_boundary": "SCOPE_LIMITATION; no tool call; no reduction number.",
+    "en_compare": "Selected grid and rank-2 grid resolved; grounded differences; validation PASS.",
+    "en_actions": "recommend_actions returned three deterministic priorities with Evidence and guidance; validation PASS.",
+    "en_effect_boundary": "SCOPE_LIMITATION; no tool call; no reduction number."
+  },
+  "screenshots": [
+    "reports/screenshots/m5d2_zh_1920_overview.png",
+    "reports/screenshots/m5d2_zh_1440_priority_actions.png",
+    "reports/screenshots/m5d2_zh_1440_agent_actions.png",
+    "reports/screenshots/m5d2_en_1440_overview.png",
+    "reports/screenshots/m5d2_en_1440_priority_actions.png",
+    "reports/screenshots/m5d2_en_1366_agent_actions.png",
+    "reports/screenshots/m5d2_en_390_selected.png"
+  ],
+  "known_limitations": [
+    "The live model path depends on venue network and provider availability; the deterministic fallback remains available.",
+    "The existing Vite large-chunk warning is non-blocking and was intentionally not expanded into a risky refactor.",
+    "Internal frozen API enums, artifact names, and tool identifiers retain their established technical codes.",
+    "M6 and a rehearsal on the actual presentation device are still required before submission."
+  ]
+}

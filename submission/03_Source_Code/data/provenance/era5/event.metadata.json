@@ -1,0 +1,42 @@
+{
+  "dataset": "ERA5-Land hourly time-series data on single levels",
+  "provider": "Copernicus Climate Change Service / ECMWF",
+  "access_service": "Copernicus Climate Data Store",
+  "dataset_id": "reanalysis-era5-land-timeseries",
+  "requested_latitude": 30.211,
+  "requested_longitude": 120.093,
+  "returned_latitude": 30.200000000000998,
+  "returned_longitude": 120.09999999999746,
+  "spatial_selection_method": "CDS nearest 0.1 degree ERA5-Land grid point",
+  "variables": [
+    "2m_temperature",
+    "2m_dewpoint_temperature"
+  ],
+  "units": {
+    "2m_temperature": "K",
+    "2m_dewpoint_temperature": "K"
+  },
+  "date_range": "2026-07-27/2026-08-01",
+  "time_resolution": "hourly",
+  "response_container": "ZIP containing one NetCDF artifact",
+  "retrieved_at": "2026-08-25T06:53:26.533929Z",
+  "raw_artifact_path": "data/raw/era5/responses/event-2026-63c44b50da5e333a9314085fd737864c9f60cc8de7fe97de33fc9680eaa2a589.nc",
+  "checksum": "sha256:1000704953522f6e2cd2a55121ff35bb23f035c642e74e31de360f022e67d7b1",
+  "license": "CC-BY",
+  "request_payload_redacted": {
+    "variable": [
+      "2m_dewpoint_temperature",
+      "2m_temperature"
+    ],
+    "location": {
+      "longitude": 120.093,
+      "latitude": 30.211
+    },
+    "date": [
+      "2026-07-27/2026-08-01"
+    ],
+    "data_format": "netcdf"
+  },
+  "request_hash": "63c44b50da5e333a9314085fd737864c9f60cc8de7fe97de33fc9680eaa2a589",
+  "data_mode": "REAL"
+}

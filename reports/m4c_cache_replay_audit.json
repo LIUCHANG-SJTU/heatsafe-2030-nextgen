@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "checks": {
+    "artifact_exists": true,
+    "geojson_exists": true,
+    "parquet_exists": true,
+    "grid_count": true,
+    "water_risk_null": true,
+    "hotspots_populated": true,
+    "frozen_inputs_unchanged": true,
+    "network_reads": 0
+  },
+  "frozen_inputs": [
+    {
+      "path": "data/processed/demo_aoi_selection/m4b_selected_demo_aoi.json",
+      "expected": "9f0306f328a68bf337048dda05367ceca45bf5f488f4345a5c820e4d60774152",
+      "actual": "9f0306f328a68bf337048dda05367ceca45bf5f488f4345a5c820e4d60774152",
+      "unchanged": true
+    },
+    {
+      "path": "data/processed/demo_aoi_selection/m4b_selected_demo_grid.geojson",
+      "expected": "64b2253560f845ce7c8deac71646e362c290f1f812865ec75569ba0cb4d3c925",
+      "actual": "64b2253560f845ce7c8deac71646e362c290f1f812865ec75569ba0cb4d3c925",
+      "unchanged": true
+    },
+    {
+      "path": "data/processed/demo_aoi_selection/m4b_satellite_top8.json",
+      "expected": "edd72f203a9cee4028de6fb6cd94a8b5845933ef2e4814602a75a6dbc0aace53",
+      "actual": "edd72f203a9cee4028de6fb6cd94a8b5845933ef2e4814602a75a6dbc0aace53",
+      "unchanged": true
+    },
+    {
+      "path": "data/processed/event_selection/m4a_selected_event_2026.json",
+      "expected": "6b1845462145955a0f3ffd03a9f1a14fbfe4ee1177cfee293769201c92bf4091",
+      "actual": "6b1845462145955a0f3ffd03a9f1a14fbfe4ee1177cfee293769201c92bf4091",
+      "unchanged": true
+    },
+    {
+      "path": "data/processed/era5/era5_temporal_context.json",
+      "expected": "9b6f7801e1e97251cfeed9737b423b88041af2cc81b34bedb3dd05d8094903f5",
+      "actual": "9b6f7801e1e97251cfeed9737b423b88041af2cc81b34bedb3dd05d8094903f5",
+      "unchanged": true
+    }
+  ],
+  "artifact_sha256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+  "geojson_sha256": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec",
+  "parquet_sha256": "08fbe13c87a249c2ebdd56fc5a49a0c85ecb088e51a963301d7b0af6616de2cb"
+}

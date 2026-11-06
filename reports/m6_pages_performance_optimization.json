@@ -1,0 +1,138 @@
+{
+  "phase": "M6.11.6",
+  "generated_at": "2026-09-17T21:05:36+08:00",
+  "m6_11_6_status": "PASS",
+  "pages_project": "heatsafe-2030",
+  "pages_url": "https://heatsafe-2030.pages.dev",
+  "pages_deployment_id": "04ecbd0e-f358-4bbb-82c7-3228e05af1b0",
+  "pages_deployment_url": "https://04ecbd0e.heatsafe-2030.pages.dev",
+  "root_cause": [
+    "The previous Pages _routes.json matched /*, so the document and every frontend asset invoked the Pages Function and HEATSAFE Service Binding instead of being served from Pages static assets.",
+    "The accepted frontend CSS imported Google Fonts. Three cold-cache runs observed 9 external font-related requests in total, including 2 failed font requests and successful font loads taking as long as 3.143 seconds."
+  ],
+  "architecture_before": "All routes -> Pages Function -> HEATSAFE Service Binding -> frozen Worker",
+  "architecture_after": {
+    "static": "Pages static assets: /, SPA routes, /assets/*, MapLibre worker and shared module",
+    "dynamic": "Pages Function -> HEATSAFE Service Binding: /health and /api/*"
+  },
+  "routes_before": {
+    "include": ["/*"],
+    "exclude": []
+  },
+  "routes_after": {
+    "include": ["/health", "/api/*"],
+    "exclude": []
+  },
+  "static_direct_from_pages": "PASS",
+  "static_function_invocations": {
+    "before": "ALL_STATIC_REQUESTS_MATCHED_FUNCTION",
+    "after": 0,
+    "verification": "With the local Service Binding target absent, /, main JS and the MapLibre worker returned 200 while /health returned 503. This proves static routes bypass the Function and /health remains dynamic."
+  },
+  "frontend_copy": {
+    "source": "/home/liuchang/Projects/heatsafe-2030-cloudflare/frontend/dist",
+    "source_modified": "NO",
+    "index_html_hash_match": "PASS",
+    "main_js_hash_match": "PASS",
+    "maplibre_worker_hash_match": "PASS",
+    "maplibre_shared_hash_match": "PASS",
+    "pages_only_delta": "Removed Google Fonts import and replaced Inter/JetBrains Mono with system sans/mono stacks in the Pages CSS copy."
+  },
+  "external_font_dependency": {
+    "before": "YES_GOOGLE_FONTS",
+    "after": "NO",
+    "before_requests_across_3_runs": 9,
+    "after_requests_across_3_runs": 0,
+    "before_failures_across_3_runs": 2,
+    "after_failures_across_3_runs": 0,
+    "external_origins_before": [
+      "https://fonts.googleapis.com",
+      "https://fonts.gstatic.com"
+    ],
+    "external_origins_after": []
+  },
+  "measurement_method": {
+    "browser": "Google Chrome 150 headless",
+    "network": "No proxy environment used by Chrome",
+    "cache": "Disabled for every run",
+    "runs": 3,
+    "ui_ready_definition": "React root rendered, MapLibre canvas present, 400-grid content visible and Action cards rendered"
+  },
+  "before_waterfall_median_ms": {
+    "document_response": 530.3,
+    "dom_content_loaded": 1607.8,
+    "load_event": 1609.7,
+    "first_usable_ui": 4060.721,
+    "document_request_duration": 529.466,
+    "main_js_request_duration": 1040.779,
+    "css_request_duration": 458.985
+  },
+  "after_waterfall_median_ms": {
+    "document_response": 474.6,
+    "dom_content_loaded": 1157.1,
+    "load_event": 1157.2,
+    "first_usable_ui": 2920.06,
+    "document_request_duration": 473.887,
+    "main_js_request_duration": 570.867,
+    "css_request_duration": 429.383
+  },
+  "measured_improvement_percent": {
+    "document_response": 10.5,
+    "dom_content_loaded": 28.0,
+    "load_event": 28.1,
+    "first_usable_ui": 28.1,
+    "main_js_request_duration": 45.2,
+    "css_request_duration": 6.4
+  },
+  "maplibre_direct_timing_seconds": {
+    "worker_ttfb_median_before": 0.802018,
+    "worker_ttfb_median_after": 0.947409,
+    "shared_ttfb_median_before": 0.788236,
+    "shared_ttfb_median_after": 1.016678,
+    "conclusion": "NO_STANDALONE_IMPROVEMENT_MEASURED_IN_THIS_NETWORK_SAMPLE"
+  },
+  "local_acceptance": {
+    "pages_tests": "PASS",
+    "pages_typecheck": "PASS",
+    "pages_function_build": "PASS",
+    "frontend_tests": "32/32 PASS",
+    "worker_tests": "17/17 PASS",
+    "python_ts_parity": "37/37 EXACT",
+    "static_without_service_binding": "PASS",
+    "dynamic_service_binding": "PASS",
+    "spa": "PASS",
+    "api_404": "PASS_JSON"
+  },
+  "public_acceptance": {
+    "pages_parity": "33/33 EXACT CORE CASES; 1 APPROVED PAGES-ONLY CSS FONT DELTA",
+    "agent": "19/19 EXACT",
+    "actions": "2/2 EXACT",
+    "sse": "3/3 EXACT",
+    "maplibre": "PASS",
+    "react": "PASS",
+    "grid_count": 400,
+    "browser_runtime_exceptions": 0,
+    "browser_failed_requests": 0,
+    "browser_external_origins": 0,
+    "browser_workers_dev_requests": 0,
+    "public_secret_exposure": "NONE"
+  },
+  "service_binding": "HEATSAFE -> heatsafe-2030",
+  "pages_secrets": 0,
+  "paid_bindings": 0,
+  "workers_plan": "FREE",
+  "fixed_monthly_cost_usd": 0,
+  "cost_boundary": "Static requests bypass Functions. Only /health and /api/* use the shared Workers Free dynamic quota; usage is zero fixed cost within that quota, not unlimited free usage.",
+  "worker_modified": "NO",
+  "worker_redeployed": "NO",
+  "worker_version": "6debc47a-79eb-4b5a-8a64-08423d19b776",
+  "github_release": {
+    "tag": "competition-deploy-v2",
+    "tag_type": "ANNOTATED",
+    "tag_object_sha": "f4a3aa903750655eead11369c9e63a52b8831770",
+    "target_sha": "0e63f46aaaaafa1850a6a546d2f46794452eee54",
+    "modified": "NO"
+  },
+  "science_hash_status": "PASS",
+  "mainland_direct_access": "USER_ALREADY_CONFIRMED_PASS"
+}

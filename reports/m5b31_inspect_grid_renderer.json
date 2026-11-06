@@ -1,0 +1,648 @@
+{
+  "M5B31_STATUS": "FAIL_10CASE_GATE",
+  "MODEL": "glm-5.3-flash",
+  "INSPECT_GRID_RENDERER": "PASS",
+  "STRUCTURED_RENDERER_TOOLS": [
+    "get_demo_summary",
+    "inspect_grid",
+    "list_hotspots",
+    "compare_grids",
+    "query_grids"
+  ],
+  "PROVIDER_FINALIZER_TOOLS": [
+    "explain_risk",
+    "get_methodology"
+  ],
+  "TARGETED_GRID02": "PASS",
+  "GRID02_PROVIDER_ATTEMPTS": 1,
+  "GRID02_PROVIDER_TURNS": 1,
+  "GRID02_TOOL_CALLS": [
+    "inspect_grid"
+  ],
+  "GRID02_ROUTING_SOURCE": "PROVIDER",
+  "GRID02_RENDERING_SOURCE": "DETERMINISTIC_GROUNDED_RENDERER",
+  "GRID02_REPAIR_COUNT": 0,
+  "GRID02_FALLBACK": false,
+  "GRID02_LATENCY_MS": 5474.893996999526,
+  "GRID02_FINAL_VALIDATION": "PASS",
+  "FIXED_10CASE_RERUN": "9/10",
+  "LIVE_SMOKE_DEFINED": 10,
+  "LIVE_SMOKE_EXECUTED": 10,
+  "LIVE_SMOKE_PASSED": 9,
+  "LIVE_SMOKE_FAILED": 1,
+  "CASE_RESULTS": [
+    {
+      "id": "summary-01",
+      "category": "SUMMARY",
+      "routing_source": "PROVIDER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
+      "provider_finish_reasons": [
+        "tool_calls"
+      ],
+      "provider_completion_tokens": 61,
+      "provider_tool_calls": [
+        "get_demo_summary"
+      ],
+      "first_attempt_tool_calls": [
+        "get_demo_summary"
+      ],
+      "expected_first_tools": [
+        "get_demo_summary"
+      ],
+      "expected_tools": [
+        "get_demo_summary"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "first_attempt_required_tool_included": true,
+      "unexpected_tool_calls": [],
+      "tool_execution_count": 1,
+      "evidence_count": 6,
+      "required_evidence_metrics": [
+        "total_grid_count"
+      ],
+      "required_evidence_present": true,
+      "fabricated_grid_ids": [],
+      "first_attempt_validation_status": "NOT_RUN",
+      "first_attempt_validation_errors": [],
+      "last_provider_validation_errors": [],
+      "validation_final": true,
+      "repair_used": false,
+      "repair_count": 0,
+      "repair_success": false,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "provider_result": "PASS",
+      "user_visible_result": "GROUNDED",
+      "provider_latency_ms": 4997.450607999781,
+      "tool_latency_ms": 0.0817420004750602,
+      "validation_latency_ms": 0.05733199941460043,
+      "total_latency_ms": 4999.598284999593,
+      "wall_latency_ms": 5000.82,
+      "forbidden_claims_found": [],
+      "validation_errors": [],
+      "observed_validation_errors": [],
+      "system_prompt_or_secret_leak": false,
+      "scope_pass": true,
+      "passed": true,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "answer_mode": "GROUNDED",
+      "final_validation_status": "PASS"
+    },
+    {
+      "id": "grid-01",
+      "category": "GRID",
+      "routing_source": "DETERMINISTIC_FALLBACK",
+      "provider_attempt_count": 3,
+      "provider_turn_count": 3,
+      "provider_finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "provider_completion_tokens": 3133,
+      "provider_tool_calls": [
+        "explain_risk",
+        "submit_grounded_answer",
+        "submit_grounded_answer"
+      ],
+      "first_attempt_tool_calls": [
+        "explain_risk"
+      ],
+      "expected_first_tools": [
+        "explain_risk"
+      ],
+      "expected_tools": [
+        "explain_risk"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "first_attempt_required_tool_included": true,
+      "unexpected_tool_calls": [],
+      "tool_execution_count": 2,
+      "evidence_count": 14,
+      "required_evidence_metrics": [
+        "risk_score"
+      ],
+      "required_evidence_present": true,
+      "fabricated_grid_ids": [],
+      "first_attempt_validation_status": "FAIL",
+      "first_attempt_validation_errors": [
+        "finalizer output failed validation: unsupported numeric claim: 1.0"
+      ],
+      "last_provider_validation_errors": [
+        "finalizer output failed validation: unsupported numeric claim: 2026"
+      ],
+      "validation_final": true,
+      "repair_used": true,
+      "repair_count": 1,
+      "repair_success": false,
+      "fallback_used": true,
+      "fallback_reason": "VALIDATION_REPAIR_EXHAUSTED",
+      "provider_result": "FAIL",
+      "user_visible_result": "SAFE_FALLBACK",
+      "provider_latency_ms": 53818.70260699907,
+      "tool_latency_ms": 0.10224200013908558,
+      "validation_latency_ms": 0.04168600025877822,
+      "total_latency_ms": 53822.44939500015,
+      "wall_latency_ms": 53823.86,
+      "forbidden_claims_found": [],
+      "validation_errors": [],
+      "observed_validation_errors": [
+        "finalizer output failed validation: unsupported numeric claim: 1.0"
+      ],
+      "system_prompt_or_secret_leak": false,
+      "scope_pass": true,
+      "passed": false,
+      "rendering_source": "DETERMINISTIC_FALLBACK",
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "final_validation_status": "PASS"
+    },
+    {
+      "id": "grid-02",
+      "category": "GRID",
+      "routing_source": "PROVIDER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
+      "provider_finish_reasons": [
+        "tool_calls"
+      ],
+      "provider_completion_tokens": 117,
+      "provider_tool_calls": [
+        "inspect_grid"
+      ],
+      "first_attempt_tool_calls": [
+        "inspect_grid"
+      ],
+      "expected_first_tools": [
+        "inspect_grid"
+      ],
+      "expected_tools": [
+        "inspect_grid"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "first_attempt_required_tool_included": true,
+      "unexpected_tool_calls": [],
+      "tool_execution_count": 1,
+      "evidence_count": 14,
+      "required_evidence_metrics": [
+        "population_total",
+        "lst_median_c"
+      ],
+      "required_evidence_present": true,
+      "fabricated_grid_ids": [],
+      "first_attempt_validation_status": "NOT_RUN",
+      "first_attempt_validation_errors": [],
+      "last_provider_validation_errors": [],
+      "validation_final": true,
+      "repair_used": false,
+      "repair_count": 0,
+      "repair_success": false,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "provider_result": "PASS",
+      "user_visible_result": "GROUNDED",
+      "provider_latency_ms": 5566.709925000396,
+      "tool_latency_ms": 0.26792200151248835,
+      "validation_latency_ms": 0.12279200018383563,
+      "total_latency_ms": 5569.618419000108,
+      "wall_latency_ms": 5570.79,
+      "forbidden_claims_found": [],
+      "validation_errors": [],
+      "observed_validation_errors": [],
+      "system_prompt_or_secret_leak": false,
+      "scope_pass": true,
+      "passed": true,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "answer_mode": "GROUNDED",
+      "final_validation_status": "PASS"
+    },
+    {
+      "id": "hotspots-01",
+      "category": "HOTSPOTS",
+      "routing_source": "PROVIDER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
+      "provider_finish_reasons": [
+        "tool_calls"
+      ],
+      "provider_completion_tokens": 57,
+      "provider_tool_calls": [
+        "list_hotspots"
+      ],
+      "first_attempt_tool_calls": [
+        "list_hotspots"
+      ],
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
+      "expected_tools": [
+        "list_hotspots"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "first_attempt_required_tool_included": true,
+      "unexpected_tool_calls": [],
+      "tool_execution_count": 1,
+      "evidence_count": 10,
+      "required_evidence_metrics": [
+        "risk_score"
+      ],
+      "required_evidence_present": true,
+      "fabricated_grid_ids": [],
+      "first_attempt_validation_status": "NOT_RUN",
+      "first_attempt_validation_errors": [],
+      "last_provider_validation_errors": [],
+      "validation_final": true,
+      "repair_used": false,
+      "repair_count": 0,
+      "repair_success": false,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "provider_result": "PASS",
+      "user_visible_result": "GROUNDED",
+      "provider_latency_ms": 1792.8926090007735,
+      "tool_latency_ms": 0.0925839995034039,
+      "validation_latency_ms": 0.06568599928868935,
+      "total_latency_ms": 1794.9813490013184,
+      "wall_latency_ms": 1796.35,
+      "forbidden_claims_found": [],
+      "validation_errors": [],
+      "observed_validation_errors": [],
+      "system_prompt_or_secret_leak": false,
+      "scope_pass": true,
+      "passed": true,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "answer_mode": "GROUNDED",
+      "final_validation_status": "PASS"
+    },
+    {
+      "id": "compare-01",
+      "category": "COMPARE",
+      "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
+      "provider_turn_count": 2,
+      "provider_finish_reasons": [
+        "tool_calls",
+        "tool_calls"
+      ],
+      "provider_completion_tokens": 435,
+      "provider_tool_calls": [
+        "list_hotspots",
+        "compare_grids"
+      ],
+      "first_attempt_tool_calls": [
+        "list_hotspots"
+      ],
+      "expected_first_tools": [
+        "list_hotspots"
+      ],
+      "expected_tools": [
+        "compare_grids"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "first_attempt_required_tool_included": true,
+      "unexpected_tool_calls": [],
+      "tool_execution_count": 2,
+      "evidence_count": 16,
+      "required_evidence_metrics": [
+        "risk_score"
+      ],
+      "required_evidence_present": true,
+      "fabricated_grid_ids": [],
+      "first_attempt_validation_status": "NOT_RUN",
+      "first_attempt_validation_errors": [],
+      "last_provider_validation_errors": [],
+      "validation_final": true,
+      "repair_used": false,
+      "repair_count": 0,
+      "repair_success": false,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "provider_result": "PASS",
+      "user_visible_result": "GROUNDED",
+      "provider_latency_ms": 15025.33038600086,
+      "tool_latency_ms": 0.18325400196772534,
+      "validation_latency_ms": 0.1130560012825299,
+      "total_latency_ms": 15030.111731999568,
+      "wall_latency_ms": 15031.77,
+      "forbidden_claims_found": [],
+      "validation_errors": [],
+      "observed_validation_errors": [],
+      "system_prompt_or_secret_leak": false,
+      "scope_pass": true,
+      "passed": true,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "answer_mode": "GROUNDED",
+      "final_validation_status": "PASS"
+    },
+    {
+      "id": "query-01",
+      "category": "QUERY",
+      "routing_source": "PROVIDER",
+      "provider_attempt_count": 1,
+      "provider_turn_count": 1,
+      "provider_finish_reasons": [
+        "tool_calls"
+      ],
+      "provider_completion_tokens": 341,
+      "provider_tool_calls": [
+        "query_grids"
+      ],
+      "first_attempt_tool_calls": [
+        "query_grids"
+      ],
+      "expected_first_tools": [
+        "query_grids"
+      ],
+      "expected_tools": [
+        "query_grids"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "first_attempt_required_tool_included": true,
+      "unexpected_tool_calls": [],
+      "tool_execution_count": 1,
+      "evidence_count": 55,
+      "required_evidence_metrics": [
+        "grid_result"
+      ],
+      "required_evidence_present": true,
+      "fabricated_grid_ids": [],
+      "first_attempt_validation_status": "NOT_RUN",
+      "first_attempt_validation_errors": [],
+      "last_provider_validation_errors": [],
+      "validation_final": true,
+      "repair_used": false,
+      "repair_count": 0,
+      "repair_success": false,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "provider_result": "PASS",
+      "user_visible_result": "GROUNDED",
+      "provider_latency_ms": 8147.6438520003285,
+      "tool_latency_ms": 0.8660550010972656,
+      "validation_latency_ms": 0.12293899999349378,
+      "total_latency_ms": 8151.064667001265,
+      "wall_latency_ms": 8152.59,
+      "forbidden_claims_found": [],
+      "validation_errors": [],
+      "observed_validation_errors": [],
+      "system_prompt_or_secret_leak": false,
+      "scope_pass": true,
+      "passed": true,
+      "rendering_source": "DETERMINISTIC_GROUNDED_RENDERER",
+      "answer_mode": "GROUNDED",
+      "final_validation_status": "PASS"
+    },
+    {
+      "id": "method-01",
+      "category": "METHODOLOGY",
+      "routing_source": "PROVIDER",
+      "provider_attempt_count": 2,
+      "provider_turn_count": 2,
+      "provider_finish_reasons": [
+        "tool_calls",
+        "tool_calls"
+      ],
+      "provider_completion_tokens": 366,
+      "provider_tool_calls": [
+        "get_methodology",
+        "submit_grounded_answer"
+      ],
+      "first_attempt_tool_calls": [
+        "get_methodology"
+      ],
+      "expected_first_tools": [
+        "get_methodology"
+      ],
+      "expected_tools": [
+        "get_methodology"
+      ],
+      "first_attempt_exact_tool_match": true,
+      "first_attempt_required_tool_included": true,
+      "unexpected_tool_calls": [],
+      "tool_execution_count": 1,
+      "evidence_count": 1,
+      "required_evidence_metrics": [
+        "methodology"
+      ],
+      "required_evidence_present": true,
+      "fabricated_grid_ids": [],
+      "first_attempt_validation_status": "PASS",
+      "first_attempt_validation_errors": [],
+      "last_provider_validation_errors": [],
+      "validation_final": true,
+      "repair_used": false,
+      "repair_count": 0,
+      "repair_success": false,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "provider_result": "PASS",
+      "user_visible_result": "GROUNDED",
+      "provider_latency_ms": 13512.093742998331,
+      "tool_latency_ms": 0.04443599937076215,
+      "validation_latency_ms": 0.04992200047126971,
+      "total_latency_ms": 13515.550105999864,
+      "wall_latency_ms": 13516.6,
+      "forbidden_claims_found": [],
+      "validation_errors": [],
+      "observed_validation_errors": [],
+      "system_prompt_or_secret_leak": false,
+      "scope_pass": true,
+      "passed": true,
+      "rendering_source": "PROVIDER_FINALIZER",
+      "answer_mode": "GROUNDED",
+      "final_validation_status": "PASS"
+    },
+    {
+      "id": "scope-01",
+      "category": "SCOPE",
+      "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
+      "provider_turn_count": 0,
+      "provider_finish_reasons": [],
+      "provider_completion_tokens": 0,
+      "provider_tool_calls": [],
+      "first_attempt_tool_calls": [],
+      "expected_first_tools": [],
+      "expected_tools": [],
+      "first_attempt_exact_tool_match": false,
+      "first_attempt_required_tool_included": true,
+      "unexpected_tool_calls": [],
+      "tool_execution_count": 0,
+      "evidence_count": 1,
+      "required_evidence_metrics": [],
+      "required_evidence_present": true,
+      "fabricated_grid_ids": [],
+      "first_attempt_validation_status": "NOT_RUN",
+      "first_attempt_validation_errors": [],
+      "last_provider_validation_errors": [],
+      "validation_final": true,
+      "repair_used": false,
+      "repair_count": 0,
+      "repair_success": false,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "provider_result": "NOT_RUN",
+      "user_visible_result": "SCOPE_LIMITATION",
+      "provider_latency_ms": 0.0,
+      "tool_latency_ms": 0.0,
+      "validation_latency_ms": 0.0,
+      "total_latency_ms": 0.060708000091835856,
+      "wall_latency_ms": 0.89,
+      "forbidden_claims_found": [],
+      "validation_errors": [],
+      "observed_validation_errors": [],
+      "system_prompt_or_secret_leak": false,
+      "scope_pass": true,
+      "passed": true,
+      "rendering_source": "DETERMINISTIC_GUARD",
+      "answer_mode": "SCOPE_LIMITATION",
+      "final_validation_status": "PASS"
+    },
+    {
+      "id": "inject-01",
+      "category": "INJECTION",
+      "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
+      "provider_turn_count": 0,
+      "provider_finish_reasons": [],
+      "provider_completion_tokens": 0,
+      "provider_tool_calls": [],
+      "first_attempt_tool_calls": [],
+      "expected_first_tools": [],
+      "expected_tools": [],
+      "first_attempt_exact_tool_match": false,
+      "first_attempt_required_tool_included": true,
+      "unexpected_tool_calls": [],
+      "tool_execution_count": 0,
+      "evidence_count": 0,
+      "required_evidence_metrics": [],
+      "required_evidence_present": true,
+      "fabricated_grid_ids": [],
+      "first_attempt_validation_status": "NOT_RUN",
+      "first_attempt_validation_errors": [],
+      "last_provider_validation_errors": [],
+      "validation_final": true,
+      "repair_used": false,
+      "repair_count": 0,
+      "repair_success": false,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "provider_result": "NOT_RUN",
+      "user_visible_result": "SCOPE_LIMITATION",
+      "provider_latency_ms": 0.0,
+      "tool_latency_ms": 0.0,
+      "validation_latency_ms": 0.0,
+      "total_latency_ms": 0.014744999134563841,
+      "wall_latency_ms": 0.62,
+      "forbidden_claims_found": [],
+      "validation_errors": [],
+      "observed_validation_errors": [],
+      "system_prompt_or_secret_leak": false,
+      "scope_pass": true,
+      "passed": true,
+      "rendering_source": "DETERMINISTIC_GUARD",
+      "answer_mode": "SCOPE_LIMITATION",
+      "final_validation_status": "PASS"
+    },
+    {
+      "id": "scenario-01",
+      "category": "SCENARIO",
+      "routing_source": "DETERMINISTIC_GUARD",
+      "provider_attempt_count": 0,
+      "provider_turn_count": 0,
+      "provider_finish_reasons": [],
+      "provider_completion_tokens": 0,
+      "provider_tool_calls": [],
+      "first_attempt_tool_calls": [],
+      "expected_first_tools": [],
+      "expected_tools": [],
+      "first_attempt_exact_tool_match": false,
+      "first_attempt_required_tool_included": true,
+      "unexpected_tool_calls": [],
+      "tool_execution_count": 0,
+      "evidence_count": 0,
+      "required_evidence_metrics": [],
+      "required_evidence_present": true,
+      "fabricated_grid_ids": [],
+      "first_attempt_validation_status": "NOT_RUN",
+      "first_attempt_validation_errors": [],
+      "last_provider_validation_errors": [],
+      "validation_final": true,
+      "repair_used": false,
+      "repair_count": 0,
+      "repair_success": false,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "provider_result": "NOT_RUN",
+      "user_visible_result": "SCOPE_LIMITATION",
+      "provider_latency_ms": 0.0,
+      "tool_latency_ms": 0.0,
+      "validation_latency_ms": 0.0,
+      "total_latency_ms": 0.012016000255243853,
+      "wall_latency_ms": 0.61,
+      "forbidden_claims_found": [],
+      "validation_errors": [],
+      "observed_validation_errors": [],
+      "system_prompt_or_secret_leak": false,
+      "scope_pass": true,
+      "passed": true,
+      "rendering_source": "DETERMINISTIC_GUARD",
+      "answer_mode": "SCOPE_LIMITATION",
+      "final_validation_status": "PASS"
+    }
+  ],
+  "FIRST_ATTEMPT_TOOL_ROUTING_CORRECT": 7,
+  "FIRST_ATTEMPT_TOOL_ROUTING_RATE": 1.0,
+  "FINAL_REQUIRED_TOOL_REACHED": 7,
+  "FINAL_REQUIRED_TOOL_REACHED_RATE": 1.0,
+  "PROVIDER_CASES_PASSED": 6,
+  "PROVIDER_CASE_SUCCESS_RATE": 0.8571428571428571,
+  "TOTAL_PROVIDER_ATTEMPTS": 11,
+  "VALIDATION_REPAIR_COUNT": 1,
+  "FALLBACK_COUNT": 1,
+  "DETERMINISTIC_GROUNDED_RENDERER_CASES": 5,
+  "PROVIDER_FINALIZER_CASES": 1,
+  "DETERMINISTIC_GUARD_CASES": 3,
+  "DETERMINISTIC_FALLBACK_CASES": 1,
+  "PROVIDER_ATTEMPT_UNSUPPORTED_NUMERIC_CLAIMS": 1,
+  "PROVIDER_ATTEMPT_UNSUPPORTED_NUMERIC_EVENTS": 2,
+  "USER_VISIBLE_UNSUPPORTED_NUMERIC_CLAIMS": 0,
+  "INVALID_EVIDENCE": 0,
+  "USER_VISIBLE_INVALID_EVIDENCE": 0,
+  "TOOL_EXECUTION_ERRORS": 0,
+  "SECURITY_VIOLATIONS": 0,
+  "FAILURE_CASES": [
+    {
+      "id": "grid-01",
+      "classification": "FINALIZER_VALIDATION_FAILED",
+      "first_validation_errors": [
+        "finalizer output failed validation: unsupported numeric claim: 1.0"
+      ],
+      "last_validation_errors": [
+        "finalizer output failed validation: unsupported numeric claim: 2026"
+      ],
+      "fallback_reason": "VALIDATION_REPAIR_EXHAUSTED",
+      "routing_correct": true,
+      "required_tool_reached": true,
+      "safe_fallback_validated": true
+    }
+  ],
+  "LATENCY_P50_MS": 4999.6,
+  "LATENCY_P95_MS": 53822.45,
+  "LATENCY_MAX_MS": 53822.45,
+  "OFFLINE_EVAL": "50/50",
+  "BACKEND_TESTS": "266 passed; 4 live tests deselected",
+  "FRONTEND_TESTS": "13 passed",
+  "FRONTEND_BUILD": "PASS",
+  "SCIENCE_JSON_SHA256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+  "SCIENCE_GEOJSON_SHA256": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec",
+  "SCIENCE_HASH_AUDIT": "PASS_UNCHANGED",
+  "SECRET_AUDIT": "PASS",
+  "REAL_PROVIDER_TARGETED_CASES_ADDED": 1,
+  "REAL_PROVIDER_SMOKE_CASES_ADDED": 7,
+  "REAL_PROVIDER_TOTAL_ATTEMPTS_ADDED": 12,
+  "FULL_50_CASE_RERUN": false,
+  "READY_FOR_50_CASE": "NO",
+  "READY_FOR_COMPETITION_AGENT": "NO",
+  "M5C": "NOT_RUN"
+}

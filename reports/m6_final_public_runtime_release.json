@@ -1,0 +1,60 @@
+{
+  "phase": "M6.11",
+  "generated_at": "2026-09-17T19:04:28+08:00",
+  "m6_11_status": "PASS",
+  "public_runtime_frozen": "YES",
+  "public_url": "https://heatsafe-2030.cyrus-ai-lab.workers.dev",
+  "cloudflare_version": "6debc47a-79eb-4b5a-8a64-08423d19b776",
+  "github_repository": "LIUCHANG-SJTU/heatsafe-2030-deploy",
+  "repository_visibility": "PRIVATE",
+  "default_branch": "main",
+  "github_identity": "LIUCHANG-SJTU",
+  "parent_sha": "c6856e43463f245e38b857470b0f3c6466a4c2cd",
+  "final_release_sha": "0e63f46aaaaafa1850a6a546d2f46794452eee54",
+  "remote_main_sha": "0e63f46aaaaafa1850a6a546d2f46794452eee54",
+  "remote_sha_match": "PASS",
+  "tag_v1": {
+    "name": "competition-deploy-v1",
+    "type": "LIGHTWEIGHT",
+    "git_object_type": "commit",
+    "target_sha": "c6856e43463f245e38b857470b0f3c6466a4c2cd",
+    "unchanged": "YES"
+  },
+  "tag_v2": {
+    "name": "competition-deploy-v2",
+    "type": "ANNOTATED",
+    "git_object_type": "tag",
+    "tag_object_sha": "f4a3aa903750655eead11369c9e63a52b8831770",
+    "target_sha": "0e63f46aaaaafa1850a6a546d2f46794452eee54"
+  },
+  "test_status": {
+    "status": "PASS",
+    "cloudflare_tests": "17/17 PASS",
+    "python_ts_differential": "37/37 EXACT; 0 FAIL",
+    "frontend_tests": "32/32 PASS",
+    "typescript": "PASS",
+    "frontend_build": "PASS",
+    "copied_release_reverification": "PASS"
+  },
+  "science_hash_status": "PASS",
+  "science": {
+    "json_sha256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+    "geojson_sha256": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec",
+    "grid_count": 400,
+    "analyzable_land": 315,
+    "water_excluded": 85
+  },
+  "secret_audit": "PASS",
+  "private_credentials": 0,
+  "forbidden_artifacts": 0,
+  "public_provider": "NONE",
+  "optional_provider": "glm-5.3-flash",
+  "model_api_called": "NO",
+  "workers_plan": "FREE",
+  "fixed_monthly_cost_usd": 0,
+  "database_required": "NO",
+  "persistent_storage_required": "NO",
+  "public_deployment_modified": "NO",
+  "ready_for_submission_packaging": "YES",
+  "ready_for_video_production": "YES"
+}

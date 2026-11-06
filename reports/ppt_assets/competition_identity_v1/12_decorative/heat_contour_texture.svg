@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>heat_contour_texture</title>
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#07162A" flood-opacity=".12"/></filter>
+  <linearGradient id="heat" x1="0" x2="1"><stop stop-color="#FFF8DA"/><stop offset=".5" stop-color="#FAC262"/><stop offset=".7" stop-color="#F08937"/><stop offset=".85" stop-color="#DE4433"/><stop offset="1" stop-color="#771824"/></linearGradient>
+  <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#8496AA" stroke-width="1" opacity=".18"/></pattern>
+</defs>
+<style>
+text{font-family:Microsoft YaHei, Noto Sans CJK SC, sans-serif;letter-spacing:0} .mono{font-family:Aptos Mono, Consolas, monospace}
+.k{font-size:15px;font-weight:700;letter-spacing:2px} .h1{font-size:58px;font-weight:700}
+.h2{font-size:38px;font-weight:700} .h3{font-size:25px;font-weight:700}
+.body{font-size:21px} .small{font-size:16px} .tiny{font-size:13px}
+.mono{font-family:Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif}
+</style><rect x="0" y="0" width="1600" height="900" rx="0" fill="none" stroke="none" stroke-width="1" opacity="1"/><path d="M-100 900C100 610 190 310 280 0" fill="none" stroke="#8496AA" stroke-width="2" opacity=".18"/><path d="M20 900C195 610 280 310 372 0" fill="none" stroke="#E8533F" stroke-width="2" opacity=".18"/><path d="M140 900C290 610 370 310 464 0" fill="none" stroke="#8496AA" stroke-width="2" opacity=".18"/><path d="M260 900C385 610 460 310 556 0" fill="none" stroke="#E8533F" stroke-width="2" opacity=".18"/><path d="M380 900C480 610 550 310 648 0" fill="none" stroke="#8496AA" stroke-width="2" opacity=".18"/><path d="M500 900C575 610 640 310 740 0" fill="none" stroke="#E8533F" stroke-width="2" opacity=".18"/><path d="M620 900C670 610 730 310 832 0" fill="none" stroke="#8496AA" stroke-width="2" opacity=".18"/><path d="M740 900C765 610 820 310 924 0" fill="none" stroke="#E8533F" stroke-width="2" opacity=".18"/><path d="M860 900C860 610 910 310 1016 0" fill="none" stroke="#8496AA" stroke-width="2" opacity=".18"/><path d="M980 900C955 610 1000 310 1108 0" fill="none" stroke="#E8533F" stroke-width="2" opacity=".18"/><path d="M1100 900C1050 610 1090 310 1200 0" fill="none" stroke="#8496AA" stroke-width="2" opacity=".18"/><path d="M1220 900C1145 610 1180 310 1292 0" fill="none" stroke="#E8533F" stroke-width="2" opacity=".18"/><path d="M1340 900C1240 610 1270 310 1384 0" fill="none" stroke="#8496AA" stroke-width="2" opacity=".18"/><path d="M1460 900C1335 610 1360 310 1476 0" fill="none" stroke="#E8533F" stroke-width="2" opacity=".18"/><path d="M1580 900C1430 610 1450 310 1568 0" fill="none" stroke="#8496AA" stroke-width="2" opacity=".18"/></svg>

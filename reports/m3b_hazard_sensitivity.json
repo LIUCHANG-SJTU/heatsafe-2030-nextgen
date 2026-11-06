@@ -1,0 +1,38 @@
+{
+  "temporal_intensity_persistence_weights": {
+    "0.6/0.4": 0.44903225806451613,
+    "0.7/0.3": 0.5238709677419354,
+    "0.8/0.2": 0.5987096774193549
+  },
+  "spatial_temporal_hazard_weights": {
+    "0.6/0.4": {
+      "hazard_score_min": 0.20954838709677417,
+      "hazard_score_mean": 0.5095483870967742,
+      "hazard_score_max": 0.8095483870967741,
+      "mean_absolute_score_difference": 0.025307605083088953,
+      "max_absolute_score_difference": 0.05238709677419354,
+      "spearman": 1.0,
+      "top_10_overlap": 1.0
+    },
+    "0.7/0.3": {
+      "hazard_score_min": 0.15716129032258064,
+      "hazard_score_mean": 0.5071612903225805,
+      "hazard_score_max": 0.8571612903225806,
+      "mean_absolute_score_difference": 0.0,
+      "max_absolute_score_difference": 0.0,
+      "spearman": 1.0,
+      "top_10_overlap": 1.0
+    },
+    "0.8/0.2": {
+      "hazard_score_min": 0.10477419354838706,
+      "hazard_score_mean": 0.504774193548387,
+      "hazard_score_max": 0.9047741935483871,
+      "mean_absolute_score_difference": 0.02530760508308895,
+      "max_absolute_score_difference": 0.05238709677419358,
+      "spearman": 1.0,
+      "top_10_overlap": 1.0
+    }
+  },
+  "rank_invariance_expected": true,
+  "rank_invariance_reason": "ERA5 temporal severity is one shared constant across pilot_v1."
+}

@@ -1,0 +1,40 @@
+{
+  "m4c1_status": "PASS",
+  "root_cause_identified": "PASS",
+  "primary_root_cause": "LANDSAT_MASK_SIZE_DENOMINATOR_AND_AD_HOC_090_GATE",
+  "secondary_contributing_causes": [
+    "M4C used local window element count instead of polygon-inside pixel count",
+    "M4C added an independent 0.90 per-cell gate instead of canonical quality semantics"
+  ],
+  "current_baseline": {
+    "analyzable": 53,
+    "water": 85,
+    "insufficient_quality": 262
+  },
+  "canonical_after_fix": {
+    "analyzable": 315,
+    "water": 85,
+    "insufficient_landsat": 0,
+    "insufficient_sentinel": 0,
+    "insufficient_both": 0
+  },
+  "landsat_canonical_accepted_flags": ["HIGH", "MEDIUM", "LOW"],
+  "sentinel_canonical_accepted_flags": ["HIGH", "MEDIUM", "LOW"],
+  "current_reject_canonical_accept": 262,
+  "landsat_denominator_flip_count": 262,
+  "sentinel_current_reject_canonical_accept": 0,
+  "before_after": {
+    "new_analyzable_grid_count": 262,
+    "removed_analyzable_grid_count": 0,
+    "common_analyzable_count": 53,
+    "common_grid_risk_spearman": 0.9980648282535074,
+    "common_grid_risk_mae": 1.0621368547466552,
+    "common_grid_risk_max_diff": 3.6403212342442117,
+    "top10_overlap": 1
+  },
+  "water_rule_unchanged": "PASS",
+  "raw_source_values_unchanged": "PASS",
+  "branch": "A_FIX",
+  "ready_for_stitch": "YES",
+  "m4c_final_git_sha": "a8aeab0f91749a279652c69b2b6aa65a646234e0"
+}

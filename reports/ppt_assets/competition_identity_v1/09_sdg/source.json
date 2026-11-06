@@ -1,0 +1,25 @@
+{
+  "official_source": "United Nations SDG resources",
+  "assets": {
+    "3": {
+      "url": "https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-03.jpg",
+      "path": "reports/ppt_assets/competition_identity_v1/09_sdg/E_SDG_Icons-03_official.jpg",
+      "sha256": "5c929122d326b3b72b788da75b2078d72f112bdc2767fd7bc26adf424e91e56d"
+    },
+    "10": {
+      "url": "https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-10.jpg",
+      "path": "reports/ppt_assets/competition_identity_v1/09_sdg/E_SDG_Icons-10_official.jpg",
+      "sha256": "749bef4b9c4d41af96b0666d4b28670b4c72701bdf9ceb8c3773ba0437c9c766"
+    },
+    "11": {
+      "url": "https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-11.jpg",
+      "path": "reports/ppt_assets/competition_identity_v1/09_sdg/E_SDG_Icons-11_official.jpg",
+      "sha256": "38ce5767c694ad136f6839a804f6411f50c26c9ee181dd5994278e2aa09f3df6"
+    },
+    "13": {
+      "url": "https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-13.jpg",
+      "path": "reports/ppt_assets/competition_identity_v1/09_sdg/E_SDG_Icons-13_official.jpg",
+      "sha256": "aa8f654fa0ca89c53876fc0ddb84619cce30e88b3d69aa3d9c989efed2880dda"
+    }
+  }
+}

@@ -6,6 +6,10 @@ Start the API from `backend/` with `../.venv/bin/uvicorn app.main:app --reload -
 
 M5B adds the optional read-only HeatSafe Intelligence Agent. See [docs/AGENT_DEMO_SCRIPT.md](docs/AGENT_DEMO_SCRIPT.md) for the grounded demo flow. Scenario simulation remains reserved for M5C.
 
+For the competition production path, build the root `Dockerfile`. It serves the
+React dashboard and FastAPI API from one origin and requires no database. See
+[ENVIRONMENT.md](ENVIRONMENT.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
+
 **AI Agent for Urban Heat Resilience**
 
 HeatSafe 2030 is a decision-support system for evidence-backed urban heat risk analysis. M1 adds REAL WorldPop population, M2 adds REAL Landsat Surface Temperature, M3A adds REAL Sentinel-2 vegetation, and M3B adds a REAL shared ERA5-Land temporal context for a bounded Hangzhou engineering pilot.
@@ -46,7 +50,9 @@ silently switch ports when 8000 is already occupied; use `HEATSAFE_BACKEND_PORT`
 
 - The risk equation is a preliminary transparent heuristic, not a validated scientific or causal model.
 - Scenario output is a sensitivity estimate, not a causal prediction.
-- No LLM is connected; planning and verification boundaries remain deterministic.
+- M0 used no LLM. The current Agent can use an optional server-side provider;
+  facts, numeric claims, Evidence validation and deterministic fallback remain
+  controlled by HeatSafe.
 - M1 WorldPop values are estimated population, not exact registrations.
 - The 6.729% grid/whole-area conservation difference is reported without scaling.
 - M2 Landsat LST is a single surface-temperature snapshot, not air temperature or a complete temporal heat hazard.

@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "method": "SPEARMAN_AVERAGE_RANK",
+  "exposure": "log1p(population_total)",
+  "vulnerability": "0.7*elderly_share+0.3*child_share",
+  "candidates": [
+    {
+      "candidate_id": "M4B-B-R00-C02",
+      "all": 0.31384615384615383,
+      "populated_only": 0.31384615384615383,
+      "status": "PASS"
+    },
+    {
+      "candidate_id": "M4B-B-R01-C04",
+      "all": -0.22692307692307692,
+      "populated_only": -0.22692307692307692,
+      "status": "PASS"
+    },
+    {
+      "candidate_id": "M4B-R-5EEC8B7710",
+      "all": 0.2546153846153845,
+      "populated_only": 0.1573913043478261,
+      "status": "PASS"
+    },
+    {
+      "candidate_id": "M4B-R-54198592E1",
+      "all": 0.7499999999999999,
+      "populated_only": 0.7499999999999999,
+      "status": "PASS"
+    },
+    {
+      "candidate_id": "M4B-R-D648858C02",
+      "all": -0.36076923076923073,
+      "populated_only": -0.36076923076923073,
+      "status": "PASS"
+    },
+    {
+      "candidate_id": "M4B-B-R03-C04",
+      "all": -0.03692307692307692,
+      "populated_only": -0.03692307692307692,
+      "status": "PASS"
+    },
+    {
+      "candidate_id": "M4B-B-R04-C03",
+      "all": 0.05461538461538463,
+      "populated_only": 0.05461538461538463,
+      "status": "PASS"
+    },
+    {
+      "candidate_id": "M4B-B-R03-C01",
+      "all": -0.23692307692307701,
+      "populated_only": -0.23692307692307701,
+      "status": "PASS"
+    }
+  ]
+}

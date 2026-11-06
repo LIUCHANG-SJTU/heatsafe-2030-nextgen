@@ -1,7 +1,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from enum import StrEnum
 from typing import Any, Protocol
+
+
+class ToolChoiceMode(StrEnum):
+    AUTO = "auto"
+    REQUIRED = "required"
 
 
 @dataclass
@@ -11,6 +17,7 @@ class ProviderTurn:
     usage: dict[str, Any] = field(default_factory=dict)
     model: str = ""
     latency_ms: float = 0
+    finish_reason: str | None = None
 
 
 class LLMProvider(Protocol):

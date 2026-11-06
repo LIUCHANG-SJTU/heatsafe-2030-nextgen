@@ -1,0 +1,14 @@
+{
+  "baseline_start": "1991-01-01",
+  "baseline_end": "2020-12-31",
+  "reference_utc_hour": 3,
+  "expected_july_same_hour_samples": 930,
+  "actual_july_same_hour_samples": 930,
+  "missing_samples": 0,
+  "historical_temperature_mean_c": 31.075488412508424,
+  "historical_temperature_median_c": 31.882196044921898,
+  "historical_temperature_p90_c": 34.797256469726584,
+  "historical_temperature_p95_c": 35.792510986328146,
+  "historical_temperature_std_c": 3.537656811512953,
+  "quantile_method": "linear"
+}

@@ -1,0 +1,102 @@
+{
+  "audit_status": "COMPLETE_QUALIFICATION_FAILED",
+  "audit_scope": "M5B real-provider qualification harness and grounded Agent runtime",
+  "audited_head": "a366e970b5a1e146ac369da7fa6e6f3d9a26b254",
+  "provider_kind": "openai_compatible",
+  "model": "glm-5.3-flash",
+  "last_observed_smoke": {
+    "passed": 10,
+    "executed": 10,
+    "full_eval_executed": true,
+    "status": "PASS"
+  },
+  "root_causes": [
+    {
+      "id": "OUTPUT_BUDGET_WITHOUT_FINISH_REASON",
+      "severity": "HIGH",
+      "finding": "The adapter used max_tokens=800 for a reasoning-capable model and discarded finish_reason, so length-truncated responses were indistinguishable from empty provider responses.",
+      "fix": "Default max output tokens increased to 4096; sanitized finish_reason and completion token totals are now recorded in runtime qualification trace."
+    },
+    {
+      "id": "MULTITURN_REQUEST_TIMEOUT_MISMATCH",
+      "severity": "HIGH",
+      "finding": "The live runner applied the per-provider-attempt timeout to the entire multi-turn Agent request.",
+      "fix": "Live request timeout now scales with provider timeout and maximum provider turns."
+    },
+    {
+      "id": "COMPARE_BENCHMARK_PREREQUISITE",
+      "severity": "HIGH",
+      "finding": "Compare cases require two real grid IDs but did not provide them; offline MockProvider bypassed the required list_hotspots prerequisite.",
+      "fix": "First-attempt routing and final required tool are now separate; compare cases expect list_hotspots first and compare_grids in the final provider path. Offline evaluation executes the same multi-step route."
+    },
+    {
+      "id": "CLAIM_GLOBAL_EVIDENCE_BINDING",
+      "severity": "HIGH",
+      "finding": "Multiple finalizer claims were validated against the union of all cited evidence, allowing one claim to borrow another claim's citation.",
+      "fix": "GroundedFinalizer now validates evidence binding independently for each claim before whole-answer validation."
+    },
+    {
+      "id": "FALLBACK_TRACE_OVERWRITE",
+      "severity": "MEDIUM",
+      "finding": "Deterministic fallback overwrote provider-path tool execution counts.",
+      "fix": "Fallback tool execution is appended to runtime trace instead of replacing prior provider executions."
+    },
+    {
+      "id": "LIVE_METRIC_CONFLATION",
+      "severity": "MEDIUM",
+      "finding": "First-attempt rejected claims and final user-visible validation errors were conflated or omitted in aggregate metrics.",
+      "fix": "First-attempt and final invalid-evidence/numeric metrics are reported separately; fabricated grid IDs and required Evidence metrics are independently checked."
+    },
+    {
+      "id": "PERCENT_DISPLAY_VALIDATION",
+      "severity": "HIGH",
+      "finding": "Explicit percent Evidence such as 99.68 was incorrectly divided by 100 during validation and rejected.",
+      "fix": "Percentage claims now accept either explicit percent Evidence or fraction Evidence while bare numeric risk claims remain strict."
+    },
+    {
+      "id": "QUERY_RESULT_COUNT_EVIDENCE",
+      "severity": "HIGH",
+      "finding": "query_grids returned a deterministic row count but did not expose that count as Evidence.",
+      "fix": "query_result_count is now explicit request-scoped Evidence."
+    }
+  ],
+  "runtime_after_fix": {
+    "max_output_tokens": 4096,
+    "provider_timeout_seconds": 60,
+    "max_tool_steps": 4,
+    "finish_reason_recorded": true,
+    "completion_tokens_recorded": true,
+    "chain_of_thought_recorded": false,
+    "provider_secret_recorded": false
+  },
+  "regression": {
+    "offline_eval": "50/50",
+    "backend_tests": "229 passed",
+    "frontend_tests": "10/10",
+    "frontend_build": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "frozen_artifact_hashes": {
+    "science_json_sha256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+    "science_geojson_sha256": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec",
+    "offline_eval_sha256": "3754b9935a039fb5331c2b89fd592b11dbd1f8190ffc5c88b0ea56487dffe89f",
+    "system_prompt_sha256": "fda3e2de5fcc45352473c0d2c839c3d5937ba6b2707a33afd56e9f6a7376876b",
+    "eval_cases_sha256": "51b4e0eda7cb227a96449498dc8c84f98cd1db1f05a59ea2aad68ad84e9864d7",
+    "tool_schema_sha256": "15cf1c6a04392f2bd47953b98aee4409d805c6d04d5696f10876b41493c7c4a2"
+  },
+  "final_live_qualification": {
+    "protocol": "PASS",
+    "smoke": "10/10",
+    "full_eval": "37/50",
+    "first_attempt_tool_routing_rate": 0.9,
+    "final_provider_routing_rate": 0.675,
+    "repair_rate": 0.34,
+    "fallback_rate": 0.2,
+    "total_latency_p95_ms": 101739.51
+  },
+  "real_provider_calls_during_audit": 125,
+  "ready_for_one_final_smoke_retry": false,
+  "ready_for_full_live_eval": false,
+  "ready_for_competition_agent": false,
+  "m5c": "NOT_RUN"
+}

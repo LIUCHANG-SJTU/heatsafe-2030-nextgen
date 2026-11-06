@@ -1,0 +1,122 @@
+{
+  "00": {
+    "temperature_p90_c": 31.109936523437522,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "01": {
+    "temperature_p90_c": 32.494555664062524,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "02": {
+    "temperature_p90_c": 33.73045043945315,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "03": {
+    "temperature_p90_c": 34.797256469726584,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "04": {
+    "temperature_p90_c": 35.55080261230471,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "05": {
+    "temperature_p90_c": 36.11914978027346,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "06": {
+    "temperature_p90_c": 36.42400512695315,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "07": {
+    "temperature_p90_c": 36.58357543945315,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "08": {
+    "temperature_p90_c": 36.33081054687502,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "09": {
+    "temperature_p90_c": 35.470776367187526,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "10": {
+    "temperature_p90_c": 34.29288024902346,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "11": {
+    "temperature_p90_c": 32.894824218750024,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "12": {
+    "temperature_p90_c": 31.86126403808596,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "13": {
+    "temperature_p90_c": 31.04101562500002,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "14": {
+    "temperature_p90_c": 30.428198242187523,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "15": {
+    "temperature_p90_c": 29.8348571777344,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "16": {
+    "temperature_p90_c": 29.321099853515648,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "17": {
+    "temperature_p90_c": 28.932098388671896,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "18": {
+    "temperature_p90_c": 28.633425903320337,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "19": {
+    "temperature_p90_c": 28.428924560546896,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "20": {
+    "temperature_p90_c": 28.04484558105471,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "21": {
+    "temperature_p90_c": 27.760644531250023,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "22": {
+    "temperature_p90_c": 27.843533325195335,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  },
+  "23": {
+    "temperature_p90_c": 29.457290649414084,
+    "sample_count": 930,
+    "quantile_method": "linear"
+  }
+}

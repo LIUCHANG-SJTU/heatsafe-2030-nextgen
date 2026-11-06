@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "network_reads": 0,
+  "reproduction": {
+    "matches_baseline": true,
+    "analyzable": 53,
+    "water": 85,
+    "insufficient": 262
+  },
+  "landsat_fraction": {
+    "current": {
+      "min": 0.64,
+      "p01": 0.64,
+      "p05": 0.64,
+      "p10": 0.64,
+      "p25": 0.65,
+      "p50": 0.7666666666666667,
+      "p75": 0.8,
+      "p90": 0.9382716049382716,
+      "max": 1.0
+    },
+    "canonical_inside": {
+      "min": 1.0,
+      "p01": 1.0,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "max": 1.0
+    },
+    "different_count": 390,
+    "max_abs_difference": 0.36,
+    "mean_abs_difference": 0.23251111111111109,
+    "denominator_flip_count": 262
+  },
+  "sentinel_fraction": {
+    "min": 0.9952,
+    "p01": 0.9984,
+    "p05": 1.0,
+    "p10": 1.0,
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 1.0,
+    "p90": 1.0,
+    "max": 1.0
+  },
+  "canonical_accepted_flags": {
+    "landsat": [
+      "HIGH",
+      "MEDIUM",
+      "LOW"
+    ],
+    "sentinel": [
+      "HIGH",
+      "MEDIUM",
+      "LOW"
+    ]
+  },
+  "current_reject_canonical_accept": 262,
+  "current_accept_canonical_reject": 0,
+  "canonical_analyzable_count": 315,
+  "rejection_breakdown": {
+    "CURRENT_REJECT_CANONICAL_ACCEPT": 262,
+    "CURRENT_AND_CANONICAL_ACCEPT": 53,
+    "WATER_EXCLUDED": 85
+  },
+  "cross_tab_all": {
+    "HIGH": {
+      "HIGH": 400
+    }
+  },
+  "cross_tab_land": {
+    "HIGH": {
+      "HIGH": 315
+    }
+  },
+  "threshold_diagnostics": {
+    "0.5": {
+      "landsat": 315,
+      "sentinel": 315
+    },
+    "0.6": {
+      "landsat": 315,
+      "sentinel": 315
+    },
+    "0.7": {
+      "landsat": 315,
+      "sentinel": 315
+    },
+    "0.8": {
+      "landsat": 315,
+      "sentinel": 315
+    },
+    "0.9": {
+      "landsat": 315,
+      "sentinel": 315
+    },
+    "0.95": {
+      "landsat": 315,
+      "sentinel": 315
+    }
+  },
+  "hypothesis": "M4C introduced a stricter per-cell 0.90 gate than canonical M2/M3A downstream semantics; Sentinel is not contributing to the low coverage.",
+  "branch": "A_FIX",
+  "source_locations": {
+    "m2_quality": "backend/app/tools/landsat/aggregate.py:aggregate_temperature + backend/app/models/landsat.py:coverage_quality",
+    "m3a_quality": "backend/app/tools/sentinel2/aggregation.py:aggregate_vegetation + backend/app/models/landsat.py:coverage_quality"
+  }
+}

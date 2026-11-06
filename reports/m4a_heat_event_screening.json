@@ -1,0 +1,10 @@
+{
+  "total_landsat_candidates": 4,
+  "qa_eligible_candidates": 2,
+  "temporal_complete_candidates": 2,
+  "final_eligible_candidates": 2,
+  "rejected_by_qa": 2,
+  "rejected_missing_st": 0,
+  "rejected_temporal_incomplete": 0,
+  "rejected_other": 0
+}

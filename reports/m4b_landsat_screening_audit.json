@@ -1,0 +1,11 @@
+{
+  "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+  "source_of_truth": "M4A selected event artifact",
+  "base_candidate_count": 36,
+  "scene_covered_candidates": 36,
+  "qa_eligible_candidates": 36,
+  "qa_gate": 0.9,
+  "quality_semantics": "M2 CoverageQuality; HIGH and MEDIUM cells count as candidate-valid",
+  "network_reads": 0,
+  "cache_hits": 2
+}

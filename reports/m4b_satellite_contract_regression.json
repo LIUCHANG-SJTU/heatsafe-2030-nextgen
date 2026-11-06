@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "sentinel_composite_contract": "PASS",
+  "top8_expected_sha256": "edd72f203a9cee4028de6fb6cd94a8b5845933ef2e4814602a75a6dbc0aace53",
+  "top8_current_sha256": "edd72f203a9cee4028de6fb6cd94a8b5845933ef2e4814602a75a6dbc0aace53",
+  "top8_unchanged": true,
+  "metrics_unchanged": true,
+  "cache_replay": "PASS",
+  "cache_replay_network_reads": 0
+}

@@ -1,0 +1,89 @@
+{
+  "search_window": [
+    "2026-06-01",
+    "2026-08-25"
+  ],
+  "search_window_expanded": false,
+  "pilot_name": "pilot_v1",
+  "pilot_bbox": [
+    120.0796959,
+    30.19944578,
+    120.10630115,
+    30.22255317
+  ],
+  "candidate_count": 4,
+  "selection_order": [
+    "pilot_valid_fraction descending",
+    "acquisition_datetime descending",
+    "scene_cloud_cover ascending"
+  ],
+  "candidates": [
+    {
+      "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+      "product_id": "LC09_L2SP_119039_20260731_20260801_02_T1",
+      "platform": "landsat-9",
+      "acquisition_datetime": "2026-07-31T02:31:22.083707Z",
+      "scene_cloud_cover": 2.46,
+      "pilot_total_pixels": 7308,
+      "pilot_valid_pixels": 7308,
+      "pilot_valid_fraction": 1.0,
+      "pilot_cloud_fraction": 0.0,
+      "st_asset_available": true,
+      "qa_asset_available": true,
+      "st_asset_key": "lwir11",
+      "qa_asset_key": "qa_pixel",
+      "st_qa_asset_key": "qa"
+    },
+    {
+      "scene_id": "LC08_L2SP_119039_20260723_02_T1",
+      "product_id": "LC08_L2SP_119039_20260723_20260731_02_T1",
+      "platform": "landsat-8",
+      "acquisition_datetime": "2026-07-23T02:31:06.853377Z",
+      "scene_cloud_cover": 15.15,
+      "pilot_total_pixels": 7308,
+      "pilot_valid_pixels": 276,
+      "pilot_valid_fraction": 0.03776683087027915,
+      "pilot_cloud_fraction": 0.9622331691297209,
+      "st_asset_available": true,
+      "qa_asset_available": true,
+      "st_asset_key": "lwir11",
+      "qa_asset_key": "qa_pixel",
+      "st_qa_asset_key": "qa"
+    },
+    {
+      "scene_id": "LC09_L2SP_119039_20260715_02_T1",
+      "product_id": "LC09_L2SP_119039_20260715_20260717_02_T1",
+      "platform": "landsat-9",
+      "acquisition_datetime": "2026-07-15T02:31:10.997138Z",
+      "scene_cloud_cover": 1.97,
+      "pilot_total_pixels": 7308,
+      "pilot_valid_pixels": 7308,
+      "pilot_valid_fraction": 1.0,
+      "pilot_cloud_fraction": 0.0,
+      "st_asset_available": true,
+      "qa_asset_available": true,
+      "st_asset_key": "lwir11",
+      "qa_asset_key": "qa_pixel",
+      "st_qa_asset_key": "qa"
+    },
+    {
+      "scene_id": "LC08_L2SP_119039_20260621_02_T2",
+      "product_id": "LC08_L2SP_119039_20260621_20260627_02_T2",
+      "platform": "landsat-8",
+      "acquisition_datetime": "2026-06-21T02:30:50.809534Z",
+      "scene_cloud_cover": 30.79,
+      "pilot_total_pixels": 7308,
+      "pilot_valid_pixels": 0,
+      "pilot_valid_fraction": 0.0,
+      "pilot_cloud_fraction": 1.0,
+      "st_asset_available": true,
+      "qa_asset_available": true,
+      "st_asset_key": "lwir11",
+      "qa_asset_key": "qa_pixel",
+      "st_qa_asset_key": "qa"
+    }
+  ],
+  "selected_scene_id": "LC09_L2SP_119039_20260731_02_T1",
+  "selected_product_id": "LC09_L2SP_119039_20260731_20260801_02_T1",
+  "selection_reason": "Highest AOI QA-valid fraction; recency and scene cloud cover are deterministic tie-breakers."
+}

@@ -1,0 +1,372 @@
+{
+  "months": [
+    6,
+    7,
+    8
+  ],
+  "hours_per_month": 24,
+  "month_hour_threshold_count": 72,
+  "quantile_method": "linear",
+  "thresholds": {
+    "06-00": {
+      "temperature_p90_c": 28.0716247558594,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-01": {
+      "temperature_p90_c": 29.362057495117213,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-02": {
+      "temperature_p90_c": 30.446438598632838,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-03": {
+      "temperature_p90_c": 31.30743103027346,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-04": {
+      "temperature_p90_c": 32.06799621582034,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-05": {
+      "temperature_p90_c": 32.38277587890627,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-06": {
+      "temperature_p90_c": 32.5605895996094,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-07": {
+      "temperature_p90_c": 32.49777832031253,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-08": {
+      "temperature_p90_c": 32.167431640625026,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-09": {
+      "temperature_p90_c": 31.420983886718773,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-10": {
+      "temperature_p90_c": 30.318945312500023,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-11": {
+      "temperature_p90_c": 29.00141296386721,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-12": {
+      "temperature_p90_c": 28.07444458007815,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-13": {
+      "temperature_p90_c": 27.424060058593774,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-14": {
+      "temperature_p90_c": 26.82227478027346,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-15": {
+      "temperature_p90_c": 26.554150390625022,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-16": {
+      "temperature_p90_c": 26.31111450195315,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-17": {
+      "temperature_p90_c": 25.97730407714846,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-18": {
+      "temperature_p90_c": 25.78240661621096,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-19": {
+      "temperature_p90_c": 25.437817382812522,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-20": {
+      "temperature_p90_c": 25.32947692871096,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-21": {
+      "temperature_p90_c": 25.188214111328147,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-22": {
+      "temperature_p90_c": 25.489916992187524,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "06-23": {
+      "temperature_p90_c": 26.851220703125023,
+      "sample_count": 900,
+      "quantile_method": "linear"
+    },
+    "07-00": {
+      "temperature_p90_c": 31.109936523437522,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-01": {
+      "temperature_p90_c": 32.494555664062524,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-02": {
+      "temperature_p90_c": 33.73045043945315,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-03": {
+      "temperature_p90_c": 34.797256469726584,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-04": {
+      "temperature_p90_c": 35.55080261230471,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-05": {
+      "temperature_p90_c": 36.11914978027346,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-06": {
+      "temperature_p90_c": 36.42400512695315,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-07": {
+      "temperature_p90_c": 36.58357543945315,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-08": {
+      "temperature_p90_c": 36.33081054687502,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-09": {
+      "temperature_p90_c": 35.470776367187526,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-10": {
+      "temperature_p90_c": 34.29288024902346,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-11": {
+      "temperature_p90_c": 32.894824218750024,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-12": {
+      "temperature_p90_c": 31.86126403808596,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-13": {
+      "temperature_p90_c": 31.04101562500002,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-14": {
+      "temperature_p90_c": 30.428198242187523,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-15": {
+      "temperature_p90_c": 29.8348571777344,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-16": {
+      "temperature_p90_c": 29.321099853515648,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-17": {
+      "temperature_p90_c": 28.932098388671896,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-18": {
+      "temperature_p90_c": 28.633425903320337,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-19": {
+      "temperature_p90_c": 28.428924560546896,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-20": {
+      "temperature_p90_c": 28.04484558105471,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-21": {
+      "temperature_p90_c": 27.760644531250023,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-22": {
+      "temperature_p90_c": 27.843533325195335,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "07-23": {
+      "temperature_p90_c": 29.457290649414084,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-00": {
+      "temperature_p90_c": 30.562026977539087,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-01": {
+      "temperature_p90_c": 32.09073181152346,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-02": {
+      "temperature_p90_c": 33.5085876464844,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-03": {
+      "temperature_p90_c": 34.64854431152346,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-04": {
+      "temperature_p90_c": 35.42903747558596,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-05": {
+      "temperature_p90_c": 35.94427490234377,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-06": {
+      "temperature_p90_c": 36.26656799316409,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-07": {
+      "temperature_p90_c": 36.20115356445315,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-08": {
+      "temperature_p90_c": 35.81066894531252,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-09": {
+      "temperature_p90_c": 34.88141174316409,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-10": {
+      "temperature_p90_c": 33.45859985351565,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-11": {
+      "temperature_p90_c": 32.112231445312524,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-12": {
+      "temperature_p90_c": 31.15318298339846,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-13": {
+      "temperature_p90_c": 30.426940917968775,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-14": {
+      "temperature_p90_c": 29.888879394531273,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-15": {
+      "temperature_p90_c": 29.380944824218773,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-16": {
+      "temperature_p90_c": 28.907037353515648,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-17": {
+      "temperature_p90_c": 28.449209594726586,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-18": {
+      "temperature_p90_c": 28.085321044921898,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-19": {
+      "temperature_p90_c": 27.874005126953147,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-20": {
+      "temperature_p90_c": 27.631890869140648,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-21": {
+      "temperature_p90_c": 27.331597900390648,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-22": {
+      "temperature_p90_c": 27.304580688476587,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    },
+    "08-23": {
+      "temperature_p90_c": 28.774627685546896,
+      "sample_count": 930,
+      "quantile_method": "linear"
+    }
+  }
+}

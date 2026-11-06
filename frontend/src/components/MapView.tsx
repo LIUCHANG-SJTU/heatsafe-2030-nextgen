@@ -2,16 +2,20 @@ import { useEffect, useRef } from "react";
 import maplibregl, { type Map } from "maplibre-gl";
 import type { DemoGridCollection, MetricKey } from "../api/types";
 import { fillColorExpression } from "../lib/mapStyles";
+import { useI18n } from "../i18n/useI18n";
+import { formatPopulation } from "../lib/format";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "../styles/map-tooltip.css";
 
 type Props = { grids: DemoGridCollection; metric: MetricKey; selectedId: string | null; agentHighlightIds?: string[]; onSelect: (id: string) => void };
 
 export function MapView({ grids, metric, selectedId, agentHighlightIds = [], onSelect }: Props) {
+  const { locale, t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
   const onSelectRef = useRef(onSelect); onSelectRef.current = onSelect;
   const selectedRef = useRef(selectedId); selectedRef.current = selectedId;
+  const localeRef = useRef(locale); localeRef.current = locale;
   useEffect(() => {
     if (!ref.current || mapRef.current) return;
     const map = new maplibregl.Map({ container: ref.current, style: { version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#dfe6eb" } }] }, attributionControl: false });
@@ -31,7 +35,17 @@ export function MapView({ grids, metric, selectedId, agentHighlightIds = [], onS
         document.querySelectorAll(".maplibregl-popup").forEach((popup) => popup.remove());
         const properties = feature.properties || {};
         const risk = properties.risk_score == null ? "N/A" : Number(properties.risk_score).toFixed(1);
-        new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 }).setLngLat(event.lngLat).setHTML(`<div class="map-tooltip"><b>${String(properties.grid_id || "")}</b><span>Risk ${risk} · Pop ${properties.population_total == null ? "—" : Math.round(Number(properties.population_total)).toLocaleString()}</span><span>${String(properties.analysis_status || "").replaceAll("_", " ")}</span></div>`).addTo(map);
+        const content = document.createElement("div");
+        content.className = "map-tooltip";
+        const title = document.createElement("b");
+        title.textContent = String(properties.grid_id || "");
+        const metrics = document.createElement("span");
+        const currentLocale = localeRef.current;
+        metrics.textContent = `${currentLocale === "zh-CN" ? "风险" : "Risk"} ${risk} · ${currentLocale === "zh-CN" ? "人口" : "Population"} ${properties.population_total == null ? "—" : formatPopulation(Number(properties.population_total), currentLocale)}`;
+        const status = document.createElement("span");
+        status.textContent = properties.analysis_status === "NON_URBAN_WATER" ? (currentLocale === "zh-CN" ? "非城市水域 · 已排除" : "Excluded Non-Urban Water") : (currentLocale === "zh-CN" ? "可分析陆地" : "Analyzable Land");
+        content.append(title, metrics, status);
+        new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 }).setLngLat(event.lngLat).setDOMContent(content).addTo(map);
       });
       map.on("mouseleave", "risk-grid-fill", () => { map.getCanvas().style.cursor = ""; document.querySelectorAll(".maplibregl-popup").forEach((popup) => popup.remove()); });
       const bounds = new maplibregl.LngLatBounds();
@@ -53,5 +67,13 @@ export function MapView({ grids, metric, selectedId, agentHighlightIds = [], onS
     const map = mapRef.current; if (!map || !map.isStyleLoaded() || !map.getLayer("agent-highlight-outline")) return;
     map.setFilter("agent-highlight-outline", agentHighlightIds.length ? ["in", ["get", "grid_id"], ["literal", agentHighlightIds]] : ["==", ["get", "grid_id"], ""]);
   }, [agentHighlightIds]);
-  return <div ref={ref} className="map-canvas" aria-label="HeatSafe 250 metre risk grid map" />;
+  useEffect(() => {
+    if (!ref.current) return;
+    const labels = locale === "zh-CN" ? ["放大地图", "缩小地图"] : ["Zoom in", "Zoom out"];
+    ref.current.querySelectorAll<HTMLButtonElement>(".maplibregl-ctrl-zoom-in, .maplibregl-ctrl-zoom-out").forEach((button, index) => {
+      button.setAttribute("aria-label", labels[index]);
+      button.title = labels[index];
+    });
+  }, [locale]);
+  return <div ref={ref} className="map-canvas" aria-label={t("map.aria")} />;
 }

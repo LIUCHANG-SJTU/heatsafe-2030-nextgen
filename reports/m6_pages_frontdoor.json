@@ -1,0 +1,115 @@
+{
+  "phase": "M6.11.5",
+  "generated_at": "2026-09-17T20:30:36+08:00",
+  "m6_11_5_status": "PASS",
+  "architecture": "Cloudflare Pages Function -> Service Binding -> frozen HeatSafe Worker",
+  "pages_project": "heatsafe-2030",
+  "pages_url": "https://heatsafe-2030.pages.dev",
+  "pages_deployment_id": "3aa4b238-caaf-4d3f-9023-74e90ead38f4",
+  "pages_deployment_url": "https://3aa4b238.heatsafe-2030.pages.dev",
+  "service_binding": "HEATSAFE -> heatsafe-2030",
+  "service_bindings_count": 1,
+  "worker_url": "https://heatsafe-2030.cyrus-ai-lab.workers.dev",
+  "worker_version": "6debc47a-79eb-4b5a-8a64-08423d19b776",
+  "worker_modified": "NO",
+  "worker_redeployed": "NO",
+  "github_release": {
+    "repository": "LIUCHANG-SJTU/heatsafe-2030-deploy",
+    "tag": "competition-deploy-v2",
+    "tag_type": "ANNOTATED",
+    "tag_object_sha": "f4a3aa903750655eead11369c9e63a52b8831770",
+    "target_sha": "0e63f46aaaaafa1850a6a546d2f46794452eee54",
+    "modified": "NO"
+  },
+  "local_validation": {
+    "unit_tests": "PASS",
+    "typescript": "PASS",
+    "pages_function_build": "PASS",
+    "runtime": "Wrangler Pages dev with local Worker Service Binding",
+    "parity": "33/33 EXACT",
+    "agent": "19/19 EXACT",
+    "action": "2/2 EXACT",
+    "sse": "3/3 EXACT",
+    "grid_count": 400
+  },
+  "public_validation": {
+    "parity": "33/33 EXACT",
+    "python_oracle_agent": "19/19 EXACT",
+    "python_oracle_action": "2/2 EXACT",
+    "python_oracle_sse": "3/3 EXACT",
+    "public_home": "PASS",
+    "static_assets": "PASS",
+    "spa": "PASS",
+    "api_404": "PASS_JSON",
+    "grid_count": 400,
+    "analyzable_land": 315,
+    "water_excluded": 85,
+    "tools": "8/8"
+  },
+  "sse_parity": "PASS_EXACT",
+  "browser_acceptance": {
+    "status": "PASS",
+    "react": "PASS",
+    "maplibre": "PASS",
+    "selected_grid_interaction": "PASS",
+    "action_ui": "PASS",
+    "agent_drawer": "PASS",
+    "agent_sse_answer": "PASS",
+    "runtime_exceptions": 0,
+    "critical_browser_errors": 0,
+    "critical_failed_requests": 0,
+    "unexpected_origins": 0,
+    "external_map_sources": 0,
+    "public_browser_workers_dev_requests": 0,
+    "noncritical_font_failures": 2
+  },
+  "automated_no_proxy_health": "PASS_HTTPS_200",
+  "mainland_direct_access": "PENDING_USER_MANUAL_TEST",
+  "security": {
+    "secret_audit": "PASS",
+    "pages_secrets": 0,
+    "public_secret_exposure": "NONE",
+    "api_keys": 0,
+    "glm_keys": 0
+  },
+  "bindings": {
+    "service": [
+      {
+        "binding": "HEATSAFE",
+        "service": "heatsafe-2030"
+      }
+    ],
+    "ai": 0,
+    "d1": 0,
+    "kv": 0,
+    "r2": 0,
+    "durable_objects": 0,
+    "queues": 0,
+    "containers": 0,
+    "hyperdrive": 0,
+    "vectorize": 0
+  },
+  "paid_bindings": 0,
+  "public_provider": "NONE",
+  "optional_provider": "glm-5.3-flash",
+  "model_api_called": "NO",
+  "database_required": "NO",
+  "cloudflare_cpu_observation": {
+    "source": "Cloudflare Analytics GraphQL workersInvocationsAdaptive",
+    "window_utc": {
+      "start": "2026-09-17T11:30:09.234Z",
+      "end": "2026-09-17T12:30:09.234Z"
+    },
+    "script_name": "heatsafe-2030",
+    "requests": 117,
+    "errors": 0,
+    "cpu_time_p50_microseconds": 787,
+    "cpu_time_p99_microseconds": 6724,
+    "cpu_time_max_microseconds": 8922,
+    "free_cpu_limit_microseconds": 10000,
+    "acceptance": "PASS"
+  },
+  "workers_plan": "FREE",
+  "fixed_monthly_cost_usd": 0,
+  "cost_boundary": "Zero fixed cost within shared Cloudflare Workers Free quotas; not unlimited free usage."
+}

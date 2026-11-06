@@ -1,0 +1,312 @@
+{
+  "selection_method": "PARETO_MAXIMIN_DEMO_SUITABILITY",
+  "risk_used_for_selection": false,
+  "candidates": [
+    {
+      "rank": 1,
+      "candidate_id": "M4B-R-5EEC8B7710",
+      "population_density_per_km2": 10438.3372,
+      "lst_p90_p10_spread_c": 15.108673806000013,
+      "green_p90_p10_spread": 0.9353599999999999,
+      "vulnerability_share_spread": 0.03770450108419693,
+      "populated_cell_fraction": 0.96,
+      "water_fraction": 0.21159877116067713,
+      "landsat_valid_fraction": 1.0,
+      "sentinel_valid_fraction": 1.0,
+      "satellite_balance_score": 0.5078125,
+      "population_rank": 0.6,
+      "thermal_rank": 0.8,
+      "vegetation_rank": 0.8,
+      "vulnerability_rank": 1.0,
+      "pareto_front": 1,
+      "demo_balance_score": 0.6,
+      "explanation_labels": [
+        "STRONG_THERMAL_CONTRAST",
+        "STRONG_GREEN_CONTRAST",
+        "STRONG_VULNERABILITY_VARIATION",
+        "EXCELLENT_SATELLITE_COVERAGE"
+      ],
+      "population": {
+        "candidate_id": "M4B-R-5EEC8B7710",
+        "population_total_cells": 260958.43,
+        "population_whole_area": 260958.44,
+        "population_density_per_km2": 10438.3372,
+        "population_p10": 148.382,
+        "population_p50": 8484.72,
+        "population_p90": 22667.138,
+        "population_log_spread": 5.022849654557037,
+        "populated_cell_count": 24,
+        "populated_cell_fraction": 0.96,
+        "vulnerability_share_p10": 0.10249332849253781,
+        "vulnerability_share_p50": 0.11126405263005942,
+        "vulnerability_share_p90": 0.14019782957673474,
+        "vulnerability_share_spread": 0.03770450108419693,
+        "spearman_exposure_vulnerability_all": 0.2546153846153845,
+        "spearman_exposure_vulnerability_populated": 0.1573913043478261,
+        "correlation_status": "PASS",
+        "population_conservation_relative_error": 3.832027816120155e-08,
+        "population_density_gate_rank": 0.7142857142857143,
+        "final_population_eligible": true,
+        "rejection_reasons": []
+      },
+      "satellite": {
+        "candidate_id": "M4B-R-5EEC8B7710",
+        "phase": "REFINED",
+        "source_candidate_ids": [
+          "M4B-B-R03-C04",
+          "M4B-B-R04-C03"
+        ],
+        "centroid_lon": 120.14495476,
+        "centroid_lat": 30.25609221,
+        "bbox_wgs84": [
+          120.11897145,
+          30.23352859,
+          120.17094993,
+          30.27865241
+        ],
+        "bounds_projected": [
+          2500.0,
+          2500.0,
+          7500.0,
+          7500.0
+        ],
+        "landsat": {
+          "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+          "acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+          "scene_coverage_fraction": 1.0,
+          "valid_fraction": 1.0,
+          "lst_p10": 34.62044702000003,
+          "lst_p50": 44.889888110000015,
+          "lst_p90": 49.72912082600004,
+          "lst_p90_p10_spread": 15.108673806000013
+        },
+        "sentinel": {
+          "selection_method": "SINGLE_SCENE",
+          "scene_ids": [
+            "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+          ],
+          "acquisition_times": [
+            "2026-07-31T02:35:51.025000+00:00"
+          ],
+          "minimum_time_difference_days": 0.003112746446759259,
+          "maximum_time_difference_days": 0.003112746446759259,
+          "valid_fraction": 1.0,
+          "water_fraction": 0.21159877116067713,
+          "ndvi_p90_p10_spread": 0.6597000616345019,
+          "green_p90_p10_spread": 0.9353599999999999,
+          "green_saturation_fraction": 0.22
+        },
+        "ranks": {
+          "lst_spread_rank": 0.859375,
+          "green_spread_rank": 0.90625,
+          "ndvi_spread_rank": 0.828125,
+          "non_saturation_rank": 0.5078125
+        },
+        "satellite_balance_score": 0.5078125
+      }
+    },
+    {
+      "rank": 2,
+      "candidate_id": "M4B-B-R04-C03",
+      "population_density_per_km2": 15436.696399999999,
+      "lst_p90_p10_spread_c": 9.906618266999999,
+      "green_p90_p10_spread": 0.56352,
+      "vulnerability_share_spread": 0.018436377390963668,
+      "populated_cell_fraction": 1.0,
+      "water_fraction": 0.010094454376984807,
+      "landsat_valid_fraction": 1.0,
+      "sentinel_valid_fraction": 0.9775,
+      "satellite_balance_score": 0.3984375,
+      "population_rank": 1.0,
+      "thermal_rank": 0.4,
+      "vegetation_rank": 0.0,
+      "vulnerability_rank": 0.6,
+      "pareto_front": 1,
+      "demo_balance_score": 0.0,
+      "explanation_labels": [
+        "HIGH_POPULATION_DENSITY",
+        "LOW_WATER_DOMINANCE",
+        "EXCELLENT_SATELLITE_COVERAGE"
+      ],
+      "population": {
+        "candidate_id": "M4B-B-R04-C03",
+        "population_total_cells": 385917.41,
+        "population_whole_area": 385917.44,
+        "population_density_per_km2": 15436.696399999999,
+        "population_p10": 5839.3240000000005,
+        "population_p50": 17433.78,
+        "population_p90": 22629.018000000004,
+        "population_log_spread": 1.3547212369343207,
+        "populated_cell_count": 25,
+        "populated_cell_fraction": 1.0,
+        "vulnerability_share_p10": 0.11126374135247914,
+        "vulnerability_share_p50": 0.11126428515195295,
+        "vulnerability_share_p90": 0.1297001187434428,
+        "vulnerability_share_spread": 0.018436377390963668,
+        "spearman_exposure_vulnerability_all": 0.05461538461538463,
+        "spearman_exposure_vulnerability_populated": 0.05461538461538463,
+        "correlation_status": "PASS",
+        "population_conservation_relative_error": 7.773683414758265e-08,
+        "population_density_gate_rank": 1.0,
+        "final_population_eligible": true,
+        "rejection_reasons": []
+      },
+      "satellite": {
+        "candidate_id": "M4B-B-R04-C03",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R04-C03"
+        ],
+        "centroid_lon": 120.11898331,
+        "centroid_lat": 30.27865151,
+        "bbox_wgs84": [
+          120.093,
+          30.25609311,
+          120.1449785,
+          30.30120649
+        ],
+        "bounds_projected": [
+          0.0,
+          5000.0,
+          5000.0,
+          10000.0
+        ],
+        "landsat": {
+          "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+          "acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+          "scene_coverage_fraction": 1.0,
+          "valid_fraction": 1.0,
+          "lst_p10": 39.28023368600003,
+          "lst_p50": 46.54506429500002,
+          "lst_p90": 49.18685195300003,
+          "lst_p90_p10_spread": 9.906618266999999
+        },
+        "sentinel": {
+          "selection_method": "SINGLE_SCENE",
+          "scene_ids": [
+            "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+          ],
+          "acquisition_times": [
+            "2026-07-31T02:35:51.025000+00:00"
+          ],
+          "minimum_time_difference_days": 0.003112746446759259,
+          "maximum_time_difference_days": 0.003112746446759259,
+          "valid_fraction": 0.9775,
+          "water_fraction": 0.010094454376984807,
+          "ndvi_p90_p10_spread": 0.6170300357667379,
+          "green_p90_p10_spread": 0.56352,
+          "green_saturation_fraction": 0.12276214833759591
+        },
+        "ranks": {
+          "lst_spread_rank": 0.5,
+          "green_spread_rank": 0.3984375,
+          "ndvi_spread_rank": 0.6875,
+          "non_saturation_rank": 0.75
+        },
+        "satellite_balance_score": 0.3984375
+      }
+    },
+    {
+      "rank": 3,
+      "candidate_id": "M4B-B-R03-C04",
+      "population_density_per_km2": 10852.9296,
+      "lst_p90_p10_spread_c": 15.609071933999992,
+      "green_p90_p10_spread": 0.95696,
+      "vulnerability_share_spread": 0.000146335555195512,
+      "populated_cell_fraction": 1.0,
+      "water_fraction": 0.17257145142902858,
+      "landsat_valid_fraction": 1.0,
+      "sentinel_valid_fraction": 1.0,
+      "satellite_balance_score": 0.4296875,
+      "population_rank": 0.8,
+      "thermal_rank": 1.0,
+      "vegetation_rank": 1.0,
+      "vulnerability_rank": 0.0,
+      "pareto_front": 1,
+      "demo_balance_score": 0.0,
+      "explanation_labels": [
+        "HIGH_POPULATION_DENSITY",
+        "STRONG_THERMAL_CONTRAST",
+        "STRONG_GREEN_CONTRAST",
+        "EXCELLENT_SATELLITE_COVERAGE"
+      ],
+      "population": {
+        "candidate_id": "M4B-B-R03-C04",
+        "population_total_cells": 271323.24,
+        "population_whole_area": 270520.34,
+        "population_density_per_km2": 10852.9296,
+        "population_p10": 692.1060000000001,
+        "population_p50": 13927.99,
+        "population_p90": 20523.942,
+        "population_log_spread": 3.4263374772659763,
+        "populated_cell_count": 25,
+        "populated_cell_fraction": 1.0,
+        "vulnerability_share_p10": 0.10249000953895583,
+        "vulnerability_share_p50": 0.1024927490338679,
+        "vulnerability_share_p90": 0.10263634509415134,
+        "vulnerability_share_spread": 0.000146335555195512,
+        "spearman_exposure_vulnerability_all": -0.03692307692307692,
+        "spearman_exposure_vulnerability_populated": -0.03692307692307692,
+        "correlation_status": "PASS",
+        "population_conservation_relative_error": 0.002967983849199528,
+        "population_density_gate_rank": 0.8571428571428571,
+        "final_population_eligible": true,
+        "rejection_reasons": []
+      },
+      "satellite": {
+        "candidate_id": "M4B-B-R03-C04",
+        "phase": "BASE",
+        "source_candidate_ids": [
+          "M4B-B-R03-C04"
+        ],
+        "centroid_lon": 120.17091434,
+        "centroid_lat": 30.23352769,
+        "bbox_wgs84": [
+          120.14493105,
+          30.21095886,
+          120.19690948,
+          30.25609311
+        ],
+        "bounds_projected": [
+          5000.0,
+          0.0,
+          10000.0,
+          5000.0
+        ],
+        "landsat": {
+          "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+          "acquisition_time": "2026-07-31T02:31:22.083707+00:00",
+          "scene_coverage_fraction": 1.0,
+          "valid_fraction": 1.0,
+          "lst_p10": 34.125346823000015,
+          "lst_p50": 44.994137720000026,
+          "lst_p90": 49.73441875700001,
+          "lst_p90_p10_spread": 15.609071933999992
+        },
+        "sentinel": {
+          "selection_method": "SINGLE_SCENE",
+          "scene_ids": [
+            "S2C_MSIL2A_20260731T023551_R089_T51RTP_20260731T060913"
+          ],
+          "acquisition_times": [
+            "2026-07-31T02:35:51.025000+00:00"
+          ],
+          "minimum_time_difference_days": 0.003112746446759259,
+          "maximum_time_difference_days": 0.003112746446759259,
+          "valid_fraction": 1.0,
+          "water_fraction": 0.17257145142902858,
+          "ndvi_p90_p10_spread": 0.6850766823525124,
+          "green_p90_p10_spread": 0.95696,
+          "green_saturation_fraction": 0.245
+        },
+        "ranks": {
+          "lst_spread_rank": 0.875,
+          "green_spread_rank": 0.921875,
+          "ndvi_spread_rank": 0.859375,
+          "non_saturation_rank": 0.4296875
+        },
+        "satellite_balance_score": 0.4296875
+      }
+    }
+  ]
+}

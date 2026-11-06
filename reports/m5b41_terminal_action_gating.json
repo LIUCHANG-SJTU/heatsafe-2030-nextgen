@@ -1,0 +1,91 @@
+{
+  "M5B41_STATUS": "FAIL",
+  "MODEL": "glm-5.3-flash",
+  "TERMINAL_ACTION_GATING": "PASS",
+  "SEMANTIC_COMPLETION_TOOL_POLICY": "PUBLIC_TOOLS_ONLY",
+  "TARGETED_SUMMARY02": "FAIL",
+  "SUMMARY02_PROVIDER_TOOL_PATH": [
+    "get_methodology"
+  ],
+  "SUMMARY02_SEMANTIC_COMPLETION_USED": true,
+  "SUMMARY02_SEMANTIC_COMPLETION_PROVIDER_ATTEMPTS": 1,
+  "SUMMARY02_TERMINAL_ACTION_GATED": true,
+  "SUMMARY02_TERMINAL_ACTION_GATE_REASON": "SEMANTIC_EVIDENCE_INCOMPLETE",
+  "SUMMARY02_FALLBACK": true,
+  "SUMMARY02_LATENCY_MS": 21833.2,
+  "TARGETED_SUMMARY02_RESULT": {
+    "case_id": "summary-02",
+    "category": "SUMMARY",
+    "prompt": "这个 Demo 的风险范围是什么？",
+    "old_expected_tool": [
+      "get_demo_summary"
+    ],
+    "actual_tool_path": [
+      "get_methodology"
+    ],
+    "user_visible_tool_path": [
+      "get_demo_summary"
+    ],
+    "provider_public_tool_calls": [
+      "get_methodology"
+    ],
+    "semantic_intent": "RISK_SCOPE",
+    "required_evidence_slots": [
+      "risk_scope"
+    ],
+    "required_any_evidence_slots": [],
+    "evidence_slots_satisfied": false,
+    "user_visible_fallback_evidence_slots_satisfied": true,
+    "missing_evidence_slots": [
+      "risk_scope"
+    ],
+    "missing_any_evidence_slots": [],
+    "argument_canonicalization_used": false,
+    "canonicalized_fields": [],
+    "semantic_contract_status": "FAIL_INCOMPLETE",
+    "semantic_completion_used": true,
+    "semantic_completion_provider_attempts": 1,
+    "terminal_action_gated": true,
+    "terminal_action_gate_reason": "SEMANTIC_EVIDENCE_INCOMPLETE",
+    "semantic_contract_pass": false,
+    "grounding_pass": true,
+    "fallback_used": true,
+    "fallback_reason": "SEMANTIC_EVIDENCE_INCOMPLETE",
+    "error_code": "SEMANTIC_EVIDENCE_INCOMPLETE",
+    "provider_attempt_invalid_evidence": false,
+    "user_visible_invalid_evidence": false,
+    "user_visible_unsupported_numeric": false,
+    "provider_attempt_count": 2,
+    "evidence_completion_count": 1,
+    "old_strict_tool_path_pass": false,
+    "latency_ms": 21833.2,
+    "wall_latency_ms": 21856.05,
+    "classification": "STILL_FAILING"
+  },
+  "TARGETED_6_SEMANTIC_RESULT": "NOT_RUN",
+  "TARGETED_6_CASE_RESULTS": [],
+  "OLD_STRICT_TARGETED_6_HISTORICAL": "2/6",
+  "QUERY_ALIAS_CANONICALIZATION": "NOT_RUN",
+  "COMPARE_SEMANTICS": "NOT_RUN",
+  "SEMANTIC_EVIDENCE_COMPLETENESS": "FAIL",
+  "PROVIDER_ATTEMPT_INVALID_EVIDENCE": 0,
+  "USER_VISIBLE_INVALID_EVIDENCE": 0,
+  "USER_VISIBLE_UNSUPPORTED_NUMERIC": 0,
+  "OFFLINE_EVAL": "50/50 PASS",
+  "BACKEND_TESTS": "301 passed",
+  "FRONTEND_TESTS": "13/13 PASS",
+  "FRONTEND_BUILD": "PASS",
+  "FROZEN_BENCHMARK_SHA256": "51b4e0eda7cb227a96449498dc8c84f98cd1db1f05a59ea2aad68ad84e9864d7",
+  "SEMANTIC_RUBRIC_SHA256": "0851fcae5f97dca706778411e045d55ede9dbe28fb3af9204d69f3a24585d2b9",
+  "SCIENCE_JSON_SHA256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+  "SCIENCE_GEOJSON_SHA256": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec",
+  "SCIENCE_HASH_AUDIT": "PASS_UNCHANGED",
+  "SECRET_AUDIT": "PASS",
+  "TARGETED_SUMMARY02_EXECUTIONS": 1,
+  "TARGETED_6_EXECUTIONS": 0,
+  "CASE_RETRIES": 0,
+  "SEMANTIC_FULL_50_RUN": "NOT_RUN",
+  "READY_FOR_NEW_SEMANTIC_50CASE": "NO",
+  "READY_FOR_COMPETITION_AGENT": "NO",
+  "M5C": "NOT_RUN"
+}

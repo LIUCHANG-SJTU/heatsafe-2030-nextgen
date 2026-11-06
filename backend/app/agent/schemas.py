@@ -37,6 +37,7 @@ class AgentUIContext(BaseModel):
     active_layer: ActiveLayer | None = None
     focused_hotspot_id: str | None = None
     agent_highlighted_grid_ids: list[str] = Field(default_factory=list, max_length=20)
+    locale: Literal["zh-CN", "en"] = "zh-CN"
 
 
 class AgentQueryRequest(BaseModel):
@@ -107,6 +108,7 @@ class QueryGridsInput(BaseModel):
     @field_validator("sort_by")
     @classmethod
     def validate_sort(cls, value: str) -> str:
+        value = {"population": "population_total"}.get(value, value)
         if value not in QUERY_FIELDS:
             raise ValueError(f"sort field is not queryable: {value}")
         return value
@@ -165,17 +167,55 @@ class AgentQualification(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     routing_source: str
+    rendering_source: str
     provider_attempt_count: int = 0
     provider_turn_count: int = 0
     provider_tool_calls: list[str] = Field(default_factory=list)
+    provider_finish_reasons: list[str] = Field(default_factory=list, max_length=12)
+    provider_completion_tokens: int = 0
     tool_execution_count: int = 0
     first_attempt_tool_calls: list[str] = Field(default_factory=list)
     first_attempt_validation_status: str = "NOT_RUN"
+    first_attempt_validation_errors: list[str] = Field(default_factory=list, max_length=20)
+    last_provider_validation_errors: list[str] = Field(default_factory=list, max_length=20)
     validation_repair_used: bool = False
     validation_repair_count: int = 0
     validation_repair_success: bool = False
+    early_finalizer_deferred: bool = False
+    argument_normalization_used: bool = False
+    tool_argument_canonicalization_used: bool = False
+    canonicalized_fields: list[str] = Field(default_factory=list, max_length=20)
+    semantic_intent: str = "UNCONSTRAINED"
+    semantic_contract_status: str = "NOT_RUN"
+    semantic_missing_evidence_slots: list[str] = Field(default_factory=list, max_length=20)
+    evidence_completion_used: bool = False
+    evidence_completion_count: int = 0
+    semantic_completion_used: bool = False
+    semantic_completion_provider_attempts: int = 0
+    terminal_action_gated: bool = False
+    terminal_action_gate_reason: str | None = None
+    agent_state: str = "PLANNING"
+    semantic_completion_tool_required: bool = False
+    semantic_completion_tool_choice_mode: str = "AUTO"
+    semantic_completion_public_tool_called: bool = False
+    semantic_completion_selected_tool: str | None = None
+    semantic_completion_missing_slots: list[str] = Field(default_factory=list, max_length=20)
+    semantic_completion_candidate_tools: list[str] = Field(default_factory=list, max_length=8)
+    semantic_completion_candidate_count: int = 0
+    semantic_completion_capability_filter_used: bool = False
+    semantic_completion_selected_tool_capabilities: dict[str, list[str]] = Field(default_factory=dict)
+    terminal_render_arbitration_used: bool = False
+    terminal_render_candidate_tools: list[str] = Field(default_factory=list, max_length=20)
+    terminal_render_candidate_coverage: list[dict[str, Any]] = Field(default_factory=list, max_length=20)
+    terminal_render_full_contract_candidates: list[str] = Field(default_factory=list, max_length=20)
+    terminal_render_selected_tool: str | None = None
+    terminal_render_selection_reason: str | None = None
+    compare_mode: str = ""
+    query_intent_completeness_status: str = "NOT_RUN"
+    query_intent_completeness_errors: list[str] = Field(default_factory=list, max_length=20)
     fallback_used: bool = False
     fallback_reason: str | None = None
+    error_code: str | None = None
     final_validation_status: str
     provider_latency_ms: float = 0
     tool_latency_ms: float = 0

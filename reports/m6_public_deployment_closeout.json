@@ -1,0 +1,95 @@
+{
+  "phase": "M6.4_PUBLIC_DEPLOYMENT_AND_SUBMISSION_ENGINEERING",
+  "date": "2026-09-13",
+  "team": "热韧智行",
+  "product": "HeatSafe 2030",
+  "public_url": null,
+  "deployment_status": "LOCAL_PRODUCTION_READY_PUBLIC_HOST_PENDING",
+  "deployment_architecture": "SINGLE_STATELESS_CONTAINER_FASTAPI_SERVES_REACT_SAME_ORIGIN",
+  "database_required": false,
+  "database_reason": [
+    "frozen read-only artifacts",
+    "no accounts",
+    "no persistent user data",
+    "no collaborative writes",
+    "no required Agent session persistence"
+  ],
+  "runtime_verification": {
+    "homepage": "PASS",
+    "health": "PASS_REAL_ARTIFACTS_AVAILABLE",
+    "demo": "PASS",
+    "grid_features": 400,
+    "agent_status": "PASS_PROVIDER_NOT_CONFIGURED",
+    "chinese_query": "PASS_DETERMINISTIC_FALLBACK",
+    "english_query": "PASS_DETERMINISTIC_FALLBACK",
+    "compare": "PASS",
+    "actions": "PASS",
+    "intervention_effect_refusal": "PASS",
+    "sse": "PASS",
+    "provider_failure_fallback": "PASS"
+  },
+  "regression": {
+    "backend": "425_PASSED_4_LIVE_DESELECTED",
+    "frontend": "32_PASSED",
+    "frontend_build": "PASS_WITH_1_05_MB_MAIN_CHUNK_WARNING",
+    "offline_agent": "50_OF_50",
+    "new_benchmark": "NOT_RUN",
+    "historical_unseen_language_holdout": "12_OF_18_PRESERVED"
+  },
+  "presentation": {
+    "slides": 20,
+    "speaker_notes": "20_OF_20",
+    "powerpoint_render": "PASS_1920x1080",
+    "pdf_pages": 20,
+    "out_of_bounds_shapes": 0,
+    "data_source_compliance": "PASS_SLIDE_6",
+    "emails_or_personal_identity_in_slide_text": 0
+  },
+  "science_hash_audit": {
+    "status": "PASS_UNCHANGED",
+    "json": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+    "geojson": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec"
+  },
+  "security": {
+    "provider_key_server_side_only": "PASS",
+    "frontend_bundle_secret_variable_scan": "PASS",
+    "real_env_excluded": "PASS",
+    "git_history_excluded": "PASS",
+    "submission_secret_audit": "PASS",
+    "cors": "NOT_REQUIRED_SAME_ORIGIN",
+    "edge_rate_limit": "RECOMMENDED_NOT_CONFIGURED_UNTIL_CLOUDFLARE_DEPLOYMENT"
+  },
+  "container": {
+    "dockerfile": "READY",
+    "docker_image_build": "NOT_RUN_DOCKER_OR_PODMAN_UNAVAILABLE",
+    "public_host": "NOT_CONFIGURED",
+    "cloudflare": "NOT_CONFIGURED_NO_TOOLING_OR_CREDENTIALS"
+  },
+  "source_package": {
+    "ready": "YES_REHEARSAL",
+    "directory": "submission",
+    "zip": "reports/PLACEHOLDER_ID-热韧智行-HeatSafe2030.zip",
+    "zip_sha256": "e9b279b6d3db2fa2814ca02413acb2bf0e13d350768b4f8f1920ce7fb2afe4be",
+    "zip_bytes": 9035162,
+    "files": 897,
+    "prohibited_paths": 0
+  },
+  "source_control": {
+    "current_commit": "a366e97",
+    "branch": "main",
+    "submission_tag": "NOT_CREATED_DIRTY_WORKTREE"
+  },
+  "environment_documentation_ready": true,
+  "ppt_data_source_compliance": "PASS",
+  "secret_audit": "PASS",
+  "ready_for_video": "NO_WAIT_FOR_PUBLIC_URL",
+  "ready_for_final_zip": false,
+  "ready_for_competition_submission": false,
+  "missing_final_inputs": [
+    "persistent container host and deployment credentials",
+    "public domain or platform URL",
+    "numeric team ID",
+    "8:30-9:30 presentation video",
+    "signed commitment form scan"
+  ]
+}

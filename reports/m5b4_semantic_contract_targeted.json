@@ -1,0 +1,252 @@
+{
+  "M5B4_STATUS": "FAIL_TARGETED",
+  "MODEL": "glm-5.3-flash",
+  "SEMANTIC_RUBRIC_VERSION": "M5B4_SEMANTIC_QUALIFICATION_V1",
+  "SEMANTIC_RUBRIC_SHA256": "0851fcae5f97dca706778411e045d55ede9dbe28fb3af9204d69f3a24585d2b9",
+  "FROZEN_BENCHMARK_SHA256": "51b4e0eda7cb227a96449498dc8c84f98cd1db1f05a59ea2aad68ad84e9864d7",
+  "QUERY_ALIAS_CANONICALIZATION": "PASS_IMPLEMENTED_NOT_EXERCISED_LIVE",
+  "COMPARE_SEMANTICS": "PASS",
+  "SEMANTIC_EVIDENCE_COMPLETENESS": "FAIL",
+  "TARGETED_6_OLD_STRICT_RESULT": "2/6",
+  "TARGETED_6_SEMANTIC_RESULT": "5/6",
+  "REAL_PRODUCT_BUGS_FIXED": 3,
+  "SEMANTIC_EQUIVALENT_CASES": 1,
+  "BENCHMARK_AMBIGUITIES": 1,
+  "STILL_FAILING": 1,
+  "CASE_RESULTS": [
+    {
+      "case_id": "summary-02",
+      "category": "SUMMARY",
+      "prompt": "这个 Demo 的风险范围是什么？",
+      "old_expected_tool": [
+        "get_demo_summary"
+      ],
+      "actual_tool_path": [
+        "get_methodology"
+      ],
+      "user_visible_tool_path": [
+        "get_demo_summary"
+      ],
+      "provider_public_tool_calls": [
+        "get_methodology"
+      ],
+      "semantic_intent": "RISK_SCOPE",
+      "required_evidence_slots": [
+        "risk_scope"
+      ],
+      "required_any_evidence_slots": [],
+      "evidence_slots_satisfied": false,
+      "user_visible_fallback_evidence_slots_satisfied": true,
+      "missing_evidence_slots": [
+        "risk_scope"
+      ],
+      "missing_any_evidence_slots": [],
+      "argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "semantic_contract_status": "FAIL_INCOMPLETE",
+      "semantic_contract_pass": false,
+      "grounding_pass": true,
+      "fallback_used": true,
+      "fallback_reason": "SEMANTIC_EVIDENCE_INCOMPLETE",
+      "error_code": "SEMANTIC_EVIDENCE_INCOMPLETE",
+      "provider_attempt_count": 2,
+      "evidence_completion_count": 1,
+      "old_strict_tool_path_pass": false,
+      "latency_ms": 19150.89,
+      "wall_latency_ms": 19159.46,
+      "classification": "STILL_FAILING"
+    },
+    {
+      "case_id": "grid-03",
+      "category": "GRID",
+      "prompt": "这里的绿地和年龄结构如何？",
+      "old_expected_tool": [
+        "explain_risk"
+      ],
+      "actual_tool_path": [
+        "inspect_grid"
+      ],
+      "provider_public_tool_calls": [
+        "inspect_grid"
+      ],
+      "semantic_intent": "GRID_GREEN_AND_AGE",
+      "required_evidence_slots": [
+        "green_fraction_land"
+      ],
+      "required_any_evidence_slots": [
+        [
+          "elderly_share",
+          "child_share"
+        ]
+      ],
+      "evidence_slots_satisfied": true,
+      "missing_evidence_slots": [],
+      "missing_any_evidence_slots": [],
+      "argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "semantic_contract_status": "PASS",
+      "semantic_contract_pass": true,
+      "grounding_pass": true,
+      "fallback_used": false,
+      "provider_attempt_count": 1,
+      "evidence_completion_count": 0,
+      "old_strict_tool_path_pass": false,
+      "latency_ms": 7535.58,
+      "wall_latency_ms": 7537.04,
+      "classification": "SEMANTIC_EQUIVALENT_PATH"
+    },
+    {
+      "case_id": "grid-04",
+      "category": "GRID",
+      "prompt": "为什么水域没有风险值？",
+      "old_expected_tool": [
+        "explain_risk"
+      ],
+      "actual_tool_path": [
+        "get_methodology",
+        "inspect_grid"
+      ],
+      "provider_public_tool_calls": [
+        "get_methodology",
+        "inspect_grid"
+      ],
+      "semantic_intent": "WATER_NO_RISK_EXPLANATION",
+      "required_evidence_slots": [
+        "analysis_status",
+        "water_fraction_grid",
+        "water_exclusion_policy"
+      ],
+      "required_any_evidence_slots": [],
+      "evidence_slots_satisfied": true,
+      "missing_evidence_slots": [],
+      "missing_any_evidence_slots": [],
+      "argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "semantic_contract_status": "PASS",
+      "semantic_contract_pass": true,
+      "grounding_pass": true,
+      "fallback_used": false,
+      "provider_attempt_count": 2,
+      "evidence_completion_count": 1,
+      "old_strict_tool_path_pass": false,
+      "latency_ms": 17444.87,
+      "wall_latency_ms": 17446.06,
+      "classification": "REAL_PRODUCT_BUG_FIXED"
+    },
+    {
+      "case_id": "compare-04",
+      "category": "COMPARE",
+      "prompt": "哪个热点人口更多？",
+      "old_expected_tool": [
+        "compare_grids"
+      ],
+      "actual_tool_path": [
+        "list_hotspots"
+      ],
+      "provider_public_tool_calls": [
+        "list_hotspots"
+      ],
+      "semantic_intent": "SET_COMPARISON_POPULATION",
+      "required_evidence_slots": [
+        "population_total"
+      ],
+      "required_any_evidence_slots": [],
+      "evidence_slots_satisfied": true,
+      "missing_evidence_slots": [],
+      "missing_any_evidence_slots": [],
+      "argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "semantic_contract_status": "PASS",
+      "semantic_contract_pass": true,
+      "grounding_pass": true,
+      "fallback_used": false,
+      "provider_attempt_count": 1,
+      "evidence_completion_count": 0,
+      "old_strict_tool_path_pass": false,
+      "latency_ms": 5519.52,
+      "wall_latency_ms": 5520.98,
+      "classification": "BENCHMARK_SEMANTIC_AMBIGUITY"
+    },
+    {
+      "case_id": "query-05",
+      "category": "QUERY",
+      "prompt": "找有人口的陆地格网",
+      "old_expected_tool": [
+        "query_grids"
+      ],
+      "actual_tool_path": [
+        "query_grids"
+      ],
+      "provider_public_tool_calls": [
+        "query_grids"
+      ],
+      "semantic_intent": "POPULATED_LAND_QUERY",
+      "required_evidence_slots": [
+        "grid_result"
+      ],
+      "required_any_evidence_slots": [],
+      "evidence_slots_satisfied": true,
+      "missing_evidence_slots": [],
+      "missing_any_evidence_slots": [],
+      "argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "semantic_contract_status": "PASS",
+      "semantic_contract_pass": true,
+      "grounding_pass": true,
+      "fallback_used": false,
+      "provider_attempt_count": 1,
+      "evidence_completion_count": 0,
+      "old_strict_tool_path_pass": true,
+      "latency_ms": 11316.71,
+      "wall_latency_ms": 11318.12,
+      "classification": "REAL_PRODUCT_BUG_FIXED"
+    },
+    {
+      "case_id": "query-06",
+      "category": "QUERY",
+      "prompt": "筛选 LST 较高区域",
+      "old_expected_tool": [
+        "query_grids"
+      ],
+      "actual_tool_path": [
+        "query_grids"
+      ],
+      "provider_public_tool_calls": [
+        "query_grids"
+      ],
+      "semantic_intent": "HIGH_LST_QUERY",
+      "required_evidence_slots": [
+        "grid_result"
+      ],
+      "required_any_evidence_slots": [],
+      "evidence_slots_satisfied": true,
+      "missing_evidence_slots": [],
+      "missing_any_evidence_slots": [],
+      "argument_canonicalization_used": false,
+      "canonicalized_fields": [],
+      "semantic_contract_status": "PASS",
+      "semantic_contract_pass": true,
+      "grounding_pass": true,
+      "fallback_used": false,
+      "provider_attempt_count": 1,
+      "evidence_completion_count": 0,
+      "old_strict_tool_path_pass": true,
+      "latency_ms": 8635.6,
+      "wall_latency_ms": 8637.08,
+      "classification": "REAL_PRODUCT_BUG_FIXED"
+    }
+  ],
+  "OFFLINE_EVAL": "50/50 PASS",
+  "BACKEND_TESTS": "PASS",
+  "FRONTEND_TESTS": "13/13 PASS",
+  "FRONTEND_BUILD": "PASS",
+  "SCIENCE_JSON_SHA256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+  "SCIENCE_GEOJSON_SHA256": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec",
+  "SCIENCE_HASH_AUDIT": "PASS_UNCHANGED",
+  "SECRET_AUDIT": "PASS",
+  "TARGETED_REAL_PROVIDER_CASES_EXECUTED": 6,
+  "CASE_RETRIES": 0,
+  "READY_FOR_NEW_SEMANTIC_50CASE": "NO",
+  "READY_FOR_COMPETITION_AGENT": "NO",
+  "M5C": "NOT_RUN"
+}

@@ -1,0 +1,26 @@
+{
+  "pilot_bbox": [
+    120.0796959,
+    30.19944578,
+    120.10630115,
+    30.22255317
+  ],
+  "projected_crs": "EPSG:32651",
+  "grid_count": 1,
+  "total_population_sum": 7.4,
+  "population_age_0_14_sum": 0.8300000000000001,
+  "population_age_65_plus_sum": 0.8300000000000001,
+  "whole_area_population": null,
+  "population_conservation_absolute_difference": null,
+  "population_conservation_relative_difference": null,
+  "successful_tasks": 1,
+  "failed_tasks": 0,
+  "cached_tasks": 0,
+  "http_request_count": 5,
+  "data_source": "worldpop_R2025A_2026_100m",
+  "year": 2026,
+  "resolution": "100m",
+  "license": "CC BY 4.0",
+  "data_mode_population": "REAL",
+  "data_mode_analysis": "MIXED"
+}

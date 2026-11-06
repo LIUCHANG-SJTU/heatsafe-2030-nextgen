@@ -1,0 +1,164 @@
+{
+  "FINAL_COMPETITION_DECK": "FROZEN",
+  "PHASE": "FINAL_PRESENTATION_QA",
+  "TEAM": "热韧智行",
+  "PRODUCT": "HeatSafe 2030",
+  "SLIDES": 20,
+  "FIVE_SECTION_STRUCTURE": {
+    "STATUS": "PASS",
+    "SECTIONS": [
+      "01 研究背景 / RESEARCH BACKGROUND",
+      "02 解决方案 / SOLUTION",
+      "03 智能体应用 / AGENT APPLICATION",
+      "04 成果展示 / RESULTS",
+      "05 实践价值 / PRACTICAL VALUE"
+    ]
+  },
+  "NO_APPENDIX_SECTION": "PASS",
+  "TOC": "PASS",
+  "PERSISTENT_SECTION_NAVIGATION": "PASS_P3_TO_P19",
+  "RESEARCH_BACKGROUND": "PASS",
+  "SOLUTION": "PASS",
+  "AGENT_APPLICATION": "PASS",
+  "RESULTS": "PASS",
+  "PRACTICAL_VALUE": "PASS",
+  "V2_TO_V3_MAP": "reports/m6_championship_final_slide_map.md",
+  "V3_TO_V3_1_MAP": "reports/m6_championship_final_slide_map.md",
+  "FINAL_QA_SCOPE": ["P4", "P15", "P16", "P18"],
+  "V3_1_VISUAL_POLISH": {
+    "P2_CONTENTS": "SIMPLIFIED_TITLE_AND_ADDED_ONE_LINE_THESIS",
+    "P4_RESEARCH_GAP": "REBUILT_AS_THREE_QUESTIONS_TO_DECISION_INTELLIGENCE",
+    "P9_AGENT": "FOUR_CAPABILITY_GROUPS_WITH_SMALL_API_ANNOTATION",
+    "P15_PRODUCT": "PLATFORM_HERO_WITH_THREE_EVIDENCE_CROPS",
+    "P16_VERIFICATION": "TRUST_ASSURANCES_PRIMARY_12_18_AS_KNOWN_LIMITATION",
+    "P17_P19_VALUE": "CONCLUSIONAL_HEADLINES_WHO_SDG_SCALE"
+  },
+  "FORMER_APPENDIX_DISPOSITION": {
+    "A1_DATA_PROVENANCE": "V3_P6_SOLUTION",
+    "A2_FULL_METHOD": "V3_P8_SOLUTION",
+    "A3_AGENT_ARCHITECTURE": "V3_P9_AGENT_APPLICATION",
+    "A4_PRODUCT_EVIDENCE": "V3_P10_P14_P15_RESULTS_AND_AGENT_APPLICATION",
+    "A5_VERIFICATION": "V3_P16_RESULTS",
+    "A6_LIMITATIONS": "V3_P17_P19_PRACTICAL_VALUE"
+  },
+  "OFFICIAL_IDENTITY": {
+    "STATUS": "PASS",
+    "UNSD": "OFFICIAL_PDF_EMBEDDED_LOCKUP",
+    "GLOBAL_HUB": "OFFICIAL_WEBSITE_ASSET",
+    "ZHEJIANG_LAB": "OFFICIAL_WEBSITE_ASSET",
+    "UN_DATATHON_2026": "NO_INDEPENDENT_OFFICIAL_LOGO_TEXT_ONLY"
+  },
+  "REAL_DATA_VISUALIZATION": {
+    "STATUS": "PASS",
+    "FROZEN_DATA_SOURCE": "data/processed/analysis/heatsafe_demo_v1_2026.json",
+    "NATIVE_EDITABLE_CHARTS": 3,
+    "CHARTS": [
+      "315 land-grid risk distribution",
+      "Top-1 H/E/V/A weighted contribution",
+      "Top-10 hotspot ranking"
+    ],
+    "REAL_PRODUCT_SCREENSHOTS": "USED_AS_UI_EVIDENCE_ONLY"
+  },
+  "ACTION_INTELLIGENCE": "PASS",
+  "PPT_EDITABILITY": "PASS_NATIVE_SHAPES_AND_CHARTS_WHERE_PRACTICAL",
+  "SPEAKER_NOTES": "20/20",
+  "PPT_RENDER_QA": {
+    "STATUS": "PASS",
+    "RENDERER": "MICROSOFT_POWERPOINT",
+    "SLIDES_RENDERED": 20,
+    "RESOLUTION": "1920x1080",
+    "NONBLANK": "20/20",
+    "SLIDE_SIZE": "13.333x7.500_IN_16_9",
+    "OUT_OF_BOUNDS_SHAPES": 0,
+    "MONTAGE_REVIEWED": "PASS",
+    "KEY_SLIDES_REVIEWED": "P2_P4_P9_P15_P16_P17_P18_P19",
+    "PROJECTOR_READABILITY": "PASS_VISUAL_REVIEW",
+    "FONT_FALLBACK": "PASS_MICROSOFT_YAHEI_ARIAL_CALIBRI",
+    "CROPPING_OVERLAP_AND_LOGO_PROPORTION": "PASS"
+  },
+  "PDF_EXPORT": {
+    "STATUS": "PASS",
+    "EXPORTER": "MICROSOFT_POWERPOINT",
+    "PAGES": 20,
+    "MEDIA_BOX": "960x540_PT_16_9",
+    "PDF_RENDER_QA": "20/20_NONBLANK_AT_960x540"
+  },
+  "PPT_DATA_SOURCE_COMPLIANCE": {
+    "STATUS": "PASS",
+    "SLIDE": 6,
+    "REQUIREMENT": "DATASET_NAME_SOURCE_INSTITUTION_PUBLIC_ACCESS_METHOD",
+    "SOURCES": [
+      "WorldPop — University of Southampton / public Data Portal",
+      "Landsat 9 — NASA / USGS / public STAC",
+      "Sentinel-2 — EU / ESA Copernicus / public STAC",
+      "ERA5-Land — C3S / ECMWF / public CDS API",
+      "WHO / UN-Habitat — official public guidance portals"
+    ]
+  },
+  "SCIENCE_HASH_AUDIT": {
+    "STATUS": "PASS_UNCHANGED",
+    "FILES": {
+      "data/processed/analysis/heatsafe_demo_v1_2026.json": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+      "data/processed/analysis/heatsafe_demo_v1_2026.geojson": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec"
+    },
+    "V2_PPT_UNCHANGED": "d80c8720f8483b31489e3b33710ad2a15b96ab584504254789cde8864b4c7acd"
+  },
+  "SECRET_AUDIT": {
+    "STATUS": "PASS",
+    "CREDENTIAL_PATTERN_HITS": 0,
+    "SCOPE": [
+      "scripts/build_championship_ppt_final.py",
+      "reports/m6_championship_final_slide_map.md",
+      "PPT slide XML",
+      "PPT speaker-note XML",
+      "PPT document properties"
+    ]
+  },
+  "SOURCE_QUALITY": {
+    "PYTHON_SYNTAX": "PASS",
+    "WHITESPACE_AND_CONFLICT_MARKERS": "PASS"
+  },
+  "FROZEN_CONSTRAINTS": {
+    "RISK_FORMULA": "UNCHANGED",
+    "RISK_VALUES": "UNCHANGED",
+    "WATER_RULE": "UNCHANGED",
+    "LAND_WATER_COUNTS": "315_85_UNCHANGED",
+    "TOTAL_POPULATION": "244916_UNCHANGED",
+    "TOP1_DATA": "UNCHANGED",
+    "ACTION_PRIORITIES": "UNCHANGED",
+    "AGENT_TOOL_AND_EVIDENCE_SEMANTICS": "UNCHANGED",
+    "M5B6_12_18_PRESERVED": "YES",
+    "NEW_BENCHMARK": "NOT_RUN",
+    "PRODUCTION_CODE_MODIFICATION": "NONE_FOR_PPT_COMPLIANCE_EDIT"
+  },
+  "REFERENCE_PDF_REVIEW": {
+    "STATUS": "COMPLETE",
+    "COUNT": 3,
+    "USE": "STRUCTURE_AND_PRESENTATION_LANGUAGE_ONLY_NO_TEMPLATE_COPY"
+  },
+  "OUTPUTS": {
+    "PPTX": "reports/HeatSafe2030_UN_Data_Marathon_CN_CHAMPIONSHIP_FINAL.pptx",
+    "PDF": "reports/HeatSafe2030_UN_Data_Marathon_CN_CHAMPIONSHIP_FINAL.pdf",
+    "MONTAGE": "reports/HeatSafe2030_UN_Data_Marathon_CN_CHAMPIONSHIP_FINAL_montage.jpg",
+    "GENERATOR": "scripts/build_championship_ppt_final.py",
+    "RENDER_DIRECTORY": "reports/championship_final_render/",
+    "SLIDE_MAP": "reports/m6_championship_final_slide_map.md"
+  },
+  "OUTPUT_SHA256": {
+    "PPTX": "245d5776256efc9331da0cb42ea660fe8d1b13de0bcd0a90070137aeacc6a0d2",
+    "PDF": "b2651abd69eb5c8cbafa9a5a9997abedd5ddfa90e7e5d76a712cb1bb9f21f290",
+    "MONTAGE": "66fdc34fd9c4c8c6b0ccb6c9a6eafdf412329a310cb5967e1c92678bcc93e388",
+    "GENERATOR": "855fe84873704ca3f65791394af118e8ae207a4f1634ca06c518b4d2648af52e",
+    "SLIDE_MAP": "2dd7d584695e6c91ebd4a0080452ed216d60a930210f609b5803561258f03822"
+  },
+  "KNOWN_LIMITATIONS": [
+    "Risk scores are relative within the current Hangzhou 5 km x 5 km analysis area.",
+    "The model remains PRELIMINARY_HEURISTIC and does not estimate mortality, individual health probability, intervention effect, or causal impact.",
+    "A transferable architecture does not mean nationwide or global-city validation has been completed.",
+    "Historical unseen natural-language planning holdout remains 12/18 and was not rerun or optimized for this presentation."
+  ],
+  "READY_FOR_HUMAN_REVIEW": "YES",
+  "READY_FOR_PRESENTATION_SCRIPT": "YES",
+  "READY_FOR_COMPETITION_SUBMISSION": "NO",
+  "VIDEO_PRODUCTION": "NOT_STARTED"
+}

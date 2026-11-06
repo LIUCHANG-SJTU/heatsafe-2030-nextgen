@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "artifacts": {
+    "data/processed/worldpop/worldpop_population_2026.json": {
+      "expected_sha256": "99ba9ed803ea9efdd51bf309b2e99053cb1f6545211eea04faa710cb32a90707",
+      "current_sha256": "99ba9ed803ea9efdd51bf309b2e99053cb1f6545211eea04faa710cb32a90707",
+      "unchanged": true
+    },
+    "data/processed/worldpop/worldpop_population_2026.parquet": {
+      "expected_sha256": "29488664ee2f39b0f0242274df6710f892749c24ab0f1361e98ea429da36aadf",
+      "current_sha256": "29488664ee2f39b0f0242274df6710f892749c24ab0f1361e98ea429da36aadf",
+      "unchanged": true
+    },
+    "reports/m1_worldpop_audit.json": {
+      "expected_sha256": "10922e4e78feb945e95b7dda7c4675e495551dc411d4f583dfb85647f417ba6e",
+      "current_sha256": "10922e4e78feb945e95b7dda7c4675e495551dc411d4f583dfb85647f417ba6e",
+      "unchanged": true
+    },
+    "data/processed/landsat/landsat_lst_pilot_2026.json": {
+      "expected_sha256": "c2205f867730bc2955e11f0b38175f7b3e6fae97b950803a4545df06aa53000b",
+      "current_sha256": "c2205f867730bc2955e11f0b38175f7b3e6fae97b950803a4545df06aa53000b",
+      "unchanged": true
+    },
+    "data/processed/landsat/landsat_lst_pilot_2026.parquet": {
+      "expected_sha256": "27c83fcd1b0e7fab420595abccec5b588f36ffa3e72334a8949366b3ca70e0dc",
+      "current_sha256": "27c83fcd1b0e7fab420595abccec5b588f36ffa3e72334a8949366b3ca70e0dc",
+      "unchanged": true
+    },
+    "data/processed/sentinel2/sentinel2_vegetation_pilot_2026.json": {
+      "expected_sha256": "23eada446c6da5fc0536a45f8446a3b0de3b8dbe3c3e1c237b30563bbfb175d4",
+      "current_sha256": "23eada446c6da5fc0536a45f8446a3b0de3b8dbe3c3e1c237b30563bbfb175d4",
+      "unchanged": true
+    },
+    "data/processed/sentinel2/sentinel2_vegetation_pilot_2026.parquet": {
+      "expected_sha256": "a455567d0a4a8e5493cca0afb05e001b6bbcf32aea285e0f02fd66471f852326",
+      "current_sha256": "a455567d0a4a8e5493cca0afb05e001b6bbcf32aea285e0f02fd66471f852326",
+      "unchanged": true
+    },
+    "data/raw/era5/responses/baseline-1991-2020-e70927bc00bd3adbe626847556e0ef18434f0195141d4871e63e6899ded99100.nc": {
+      "expected_sha256": "331a5c48310c7011b0df8afbc5262fa2d50298ee5b1ffec039f49b2c0b715071",
+      "current_sha256": "331a5c48310c7011b0df8afbc5262fa2d50298ee5b1ffec039f49b2c0b715071",
+      "unchanged": true
+    },
+    "data/processed/event_selection/m4a_selected_event_2026.json": {
+      "expected_sha256": "6b1845462145955a0f3ffd03a9f1a14fbfe4ee1177cfee293769201c92bf4091",
+      "current_sha256": "6b1845462145955a0f3ffd03a9f1a14fbfe4ee1177cfee293769201c92bf4091",
+      "unchanged": true
+    },
+    "data/processed/demo_aoi_selection/m4b_satellite_top8.json": {
+      "expected_sha256": "edd72f203a9cee4028de6fb6cd94a8b5845933ef2e4814602a75a6dbc0aace53",
+      "current_sha256": "edd72f203a9cee4028de6fb6cd94a8b5845933ef2e4814602a75a6dbc0aace53",
+      "unchanged": true
+    }
+  }
+}

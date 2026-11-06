@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "logical_population_cells": 200,
+  "unique_population_cells": 200,
+  "deduplicated_cell_savings": 0,
+  "worldpop_screened_candidates": 8,
+  "population_gate_eligible_before_quartile": 8,
+  "final_eligible_candidates": 6,
+  "population_quartile_gate_applied": true,
+  "conservation_error_mean": 0.0019348661329726664,
+  "conservation_error_median": 2.1940156392359244e-07,
+  "conservation_error_max": 0.0091309118945353
+}

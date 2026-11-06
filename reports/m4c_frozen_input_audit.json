@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "artifacts": [
+    {
+      "path": "data/processed/demo_aoi_selection/m4b_selected_demo_aoi.json",
+      "expected_sha256": "9f0306f328a68bf337048dda05367ceca45bf5f488f4345a5c820e4d60774152",
+      "actual_sha256": "9f0306f328a68bf337048dda05367ceca45bf5f488f4345a5c820e4d60774152",
+      "unchanged": true
+    },
+    {
+      "path": "data/processed/demo_aoi_selection/m4b_selected_demo_grid.geojson",
+      "expected_sha256": "64b2253560f845ce7c8deac71646e362c290f1f812865ec75569ba0cb4d3c925",
+      "actual_sha256": "64b2253560f845ce7c8deac71646e362c290f1f812865ec75569ba0cb4d3c925",
+      "unchanged": true
+    },
+    {
+      "path": "data/processed/demo_aoi_selection/m4b_satellite_top8.json",
+      "expected_sha256": "edd72f203a9cee4028de6fb6cd94a8b5845933ef2e4814602a75a6dbc0aace53",
+      "actual_sha256": "edd72f203a9cee4028de6fb6cd94a8b5845933ef2e4814602a75a6dbc0aace53",
+      "unchanged": true
+    },
+    {
+      "path": "data/processed/event_selection/m4a_selected_event_2026.json",
+      "expected_sha256": "6b1845462145955a0f3ffd03a9f1a14fbfe4ee1177cfee293769201c92bf4091",
+      "actual_sha256": "6b1845462145955a0f3ffd03a9f1a14fbfe4ee1177cfee293769201c92bf4091",
+      "unchanged": true
+    },
+    {
+      "path": "data/processed/era5/era5_temporal_context.json",
+      "expected_sha256": "9b6f7801e1e97251cfeed9737b423b88041af2cc81b34bedb3dd05d8094903f5",
+      "actual_sha256": "9b6f7801e1e97251cfeed9737b423b88041af2cc81b34bedb3dd05d8094903f5",
+      "unchanged": true
+    }
+  ]
+}
