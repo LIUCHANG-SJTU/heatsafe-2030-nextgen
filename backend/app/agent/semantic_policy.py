@@ -54,7 +54,13 @@ def query_intent(text: str, service: Any) -> QueryIntent:
         token in lower for token in ("analyzable land", "analysable land", "non-water", "land grid")
     )
     populated_land = populated and land_scope
-    lst_metric = "lst" in lower or "地表温度" in text or "热一些" in text or "高温区域" in text
+    lst_metric = (
+        "lst" in lower
+        or "surface temperature" in lower
+        or "地表温度" in text
+        or "热一些" in text
+        or "高温区域" in text
+    )
     high_lst = lst_metric and (high_terms or any(token in text for token in ("热一些", "高温", "筛选")))
     high_risk = "高风险" in text or "high risk" in lower
     population_sort = any(token in text for token in (
@@ -207,3 +213,78 @@ def _rank_reference(value: str) -> int | None:
 def _mentions_second_rank(text: str) -> bool:
     lower = text.lower()
     return any(token in text for token in ("第二名", "第二", "次高")) or any(token in lower for token in ("second", "top2", "top 2"))
+
+
+# ---------------------------------------------------------------------------
+# NEXTGEN_P01: intent clarification support. Mirrors the Cloudflare worker
+# (src/agent.ts) so both implementations stay behaviorally identical.
+# ---------------------------------------------------------------------------
+import re as _re
+
+_DOMAIN_SIGNAL = _re.compile(
+    r"风险|risk|热|heat|温|temper|population|人口|绿地|绿化|green|暴露|exposure|脆弱|vulnerab|"
+    r"水域|water|lst|ndvi|地表|surface|贡献|contribution|驱动|driver|hazard|脆弱性|分析|analy|"
+    r"worldpop|landsat|sentinel|era5|方法|method|公式|formula|数据|data|指标|metric|详情|detail|"
+    r"高低|比较|compare|对比|区别|不同|difference|筛选|filter|query|排序|sort|热点|hotspot|top|"
+    r"格网|grid|区域|area|遮荫|shade|避暑|cooling|排名|ranking|percentile|百分位|阈值|threshold|"
+    r"限制|limitation|边界|boundary|模型|model|行动|action|措施|measure|"
+    r"多少|几个|数量|demo|how many|how much|count",
+    _re.I,
+)
+_GRID_REFERENCE = _re.compile(
+    r"M4B-R-|\bR\d{1,2}-C\d{1,2}\b|格网|网格|选中|所选|这里|此地|此处|这个格子|this grid",
+    _re.I,
+)
+_UNSUPPORTED_METRIC = _re.compile(
+    r"紫外线|紫外|air quality|空气质量|噪音|噪声|noise|降水|降雨|风速|湿度|humidity|uv",
+    _re.I,
+)
+
+CLARIFY_ZH = (
+    "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，"
+    "可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、"
+    "说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值推演。"
+    "请选择一个格网，或换一种问法（例如“这个格网的风险构成是什么”“找出绿地较差且有人口的格网”）。"
+)
+CLARIFY_EN = (
+    "Your question is outside HeatSafe Agent's current capabilities. The agent only supports "
+    "relative heat-risk diagnostics on frozen observational data: explaining grid risk and its "
+    "H/E/V/A composition, listing hotspots, comparing grids, filtering grids by conditions, "
+    "explaining data sources and methods, and suggesting action priorities. Weather, air quality, "
+    "real-time monitoring, and forward-looking numerical simulation are not supported. Select a "
+    "grid or rephrase (e.g. \"What is the risk composition of this grid?\")."
+)
+BLOCK_ZH = "HeatSafe Agent 暂时无法生成通过证据校验的回答，已停止输出未经验证的内容。请稍后重试或换一种问法。"
+BLOCK_EN = (
+    "HeatSafe Agent could not produce an answer that passes evidence validation and has withheld "
+    "the unverified content. Please retry or rephrase your question."
+)
+
+
+def is_clarify_request(text: str) -> bool:
+    """A question with an unsupported metric, no routing entry, and no domain
+    signal must receive an explicit clarification instead of a silent default
+    answer (grid explanation or area summary)."""
+    if _UNSUPPORTED_METRIC.search(text):
+        return True
+    if _GRID_REFERENCE.search(text):
+        return False
+    return not _DOMAIN_SIGNAL.search(text)
+
+
+def referenced_grid_ids(text: str, repository: Any) -> list[str]:
+    """Full M4B grid IDs plus short R##-C## forms resolved against the frozen
+    artifact. Order-preserving, deduplicated."""
+    ids: list[str] = [match.group(0).upper() for match in _re.finditer(r"M4B-R-[A-Z0-9-]+", text, _re.I)]
+    if ids:
+        return ids
+    suffixes: dict[str, str] = {}
+    for grid in repository.iter_grids():
+        match = _re.search(r"(R\d{1,2}-C\d{1,2})$", str(grid["grid_id"]))
+        if match:
+            suffixes[match.group(1)] = str(grid["grid_id"])
+    for match in _re.finditer(r"\bR(\d{1,2})-C(\d{1,2})\b", text):
+        grid_id = suffixes.get(f"R{match.group(1)}-C{match.group(2)}")
+        if grid_id and grid_id not in ids:
+            ids.append(grid_id)
+    return ids

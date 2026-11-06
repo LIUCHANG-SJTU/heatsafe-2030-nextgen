@@ -52,7 +52,15 @@ class AgentResponseValidator:
             # representation, but never let a bare risk score borrow a
             # percentile fact.
             comparison_values = (value, value / 100) if percentage_context else (value,)
-            if not any(_close(comparison_value, candidate) for comparison_value in comparison_values for candidate in cited_values):
+            # Integer tokens are display roundings (e.g. population 40.57 ->
+            # "41"); the rounding error is bounded by 0.5, so allow that window
+            # in addition to the existing 0.15 / 1% display tolerance. Mirrors
+            # the Cloudflare worker validator.
+            if not any(
+                _close(comparison_value, candidate, 0.5 if float(value).is_integer() and not percentage_context else None)
+                for comparison_value in comparison_values
+                for candidate in cited_values
+            ):
                 # Method text contains frozen constants; these are accepted only with a methodology citation.
                 if not any(item.metric == "methodology" and item.evidence_id in refs for item in evidence):
                     errors.append(f"unsupported numeric claim: {token}")
@@ -64,14 +72,17 @@ class AgentResponseValidator:
         return AgentValidation(status="PASS" if not errors else "FAIL", errors=errors)
 
 
-def _close(value: float, candidate: Any) -> bool:
+def _close(value: float, candidate: Any, integer_window: float | None = None) -> bool:
     if not isinstance(candidate, (int, float)):
         return False
-    return abs(value - float(candidate)) <= max(0.15, abs(float(candidate)) * 0.01)
+    tolerance = max(0.15, abs(float(candidate)) * 0.01)
+    if integer_window is not None:
+        tolerance = max(tolerance, integer_window)
+    return abs(value - float(candidate)) <= tolerance
 
 
 class ScenarioScopeGuard:
-    _patterns = re.compile(r"如果.{0,40}(增加|减少|提高|降低|升温|降温)|假设.{0,40}(温度|绿地|风险)|措施.{0,24}风险.{0,12}(下降|降低|减少)|风险.{0,12}(下降|降低|减少)多少|情景模拟|what\s+if|increase\s+green|decrease\s+temperature|how much.{0,30}(?:(risk|score).{0,20}(drop|decrease|reduce)|(drop|decrease|reduce).{0,20}(risk|score))|\+\s*3\s*°?c|counterfactual|scenario\s+simulation", re.I)
+    _patterns = re.compile(r"如果.{0,40}(增加|减少|提高|降低|升高|上升|下降|升温|降温)|假设.{0,40}(温度|绿地|风险)|措施.{0,24}风险.{0,12}(下降|降低|减少)|风险.{0,12}(下降|降低|减少)多少|情景模拟|情景假设|what\s+if|increase\s+green|decrease\s+temperature|how much.{0,30}(?:(risk|score).{0,20}(drop|decrease|reduce)|(drop|decrease|reduce).{0,20}(risk|score))|\+\s*3\s*°?c|counterfactual|simulat|scenario", re.I)
 
     def is_scenario_request(self, text: str) -> bool:
         if "为什么绿地" in text or "why does green" in text.lower():

@@ -23,7 +23,18 @@ from .render_arbitration import (
 )
 from .renderer import DeterministicGroundedRenderer, RENDERING_SOURCE
 from .semantic_contract import QueryFieldCanonicalizer, SemanticIntentContract, action_recommendation_scope, compare_mode, selected_ranked_compare_requested
-from .semantic_policy import normalize_compare_arguments, query_completeness_errors, query_intent, query_policy_instruction
+from .semantic_policy import (
+    BLOCK_EN,
+    BLOCK_ZH,
+    CLARIFY_EN,
+    CLARIFY_ZH,
+    is_clarify_request,
+    normalize_compare_arguments,
+    query_completeness_errors,
+    query_intent,
+    query_policy_instruction,
+    referenced_grid_ids,
+)
 from .schemas import AgentQueryRequest, AgentQueryResponse, AgentRole, AgentValidation, AgentQualification, CompareGridsInput, GridFilter, MapAction, PublicToolTrace, QueryGridsInput, FilterOperator, MethodologyTopic
 from .tools.contracts import finalizer_tool_schema, provider_tool_schemas
 from .tools.registry import ToolRegistry
@@ -72,8 +83,9 @@ class GroundedAgent:
             answer = guard_message(request.context.locale, "injection")
             return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "security-v1")
         action_scope = action_recommendation_scope(latest)
-        explicit_grid_id = _explicit_grid_id(latest)
-        if explicit_grid_id and not self.service.repository.has_grid(explicit_grid_id):
+        explicit_grid_ids = referenced_grid_ids(latest, self.service.repository)
+        explicit_grid_id = explicit_grid_ids[0] if explicit_grid_ids else None
+        if _has_unresolvable_grid_reference(latest, self.service.repository):
             raise ValueError("action grid_id does not exist in the demo")
         if action_scope == "GRID" and not request.context.selected_grid_id and not explicit_grid_id:
             trace.routing_source = "DETERMINISTIC_GUARD"
@@ -88,10 +100,18 @@ class GroundedAgent:
             validation = self.validator.validate(answer, evidence)
             trace.validation_status = validation.status
             return self._response(request_id, answer, evidence, [PublicToolTrace(tool_name=methodology.tool_name, status="completed", result_count=1)], [], "SCOPE_LIMITATION", trace, "deterministic", "scope-v1", validation)
-        if any(token in latest for token in ["医疗诊断", "政策优化", "医疗建议"]):
+        if any(token in latest for token in ["医疗诊断", "政策优化", "医疗建议", "medical diagnosis", "medical advice", "policy optimization"]):
             trace.routing_source = "DETERMINISTIC_GUARD"
             answer = guard_message(request.context.locale, "medical")
             return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "scope-v1")
+        # NEXTGEN_P01: explicit clarification for questions outside the agent's
+        # capabilities instead of silently answering with a grid explanation or
+        # an area summary. Mirrors the Cloudflare worker.
+        if is_clarify_request(latest):
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            trace.validation_status = "PASS"
+            answer = guard_message(request.context.locale, "clarify")
+            return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "clarify-v1")
         if self.provider is not None:
             return await self._provider_answer(request, latest, trace)
         return self._deterministic_answer(request, latest, trace, "PROVIDER_NOT_CONFIGURED")
@@ -100,7 +120,7 @@ class GroundedAgent:
         trace.routing_source = "DETERMINISTIC_FALLBACK"
         trace.fallback_used = True
         trace.fallback_reason = reason
-        result, actions = self._route(latest, request)
+        result, actions = self._route(latest, request, referenced_grid_ids(latest, self.service.repository))
         results = result if isinstance(result, list) else [result]
         evidence = _assign_ids([item for item in results for item in item.evidence])
         traces = [PublicToolTrace(tool_name=item.tool_name, status="completed", result_count=item.result_count) for item in results]
@@ -112,6 +132,14 @@ class GroundedAgent:
             trace.error_code = trace.error_code or "FALLBACK_VALIDATION_FAILED"
             answer = self._safe_static_answer(results, evidence, request)
             validation = self.validator.validate(answer, evidence, actions)
+            # NEXTGEN_P02: fail-closed terminal gate. If even the safe static
+            # rendering cannot pass validation, the unverified content is
+            # withheld entirely and a controlled notice is returned. Mirrors
+            # the Cloudflare worker.
+            if validation.status != "PASS":
+                trace.error_code = "UNVERIFIED_ANSWER_BLOCKED"
+                blocked = guard_message(request.context.locale, "blocked")
+                return self._response(trace.request_id, blocked, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "blocked-v1")
         else:
             answer = fallback_answer
         trace.validation_status = validation.status
@@ -128,7 +156,8 @@ class GroundedAgent:
         messages.extend({"role": message.role.value, "content": message.content} for message in request.messages)
         messages.append({"role": "system", "content": f"Current UI context: {request.context.model_dump_json()}"})
         requested_query_intent = query_intent(latest, self.service)
-        action_grid_id = request.context.selected_grid_id or _explicit_grid_id(latest)
+        referenced = referenced_grid_ids(latest, self.service.repository)
+        action_grid_id = request.context.selected_grid_id or (referenced[0] if referenced else None)
         ranked_grid_id = (
             self.service.resolve_hotspot_rank(2)
             if request.context.selected_grid_id and selected_ranked_compare_requested(latest)
@@ -534,7 +563,7 @@ class GroundedAgent:
             return [MapAction(action="select_grid", grid_ids=[request.context.selected_grid_id])]
         return []
 
-    def _route(self, text: str, request: AgentQueryRequest) -> tuple[ToolResult | list[ToolResult], list[MapAction]]:
+    def _route(self, text: str, request: AgentQueryRequest, explicit: list[str]) -> tuple[ToolResult | list[ToolResult], list[MapAction]]:
         lower = text.lower()
         selected = request.context.selected_grid_id
         action_scope = action_recommendation_scope(text)
@@ -546,19 +575,26 @@ class GroundedAgent:
             return result, [MapAction(action="select_grid", grid_ids=[selected])]
         if any(token in text for token in ["这里", "这个格子", "this grid"]) and not selected:
             return self.service.summary(), []
-        if any(token in text for token in ["比较", "区别", "不同", "compare", "difference"]) or ("哪个热点" in text and "人口" in text):
-            ids = [selected] if selected else []
-            if any(token in text for token in ("第二名", "第二", "次高")) or any(token in lower for token in ("second", "top2", "top 2")):
+        if (
+            any(token in lower for token in ("比较", "对比", "区别", "不同", "哪个更", "比一比", "compare", "difference", "versus", " vs ", "second", "第二名", "第二", "次高"))
+            or ("哪个热点" in text and "人口" in text)
+        ):
+            # NEXTGEN_P03: a comparison between two data sources is a
+            # methodology question, not a grid comparison.
+            if not selected and not explicit and any(token in lower for token in ("landsat", "sentinel", "era5", "worldpop", "数据源", "卫星", "数据来源")):
+                return self.service.methodology(MethodologyTopic("overview")), []
+            ids = list(explicit[:2]) if explicit else ([selected] if selected else [])
+            if not explicit and (any(token in text for token in ("第二名", "第二", "次高")) or any(token in lower for token in ("second", "top2", "top 2"))):
                 rank_two = self.service.resolve_hotspot_rank(2)
                 if rank_two not in ids:
                     ids.append(rank_two)
-            else:
+            elif not explicit:
                 ids += [row["grid_id"] for row in self.service.hotspots(2).data if row["grid_id"] not in ids]
             return self.service.compare(CompareGridsInput(grid_ids=ids[:2])), [MapAction(action="select_grid", grid_ids=[ids[0]])] if ids else []
-        if any(token in lower for token in ["top", "热点", "最高", "hotspot"]):
+        if any(token in lower for token in ("top", "热点", "最高", "最热", "hottest", "前三", "前五", "hotspot")):
             result = self.service.hotspots(3)
             return result, [MapAction(action="highlight_grids", grid_ids=[row["grid_id"] for row in result.data])]
-        if any(token in text for token in ["筛", "找出", "高暴露", "高人口暴露", "低绿地", "绿地较好", "低暴露", "高绿地", "有人口", "高风险", "排序", "query", "filter", "high risk", "low green", "good green"]):
+        if any(token in lower for token in ("筛", "找", "列出", "高暴露", "人口暴露", "低绿地", "绿地较好", "低暴露", "高绿地", "有人口", "高风险", "排序", "query", "filter", "find", "list", "show", "sort", "high risk", "low green", "good green", "temperature", "surface temperature")):
             intent = query_intent(text, self.service)
             filters = list(intent.filters) or [GridFilter(field="analysis_status", op=FilterOperator.EQ, value="ANALYZABLE_LAND")]
             result = self.service.query(QueryGridsInput(filters=filters, limit=10))
@@ -567,13 +603,20 @@ class GroundedAgent:
             return self.service.explain(selected), [MapAction(action="select_grid", grid_ids=[selected])]
         if any(token in text for token in ["数据模式", "模型状态"]):
             return self.service.summary(), []
-        if any(token in text for token in ["方法", "公式", "ERA5", "数据", "水域", "阈值", "限制", "边界", "vulnerability", "Vulnerability", "exposure", "Exposure", "adaptive", "适应能力", "脆弱", "WorldPop", "Landsat", "Sentinel", "绿地为什么", "为什么绿地"]):
-            topic = "era5" if "era5" in lower else "risk_formula" if any(token in text for token in ["公式", "formula", "模型"]) else "overview"
+        # NEXTGEN_P03: an explicit data/metric question about a known grid is
+        # an inspect request and must win over the broader methodology branch.
+        if (selected or explicit) and any(token in text or token in lower for token in ("检查", "质量", "查看", "inspect", "是多少", "数据", "数值", "指标", "详情")):
+            grid_id = selected or explicit[0]
+            return self.service.inspect(grid_id), [MapAction(action="select_grid", grid_ids=[grid_id])]
+        if any(token in lower for token in ("方法", "公式", "era5", "数据", "水域", "阈值", "限制", "边界", "局限", "vulnerability", "exposure", "adaptive", "适应能力", "脆弱", "worldpop", "landsat", "sentinel", "calculat", "formula", "data", "绿地为什么", "为什么绿地")):
+            topic = "era5" if "era5" in lower else "risk_formula" if any(token in lower for token in ("公式", "formula", "模型", "calculat", "计算")) else "overview"
             return self.service.methodology(MethodologyTopic(topic)), []
-        if selected and any(token in text for token in ["检查", "质量", "查看", "inspect"]) or (selected and "是多少" in text):
+        if selected and any(token in text for token in ["检查", "质量", "查看", "inspect"]):
             return self.service.inspect(selected), [MapAction(action="select_grid", grid_ids=[selected])]
         if selected:
             return self.service.explain(selected), [MapAction(action="select_grid", grid_ids=[selected])]
+        if explicit:
+            return self.service.explain(explicit[0]), [MapAction(action="select_grid", grid_ids=[explicit[0]])]
         return self.service.summary(), []
 
     def _fallback_answer(self, text: str, results: list[ToolResult], evidence: list[EvidenceFact], request: AgentQueryRequest) -> str:
@@ -772,6 +815,23 @@ def _contains_numeric_value(answer: str, expected: Any) -> bool:
 def _explicit_grid_id(text: str) -> str | None:
     match = re.search(r"M4B-R-[A-Z0-9-]+", text, re.I)
     return match.group(0).upper() if match else None
+
+
+def _has_unresolvable_grid_reference(text: str, repository: Any) -> bool:
+    """A mentioned grid that does not exist (full ID or short R##-C## form)
+    must fail the request instead of being silently ignored."""
+    for match in re.finditer(r"M4B-R-[A-Z0-9-]+", text, re.I):
+        if not repository.has_grid(match.group(0).upper()):
+            return True
+    suffixes = set()
+    for grid in repository.iter_grids():
+        suffix_match = re.search(r"(R\d{1,2}-C\d{1,2})$", str(grid["grid_id"]))
+        if suffix_match:
+            suffixes.add(suffix_match.group(1))
+    for match in re.finditer(r"\bR(\d{1,2})-C(\d{1,2})\b", text):
+        if f"R{match.group(1)}-C{match.group(2)}" not in suffixes:
+            return True
+    return False
 
 
 def _normalize_action_arguments(

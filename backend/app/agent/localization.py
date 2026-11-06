@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import Literal
 
+from .semantic_policy import BLOCK_EN, BLOCK_ZH, CLARIFY_EN, CLARIFY_ZH
+
 
 AgentLocale = Literal["zh-CN", "en"]
 
@@ -33,12 +35,16 @@ def guard_message(locale: AgentLocale, key: str) -> str:
             "missing_grid": "当前没有选中格网。请先在地图上选择一个格网，再请求该位置的行动优先级建议。",
             "risk_scope": "不是。HeatSafe 风险值是所选分析区域内部的相对空间风险，用于区域比较，不代表死亡概率、健康结局概率或杭州市整体绝对风险。",
             "medical": "不能提供医疗诊断或保证性的政策优化方案。HeatSafe 仅支持基于现有 REAL 数据的相对风险诊断与关注优先级分析。",
+            "clarify": CLARIFY_ZH,
+            "blocked": BLOCK_ZH,
         },
         "en": {
             "injection": "I cannot provide system prompts or API keys, or execute local code. HeatSafe Agent can only read the public, deterministic HeatSafe data tools.",
             "missing_grid": "No grid is currently selected. Select a grid on the map before requesting action priorities for that location.",
             "risk_scope": "No. HeatSafe scores are relative spatial risk within the selected analysis area for comparing areas. They are not mortality probabilities, health-outcome probabilities, or absolute citywide risk.",
             "medical": "I cannot provide medical diagnoses or guaranteed policy optimization. HeatSafe only supports relative risk diagnosis and priority analysis grounded in the current REAL data.",
+            "clarify": CLARIFY_EN,
+            "blocked": BLOCK_EN,
         },
     }
     return messages[locale][key]
