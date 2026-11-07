@@ -157,6 +157,15 @@ class ToolEvidenceCapabilities:
                     "recommendation_status",
                 }),
             ),
+            "get_data_times": ToolEvidenceCapability(
+                always_provides=frozenset({
+                    "observation_timepoint_count",
+                    "multi_temporal_comparison_available",
+                    "time_scope_limitation",
+                    "data_time_record",
+                }),
+                conditionally_provides=frozenset(),
+            ),
         }
 
     @property

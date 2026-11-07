@@ -586,7 +586,7 @@ async def test_generic_required_tool_choice_capability_does_not_force_specific_t
     def scripted(messages, tools, metadata):
         assert metadata["tool_choice_mode"] == ToolChoiceMode.REQUIRED
         assert "tool_choice" not in metadata
-        assert len(tools) == 8
+        assert len(tools) == 9
         assert "submit_grounded_answer" not in {item["function"]["name"] for item in tools}
         return ProviderTurn(tool_calls=[{"name": "inspect_grid", "arguments": {"grid_id": "provider-selected"}}])
 
@@ -1463,10 +1463,11 @@ def test_query_citation_instruction_forbids_unsupported_list_ordinals() -> None:
     assert "query_total_match_count" in instruction
 
 
-def test_provider_schemas_have_eight_public_tools_and_finalizer() -> None:
+def test_provider_schemas_have_nine_public_tools_and_finalizer() -> None:
+    # Phase 2.0: get_data_times joins the public toolset (8 -> 9).
     schemas = provider_tool_schemas()
-    assert len(schemas) == 8
-    assert {item["function"]["name"] for item in schemas} == {"get_demo_summary", "inspect_grid", "list_hotspots", "compare_grids", "query_grids", "explain_risk", "get_methodology", "recommend_actions"}
+    assert len(schemas) == 9
+    assert {item["function"]["name"] for item in schemas} == {"get_demo_summary", "inspect_grid", "list_hotspots", "compare_grids", "query_grids", "explain_risk", "get_methodology", "recommend_actions", "get_data_times"}
     assert finalizer_tool_schema()["function"]["name"] == "submit_grounded_answer"
 
 

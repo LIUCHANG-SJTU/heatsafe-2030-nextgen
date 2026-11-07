@@ -72,6 +72,17 @@ PUBLIC_TOOL_DEFINITIONS = [
         ),
         input_model=RecommendActionsInput,
     ),
+    ToolDefinition(
+        name="get_data_times",
+        description=(
+            "Declare the temporal inventory of the frozen analysis: observation "
+            "times, data modes (REAL_OBSERVATION / REANALYSIS) and resolution "
+            "limitations. Use this when the user asks what time the data is from "
+            "or how many observation timepoints exist. Multi-temporal comparison "
+            "is not available in the current artifact."
+        ),
+        input_model=EmptyInput,
+    ),
 ]
 
 

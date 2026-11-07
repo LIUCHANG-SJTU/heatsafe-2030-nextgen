@@ -676,6 +676,9 @@ class GroundedAgent:
             return self.service.explain(selected), [MapAction(action="select_grid", grid_ids=[selected])]
         if any(token in text for token in ["数据模式", "模型状态"]):
             return self.service.summary(), []
+        # NEXTGEN_P20_B: temporal inventory questions route to get_data_times.
+        if any(token in text or token in lower for token in ("数据的时间", "观测时间", "采集时间", "什么时间", "时间分辨率", "数据多新", "观测时点")) or any(token in lower for token in ("data time", "observation time", "when was")):
+            return self.service.data_times(), []
         if any(token in lower for token in ("方法", "公式", "era5", "数据", "水域", "阈值", "限制", "边界", "局限", "vulnerability", "exposure", "adaptive", "适应能力", "脆弱", "worldpop", "landsat", "sentinel", "calculat", "formula", "data", "method", "water", "exclusion", "limitation", "绿地为什么", "为什么绿地")):
             topic = "era5" if "era5" in lower else "risk_formula" if any(token in lower for token in ("公式", "formula", "模型", "calculat", "计算")) else "overview"
             return self.service.methodology(MethodologyTopic(topic)), []

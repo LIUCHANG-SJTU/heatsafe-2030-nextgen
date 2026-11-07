@@ -159,7 +159,7 @@ async def test_evidence_completion_required_tool_choice_outbound_json(monkeypatc
     assert client.payload is not None
     assert client.payload["tool_choice"] == "required"
     assert isinstance(client.payload["tool_choice"], str)
-    assert len(client.payload["tools"]) == 8
+    assert len(client.payload["tools"]) == 9  # Phase 2.0: get_data_times joins the toolset
     assert "submit_grounded_answer" not in {
         item["function"]["name"] for item in client.payload["tools"]
     }

@@ -24,6 +24,7 @@ class ToolRegistry:
             "explain_risk": lambda request: service.explain(request.grid_id),
             "get_methodology": lambda request: service.methodology(request.topic),
             "recommend_actions": self._recommend_actions,
+            "get_data_times": lambda _: service.data_times(),
         }
         self._models: dict[str, type[Any]] = {
             "get_demo_summary": EmptyInput,
@@ -33,6 +34,7 @@ class ToolRegistry:
             "query_grids": QueryGridsInput,
             "explain_risk": GridInput,
             "recommend_actions": RecommendActionsInput,
+            "get_data_times": EmptyInput,
         }
 
     @property

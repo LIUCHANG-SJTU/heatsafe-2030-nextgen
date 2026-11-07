@@ -33,6 +33,7 @@ def test_tool_evidence_capability_registry_matches_tool_results() -> None:
         "explain_risk": query_service.explain(ids[0]),
         "get_methodology": query_service.methodology(MethodologyTopic.WATER_RULE),
         "recommend_actions": ActionRecommendationService(query_service).recommend_for_grid(ids[0]),
+            "get_data_times": query_service.data_times(),
     }
     registry = ToolEvidenceCapabilities()
     assert list(registry.tool_names) == tool_names()

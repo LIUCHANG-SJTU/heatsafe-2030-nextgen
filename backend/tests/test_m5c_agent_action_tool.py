@@ -24,10 +24,13 @@ def service() -> HeatSafeQueryService:
     return HeatSafeQueryService(REPOSITORY)
 
 
-def test_status_reports_exactly_eight_public_tools() -> None:
+def test_status_reports_exactly_nine_public_tools() -> None:
+    # Phase 2.0: get_data_times joins the public toolset (temporal inventory,
+    # read-only). Contract change is explicit: 8 -> 9.
     names = tool_names()
-    assert len(names) == 8
-    assert names[-1] == "recommend_actions"
+    assert len(names) == 9
+    assert names[-1] == "get_data_times"
+    assert names[-2] == "recommend_actions"
     assert [item["function"]["name"] for item in provider_tool_schemas()] == names
 
 

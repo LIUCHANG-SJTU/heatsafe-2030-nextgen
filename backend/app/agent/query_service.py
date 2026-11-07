@@ -299,6 +299,34 @@ class HeatSafeQueryService:
         return ToolResult(tool_name="get_methodology", data={"topic": topic.value, "text": content, "methods": methods, "risk_scope": summary["risk_scope"]}, evidence=evidence, result_count=1)
 
 
+    def data_times(self) -> ToolResult:
+        """NEXTGEN_P20_B: temporal inventory. Exactly ONE main observation
+        timepoint exists in the frozen pipeline (Landsat 2026-07-31 + same-day
+        ERA5 event) plus the 1991-2020 ERA5 climatology baseline. Multi-temporal
+        comparison is NOT implemented (TEMPORAL_INVENTORY_V1)."""
+        artifact = self.repository.get_summary()
+        event = artifact.get("event", {})
+        date = str(event.get("date", "2026-07-31"))
+        scene = str(event.get("landsat_scene_id", "LC09_L2SP_119039_20260731_02_T1"))
+        records = [
+            {"record_id": f"landsat_lst_{date}", "source_product": "LANDSAT_9_C2_L2_SP", "variable": "land_surface_temperature", "unit": "°C", "observation_time": date, "valid_time": date, "spatial_resolution": "100 m thermal source aggregated to 250 m grids", "temporal_resolution": "single overpass", "data_mode": "REAL_OBSERVATION", "quality": "QA-screened in the M2 pipeline", "scene_id": scene},
+            {"record_id": f"era5_event_{date}", "source_product": "ERA5_LAND_TIMESERIES", "variable": "air_temperature_2m", "unit": "°C", "observation_time": date, "valid_time": date, "spatial_resolution": "~9 km reanalysis grid point (NOT a 250 m measurement)", "temporal_resolution": "hourly", "data_mode": "REANALYSIS", "quality": "single grid point near the AOI centroid; release delay applies", "scene_id": None},
+            {"record_id": "era5_baseline_1991_2020", "source_product": "ERA5_LAND_TIMESERIES", "variable": "air_temperature_2m_climatology", "unit": "°C", "observation_time": None, "valid_time": "1991-01-01/2020-12-31", "spatial_resolution": "~9 km reanalysis grid point", "temporal_resolution": "climatological mean", "data_mode": "REANALYSIS", "quality": "30-year climatology baseline", "scene_id": None},
+        ]
+        evidence = [
+            fact("observation_timepoint_count", "Independent main observation timepoints", 1, source_component="DATA_TIMES", unit="timepoints", method="TEMPORAL_INVENTORY_V1"),
+            fact("multi_temporal_comparison_available", "Multi-temporal comparison available", False, source_component="DATA_TIMES", method="TEMPORAL_INVENTORY_V1"),
+            fact("time_scope_limitation", "Time scope limitation", "Single-event diagnostic; ERA5-Land is a ~9 km reanalysis with release delay, NOT continuous 250 m monitoring", source_component="DATA_TIMES", method="TEMPORAL_INVENTORY_V1"),
+        ]
+        for record in records:
+            evidence.append(fact("data_time_record", f"Temporal record {record['record_id']}", record["record_id"], source_component="DATA_TIMES", source_ref=record["scene_id"] or "era5", method="TEMPORAL_INVENTORY_V1"))
+        return ToolResult(
+            tool_name="get_data_times",
+            data={"data_mode": "REAL", "time_display": f"{records[0]['observation_time']} (Landsat overpass + same-day ERA5 event); climatology baseline 1991-2020", "records": records, "comparison_available": False},
+            evidence=evidence,
+            result_count=len(records),
+        )
+
 def _delta(value: Any, reference: Any) -> float | None:
     if value is None or reference is None:
         return None
