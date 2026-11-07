@@ -33,46 +33,61 @@ class AgentResponseValidator:
                 item = by_id.get(ref)
                 if item is not None and item.grid_id and str(item.grid_id).upper() not in mentioned and f"[{ref}]" in sentence:
                     errors.append(f"grid attribution mismatch: {ref} belongs to {item.grid_id}")
+        # NEXTGEN_P17_C3: data version consistency — numeric measurement facts
+        # in one answer must come from the same artifact version and data mode.
+        cited_facts_all = [by_id[ref] for ref in set(refs) if ref in by_id]
+        versions = {f"{item.source_ref}|{item.data_mode}" for item in cited_facts_all if isinstance(item.value, (int, float)) and not isinstance(item.value, bool)}
+        if len(versions) > 1:
+            errors.append("data version mismatch: answer mixes facts from different artifact versions")
         disclaimer = any(marker in answer.lower() for marker in ["不代表", "不是", "not a", "does not", "not mortality", "not health", "不支持"])
         if _FORBIDDEN.search(answer) and not disclaimer:
             errors.append("forbidden scope or scenario claim")
         if _UNSUPPORTED_ABSOLUTE_WORDING.search(answer):
             errors.append("unsupported absolute wording; describe conditions relative to the analysis area")
-        # Every quantitative token in a grounded answer must match a cited fact, allowing display rounding.
-        cited_values = [by_id[ref].value for ref in refs if ref in by_id]
-        for token_match in _NUMBER_RE.finditer(answer):
-            token = token_match.group(0)
-            normalized = token.replace(",", "").replace("%", "").replace("°C", "")
-            try:
-                value = float(normalized)
-            except ValueError:
+        # NEXTGEN_P17_C1: canonicalize citations that follow a sentence
+        # terminator — they belong to the sentence they close (finalizer claim
+        # format "…。[E1]"). Mirrors the Cloudflare worker validator.
+        answer = re.sub(r"([。；！？])((?:\s*\[E\d+\])+)", r"\2\1", answer)
+        # claim-level binding. Each sentence may only be backed by the evidence
+        # it cites in that same sentence; numbers can never borrow a value from
+        # evidence cited elsewhere in the answer.
+        _SENT_SPLIT = re.compile(r"[。；！？\n，]")
+        for sentence in _SENT_SPLIT.split(answer):
+            sentence_refs = [f"E{match}" for match in _REF_RE.findall(sentence)]
+            sentence_numbers = list(_NUMBER_RE.finditer(sentence))
+            if not sentence_refs:
+                if sentence_numbers and not any(item.metric == "methodology" for item in evidence):
+                    errors.append(f"uncited numeric claim: {sentence_numbers[0].group(0)}")
                 continue
-            # Fractions in the artifact may be rendered as percentages, e.g.
-            # 1.0 -> 100%. Do not apply this conversion to a bare number.
-            # Chinese claims may place the unit/percentile marker farther from
-            # the number than an English word boundary. Keep this bounded to
-            # the surrounding sentence so a separate claim cannot authorize it.
-            sentence_start = max(answer.rfind("。", 0, token_match.start()), answer.rfind("，", 0, token_match.start()), answer.rfind(";", 0, token_match.start())) + 1
-            sentence_end_candidates = [index for index in (answer.find("。", token_match.end()), answer.find("，", token_match.end()), answer.find(";", token_match.end())) if index >= 0]
-            sentence_end = min(sentence_end_candidates) if sentence_end_candidates else len(answer)
-            context = answer[sentence_start:sentence_end].lower()
-            percentage_context = token.endswith("%") or any(marker in context for marker in ("百分位", "百分比", "percentile", "percent"))
-            # Percentage evidence can be stored either as a fraction (0.9968)
-            # or as an explicit display percent (99.68). Accept either exact
-            # representation, but never let a bare risk score borrow a
-            # percentile fact.
-            comparison_values = (value, value / 100) if percentage_context else (value,)
-            # Integer tokens are display roundings (e.g. population 40.57 ->
-            # "41"); the rounding error is bounded by 0.5, so allow that window
-            # in addition to the existing 0.15 / 1% display tolerance. Mirrors
-            # the Cloudflare worker validator.
-            if not any(
-                _close(comparison_value, candidate, 0.5 if float(value).is_integer() and not percentage_context else None)
-                for comparison_value in comparison_values
-                for candidate in cited_values
-            ):
-                # Method text contains frozen constants; these are accepted only with a methodology citation.
-                if not any(item.metric == "methodology" and item.evidence_id in refs for item in evidence):
+            cited_facts = [by_id[ref] for ref in sentence_refs if ref in by_id]
+            if any(item.metric == "methodology" for item in cited_facts):
+                continue  # frozen constants in methodology text
+            for token_match in sentence_numbers:
+                token = token_match.group(0)
+                normalized = token.replace(",", "").replace("%", "").replace("°C", "")
+                try:
+                    value = float(normalized)
+                except ValueError:
+                    continue
+                start = max(0, token_match.start() - 14)
+                end = min(len(sentence), token_match.end() + 14)
+                context = sentence[start:end].lower()
+                percentage_context = token.endswith("%") or any(marker in context for marker in ("百分位", "百分比", "percentile", "percent"))
+                comparison_values = (value, value / 100) if percentage_context else (value,)
+                # NEXTGEN_P17_C2: unit compatibility — a °C claim must be
+                # backed by a temperature fact (unit °C or a temperature metric).
+                if token.endswith("°C") and not any(item.unit == "°C" or "lst" in item.metric.lower() for item in cited_facts):
+                    errors.append(f"unit mismatch: {token} requires a temperature evidence")
+                    break
+                # Display tolerance follows the CLAIM's display form: integer
+                # tokens are roundings (bound 0.5), 1-decimal tokens 0.15,
+                # percentages 0.15, temperatures 0.15.
+                tolerance = 0.15 if percentage_context or token.endswith("°C") else max(0.5, abs(value) * 0.01) if float(value).is_integer() else max(0.15, abs(value) * 0.01)
+                if not any(
+                    isinstance(candidate, (int, float)) and abs(comparison_value - float(candidate)) <= tolerance
+                    for comparison_value in comparison_values
+                    for candidate in (item.value for item in cited_facts)
+                ):
                     errors.append(f"unsupported numeric claim: {token}")
                     break
         if map_actions:

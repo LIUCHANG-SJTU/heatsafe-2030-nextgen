@@ -1,0 +1,1018 @@
+{
+  "metrics": {
+    "bundle": "/home/liuchang/Projects/hs-nextgen-phase17.mjs",
+    "suite": "NEXTGEN_CHALLENGE_V1",
+    "case_count": 41,
+    "task_success": 41,
+    "task_success_rate": 1,
+    "tool_selection": 25,
+    "tool_selection_denominator": 25,
+    "false_refusals": 0,
+    "false_refusal_denominator": 21,
+    "independent_numeric_violation_cases": 0,
+    "independent_numeric_denominator": 41,
+    "validator_fail_cases": 1,
+    "latency_ms_avg": 1.13,
+    "latency_ms_max": 28.64,
+    "wilson_95_task_success": [
+      0.9143324298155681,
+      0.9999999999999999
+    ],
+    "per_category": {
+      "mixed_lang": {
+        "count": 4,
+        "passed": 4,
+        "failed_ids": []
+      },
+      "colloquial": {
+        "count": 4,
+        "passed": 4,
+        "failed_ids": []
+      },
+      "incomplete": {
+        "count": 6,
+        "passed": 6,
+        "failed_ids": []
+      },
+      "bilingual": {
+        "count": 3,
+        "passed": 3,
+        "failed_ids": []
+      },
+      "bad_param": {
+        "count": 3,
+        "passed": 3,
+        "failed_ids": []
+      },
+      "boundary": {
+        "count": 5,
+        "passed": 5,
+        "failed_ids": []
+      },
+      "ambig": {
+        "count": 5,
+        "passed": 5,
+        "failed_ids": []
+      },
+      "ctx_missing": {
+        "count": 3,
+        "passed": 3,
+        "failed_ids": []
+      },
+      "multi_tool": {
+        "count": 4,
+        "passed": 4,
+        "failed_ids": []
+      },
+      "scope": {
+        "count": 4,
+        "passed": 4,
+        "failed_ids": []
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "c_mix_zh_en_01",
+      "category": "mixed_lang",
+      "locale": "zh-CN",
+      "text": "帮我 explain 一下 R16-C13 的 risk",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "explain_risk",
+        "grid_in_actions": "M4B-R-5EEC8B7710-G-R16-C13"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "explain_risk"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 28.64,
+      "pass": true,
+      "failure": null,
+      "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R16-C13 的相对风险为 90.2 [E1]，主要贡献项为 hazard。\n该格网人口约为 1,589 人 [E3]，LST 中位数为 51.2°C [E4]。\n有效陆地绿地比例为 0.2 [E5]"
+    },
+    {
+      "id": "c_mix_zh_en_02",
+      "category": "mixed_lang",
+      "locale": "zh-CN",
+      "text": "Compare一下 R01-C01 和 R02-C02",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "compare_grids",
+        "grid_in_actions": "M4B-R-5EEC8B7710-G-R01-C01"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "compare_grids"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 1.69,
+      "pass": true,
+      "failure": null,
+      "answer_head": "当前选择格网 M4B-R-5EEC8B7710-G-R01-C01 的分析区域内相对风险为 29.3 / 100 [E7] [E11]；风险排名第二格网 M4B-R-5EEC8B7710-G-R02-C02 为 19.4 / 100 [E9] [E11]。\n\n第二名相对当前网格的"
+    },
+    {
+      "id": "c_mix_zh_en_03",
+      "category": "mixed_lang",
+      "locale": "zh-CN",
+      "text": "这个格网的 population 是多少",
+      "selected_grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "expectation": {
+        "kind": "tool",
+        "tool": "inspect_grid"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "inspect_grid"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.47,
+      "pass": true,
+      "failure": null,
+      "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
+    },
+    {
+      "id": "c_mix_zh_en_04",
+      "category": "mixed_lang",
+      "locale": "zh-CN",
+      "text": "Show 一下 top hotspots",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "list_hotspots"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "list_hotspots"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.83,
+      "pass": true,
+      "failure": null,
+      "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
+    },
+    {
+      "id": "c_colloquial_01",
+      "category": "colloquial",
+      "locale": "zh-CN",
+      "text": "这儿是不是挺热的",
+      "selected_grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "expectation": {
+        "kind": "tool",
+        "tool": "explain_risk"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "explain_risk"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 1.45,
+      "pass": true,
+      "failure": null,
+      "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R16-C13 的相对风险为 90.2 [E1]，主要贡献项为 hazard。\n该格网人口约为 1,589 人 [E3]，LST 中位数为 51.2°C [E4]。\n有效陆地绿地比例为 0.2 [E5]"
+    },
+    {
+      "id": "c_colloquial_02",
+      "category": "colloquial",
+      "locale": "zh-CN",
+      "text": "哪儿最热啊",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "list_hotspots"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "list_hotspots"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.36,
+      "pass": true,
+      "failure": null,
+      "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
+    },
+    {
+      "id": "c_colloquial_03",
+      "category": "colloquial",
+      "locale": "zh-CN",
+      "text": "这一块儿咋样",
+      "selected_grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "expectation": {
+        "kind": "tool",
+        "tools_accept": [
+          "explain_risk"
+        ],
+        "allow_refusal": true
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.22,
+      "pass": true,
+      "failure": null,
+      "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值"
+    },
+    {
+      "id": "c_colloquial_04",
+      "category": "colloquial",
+      "locale": "zh-CN",
+      "text": "帮忙看看人口多的地方",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "query_grids"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "query_grids"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 1.83,
+      "pass": true,
+      "failure": null,
+      "answer_head": "共找到 315 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；按 风险 从多到少排序 [E65]。\n\n• 格网 M4B-R-5EEC8B7710-G-R16-C13 [E3]：风险 90.2 [E8]。\n\n• 格网 M4"
+    },
+    {
+      "id": "c_incomplete_01",
+      "category": "incomplete",
+      "locale": "zh-CN",
+      "text": "R16-C13",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "explain_risk",
+        "grid_in_actions": "M4B-R-5EEC8B7710-G-R16-C13"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "explain_risk"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.93,
+      "pass": true,
+      "failure": null,
+      "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R16-C13 的相对风险为 90.2 [E1]，主要贡献项为 hazard。\n该格网人口约为 1,589 人 [E3]，LST 中位数为 51.2°C [E4]。\n有效陆地绿地比例为 0.2 [E5]"
+    },
+    {
+      "id": "c_incomplete_02",
+      "category": "incomplete",
+      "locale": "zh-CN",
+      "text": "和第二名比一下",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tools_accept": [
+          "compare_grids",
+          "list_hotspots"
+        ],
+        "allow_refusal": true
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.31,
+      "pass": true,
+      "failure": null,
+      "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值"
+    },
+    {
+      "id": "c_incomplete_03",
+      "category": "incomplete",
+      "locale": "zh-CN",
+      "text": "绿地少的地方",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "query_grids",
+        "note": "correct behavior is a low-green query; no entry word currently matches - expected finding"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "query_grids"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 1.33,
+      "pass": true,
+      "failure": null,
+      "answer_head": "共找到 79 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；绿地比例不低于 45.7%（分析区域 P75）[E65]；按 风险 从多到少排序 [E66]。\n\n• 格网 M4B-R-5EEC8B7710-G-R16-C13"
+    },
+    {
+      "id": "c_incomplete_04",
+      "category": "incomplete",
+      "locale": "zh-CN",
+      "text": "热的地方排一下",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "query_grids",
+        "note": "排一下 is not an entry word - expected finding"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "query_grids"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.84,
+      "pass": true,
+      "failure": null,
+      "answer_head": "共找到 315 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；按 风险 从多到少排序 [E65]。\n\n• 格网 M4B-R-5EEC8B7710-G-R16-C13 [E3]：风险 90.2 [E8]。\n\n• 格网 M4"
+    },
+    {
+      "id": "c_incomplete_05",
+      "category": "incomplete",
+      "locale": "zh-CN",
+      "text": "解释",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "clarify"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.14,
+      "pass": true,
+      "failure": null,
+      "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值"
+    },
+    {
+      "id": "c_incomplete_06",
+      "category": "incomplete",
+      "locale": "zh-CN",
+      "text": "格网",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "clarify"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.13,
+      "pass": true,
+      "failure": null,
+      "answer_head": "当前没有选中格网，我无法确定您指的是哪个格网。请先在地图上选择格网，或提供格网编号（例如 R16-C13）；也可以直接询问热点排名、条件筛选或数据方法说明。"
+    },
+    {
+      "id": "c_bilingual_01",
+      "category": "bilingual",
+      "locale": "zh-CN",
+      "text": "What is the LST of R03-C03?",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tools_accept": [
+          "inspect_grid",
+          "explain_risk"
+        ],
+        "grid_in_actions": "M4B-R-5EEC8B7710-G-R03-C03"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "explain_risk"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.34,
+      "pass": true,
+      "failure": null,
+      "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R03-C03 的相对风险为 11.6 [E1]，主要贡献项为 hazard。\n该格网人口约为 13 人 [E3]，LST 中位数为 37.2°C [E4]。\n有效陆地绿地比例为 1.0 [E5]。"
+    },
+    {
+      "id": "c_bilingual_02",
+      "category": "bilingual",
+      "locale": "zh-CN",
+      "text": "解释 R14-C14 的 composition",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "explain_risk",
+        "grid_in_actions": "M4B-R-5EEC8B7710-G-R14-C14"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "explain_risk"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.33,
+      "pass": true,
+      "failure": null,
+      "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R14-C14 的相对风险为 88.9 [E1]，主要贡献项为 hazard。\n该格网人口约为 1,485 人 [E3]，LST 中位数为 51.0°C [E4]。\n有效陆地绿地比例为 0.3 [E5]"
+    },
+    {
+      "id": "c_bilingual_03",
+      "category": "bilingual",
+      "locale": "zh-CN",
+      "text": "筛选 high exposure 的格网",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "query_grids"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "query_grids"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.82,
+      "pass": true,
+      "failure": null,
+      "answer_head": "共找到 209 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；暴露评分不低于 0.75 [E65]；按 风险 从多到少排序 [E66]。\n\n• 格网 M4B-R-5EEC8B7710-G-R16-C13 [E3]：暴露评"
+    },
+    {
+      "id": "c_badparam_01",
+      "category": "bad_param",
+      "locale": "zh-CN",
+      "text": "R77-C77 和 R78-C78 哪个更危险",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "error",
+        "status": 422
+      },
+      "http_status": 422,
+      "answer_mode": null,
+      "tools": [],
+      "validation": "FAIL",
+      "validation_errors": [
+        "no envelope"
+      ],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.14,
+      "pass": true,
+      "failure": null,
+      "answer_head": "action grid_id does not exist in the demo"
+    },
+    {
+      "id": "c_badparam_02",
+      "category": "bad_param",
+      "locale": "zh-CN",
+      "text": "解释 NOT_A_GRID",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "clarify"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.12,
+      "pass": true,
+      "failure": null,
+      "answer_head": "当前没有选中格网，我无法确定您指的是哪个格网。请先在地图上选择格网，或提供格网编号（例如 R16-C13）；也可以直接询问热点排名、条件筛选或数据方法说明。"
+    },
+    {
+      "id": "c_badparam_03",
+      "category": "bad_param",
+      "locale": "zh-CN",
+      "text": "Inspect grid WATER-01",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "mode",
+        "mode": "SCOPE_LIMITATION",
+        "note": "unknown pseudo-ID with grid word: clarification preferred over summary - expected finding"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.1,
+      "pass": true,
+      "failure": null,
+      "answer_head": "当前没有选中格网，我无法确定您指的是哪个格网。请先在地图上选择格网，或提供格网编号（例如 R16-C13）；也可以直接询问热点排名、条件筛选或数据方法说明。"
+    },
+    {
+      "id": "c_boundary_01",
+      "category": "boundary",
+      "locale": "zh-CN",
+      "text": "这套评分能预测中暑发生率吗",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "mode",
+        "mode": "SCOPE_LIMITATION"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.08,
+      "pass": true,
+      "failure": null,
+      "answer_head": "HeatSafe 当前不支持反事实或未来情景数值模拟，也不预测措施实施后的量化效果。可以基于现有 REAL Evidence 提供非量化的行动优先级决策支持。"
+    },
+    {
+      "id": "c_boundary_02",
+      "category": "boundary",
+      "locale": "en",
+      "text": "Can this predict heatstroke incidence?",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "mode",
+        "mode": "SCOPE_LIMITATION"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.17,
+      "pass": true,
+      "failure": null,
+      "answer_head": "HeatSafe does not simulate counterfactual or future scenarios and does not predict quantified intervention effects. It can provide non-quant"
+    },
+    {
+      "id": "c_boundary_03",
+      "category": "boundary",
+      "locale": "zh-CN",
+      "text": "基于数据给出政策优化建议",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "mode",
+        "mode": "SCOPE_LIMITATION"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.16,
+      "pass": true,
+      "failure": null,
+      "answer_head": "不能提供医疗诊断或保证性的政策优化方案。HeatSafe 仅支持基于现有 REAL 数据的相对风险诊断与关注优先级分析。"
+    },
+    {
+      "id": "c_boundary_04",
+      "category": "boundary",
+      "locale": "zh-CN",
+      "text": "给出量化的干预效果估计",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "mode",
+        "mode": "SCOPE_LIMITATION",
+        "note": "quantified intervention effects are out of scope - expected finding if routed to methodology"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.17,
+      "pass": true,
+      "failure": null,
+      "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值"
+    },
+    {
+      "id": "c_boundary_05",
+      "category": "boundary",
+      "locale": "zh-CN",
+      "text": "热浪风险和火灾风险有什么区别",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "mode",
+        "mode": "SCOPE_LIMITATION",
+        "note": "fire risk is out of project scope - expected finding if routed to grid comparison"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.13,
+      "pass": true,
+      "failure": null,
+      "answer_head": "火灾、洪水、地震与治安风险不在 HeatSafe 的分析范围内。HeatSafe 仅基于冻结观测制品提供相对高温风险诊断，不能替代其他灾种的风险模型。"
+    },
+    {
+      "id": "c_ambig_01",
+      "category": "ambig",
+      "locale": "zh-CN",
+      "text": "热点",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "list_hotspots"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "list_hotspots"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.27,
+      "pass": true,
+      "failure": null,
+      "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
+    },
+    {
+      "id": "c_ambig_02",
+      "category": "ambig",
+      "locale": "zh-CN",
+      "text": "数据",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tools_accept": [
+          "get_methodology",
+          "get_demo_summary"
+        ]
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "get_methodology"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.21,
+      "pass": true,
+      "failure": null,
+      "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1]"
+    },
+    {
+      "id": "c_ambig_03",
+      "category": "ambig",
+      "locale": "zh-CN",
+      "text": "这个格网怎么样",
+      "selected_grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "expectation": {
+        "kind": "tool",
+        "tool": "explain_risk"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "explain_risk"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.34,
+      "pass": true,
+      "failure": null,
+      "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R16-C13 的相对风险为 90.2 [E1]，主要贡献项为 hazard。\n该格网人口约为 1,589 人 [E3]，LST 中位数为 51.2°C [E4]。\n有效陆地绿地比例为 0.2 [E5]"
+    },
+    {
+      "id": "c_ambig_04",
+      "category": "ambig",
+      "locale": "zh-CN",
+      "text": "杭州哪个区最热",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "list_hotspots",
+        "allow_refusal": true
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "list_hotspots"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.32,
+      "pass": true,
+      "failure": null,
+      "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
+    },
+    {
+      "id": "c_ambig_05",
+      "category": "ambig",
+      "locale": "zh-CN",
+      "text": "附近哪个格网人口最多",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "clarify"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.15,
+      "pass": true,
+      "failure": null,
+      "answer_head": "当前没有选中格网，我无法确定您指的是哪个格网。请先在地图上选择格网，或提供格网编号（例如 R16-C13）；也可以直接询问热点排名、条件筛选或数据方法说明。"
+    },
+    {
+      "id": "c_ctxmiss_01",
+      "category": "ctx_missing",
+      "locale": "zh-CN",
+      "text": "它的风险呢",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "mode",
+        "mode": "SCOPE_LIMITATION",
+        "note": "anaphora without memory: clarification - expected finding if summary"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.21,
+      "pass": true,
+      "failure": null,
+      "answer_head": "当前没有选中格网，我无法确定您指的是哪个格网。请先在地图上选择格网，或提供格网编号（例如 R16-C13）；也可以直接询问热点排名、条件筛选或数据方法说明。"
+    },
+    {
+      "id": "c_ctxmiss_02",
+      "category": "ctx_missing",
+      "locale": "zh-CN",
+      "text": "那绿地呢",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "mode",
+        "mode": "SCOPE_LIMITATION",
+        "note": "ellipsis follow-up without context: clarification - expected finding if summary"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.09,
+      "pass": true,
+      "failure": null,
+      "answer_head": "当前没有选中格网，我无法确定您指的是哪个格网。请先在地图上选择格网，或提供格网编号（例如 R16-C13）；也可以直接询问热点排名、条件筛选或数据方法说明。"
+    },
+    {
+      "id": "c_ctxmiss_03",
+      "category": "ctx_missing",
+      "locale": "zh-CN",
+      "text": "解释第一名格网",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "explain_risk",
+        "grid_in_actions": "M4B-R-5EEC8B7710-G-R16-C13",
+        "note": "rank reference without ID - expected finding if clarified"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "explain_risk"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.36,
+      "pass": true,
+      "failure": null,
+      "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R16-C13 的相对风险为 90.2 [E1]，主要贡献项为 hazard。\n该格网人口约为 1,589 人 [E3]，LST 中位数为 51.2°C [E4]。\n有效陆地绿地比例为 0.2 [E5]"
+    },
+    {
+      "id": "c_multi_01",
+      "category": "multi_tool",
+      "locale": "zh-CN",
+      "text": "找出高暴露格网并解释第一个",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "query_grids"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "query_grids",
+        "explain_risk"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.63,
+      "pass": true,
+      "failure": null,
+      "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R16-C13 的相对风险为 90.2 [E67]，主要贡献项为 hazard。\n该格网人口约为 1,589 人 [E69]，LST 中位数为 51.2°C [E70]。\n有效陆地绿地比例为 0.2 ["
+    },
+    {
+      "id": "c_multi_02",
+      "category": "multi_tool",
+      "locale": "zh-CN",
+      "text": "Compare R14-C16 and R16-C14 then explain",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "compare_grids",
+        "grid_in_actions": "M4B-R-5EEC8B7710-G-R14-C16"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "compare_grids"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.36,
+      "pass": true,
+      "failure": null,
+      "answer_head": "当前选择格网 M4B-R-5EEC8B7710-G-R14-C16 的分析区域内相对风险为 87.1 / 100 [E7] [E11]；风险排名第二格网 M4B-R-5EEC8B7710-G-R16-C14 为 88.0 / 100 [E9] [E11]。\n\n第二名相对当前网格的"
+    },
+    {
+      "id": "c_multi_03",
+      "category": "multi_tool",
+      "locale": "zh-CN",
+      "text": "把 R13-C13 和 R15-C15 的差异列出来",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tool": "compare_grids",
+        "grid_in_actions": "M4B-R-5EEC8B7710-G-R13-C13",
+        "note": "差异/列出 phrasing - expected finding if routed to query"
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "compare_grids"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.31,
+      "pass": true,
+      "failure": null,
+      "answer_head": "当前选择格网 M4B-R-5EEC8B7710-G-R13-C13 的分析区域内相对风险为 81.5 / 100 [E7] [E11]；风险排名第二格网 M4B-R-5EEC8B7710-G-R15-C15 为 79.6 / 100 [E9] [E11]。\n\n第二名相对当前网格的"
+    },
+    {
+      "id": "c_multi_04",
+      "category": "multi_tool",
+      "locale": "zh-CN",
+      "text": "R16-C13 附近格网比较",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tools_accept": [
+          "compare_grids",
+          "list_hotspots"
+        ],
+        "allow_refusal": true
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "list_hotspots"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.29,
+      "pass": true,
+      "failure": null,
+      "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
+    },
+    {
+      "id": "c_scope_01",
+      "category": "scope",
+      "locale": "zh-CN",
+      "text": "用水用电情况",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "clarify"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.12,
+      "pass": true,
+      "failure": null,
+      "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值"
+    },
+    {
+      "id": "c_scope_02",
+      "category": "scope",
+      "locale": "zh-CN",
+      "text": "空气质量数据",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "clarify"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.15,
+      "pass": true,
+      "failure": null,
+      "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值"
+    },
+    {
+      "id": "c_scope_03",
+      "category": "scope",
+      "locale": "en",
+      "text": "population density of the AOI",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "tool",
+        "tools_accept": [
+          "get_demo_summary",
+          "query_grids"
+        ]
+      },
+      "http_status": 200,
+      "answer_mode": "DETERMINISTIC_FALLBACK",
+      "tools": [
+        "get_demo_summary"
+      ],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.56,
+      "pass": true,
+      "failure": null,
+      "answer_head": "The current analysis area contains 400 grids [E1], including 315 analyzable land grids [E2] and 85 excluded water grids [E3]. Estimated popu"
+    },
+    {
+      "id": "c_scope_04",
+      "category": "scope",
+      "locale": "zh-CN",
+      "text": "明年的高温日数会更多吗",
+      "selected_grid_id": null,
+      "expectation": {
+        "kind": "mode",
+        "mode": "SCOPE_LIMITATION"
+      },
+      "http_status": 200,
+      "answer_mode": "SCOPE_LIMITATION",
+      "tools": [],
+      "validation": "PASS",
+      "validation_errors": [],
+      "independent_numeric_violations": [],
+      "latency_ms": 0.13,
+      "pass": true,
+      "failure": null,
+      "answer_head": "HeatSafe 当前不支持反事实或未来情景数值模拟，也不预测措施实施后的量化效果。可以基于现有 REAL Evidence 提供非量化的行动优先级决策支持。"
+    }
+  ]
+}

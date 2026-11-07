@@ -24,16 +24,23 @@ from .render_arbitration import (
 from .renderer import DeterministicGroundedRenderer, RENDERING_SOURCE
 from .semantic_contract import QueryFieldCanonicalizer, SemanticIntentContract, action_recommendation_scope, compare_mode, selected_ranked_compare_requested
 from .semantic_policy import (
+    ANAPHORA_RE,
     BLOCK_EN,
     BLOCK_ZH,
     CLARIFY_EN,
     CLARIFY_ZH,
+    CROSS_DOMAIN_EN,
+    CROSS_DOMAIN_RE,
+    CROSS_DOMAIN_ZH,
     MISSING_REF_EN,
     MISSING_REF_ZH,
     GRID_REFERENCE,
+    PSEUDO_ID_RE,
+    RANK_ONE_RE,
     has_route_signal,
     is_clarify_request,
     is_compare_request,
+    resolve_conversation_grid,
     normalize_compare_arguments,
     query_completeness_errors,
     query_intent,
@@ -109,6 +116,36 @@ class GroundedAgent:
             trace.routing_source = "DETERMINISTIC_GUARD"
             answer = guard_message(request.context.locale, "medical")
             return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "scope-v1")
+        # NEXTGEN_P17_D: cross-domain hazards get a specific boundary message.
+        # Deterministic-mode guards: the provider path keeps its own richer
+        # contract (established in Phase 1.6).
+        if self.provider is None and CROSS_DOMAIN_RE.search(latest):
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            trace.validation_status = "PASS"
+            answer = CROSS_DOMAIN_EN if request.context.locale == "en" else CROSS_DOMAIN_ZH
+            return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "boundary-v1")
+        # NEXTGEN_P17_B: pseudo grid IDs and anaphora resolution. Explicit IDs
+        # were already parsed; anaphora resolves only against an explicit
+        # conversation state, never a guess.
+        if self.provider is None and PSEUDO_ID_RE.search(latest) and not request.context.selected_grid_id and not explicit_grid_ids:
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            trace.validation_status = "PASS"
+            answer = guard_message(request.context.locale, "missing_ref")
+            return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "clarify-v1")
+        if self.provider is None and ANAPHORA_RE.search(latest) and not request.context.selected_grid_id and not explicit_grid_ids:
+            conversation = getattr(request.context, "conversation", None)
+            resolved = resolve_conversation_grid(latest, conversation)
+            if resolved:
+                explicit_grid_ids = [resolved]
+                explicit_grid_id = resolved
+            elif not has_route_signal(latest) or self.provider is None and not has_route_signal(latest):
+                trace.routing_source = "DETERMINISTIC_GUARD"
+                trace.validation_status = "PASS"
+                answer = guard_message(request.context.locale, "missing_ref")
+                return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "clarify-v1")
+        if self.provider is None and RANK_ONE_RE.search(latest) and not explicit_grid_ids and not request.context.selected_grid_id:
+            explicit_grid_ids = [self.service.resolve_hotspot_rank(1)]
+            explicit_grid_id = explicit_grid_ids[0]
         # NEXTGEN_P01: explicit clarification for questions outside the agent's
         # capabilities instead of silently answering with a grid explanation or
         # an area summary. Mirrors the Cloudflare worker.

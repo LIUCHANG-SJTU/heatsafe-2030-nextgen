@@ -180,7 +180,7 @@ class HeatSafeQueryService:
             evidence.extend([
                 fact("risk_delta", "Risk difference", delta["risk_delta"], grid_id=delta["to_grid_id"], source_component="RISK_MODEL", method="COMPARE_DELTA_V1"),
                 fact("population_delta", "Population difference", delta["population_delta"], grid_id=delta["to_grid_id"], source_component="WORLDPOP", method="COMPARE_DELTA_V1"),
-                fact("lst_delta", "LST difference", delta["lst_delta"], grid_id=delta["to_grid_id"], source_component="LANDSAT_9", method="COMPARE_DELTA_V1"),
+                fact("lst_delta", "LST difference", delta["lst_delta"], grid_id=delta["to_grid_id"], source_component="LANDSAT_9", unit="°C", method="COMPARE_DELTA_V1"),
                 fact("green_delta", "Green fraction difference", delta["green_delta"], grid_id=delta["to_grid_id"], source_component="SENTINEL_2", method="COMPARE_DELTA_V1"),
                 fact("hazard_delta", "Hazard score difference", delta["hazard_delta"], grid_id=delta["to_grid_id"], source_component="RISK_MODEL", method="COMPARE_DELTA_V1"),
                 fact("exposure_score_delta", "Exposure score difference", delta["exposure_score_delta"], grid_id=delta["to_grid_id"], source_component="RISK_MODEL", method="COMPARE_DELTA_V1"),
@@ -214,9 +214,9 @@ class HeatSafeQueryService:
         evidence.append(fact("query_total_match_count", "Query total matches", total_matches, source_component="RISK_MODEL", unit="grids"))
         for row in rows:
             evidence.append(fact("grid_result", "Query result", row["grid_id"], grid_id=row["grid_id"], source_component="RISK_MODEL"))
-            for metric, component in (("population_total", "WORLDPOP"), ("lst_median_c", "LANDSAT_9"), ("exposure_score", "RISK_MODEL"), ("green_fraction_land", "SENTINEL_2"), ("risk_score", "RISK_MODEL")):
+            for metric, component, row_unit in (("population_total", "WORLDPOP", "people"), ("lst_median_c", "LANDSAT_9", "°C"), ("exposure_score", "RISK_MODEL", None), ("green_fraction_land", "SENTINEL_2", None), ("risk_score", "RISK_MODEL", "/100")):
                 if row.get(metric) is not None:
-                    evidence.append(fact(metric, f"Query {metric}", row[metric], grid_id=row["grid_id"], source_component=component))
+                    evidence.append(fact(metric, f"Query {metric}", row[metric], grid_id=row["grid_id"], source_component=component, unit=row_unit))
         evidence.append(fact("risk_scale_max", "Risk scale maximum", 100, source_component="RISK_MODEL", unit="points", method="RISK_DISPLAY_SCALE_V1"))
         for condition in request.filters:
             if condition.op not in {FilterOperator.GT, FilterOperator.GTE, FilterOperator.LT, FilterOperator.LTE}:
@@ -231,7 +231,8 @@ class HeatSafeQueryService:
                 elif abs(float(condition.value) - p25) <= 1e-12:
                     method = "DEMO_AOI_P25"
             component = "SENTINEL_2" if condition.field == "green_fraction_land" else "LANDSAT_9" if condition.field == "lst_median_c" else "WORLDPOP" if condition.field == "population_total" else "RISK_MODEL"
-            evidence.append(fact("query_threshold", f"{condition.field} threshold", condition.value, source_component=component, method=method))
+            threshold_unit = {"lst_median_c": "°C", "population_total": "people", "risk_score": "/100"}.get(condition.field)
+            evidence.append(fact("query_threshold", f"{condition.field} threshold", condition.value, source_component=component, unit=threshold_unit, method=method))
         evidence.append(fact(
             "query_sort",
             "Query sort field",

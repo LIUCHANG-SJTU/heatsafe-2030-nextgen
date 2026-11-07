@@ -30,6 +30,19 @@ class ActiveLayer(StrEnum):
     WATER = "water_fraction_grid"
 
 
+class ConversationState(BaseModel):
+    """NEXTGEN_P17_B: explicit, auditable per-request conversation state.
+    The server never persists it; clients may omit it entirely. No profile
+    data, no stored answers — only grid references needed for anaphora."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    active_grid_id: str | None = None
+    previous_grid_ids: list[str] = Field(default_factory=list, max_length=10)
+    last_intent: str | None = None
+    data_version: str | None = None
+
+
 class AgentUIContext(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -38,6 +51,7 @@ class AgentUIContext(BaseModel):
     focused_hotspot_id: str | None = None
     agent_highlighted_grid_ids: list[str] = Field(default_factory=list, max_length=20)
     locale: Literal["zh-CN", "en"] = "zh-CN"
+    conversation: ConversationState | None = None
 
 
 class AgentQueryRequest(BaseModel):

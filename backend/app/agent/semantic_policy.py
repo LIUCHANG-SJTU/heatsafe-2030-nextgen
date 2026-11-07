@@ -46,7 +46,7 @@ def query_intent(text: str, service: Any) -> QueryIntent:
     )) or (green_context and any(token in text for token in ("较好", "不错", "相对好", "条件好"))) or any(
         token in lower for token in ("good green", "better green", "relatively green")
     )
-    low_green = any(token in text for token in ("低绿地", "绿地较低", "绿地较差")) or "low green" in lower
+    low_green = any(token in text for token in ("低绿地", "绿地较低", "绿地较差", "绿地少", "绿地不多")) or any(token in lower for token in ("low green", "little green", "less green"))
     populated = any(token in text for token in ("有人口", "有人居住", "有居民", "人口大于 0", "人口大于0")) or any(
         token in lower for token in ("populated", "inhabited", "population > 0", "population greater than 0")
     )
@@ -301,11 +301,11 @@ def referenced_grid_ids(text: str, repository: Any) -> list[str]:
 
 # NEXTGEN_P16: routing-entry detection used only by the missing-context
 # clarification guard (mirrors hasRouteSignal in the worker).
-_COMPARE_TOKENS = ("比较", "对比", "区别", "不同", "哪个更", "比一比", "差多少", "谁更", "谁高", "差距",
+_COMPARE_TOKENS = ("比较", "对比", "区别", "不同", "哪个更", "比一比", "差多少", "谁更", "谁高", "差距", "差异",
                    "compare", "difference", "versus", " vs ", "risk gap", "second", "第二名", "第二", "次高")
 _HOTSPOT_TOKENS = ("top", "热点", "最高", "最热", "最危险", "hottest", "rank highest", "most dangerous",
                    "riskiest", "前三", "前五", "hotspot")
-_QUERY_TOKENS = ("筛", "找", "列出", "排列", "排给", "看看", "有哪些", "高暴露", "人口暴露", "低绿地", "绿地较好",
+_QUERY_TOKENS = ("筛", "找", "列出", "排列", "排给", "排一下", "看看", "有哪些", "绿地少", "绿地不多", "绿地较差", "高暴露", "人口暴露", "低绿地", "绿地较好",
                  "低暴露", "高绿地", "有人口", "高风险", "排序", "query", "filter", "find", "list", "show", "sort",
                  "high risk", "low green", "good green", "low-green", "good-green", "high-exposure", "populated",
                  "relatively green", "temperature", "surface temperature")
@@ -333,3 +333,28 @@ def has_route_signal(text: str) -> bool:
         or any(token in lower for token in _QUERY_TOKENS)
         or any(token in lower for token in _META_TOKENS)
     )
+
+
+# NEXTGEN_P17_B/D: anaphora, pseudo grid IDs, cross-domain hazards.
+ANAPHORA_RE = _re.compile(r"它(?!们)|那个|这个|刚才|上一个|(^|，|。|\s)那.{0,8}呢|the previous one|that grid|the selected area|previous grid", _re.I)
+PSEUDO_ID_RE = _re.compile(r"\b[A-Z][A-Z0-9_]*_[A-Z0-9_]*\b|\b[A-Z]{2,}-\d+\b")
+CROSS_DOMAIN_RE = _re.compile(r"火灾|消防|洪水|地震|治安|犯罪|fire risk|flood|earthquake|crime", _re.I)
+RANK_ONE_RE = _re.compile(r"风险第一|排名第一|第一名|最高风险.*格网|^第一名|risk rank 1|the top( |-)ranked grid|the first( |-)ranked grid", _re.I)
+
+CROSS_DOMAIN_ZH = (
+    "火灾、洪水、地震与治安风险不在 HeatSafe 的分析范围内。HeatSafe 仅基于冻结观测制品"
+    "提供相对高温风险诊断，不能替代其他灾种的风险模型。"
+)
+CROSS_DOMAIN_EN = (
+    "Fire, flood, seismic and public-safety risks are not part of the HeatSafe analysis. "
+    "HeatSafe only provides relative heat-risk diagnostics on the frozen observational "
+    "artifact and cannot substitute other hazard models."
+)
+
+
+def resolve_conversation_grid(text: str, conversation: Any) -> str | None:
+    """Resolve anaphora ONLY against an explicit conversation state; never guess."""
+    active = getattr(conversation, "active_grid_id", None)
+    if active and _re.fullmatch(r"M4B-R-[A-Z0-9-]+", str(active), _re.I):
+        return str(active).upper()
+    return None

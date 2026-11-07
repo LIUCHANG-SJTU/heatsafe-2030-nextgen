@@ -13,14 +13,14 @@ class DeterministicFallbackResponder:
         risk = _display(by_metric.get("risk_score"))
         driver = data.get("primary_driver") or data.get("largest_contribution") or "the available components"
         if locale == "en":
-            lines = [f"The model service is temporarily unavailable. This is a HeatSafe REAL-data summary. Grid {gid} has relative risk {risk} [{_ref(by_metric.get('risk_score'))}], with {driver} as its largest available contribution."]
+            lines = [f"HeatSafe deterministic summary. Grid {gid} has relative risk {risk} [{_ref(by_metric.get('risk_score'))}], with {driver} as its largest available contribution."]
         else:
-            lines = [f"当前模型服务暂时不可用，以下为 HeatSafe REAL 数据摘要。格网 {gid} 的相对风险为 {risk} [{_ref(by_metric.get('risk_score'))}]，主要贡献项为 {driver}。"]
+            lines = [f"HeatSafe 确定性数据摘要。格网 {gid} 的相对风险为 {risk} [{_ref(by_metric.get('risk_score'))}]，主要贡献项为 {driver}。"]
         if by_metric.get("population_total"):
             if locale == "en":
-                lines.append(f"Its estimated population is {_display(by_metric['population_total'])} [{_ref(by_metric['population_total'])}], and median LST is {_display(by_metric.get('lst_median_c'))}°C [{_ref(by_metric.get('lst_median_c'))}].")
+                lines.append(f"Its estimated population is approximately {_grouped(by_metric['population_total'])} people [{_ref(by_metric['population_total'])}], and median LST is {_display(by_metric.get('lst_median_c'))}°C [{_ref(by_metric.get('lst_median_c'))}].")
             else:
-                lines.append(f"该格网人口约为 {_display(by_metric['population_total'])} 人 [{_ref(by_metric['population_total'])}]，LST 中位数为 {_display(by_metric.get('lst_median_c'))}°C [{_ref(by_metric.get('lst_median_c'))}]。")
+                lines.append(f"该格网人口约为 {_grouped(by_metric['population_total'])} 人 [{_ref(by_metric['population_total'])}]，LST 中位数为 {_display(by_metric.get('lst_median_c'))}°C [{_ref(by_metric.get('lst_median_c'))}]。")
         if by_metric.get("green_fraction_land"):
             lines.append(
                 f"Green fraction over valid land is {_display(by_metric['green_fraction_land'])} [{_ref(by_metric['green_fraction_land'])}]."
@@ -67,3 +67,11 @@ def _display(item: EvidenceFact | None) -> str:
     if isinstance(item.value, float):
         return f"{item.value:.1f}"
     return str(item.value)
+
+
+def _grouped(item: EvidenceFact | None) -> str:
+    """Population estimates render as grouped integers; the raw value keeps
+    full precision in the evidence layer (NEXTGEN_P17_E)."""
+    if item is None or item.value is None:
+        return "—"
+    return f"{round(float(item.value)):,}"
