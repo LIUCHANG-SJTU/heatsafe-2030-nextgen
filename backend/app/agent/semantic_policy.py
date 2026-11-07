@@ -229,7 +229,7 @@ _DOMAIN_SIGNAL = _re.compile(
     r"格网|grid|区域|area|遮荫|shade|避暑|cooling|排名|ranking|percentile|百分位|阈值|threshold|"
     r"限制|limitation|边界|boundary|模型|model|行动|action|措施|measure|"
     r"多少|几个|数量|demo|how many|how much|count|adaptive|capacity|proxy|qa|版本|合同|"
-    r"intervention|mitigat|prioriti",
+    r"intervention|mitigat|prioriti|统计|总数|多少个|水面|合计",
     _re.I,
 )
 _GRID_REFERENCE = _re.compile(

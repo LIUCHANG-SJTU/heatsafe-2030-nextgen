@@ -649,6 +649,13 @@ class GroundedAgent:
         if (selected or explicit) and GRID_REFERENCE.search(text) and any(token in text or token in lower for token in ("检查", "质量", "查看", "inspect", "是多少", "数据", "数值", "指标", "详情", "detail", "check", "data")):
             grid_id = selected or explicit[0]
             return self.service.inspect(grid_id), [MapAction(action="select_grid", grid_ids=[grid_id])]
+        # NEXTGEN_P20_A: elderly-share sort and area statistics are supported
+        # by real artifact fields — route them instead of clarifying.
+        if any(token in text or token in lower for token in ("老年人比例", "老年人口", "老年占比", "elderly")) and any(token in text or token in lower for token in ("最高", "最多", "排序", "top", "highest")):
+            result = self.service.query(QueryGridsInput(filters=[GridFilter(field="analysis_status", op=FilterOperator.EQ, value="ANALYZABLE_LAND")], sort_by="elderly_share", sort_order="desc", limit=10))
+            return result, [MapAction(action="highlight_grids", grid_ids=[row["grid_id"] for row in result.data])]
+        if any(token in text or token in lower for token in ("统计", "总数", "多少个", "total count")) and any(token in text or token in lower for token in ("陆地", "水面以外", "非水域", "水域排除", "land", "non-water")):
+            return self.service.summary(), []
         # LST/data queries must not be captured by the hotspot branch.
         if any(token in lower for token in ("top", "热点", "最高", "最热", "最危险", "hottest", "rank highest", "most dangerous", "riskiest", "前三", "前五", "hotspot")) and not any(token in lower for token in ("surface temperature", "lst", "地表温度")):
             result = self.service.hotspots(3)
