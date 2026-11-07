@@ -164,13 +164,14 @@ class GroundedAgent:
             return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "clarify-v1")
         if self.provider is not None:
             return await self._provider_answer(request, latest, trace)
-        return self._deterministic_answer(request, latest, trace, "PROVIDER_NOT_CONFIGURED")
+        return self._deterministic_answer(request, latest, trace, "PROVIDER_NOT_CONFIGURED", explicit_override=explicit_grid_ids or None)
 
-    def _deterministic_answer(self, request: AgentQueryRequest, latest: str, trace: AgentTrace, reason: str) -> AgentQueryResponse:
+    def _deterministic_answer(self, request: AgentQueryRequest, latest: str, trace: AgentTrace, reason: str, explicit_override: list[str] | None = None) -> AgentQueryResponse:
         trace.routing_source = "DETERMINISTIC_FALLBACK"
         trace.fallback_used = True
         trace.fallback_reason = reason
-        result, actions = self._route(latest, request, referenced_grid_ids(latest, self.service.repository))
+        explicit = explicit_override if explicit_override is not None else referenced_grid_ids(latest, self.service.repository)
+        result, actions = self._route(latest, request, explicit)
         results = result if isinstance(result, list) else [result]
         evidence = _assign_ids([item for item in results for item in item.evidence])
         traces = [PublicToolTrace(tool_name=item.tool_name, status="completed", result_count=item.result_count) for item in results]
