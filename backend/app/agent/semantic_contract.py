@@ -191,10 +191,12 @@ def action_recommendation_scope(text: str) -> str | None:
         any(token in text for token in (
             "应该做什么", "优先做什么", "建议采取什么", "采取什么措施", "优先行动",
             "怎么改善", "如何改善", "如何干预", "哪类措施优先", "哪类行动", "行动建议",
+            "行动规划", "行动方案", "措施清单", "措施方案", "降温措施", "应对措施",
         ))
         or (("应该" in text or "建议" in text or "优先" in text) and any(token in text for token in ("行动", "措施", "做什么")))
         or any(token in lower for token in (
-            "what should we do", "recommended action", "recommended measures", "intervention priorities",
+            "what should we do", "recommended action", "recommended measures", "recommend measures",
+            "intervention priorities", "intervention", "measures for", "action plan",
             "what action should be prioritized", "which action", "how should we intervene", "how can we improve",
         ))
     )

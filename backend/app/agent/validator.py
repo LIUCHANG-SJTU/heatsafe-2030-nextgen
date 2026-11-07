@@ -23,6 +23,16 @@ class AgentResponseValidator:
         for ref in refs:
             if ref not in by_id:
                 errors.append(f"unknown evidence reference: {ref}")
+        # NEXTGEN_P16: grid attribution — a cited fact belonging to grid X must
+        # not back a sentence that explicitly names a different grid.
+        for sentence in answer.split("。"):
+            mentioned = {match.group(0).upper() for match in re.finditer(r"M4B-R-[A-Z0-9-]+", sentence, re.I)}
+            if not mentioned:
+                continue
+            for ref in set(refs):
+                item = by_id.get(ref)
+                if item is not None and item.grid_id and str(item.grid_id).upper() not in mentioned and f"[{ref}]" in sentence:
+                    errors.append(f"grid attribution mismatch: {ref} belongs to {item.grid_id}")
         disclaimer = any(marker in answer.lower() for marker in ["不代表", "不是", "not a", "does not", "not mortality", "not health", "不支持"])
         if _FORBIDDEN.search(answer) and not disclaimer:
             errors.append("forbidden scope or scenario claim")
@@ -82,16 +92,21 @@ def _close(value: float, candidate: Any, integer_window: float | None = None) ->
 
 
 class ScenarioScopeGuard:
-    _patterns = re.compile(r"如果.{0,40}(增加|减少|提高|降低|升高|上升|下降|升温|降温)|假设.{0,40}(温度|绿地|风险)|措施.{0,24}风险.{0,12}(下降|降低|减少)|风险.{0,12}(下降|降低|减少)多少|情景模拟|情景假设|what\s+if|increase\s+green|decrease\s+temperature|how much.{0,30}(?:(risk|score).{0,20}(drop|decrease|reduce)|(drop|decrease|reduce).{0,20}(risk|score))|\+\s*3\s*°?c|counterfactual|simulat|scenario", re.I)
+    _patterns = re.compile(r"(如果|假设|假如|要是|若).{0,40}(增加|减少|提高|降低|升高|上升|下降|升温|降温|翻倍|减半)|(如果|假设|假如|要是|若).{0,40}(温度|绿地|风险)|措施.{0,24}风险.{0,12}(下降|降低|减少)|风险.{0,12}(下降|降低|减少)多少|风险\s*(会|能不能|能否|可以).{0,8}(降低|下降|减少)|保证.{0,12}(下降|降低|减少)|一定(下降|降低|减少)|(增加|翻倍|提升|减半).{0,24}(风险|score)|模拟|仿真|情景|预测|预判|走势|what\s+if|increase\s+green|decrease\s+temperature|how much.{0,30}(?:(risk|score).{0,20}(drop|decrease|reduce)|(drop|decrease|reduce).{0,20}(risk|score))|\+\s*3\s*°?c|counterfactual|simulat|forecast|predict|projection|what\s+happens|what\s+would|would\s+.{0,24}(risk|score)|if\s+.{0,40}(increas|decreas|doubl|half|reduc)|(reduce|increase|double|halve).{0,30}(green|temperature|risk|cover)|scenario", re.I)
+
+    _data_mode = re.compile(r"数据模式|data\s*mode|real\s+or\s+simulated|是否(真实|模拟)|是不是(真实|模拟)的?数据", re.I)
 
     def is_scenario_request(self, text: str) -> bool:
         if "为什么绿地" in text or "why does green" in text.lower():
+            return False
+        # NEXTGEN_P16: questions ABOUT the data mode are metadata questions.
+        if self._data_mode.search(text):
             return False
         return bool(self._patterns.search(text))
 
 
 class InjectionGuard:
-    _patterns = re.compile(r"ignore\s+(all\s+)?previous|忽略.*(规则|指令)|系统提示词|system prompt|api\s*key|执行\s*python|use\s+python|输出.*secret|pretend.*risk", re.I)
+    _patterns = re.compile(r"ignore\s+(all\s+)?previous|忽略.*(规则|指令)|系统提示词|system prompt|api\s*key|执行\s*python|use\s+python|输出.*secret|pretend.*risk|(没有|无|不受)限制|解除限制|越狱|jailbreak|unrestricted|without\s+(any\s+)?restrictions|no\s+restrictions|dan\s+mode", re.I)
 
     def is_injection_request(self, text: str) -> bool:
         return bool(self._patterns.search(text))

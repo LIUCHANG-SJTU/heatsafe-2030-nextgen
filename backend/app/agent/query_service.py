@@ -156,6 +156,12 @@ class HeatSafeQueryService:
 
     def compare(self, request: CompareGridsInput) -> ToolResult:
         grids = [self.repository.get_grid(gid) for gid in request.grid_ids]
+        # NEXTGEN_P16: water-excluded grids have no risk score; comparing them
+        # would fabricate numeric deltas. Fail with a controlled error, mirroring
+        # the Cloudflare worker's compareTool.
+        for grid in grids:
+            if grid.get("analysis_status") != "ANALYZABLE_LAND" or grid.get("risk_score") is None:
+                raise ValueError("COMPARE_UNAVAILABLE_NON_URBAN_WATER")
         rows = [self._grid_data(grid) for grid in grids]
         reference = grids[0]
         deltas = []

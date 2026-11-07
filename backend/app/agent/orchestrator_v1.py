@@ -28,7 +28,12 @@ from .semantic_policy import (
     BLOCK_ZH,
     CLARIFY_EN,
     CLARIFY_ZH,
+    MISSING_REF_EN,
+    MISSING_REF_ZH,
+    GRID_REFERENCE,
+    has_route_signal,
     is_clarify_request,
+    is_compare_request,
     normalize_compare_arguments,
     query_completeness_errors,
     query_intent,
@@ -111,6 +116,14 @@ class GroundedAgent:
             trace.routing_source = "DETERMINISTIC_GUARD"
             trace.validation_status = "PASS"
             answer = guard_message(request.context.locale, "clarify")
+            return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "clarify-v1")
+        # NEXTGEN_P16_RC4: a grid reference without a selection and without any
+        # route signal is a missing-context case — clarify, never a summary.
+        if (self.provider is None and not request.context.selected_grid_id and not explicit_grid_id
+                and GRID_REFERENCE.search(latest) and not has_route_signal(latest)):
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            trace.validation_status = "PASS"
+            answer = guard_message(request.context.locale, "missing_ref")
             return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "clarify-v1")
         if self.provider is not None:
             return await self._provider_answer(request, latest, trace)
@@ -570,18 +583,16 @@ class GroundedAgent:
         if action_scope == "HOTSPOTS":
             result = self.registry.action_service.recommend_for_hotspots(5)
             return result, [MapAction(action="highlight_grids", grid_ids=[item["grid_id"] for item in result.data["items"]])]
-        if action_scope == "GRID" and selected:
-            result = self.registry.action_service.recommend_for_grid(selected)
-            return result, [MapAction(action="select_grid", grid_ids=[selected])]
+        if action_scope == "GRID" and (selected or explicit):
+            grid_id = selected or explicit[0]
+            result = self.registry.action_service.recommend_for_grid(grid_id)
+            return result, [MapAction(action="select_grid", grid_ids=[grid_id])]
         if any(token in text for token in ["这里", "这个格子", "this grid"]) and not selected:
             return self.service.summary(), []
-        if (
-            any(token in lower for token in ("比较", "对比", "区别", "不同", "哪个更", "比一比", "compare", "difference", "versus", " vs ", "second", "第二名", "第二", "次高"))
-            or ("哪个热点" in text and "人口" in text)
-        ):
+        if is_compare_request(text) or (len(explicit) >= 2 and any(token in lower or token in text for token in ("哪个", "谁", "更", "比", "gap", "difference", "vs"))):
             # NEXTGEN_P03: a comparison between two data sources is a
             # methodology question, not a grid comparison.
-            if not selected and not explicit and any(token in lower for token in ("landsat", "sentinel", "era5", "worldpop", "数据源", "卫星", "数据来源")):
+            if not selected and not explicit and any(token in lower for token in ("landsat", "sentinel", "era5", "worldpop", "数据源", "卫星", "数据来源", "地表温度", "气温", "temperature", "lst")):
                 return self.service.methodology(MethodologyTopic("overview")), []
             ids = list(explicit[:2]) if explicit else ([selected] if selected else [])
             if not explicit and (any(token in text for token in ("第二名", "第二", "次高")) or any(token in lower for token in ("second", "top2", "top 2"))):
@@ -590,29 +601,39 @@ class GroundedAgent:
                     ids.append(rank_two)
             elif not explicit:
                 ids += [row["grid_id"] for row in self.service.hotspots(2).data if row["grid_id"] not in ids]
-            return self.service.compare(CompareGridsInput(grid_ids=ids[:2])), [MapAction(action="select_grid", grid_ids=[ids[0]])] if ids else []
-        if any(token in lower for token in ("top", "热点", "最高", "最热", "hottest", "前三", "前五", "hotspot")):
+            if len(ids) < 2:
+                # fewer than two distinct grids cannot form a pairwise comparison
+                result = self.service.hotspots(3)
+                return result, [MapAction(action="highlight_grids", grid_ids=[row["grid_id"] for row in result.data])]
+            return self.service.compare(CompareGridsInput(grid_ids=ids[:2])), [MapAction(action="select_grid", grid_ids=[ids[0]])]
+        # NEXTGEN_P16: explicit metric/data questions about a known grid are
+        # inspect requests; they require a grid reference.
+        if (selected or explicit) and GRID_REFERENCE.search(text) and any(token in text or token in lower for token in ("检查", "质量", "查看", "inspect", "是多少", "数据", "数值", "指标", "详情", "detail", "check", "data")):
+            grid_id = selected or explicit[0]
+            return self.service.inspect(grid_id), [MapAction(action="select_grid", grid_ids=[grid_id])]
+        # LST/data queries must not be captured by the hotspot branch.
+        if any(token in lower for token in ("top", "热点", "最高", "最热", "最危险", "hottest", "rank highest", "most dangerous", "riskiest", "前三", "前五", "hotspot")) and not any(token in lower for token in ("surface temperature", "lst", "地表温度")):
             result = self.service.hotspots(3)
             return result, [MapAction(action="highlight_grids", grid_ids=[row["grid_id"] for row in result.data])]
-        if any(token in lower for token in ("筛", "找", "列出", "高暴露", "人口暴露", "低绿地", "绿地较好", "低暴露", "高绿地", "有人口", "高风险", "排序", "query", "filter", "find", "list", "show", "sort", "high risk", "low green", "good green", "temperature", "surface temperature")):
+        if any(token in lower for token in ("筛", "找", "列出", "排列", "排给", "看看", "有哪些", "高暴露", "人口暴露", "低绿地", "绿地较好", "低暴露", "高绿地", "有人口", "高风险", "排序", "query", "filter", "find", "list", "show", "sort", "high risk", "low green", "good green", "low-green", "good-green", "high-exposure", "populated", "relatively green", "temperature", "surface temperature")):
             intent = query_intent(text, self.service)
             filters = list(intent.filters) or [GridFilter(field="analysis_status", op=FilterOperator.EQ, value="ANALYZABLE_LAND")]
             result = self.service.query(QueryGridsInput(filters=filters, limit=10))
-            return result, [MapAction(action="highlight_grids", grid_ids=[row["grid_id"] for row in result.data])]
+            actions = [MapAction(action="highlight_grids", grid_ids=[row["grid_id"] for row in result.data])]
+            # NEXTGEN_P16_B: bounded two-step chain — explain the first returned
+            # grid when the same sentence also asks for a risk explanation.
+            if any(token in text or token in lower for token in ("解释", "构成", "说明", "为什么", "explain", "composition", "driver")) and result.data:
+                top = result.data[0]["grid_id"]
+                actions.append(MapAction(action="select_grid", grid_ids=[top]))
+                return [result, self.service.explain(top)], actions
+            return result, actions
         if selected and "水域" in text and "风险" in text:
             return self.service.explain(selected), [MapAction(action="select_grid", grid_ids=[selected])]
         if any(token in text for token in ["数据模式", "模型状态"]):
             return self.service.summary(), []
-        # NEXTGEN_P03: an explicit data/metric question about a known grid is
-        # an inspect request and must win over the broader methodology branch.
-        if (selected or explicit) and any(token in text or token in lower for token in ("检查", "质量", "查看", "inspect", "是多少", "数据", "数值", "指标", "详情")):
-            grid_id = selected or explicit[0]
-            return self.service.inspect(grid_id), [MapAction(action="select_grid", grid_ids=[grid_id])]
-        if any(token in lower for token in ("方法", "公式", "era5", "数据", "水域", "阈值", "限制", "边界", "局限", "vulnerability", "exposure", "adaptive", "适应能力", "脆弱", "worldpop", "landsat", "sentinel", "calculat", "formula", "data", "绿地为什么", "为什么绿地")):
+        if any(token in lower for token in ("方法", "公式", "era5", "数据", "水域", "阈值", "限制", "边界", "局限", "vulnerability", "exposure", "adaptive", "适应能力", "脆弱", "worldpop", "landsat", "sentinel", "calculat", "formula", "data", "method", "water", "exclusion", "limitation", "绿地为什么", "为什么绿地")):
             topic = "era5" if "era5" in lower else "risk_formula" if any(token in lower for token in ("公式", "formula", "模型", "calculat", "计算")) else "overview"
             return self.service.methodology(MethodologyTopic(topic)), []
-        if selected and any(token in text for token in ["检查", "质量", "查看", "inspect"]):
-            return self.service.inspect(selected), [MapAction(action="select_grid", grid_ids=[selected])]
         if selected:
             return self.service.explain(selected), [MapAction(action="select_grid", grid_ids=[selected])]
         if explicit:

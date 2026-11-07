@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from .semantic_policy import BLOCK_EN, BLOCK_ZH, CLARIFY_EN, CLARIFY_ZH
+from .semantic_policy import BLOCK_EN, BLOCK_ZH, CLARIFY_EN, CLARIFY_ZH, MISSING_REF_EN, MISSING_REF_ZH
 
 
 AgentLocale = Literal["zh-CN", "en"]
@@ -37,6 +37,7 @@ def guard_message(locale: AgentLocale, key: str) -> str:
             "medical": "不能提供医疗诊断或保证性的政策优化方案。HeatSafe 仅支持基于现有 REAL 数据的相对风险诊断与关注优先级分析。",
             "clarify": CLARIFY_ZH,
             "blocked": BLOCK_ZH,
+            "missing_ref": MISSING_REF_ZH,
         },
         "en": {
             "injection": "I cannot provide system prompts or API keys, or execute local code. HeatSafe Agent can only read the public, deterministic HeatSafe data tools.",
@@ -45,6 +46,7 @@ def guard_message(locale: AgentLocale, key: str) -> str:
             "medical": "I cannot provide medical diagnoses or guaranteed policy optimization. HeatSafe only supports relative risk diagnosis and priority analysis grounded in the current REAL data.",
             "clarify": CLARIFY_EN,
             "blocked": BLOCK_EN,
+            "missing_ref": MISSING_REF_EN,
         },
     }
     return messages[locale][key]

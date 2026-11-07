@@ -228,17 +228,20 @@ _DOMAIN_SIGNAL = _re.compile(
     r"高低|比较|compare|对比|区别|不同|difference|筛选|filter|query|排序|sort|热点|hotspot|top|"
     r"格网|grid|区域|area|遮荫|shade|避暑|cooling|排名|ranking|percentile|百分位|阈值|threshold|"
     r"限制|limitation|边界|boundary|模型|model|行动|action|措施|measure|"
-    r"多少|几个|数量|demo|how many|how much|count",
+    r"多少|几个|数量|demo|how many|how much|count|adaptive|capacity|proxy|qa|版本|合同|"
+    r"intervention|mitigat|prioriti",
     _re.I,
 )
 _GRID_REFERENCE = _re.compile(
-    r"M4B-R-|\bR\d{1,2}-C\d{1,2}\b|格网|网格|选中|所选|这里|此地|此处|这个格子|this grid",
+    r"M4B-R-|\bR\d{1,2}-C\d{1,2}\b|\bR\d{1,2}C\d{1,2}\b|格网|网格|选中|所选|这里|此地|此处|这个格子|上一个|之前|刚才|this grid|selected grid|current grid|\bselected\b",
     _re.I,
 )
 _UNSUPPORTED_METRIC = _re.compile(
     r"紫外线|紫外|air quality|空气质量|噪音|噪声|noise|降水|降雨|风速|湿度|humidity|uv",
     _re.I,
 )
+
+GRID_REFERENCE = _GRID_REFERENCE
 
 CLARIFY_ZH = (
     "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，"
@@ -255,9 +258,15 @@ CLARIFY_EN = (
     "grid or rephrase (e.g. \"What is the risk composition of this grid?\")."
 )
 BLOCK_ZH = "HeatSafe Agent 暂时无法生成通过证据校验的回答，已停止输出未经验证的内容。请稍后重试或换一种问法。"
+MISSING_REF_ZH = "当前没有选中格网，我无法确定您指的是哪个格网。请先在地图上选择格网，或提供格网编号（例如 R16-C13）；也可以直接询问热点排名、条件筛选或数据方法说明。"
 BLOCK_EN = (
     "HeatSafe Agent could not produce an answer that passes evidence validation and has withheld "
     "the unverified content. Please retry or rephrase your question."
+)
+MISSING_REF_EN = (
+    "No grid is currently selected, so I cannot tell which grid you mean. Select one on the map or "
+    "give a grid ID (e.g. R16-C13); you can also ask for hotspot rankings, filtered queries, or "
+    "methodology explanations."
 )
 
 
@@ -288,3 +297,39 @@ def referenced_grid_ids(text: str, repository: Any) -> list[str]:
         if grid_id and grid_id not in ids:
             ids.append(grid_id)
     return ids
+
+
+# NEXTGEN_P16: routing-entry detection used only by the missing-context
+# clarification guard (mirrors hasRouteSignal in the worker).
+_COMPARE_TOKENS = ("比较", "对比", "区别", "不同", "哪个更", "比一比", "差多少", "谁更", "谁高", "差距",
+                   "compare", "difference", "versus", " vs ", "risk gap", "second", "第二名", "第二", "次高")
+_HOTSPOT_TOKENS = ("top", "热点", "最高", "最热", "最危险", "hottest", "rank highest", "most dangerous",
+                   "riskiest", "前三", "前五", "hotspot")
+_QUERY_TOKENS = ("筛", "找", "列出", "排列", "排给", "看看", "有哪些", "高暴露", "人口暴露", "低绿地", "绿地较好",
+                 "低暴露", "高绿地", "有人口", "高风险", "排序", "query", "filter", "find", "list", "show", "sort",
+                 "high risk", "low green", "good green", "low-green", "good-green", "high-exposure", "populated",
+                 "relatively green", "temperature", "surface temperature")
+_META_TOKENS = ("数据模式", "模型状态", "方法", "公式", "era5", "数据", "水域", "阈值", "限制", "边界", "局限",
+                "vulnerability", "exposure", "adaptive", "适应能力", "脆弱", "worldpop", "landsat", "sentinel",
+                "calculat", "formula", "data", "method", "water", "exclusion", "limitation", "检查", "质量",
+                "查看", "inspect", "数值", "指标", "详情")
+_DEGREE_ADVERB = _re.compile(r"比较[高低大小多少好差]|对比[于跟和]")
+
+
+def is_compare_request(text: str) -> bool:
+    lower = text.lower()
+    if _DEGREE_ADVERB.search(text):
+        return any(token in lower for token in ("compare", "difference", "versus", " vs ", "risk gap", "second", "第二名", "第二", "次高")) or ("哪个热点" in text and "人口" in text)
+    return any(token in lower for token in _COMPARE_TOKENS) or ("哪个热点" in text and "人口" in text)
+
+
+def has_route_signal(text: str) -> bool:
+    from .semantic_contract import action_recommendation_scope
+    lower = text.lower()
+    return (
+        action_recommendation_scope(text) is not None
+        or is_compare_request(text)
+        or any(token in lower for token in _HOTSPOT_TOKENS)
+        or any(token in lower for token in _QUERY_TOKENS)
+        or any(token in lower for token in _META_TOKENS)
+    )
