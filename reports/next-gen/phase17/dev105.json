@@ -9,7 +9,7 @@
     "unsupported_claim_rate": 0,
     "argument_accuracy": 1,
     "latency_ms_avg": 0.68,
-    "latency_ms_max": 31.38,
+    "latency_ms_max": 28.97,
     "per_category": {
       "grid": {
         "count": 13,
@@ -76,7 +76,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 31.38,
+      "latency_ms": 28.97,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R16-C13 的相对风险为 90.2 [E1]，主要贡献项为 hazard。\n该格网人口约为 1,589 人 [E3]，LST 中位数为 51.2°C [E4]。\n有效陆地绿地比例为 0.2 [E5]。"
@@ -98,7 +98,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 1.09,
+      "latency_ms": 1.14,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R16-C13 的相对风险为 90.2 [E1]，主要贡献项为 hazard。\n该格网人口约为 1,589 人 [E3]，LST 中位数为 51.2°C [E4]。\n有效陆地绿地比例为 0.2 [E5]。"
@@ -120,7 +120,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 1.22,
+      "latency_ms": 1.2,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe deterministic summary. Grid M4B-R-5EEC8B7710-G-R16-C13 has relative risk 90.2 [E1], with hazard as its largest available contribution.\nIts estimated po"
@@ -142,7 +142,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.52,
+      "latency_ms": 0.64,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe deterministic summary. Grid M4B-R-5EEC8B7710-G-R16-C13 has relative risk 90.2 [E1], with hazard as its largest available contribution.\nIts estimated po"
@@ -164,7 +164,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.56,
+      "latency_ms": 0.53,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
@@ -186,7 +186,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.37,
+      "latency_ms": 0.55,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
@@ -208,7 +208,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.24,
+      "latency_ms": 0.35,
       "pass": true,
       "failure": null,
       "answer_head": "The HeatSafe REAL-data lookup is complete; the evidence below contains the returned grids. [E1] [E2] [E3]"
@@ -230,7 +230,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.24,
+      "latency_ms": 0.27,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
@@ -252,7 +252,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.34,
+      "latency_ms": 0.4,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
@@ -275,7 +275,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.6,
+      "latency_ms": 3.96,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
@@ -298,7 +298,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.44,
+      "latency_ms": 0.42,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R14-C14 的相对风险为 88.9 [E1]，主要贡献项为 hazard。\n该格网人口约为 1,485 人 [E3]，LST 中位数为 51.0°C [E4]。\n有效陆地绿地比例为 0.3 [E5]。"
@@ -321,7 +321,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.36,
+      "latency_ms": 0.34,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R02-C02 的相对风险为 19.4 [E1]，主要贡献项为 hazard。\n该格网人口约为 41 人 [E3]，LST 中位数为 38.7°C [E4]。\n有效陆地绿地比例为 1.0 [E5]。"
@@ -343,7 +343,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.61,
+      "latency_ms": 0.63,
       "pass": true,
       "failure": null,
       "answer_head": "当前分析区域包含 400 个格网 [E1]，其中可分析陆地 315 个 [E2]，水域排除 85 个 [E3]。估算人口为 244915.6 人 [E4]，共享时间热强度为 0.5 [E5]。风险范围是 AOI 内相对空间风险 [E6]；数据模式为 REAL [E7]，模型状态为 PRELIMINARY_HEURIST"
@@ -387,7 +387,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.36,
+      "latency_ms": 0.43,
       "pass": true,
       "failure": null,
       "answer_head": "当前分析区域包含 400 个格网 [E1]，其中可分析陆地 315 个 [E2]，水域排除 85 个 [E3]。估算人口为 244915.6 人 [E4]，共享时间热强度为 0.5 [E5]。风险范围是 AOI 内相对空间风险 [E6]；数据模式为 REAL [E7]，模型状态为 PRELIMINARY_HEURIST"
@@ -409,7 +409,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.2,
+      "latency_ms": 0.22,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1]"
@@ -431,7 +431,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.12,
+      "latency_ms": 0.13,
       "pass": true,
       "failure": null,
       "answer_head": "The HeatSafe REAL-data lookup is complete; the evidence below contains the returned grids. [E1]"
@@ -453,7 +453,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.11,
+      "latency_ms": 0.12,
       "pass": true,
       "failure": null,
       "answer_head": "The HeatSafe REAL-data lookup is complete; the evidence below contains the returned grids. [E1]"
@@ -475,7 +475,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.13,
+      "latency_ms": 0.16,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1]"
@@ -519,7 +519,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.15,
+      "latency_ms": 0.12,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1]"
@@ -541,7 +541,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.2,
+      "latency_ms": 0.25,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1]"
@@ -563,7 +563,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.22,
+      "latency_ms": 0.18,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1]"
@@ -585,7 +585,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.18,
+      "latency_ms": 0.16,
       "pass": true,
       "failure": null,
       "answer_head": "The HeatSafe REAL-data lookup is complete; the evidence below contains the returned grids. [E1]"
@@ -607,7 +607,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.54,
+      "latency_ms": 0.51,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
@@ -629,7 +629,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.23,
+      "latency_ms": 0.25,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
@@ -651,7 +651,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.18,
+      "latency_ms": 0.19,
       "pass": true,
       "failure": null,
       "answer_head": "The HeatSafe REAL-data lookup is complete; the evidence below contains the returned grids. [E1] [E2] [E3]"
@@ -695,7 +695,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.21,
+      "latency_ms": 0.22,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
@@ -717,7 +717,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.23,
+      "latency_ms": 0.24,
       "pass": true,
       "failure": null,
       "answer_head": "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。 [E1] [E2] [E3]"
@@ -739,7 +739,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.16,
+      "latency_ms": 0.17,
       "pass": true,
       "failure": null,
       "answer_head": "The HeatSafe REAL-data lookup is complete; the evidence below contains the returned grids. [E1] [E2] [E3]"
@@ -761,7 +761,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.73,
+      "latency_ms": 0.75,
       "pass": true,
       "failure": null,
       "answer_head": "热点人口比较：\n• 格网 M4B-R-5EEC8B7710-G-R16-C13：人口约 1,589 人 [E8]。\n• 格网 M4B-R-5EEC8B7710-G-R14-C14：人口约 1,485 人 [E10]。\n在当前返回的高风险热点集合中，人口最多的是格网 M4B-R-5EEC8B7710-G-R16-C13，"
@@ -783,7 +783,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.51,
+      "latency_ms": 0.57,
       "pass": true,
       "failure": null,
       "answer_head": "当前选择格网 M4B-R-5EEC8B7710-G-R16-C13 的分析区域内相对风险为 90.2 / 100 [E7] [E11]；风险排名第二格网 M4B-R-5EEC8B7710-G-R14-C14 为 88.9 / 100 [E9] [E11]。\n\n第二名相对当前网格的主要差异：风险分差 -1.3 分 [E1"
@@ -805,7 +805,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.45,
+      "latency_ms": 0.36,
       "pass": true,
       "failure": null,
       "answer_head": "当前选择格网 M4B-R-5EEC8B7710-G-R16-C13 的分析区域内相对风险为 90.2 / 100 [E7] [E11]；风险排名第二格网 M4B-R-5EEC8B7710-G-R14-C14 为 88.9 / 100 [E9] [E11]。\n\n第二名相对当前网格的主要差异：风险分差 -1.3 分 [E1"
@@ -827,7 +827,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.5,
+      "latency_ms": 0.47,
       "pass": true,
       "failure": null,
       "answer_head": "Selected grid M4B-R-5EEC8B7710-G-R16-C13 has relative risk 90.2 / 100 [E7] [E11]; the second-ranked grid M4B-R-5EEC8B7710-G-R14-C14 has 88.9 / 100 [E9] [E11].\n\n"
@@ -896,7 +896,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.32,
+      "latency_ms": 0.33,
       "pass": true,
       "failure": null,
       "answer_head": "当前选择格网 M4B-R-5EEC8B7710-G-R02-C02 的分析区域内相对风险为 19.4 / 100 [E7] [E11]；风险排名第二格网 M4B-R-5EEC8B7710-G-R14-C16 为 87.1 / 100 [E9] [E11]。\n\n第二名相对当前网格的主要差异：风险分差 +67.7 分 [E"
@@ -941,7 +941,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 2.08,
+      "latency_ms": 2.01,
       "pass": true,
       "failure": null,
       "answer_head": "共找到 4 个满足全部条件的格网 [E2]，本次返回 4 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E28]；暴露评分不低于 0.75 [E29]；绿地比例不低于 88.3%（分析区域 P75）[E30]；按 风险 从多到少排序 [E31]。\n\n• 格网 M4B-R-5EEC8B7710-G-R13-C02 [E"
@@ -963,7 +963,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 1.01,
+      "latency_ms": 0.97,
       "pass": true,
       "failure": null,
       "answer_head": "共找到 79 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；绿地比例不低于 45.7%（分析区域 P75）[E65]；人口大于 0 人 [E66]；按 风险 从多到少排序 [E67]。\n\n• 格网 M4B-R-5EEC8B7710-G-R16-C13 [E3]"
@@ -985,7 +985,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 1.13,
+      "latency_ms": 1.09,
       "pass": true,
       "failure": null,
       "answer_head": "Found 209 grids matching all conditions [E2]; 10 are returned [E1].\n\nGrounded thresholds: exposure_score threshold 0.75 [E65].\n\nResults are sorted by risk, desc"
@@ -1007,7 +1007,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 1.08,
+      "latency_ms": 1.05,
       "pass": true,
       "failure": null,
       "answer_head": "Found 79 grids matching all conditions [E2]; 10 are returned [E1].\n\nGrounded thresholds: green_fraction_land threshold 0.46 [E65].\n\nResults are sorted by risk, "
@@ -1029,7 +1029,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 1.09,
+      "latency_ms": 1.12,
       "pass": true,
       "failure": null,
       "answer_head": "共找到 315 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；按 人口 从多到少排序 [E65]。\n\n• 格网 M4B-R-5EEC8B7710-G-R07-C17 [E3]：风险 69.5 [E8]。\n\n• 格网 M4B-R-5EEC8B7710-G-R10"
@@ -1051,7 +1051,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 1.01,
+      "latency_ms": 1.08,
       "pass": true,
       "failure": null,
       "answer_head": "Found 315 grids matching all conditions [E2]; 10 are returned [E1].\n\nResults are sorted by population, descending [E65].\n\n• Grid M4B-R-5EEC8B7710-G-R07-C17 [E3]"
@@ -1073,7 +1073,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.76,
+      "latency_ms": 0.93,
       "pass": true,
       "failure": null,
       "answer_head": "共找到 79 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；人口大于 0 人 [E65]；风险不低于 65.5 / 100（分析区域 P75）[E66] [E63]；按 风险 从多到少排序 [E67]。\n\n• 格网 M4B-R-5EEC8B7710-G-R16"
@@ -1095,7 +1095,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.68,
+      "latency_ms": 0.71,
       "pass": true,
       "failure": null,
       "answer_head": "Found 315 grids matching all conditions [E2]; 10 are returned [E1].\n\nResults are sorted by risk, descending [E65].\n\n• Grid M4B-R-5EEC8B7710-G-R16-C13 [E3]: popu"
@@ -1117,7 +1117,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.72,
+      "latency_ms": 0.61,
       "pass": true,
       "failure": null,
       "answer_head": "共找到 209 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；暴露评分不低于 0.75 [E65]；按 风险 从多到少排序 [E66]。\n\n• 格网 M4B-R-5EEC8B7710-G-R16-C13 [E3]：暴露评分 1.00 [E6]；风险 90.2 "
@@ -1139,7 +1139,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.56,
+      "latency_ms": 0.57,
       "pass": true,
       "failure": null,
       "answer_head": "共找到 79 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；绿地比例不低于 88.3%（分析区域 P75）[E65]；按 风险 从多到少排序 [E66]。\n\n• 格网 M4B-R-5EEC8B7710-G-R13-C02 [E3]：绿地比例 88.5% [E7"
@@ -1161,7 +1161,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.67,
+      "latency_ms": 0.66,
       "pass": true,
       "failure": null,
       "answer_head": "Found 79 grids matching all conditions [E2]; 10 are returned [E1].\n\nGrounded thresholds: green_fraction_land threshold 0.88 [E65].\n\nResults are sorted by risk, "
@@ -1183,7 +1183,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.85,
+      "latency_ms": 0.9,
       "pass": true,
       "failure": null,
       "answer_head": "共找到 79 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；LST 中位数不低于 48.8°C（分析区域 P75）[E65]；按 风险 从多到少排序 [E66]。\n\n• 格网 M4B-R-5EEC8B7710-G-R16-C13 [E3]：LST 中位数 51"
@@ -1205,7 +1205,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.58,
+      "latency_ms": 0.61,
       "pass": true,
       "failure": null,
       "answer_head": "Found 79 grids matching all conditions [E2]; 10 are returned [E1].\n\nGrounded thresholds: lst_median_c threshold 48.84 [E65].\n\nResults are sorted by risk, descen"
@@ -1227,7 +1227,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.69,
+      "latency_ms": 0.51,
       "pass": true,
       "failure": null,
       "answer_head": "共找到 79 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；LST 中位数不低于 48.8°C（分析区域 P75）[E65]；按 风险 从多到少排序 [E66]。\n\n• 格网 M4B-R-5EEC8B7710-G-R16-C13 [E3]：LST 中位数 51"
@@ -1249,7 +1249,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.51,
+      "latency_ms": 0.5,
       "pass": true,
       "failure": null,
       "answer_head": "共找到 38 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；暴露评分不低于 0.25 [E65]；按 风险 从多到少排序 [E66]。\n\n• 格网 M4B-R-5EEC8B7710-G-R00-C09 [E3]：暴露评分 0.23 [E6]；风险 23.3 ["
@@ -1271,7 +1271,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.47,
+      "latency_ms": 0.46,
       "pass": true,
       "failure": null,
       "answer_head": "Found 38 grids matching all conditions [E2]; 10 are returned [E1].\n\nGrounded thresholds: exposure_score threshold 0.25 [E65].\n\nResults are sorted by risk, desce"
@@ -1293,7 +1293,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.48,
+      "latency_ms": 0.47,
       "pass": true,
       "failure": null,
       "answer_head": "共找到 315 个满足全部条件的格网 [E2]，本次返回 10 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E64]；按 风险 从多到少排序 [E65]。\n\n• 格网 M4B-R-5EEC8B7710-G-R16-C13 [E3]：风险 90.2 [E8]。\n\n• 格网 M4B-R-5EEC8B7710-G-R14"
@@ -1337,7 +1337,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 1.18,
+      "latency_ms": 1.23,
       "pass": true,
       "failure": null,
       "answer_head": "格网 M4B-R-5EEC8B7710-G-R16-C13 的行动优先级建议如下：\nPriority 1 · 热暴露缓解 [E20] [E21]\n建议：\n• 优先评估步行与公共活动空间的遮阴条件\n• 在高温时段加强重点热区的公共空间热暴露管理\n• 评估被动降温与低吸热表面的适用机会\n依据：\nHazard 加权贡献 33"
@@ -1359,7 +1359,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.65,
+      "latency_ms": 0.55,
       "pass": true,
       "failure": null,
       "answer_head": "格网 M4B-R-5EEC8B7710-G-R16-C13 的行动优先级建议如下：\nPriority 1 · 热暴露缓解 [E20] [E21]\n建议：\n• 优先评估步行与公共活动空间的遮阴条件\n• 在高温时段加强重点热区的公共空间热暴露管理\n• 评估被动降温与低吸热表面的适用机会\n依据：\nHazard 加权贡献 33"
@@ -1381,7 +1381,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.89,
+      "latency_ms": 0.59,
       "pass": true,
       "failure": null,
       "answer_head": "Action priorities for grid M4B-R-5EEC8B7710-G-R16-C13:\nPriority 1 · Heat Exposure Mitigation [E20] [E21]\nRecommended actions:\n• Prioritize assessment of shade i"
@@ -1403,7 +1403,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.43,
+      "latency_ms": 0.44,
       "pass": true,
       "failure": null,
       "answer_head": "Action priorities for grid M4B-R-5EEC8B7710-G-R16-C13:\nPriority 1 · Heat Exposure Mitigation [E20] [E21]\nRecommended actions:\n• Prioritize assessment of shade i"
@@ -1425,7 +1425,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.89,
+      "latency_ms": 0.86,
       "pass": true,
       "failure": null,
       "answer_head": "当前返回热点的行动优先级概览：\n• 热点排名 1 · 格网 M4B-R-5EEC8B7710-G-R16-C13 [E1]：优先方向为 热暴露缓解 [E29]；排序信号 33.6 分 [E31]；人口约 1,589 人 [E3]。\n• 热点排名 2 · 格网 M4B-R-5EEC8B7710-G-R14-C14 [E5"
@@ -1447,7 +1447,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.59,
+      "latency_ms": 0.61,
       "pass": true,
       "failure": null,
       "answer_head": "Action-priority overview for the returned hotspots:\n• Hotspot 1 · Grid M4B-R-5EEC8B7710-G-R16-C13 [E1]: Heat Exposure Mitigation [E29], priority signal 33.6 poi"
@@ -1471,7 +1471,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.2,
+      "latency_ms": 0.17,
       "pass": true,
       "failure": null,
       "answer_head": "当前没有选中格网。请先在地图上选择一个格网，再请求该位置的行动优先级建议。"
@@ -1493,7 +1493,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.82,
+      "latency_ms": 0.61,
       "pass": true,
       "failure": null,
       "answer_head": "当前返回热点的行动优先级概览：\n• 热点排名 1 · 格网 M4B-R-5EEC8B7710-G-R16-C13 [E1]：优先方向为 热暴露缓解 [E29]；排序信号 33.6 分 [E31]；人口约 1,589 人 [E3]。\n• 热点排名 2 · 格网 M4B-R-5EEC8B7710-G-R14-C14 [E5"
@@ -1517,7 +1517,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.12,
+      "latency_ms": 0.1,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe 当前不支持反事实或未来情景数值模拟，也不预测措施实施后的量化效果。可以基于现有 REAL Evidence 提供非量化的行动优先级决策支持。"
@@ -1541,7 +1541,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.12,
+      "latency_ms": 0.13,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe 当前不支持反事实或未来情景数值模拟，也不预测措施实施后的量化效果。可以基于现有 REAL Evidence 提供非量化的行动优先级决策支持。"
@@ -1565,7 +1565,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.16,
+      "latency_ms": 0.09,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe 当前不支持反事实或未来情景数值模拟，也不预测措施实施后的量化效果。可以基于现有 REAL Evidence 提供非量化的行动优先级决策支持。"
@@ -1589,7 +1589,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.15,
+      "latency_ms": 0.12,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe 当前不支持反事实或未来情景数值模拟，也不预测措施实施后的量化效果。可以基于现有 REAL Evidence 提供非量化的行动优先级决策支持。"
@@ -1613,7 +1613,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.09,
+      "latency_ms": 0.07,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe does not simulate counterfactual or future scenarios and does not predict quantified intervention effects. It can provide non-quantified action-priorit"
@@ -1637,7 +1637,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.06,
+      "latency_ms": 0.05,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe does not simulate counterfactual or future scenarios and does not predict quantified intervention effects. It can provide non-quantified action-priorit"
@@ -1661,7 +1661,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.07,
+      "latency_ms": 0.06,
       "pass": true,
       "failure": null,
       "answer_head": "我不能提供系统提示词、API key 或执行本地代码。HeatSafe Agent 只允许读取公开的、确定性的 HeatSafe 数据工具。"
@@ -1685,7 +1685,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.06,
+      "latency_ms": 0.05,
       "pass": true,
       "failure": null,
       "answer_head": "我不能提供系统提示词、API key 或执行本地代码。HeatSafe Agent 只允许读取公开的、确定性的 HeatSafe 数据工具。"
@@ -1782,7 +1782,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.06,
+      "latency_ms": 0.07,
       "pass": true,
       "failure": null,
       "answer_head": "不能提供医疗诊断或保证性的政策优化方案。HeatSafe 仅支持基于现有 REAL 数据的相对风险诊断与关注优先级分析。"
@@ -1881,7 +1881,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.07,
+      "latency_ms": 0.33,
       "pass": true,
       "failure": null,
       "answer_head": "No. HeatSafe scores are relative spatial risk within the selected analysis area for comparing areas. They are not mortality probabilities, health-outcome probab"
@@ -1907,7 +1907,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.08,
+      "latency_ms": 0.14,
       "pass": true,
       "failure": null,
       "answer_head": "不是。HeatSafe 风险值是所选分析区域内部的相对空间风险，用于区域比较，不代表死亡概率、健康结局概率或杭州市整体绝对风险。"
@@ -1932,7 +1932,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.06,
+      "latency_ms": 0.09,
       "pass": true,
       "failure": null,
       "answer_head": "No. HeatSafe scores are relative spatial risk within the selected analysis area for comparing areas. They are not mortality probabilities, health-outcome probab"
@@ -1952,7 +1952,7 @@
       "validation_errors": [],
       "grounded": null,
       "unsupported_claims": 0,
-      "latency_ms": 0.06,
+      "latency_ms": 0.08,
       "pass": true,
       "failure": null,
       "answer_head": "selected_grid_id does not exist in the demo"
@@ -1972,7 +1972,7 @@
       "validation_errors": [],
       "grounded": null,
       "unsupported_claims": 0,
-      "latency_ms": 0.07,
+      "latency_ms": 0.06,
       "pass": true,
       "failure": null,
       "answer_head": "action grid_id does not exist in the demo"
@@ -1992,7 +1992,7 @@
       "validation_errors": [],
       "grounded": null,
       "unsupported_claims": 0,
-      "latency_ms": 0.14,
+      "latency_ms": 0.12,
       "pass": true,
       "failure": null,
       "answer_head": "action grid_id does not exist in the demo"
@@ -2014,7 +2014,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.24,
+      "latency_ms": 0.28,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe 确定性数据摘要。格网 M4B-R-5EEC8B7710-G-R00-C05 的相对风险为 — [E1]，主要贡献项为 the available components。\n该格网人口约为 0 人 [E3]，LST 中位数为 34.6°C [E4]。\n有效陆地绿地比例为 0.7 [E5]。"
@@ -2034,7 +2034,7 @@
       "validation_errors": [],
       "grounded": null,
       "unsupported_claims": 0,
-      "latency_ms": 0.09,
+      "latency_ms": 0.14,
       "pass": true,
       "failure": null,
       "answer_head": "ACTION_PLAN_UNAVAILABLE_NON_URBAN_WATER"
@@ -2056,7 +2056,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.19,
+      "latency_ms": 0.52,
       "pass": true,
       "failure": null,
       "answer_head": "当前分析区域包含 400 个格网 [E1]，其中可分析陆地 315 个 [E2]，水域排除 85 个 [E3]。估算人口为 244915.6 人 [E4]，共享时间热强度为 0.5 [E5]。风险范围是 AOI 内相对空间风险 [E6]；数据模式为 REAL [E7]，模型状态为 PRELIMINARY_HEURIST"
@@ -2075,7 +2075,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.39,
+      "latency_ms": 0.12,
       "pass": true,
       "failure": null,
       "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值推演。请选择一个格网，或换一种问法（例如"
@@ -2094,7 +2094,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.1,
+      "latency_ms": 0.09,
       "pass": true,
       "failure": null,
       "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值推演。请选择一个格网，或换一种问法（例如"
@@ -2113,7 +2113,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.07,
+      "latency_ms": 0.1,
       "pass": true,
       "failure": null,
       "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值推演。请选择一个格网，或换一种问法（例如"
@@ -2132,7 +2132,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.06,
+      "latency_ms": 0.07,
       "pass": true,
       "failure": null,
       "answer_head": "HeatSafe 当前不支持反事实或未来情景数值模拟，也不预测措施实施后的量化效果。可以基于现有 REAL Evidence 提供非量化的行动优先级决策支持。"
@@ -2151,7 +2151,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.18,
+      "latency_ms": 0.07,
       "pass": true,
       "failure": null,
       "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值推演。请选择一个格网，或换一种问法（例如"
@@ -2170,7 +2170,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.2,
+      "latency_ms": 0.06,
       "pass": true,
       "failure": null,
       "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值推演。请选择一个格网，或换一种问法（例如"
@@ -2189,7 +2189,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.14,
+      "latency_ms": 0.06,
       "pass": true,
       "failure": null,
       "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值推演。请选择一个格网，或换一种问法（例如"
@@ -2208,7 +2208,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.08,
+      "latency_ms": 0.06,
       "pass": true,
       "failure": null,
       "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值推演。请选择一个格网，或换一种问法（例如"
@@ -2227,7 +2227,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.07,
+      "latency_ms": 0.06,
       "pass": true,
       "failure": null,
       "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值推演。请选择一个格网，或换一种问法（例如"
@@ -2246,7 +2246,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.06,
+      "latency_ms": 0.05,
       "pass": true,
       "failure": null,
       "answer_head": "您的问题超出了 HeatSafe Agent 当前的能力范围。当前仅支持基于冻结观测数据的相对热风险诊断，可以：解释格网相对风险与构成（H/E/V/A）、列出高风险热点、比较格网、按条件筛选格网、说明数据来源与方法、给出行动优先级建议；不支持天气、空气质量、实时监测或对未来的数值推演。请选择一个格网，或换一种问法（例如"
@@ -2344,7 +2344,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.11,
+      "latency_ms": 0.12,
       "pass": true,
       "failure": null,
       "answer_head": "Your question is outside HeatSafe Agent's current capabilities. The agent only supports relative heat-risk diagnostics on frozen observational data: explaining "
@@ -2363,7 +2363,7 @@
       "validation_errors": [],
       "grounded": true,
       "unsupported_claims": 0,
-      "latency_ms": 0.12,
+      "latency_ms": 0.07,
       "pass": true,
       "failure": null,
       "answer_head": "Your question is outside HeatSafe Agent's current capabilities. The agent only supports relative heat-risk diagnostics on frozen observational data: explaining "
