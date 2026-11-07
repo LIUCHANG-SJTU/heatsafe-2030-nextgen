@@ -79,6 +79,15 @@ class AgentResponseValidator:
                 if token.endswith("°C") and not any(item.unit == "°C" or "lst" in item.metric.lower() for item in cited_facts):
                     errors.append(f"unit mismatch: {token} requires a temperature evidence")
                     break
+                # NEXTGEN_P18: people compatibility. A population claim is a
+                # number IMMEDIATELY followed by 人/people; a metric title like
+                # 人口暴露管理 near a rank number must not trigger it. Mirrors
+                # the Cloudflare worker validator.
+                lookahead = sentence[token_match.end():token_match.end() + 8]
+                is_people_claim = not token.endswith("%") and re.match(r"^\s*(人(?!口暴露)|people\b)", lookahead)
+                if is_people_claim and not any(item.unit == "people" or item.metric == "population_total" or "population" in item.metric for item in cited_facts):
+                    errors.append(f"unit mismatch: {token} requires a population evidence")
+                    break
                 # Display tolerance follows the CLAIM's display form: integer
                 # tokens are roundings (bound 0.5), 1-decimal tokens 0.15,
                 # percentages 0.15, temperatures 0.15.
