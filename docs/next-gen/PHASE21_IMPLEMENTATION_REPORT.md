@@ -23,9 +23,9 @@
 6. **API 契约修正**：`/api/v1/demo` 不变；`/api/v1/data-times` 改为 `{...data, evidence:[...]}`（此前只返回 data，与文档不符）。
 7. **Python 消费路径**（A1）：优先 Next-Gen 树清单，回退制品相邻；缺失→受控降级。
 
-## 三、阻塞状态与待执行清单（如实）
+## 三、执行状态（Phase 2.1.1 验收后更新）
 
-工具沙箱安全分类器持续不可用，Bash 被阻塞（Auto 模式）。以下为**已编写待执行**：
+权限模式切换后阻塞解除，全部执行项完成（详见 PHASE21_FINAL_ACCEPTANCE.md）：
 
 1. 生成器已实际运行，输出位于 `data_derived/temporal_inventory_v1.json`（首次运行经 Phase-1.5 测试符号链接穿透写入原始仓的违规已纠正，见 FINAL_ACCEPTANCE）
 2. 清单已复制到 Worker 数据目录（双端 SHA 一致 f3585f5c…）。

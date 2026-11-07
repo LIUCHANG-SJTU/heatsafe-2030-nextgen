@@ -1,6 +1,6 @@
 # PHASE21_SOURCE_MANIFEST — 可核查来源清单（Source Manifest）
 
-> 状态（Phase 2.1.1 纠正）：生成器与消费代码**已编写**；清单制品**尚未实际生成**（工具沙箱安全分类器阻塞 Bash，待权限恢复后执行 `build_temporal_inventory.py` 并核验）。本文档描述的是已实现的契约，不声明任何"已运行/已通过"。
+> 状态（Phase 2.1.1 验收后）：清单制品**已实际生成**（`data_derived/temporal_inventory_v1.json`，SHA `f3585f5c…`，双端一致）；生成器 9 项负面测试全过；消费端受控降级已验证。
 
 ## 架构
 
