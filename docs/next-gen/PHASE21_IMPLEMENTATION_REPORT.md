@@ -28,7 +28,7 @@
 权限模式切换后阻塞解除，全部执行项完成（详见 PHASE21_FINAL_ACCEPTANCE.md）：
 
 1. 生成器已实际运行，输出位于 `data_derived/temporal_inventory_v1.json`（首次运行经 Phase-1.5 测试符号链接穿透写入原始仓的违规已纠正，见 FINAL_ACCEPTANCE）
-2. 清单已复制到 Worker 数据目录（双端 SHA 一致 f3585f5c…）。
+2. 清单已复制到 Worker 数据目录（双端 SHA 一致 d3a20964…）。
 3. 已执行：Worker tsc ✅、FE tsc ✅、Vite build ✅、npm test 40/40 ✅、pytest 449/449 ✅（含 9 项新负面测试）。
 4. 已执行：`/api/v1/data-times` 端到端 ✅（HTTP 200、quality OK、4 records、12 evidence、ERA5 actual=FULL/144）。
 5. Git 提交完成（逐文件审查，未用 git add -A）。

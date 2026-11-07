@@ -1,6 +1,6 @@
 # PHASE21_SOURCE_MANIFEST — 可核查来源清单（Source Manifest）
 
-> 状态（Phase 2.1.1 验收后）：清单制品**已实际生成**（`data_derived/temporal_inventory_v1.json`，SHA `f3585f5c…`，双端一致）；生成器 9 项负面测试全过；消费端受控降级已验证。
+> 状态（Phase 2.1.1 验收后）：清单制品**已实际生成**（`data_derived/temporal_inventory_v1.json`，SHA `d3a20964…`，双端一致）；生成器 9 项负面测试全过；消费端受控降级已验证。
 
 ## 架构
 
