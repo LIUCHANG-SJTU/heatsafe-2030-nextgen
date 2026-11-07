@@ -1,0 +1,104 @@
+{
+  "artifact_sha256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+  "accounting": {
+    "total": 400,
+    "analyzable_land": 315,
+    "non_analyzable": 85,
+    "water_status_values": [
+      "NON_URBAN_WATER"
+    ]
+  },
+  "lattice": {
+    "distinct_centroid_latitudes_within_1e-4deg": 20,
+    "distinct_centroid_longitudes_within_1e-4deg": 20,
+    "regular_20x20": true,
+    "lattice_note": "cell centroids are raster-polygon centroids; they jitter below 1e-4 deg (~11 m), so clustering uses a 1e-4 deg tolerance",
+    "row_direction": "R increases NORTHWARD (R00 is southernmost)",
+    "col_direction": "C increases EASTWARD (C00 is westernmost)",
+    "row_latitude_step_deg": 0.0022552,
+    "col_longitude_step_deg": 0.0025977,
+    "aoi_lat_range": [
+      30.234443,
+      30.277291
+    ],
+    "aoi_lon_range": [
+      120.120536,
+      120.169893
+    ]
+  },
+  "R16_C13": {
+    "short_id": "R16-C13",
+    "full_id": "M4B-R-5EEC8B7710-G-R16-C13",
+    "centroid_wgs84": [
+      120.154316,
+      30.270522
+    ],
+    "bbox_wgs84": [
+      120.152756,
+      30.26962,
+      120.155356,
+      30.271876
+    ],
+    "row_mean_latitude_R16": 30.270525,
+    "interpretation": "row 16 sits R00 is southernmost side; column 13 sits C00 is westernmost side of the AOI",
+    "risk_score": 90.18907524978329,
+    "components": {
+      "H": 0.839326895418122,
+      "E": 1.0,
+      "V": 0.9999999716529199,
+      "A": 0.2256
+    },
+    "risk_recomputed": 90.189075249783,
+    "risk_reproduction_exact": true,
+    "contribution_points_recomputed": {
+      "hazard": 33.573076,
+      "exposure": 25.0,
+      "vulnerability": 19.999999,
+      "adaptive_deficit": 11.616
+    },
+    "contribution_points_in_artifact": {
+      "hazard_contribution_points": 33.573076,
+      "exposure_contribution_points": 25.0,
+      "vulnerability_contribution_points": 19.999999,
+      "adaptive_deficit_contribution_points": 11.616
+    },
+    "contribution_sum_abs_diff": 2.4978328383440385e-07,
+    "contribution_sum_matches_risk_within_1e-6": true,
+    "contribution_precision_note": "artifact stores contribution points at 6-decimal precision; residual is storage rounding, not a model inconsistency"
+  },
+  "geojson_map_identity": {
+    "feature_count": 400,
+    "feature_ids_equal_artifact_ids_sorted": true,
+    "geometry_equal_for_R16_C13": true,
+    "note": "the map renders this GeoJSON directly, so a grid's drawn position IS its WGS84 geometry; colour encodes score, never ID"
+  },
+  "evidence_fields_R16_C13": {
+    "values": {
+      "risk_score": 90.189075,
+      "population_total": 1589.329989,
+      "lst_median_c": 51.247405,
+      "green_fraction_land": 0.2256,
+      "water_fraction_grid": 0.0,
+      "elderly_share": 0.158148,
+      "child_share": 0.105525
+    },
+    "units": {
+      "risk_score": "0-100 relative scale",
+      "population_total": "people (WorldPop fractional-area count transfer)",
+      "lst_median_c": "degrees Celsius (Landsat 9 surface temperature; NOT air temperature)",
+      "green_fraction_land": "fraction 0-1 (Sentinel-2 NDVI-based)",
+      "elderly_share/child_share": "fraction 0-1"
+    },
+    "display_precision": {
+      "risk": "1 decimal (e.g. 90.2)",
+      "population": "integer grouped",
+      "lst": "1 decimal °C",
+      "fractions_as_percent": "1 decimal %"
+    }
+  },
+  "provenance": {
+    "manifest_path": "data/provenance/demo_v1/manifest.json",
+    "manifest_records_artifact_sha256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+    "matches_current_artifact": true
+  }
+}

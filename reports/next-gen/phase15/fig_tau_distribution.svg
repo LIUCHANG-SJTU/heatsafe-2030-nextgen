@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" font-family="monospace">
+<rect width="100%" height="100%" fill="white"/>
+<text x="46" y="22" font-size="14">Kendall tau-b vs original ranking across 10000 weight perturbations (seed 20261107)</text>
+<rect x="46.0" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<text x="46.0" y="290" font-size="10">0.80</text>
+<rect x="68.3" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<rect x="90.5" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<rect x="112.8" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<text x="112.8" y="290" font-size="10">0.82</text>
+<rect x="135.1" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<rect x="157.3" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<rect x="179.6" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<text x="179.6" y="290" font-size="10">0.84</text>
+<rect x="201.9" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<rect x="224.1" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<rect x="246.4" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<text x="246.4" y="290" font-size="10">0.86</text>
+<rect x="268.7" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<rect x="290.9" y="273.9" width="21.3" height="0.1" fill="#4393c3"/>
+<rect x="313.2" y="274.0" width="21.3" height="0.0" fill="#4393c3"/>
+<text x="313.2" y="290" font-size="10">0.88</text>
+<rect x="335.5" y="273.1" width="21.3" height="0.9" fill="#4393c3"/>
+<rect x="357.7" y="272.8" width="21.3" height="1.2" fill="#4393c3"/>
+<rect x="380.0" y="272.3" width="21.3" height="1.7" fill="#4393c3"/>
+<text x="380.0" y="290" font-size="10">0.90</text>
+<rect x="402.3" y="270.1" width="21.3" height="3.9" fill="#4393c3"/>
+<rect x="424.5" y="265.4" width="21.3" height="8.6" fill="#4393c3"/>
+<rect x="446.8" y="260.5" width="21.3" height="13.5" fill="#4393c3"/>
+<text x="446.8" y="290" font-size="10">0.92</text>
+<rect x="469.1" y="250.9" width="21.3" height="23.1" fill="#4393c3"/>
+<rect x="491.3" y="235.1" width="21.3" height="38.9" fill="#4393c3"/>
+<rect x="513.6" y="213.9" width="21.3" height="60.1" fill="#4393c3"/>
+<text x="513.6" y="290" font-size="10">0.94</text>
+<rect x="535.9" y="180.2" width="21.3" height="93.8" fill="#4393c3"/>
+<rect x="558.1" y="140.3" width="21.3" height="133.7" fill="#4393c3"/>
+<rect x="580.4" y="100.2" width="21.3" height="173.8" fill="#4393c3"/>
+<text x="580.4" y="290" font-size="10">0.96</text>
+<rect x="602.7" y="61.1" width="21.3" height="212.9" fill="#4393c3"/>
+<rect x="624.9" y="46.0" width="21.3" height="228.0" fill="#4393c3"/>
+<rect x="647.2" y="81.9" width="21.3" height="192.1" fill="#4393c3"/>
+<text x="647.2" y="290" font-size="10">0.98</text>
+<rect x="669.5" y="173.1" width="21.3" height="100.9" fill="#4393c3"/>
+<rect x="691.7" y="255.3" width="21.3" height="18.7" fill="#4393c3"/>
+<text x="46" y="312" font-size="12">median=0.9700 p5=0.9355 p95=0.9895 min=0.8750</text>
+</svg>

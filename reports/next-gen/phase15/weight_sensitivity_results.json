@@ -1,0 +1,115 @@
+{
+  "artifact_sha256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+  "original_recomputation": {
+    "grids_checked": 315,
+    "max_abs_error": 0.0,
+    "tolerance": 1e-06,
+    "reproduced": true
+  },
+  "scenario_comparison": {
+    "A_original_40_25_20_15": {
+      "weights": [
+        0.4,
+        0.25,
+        0.2,
+        0.15
+      ],
+      "spearman_vs_A": 1.0,
+      "kendall_tau_b_vs_A": 1.0,
+      "top5_overlap": "5/5",
+      "top10_overlap": "10/10",
+      "top31_tail_overlap": "31/31",
+      "max_rank_change": 0,
+      "mean_abs_rank_change": 0.0,
+      "rank_of_R16_C13": 1,
+      "risk_of_R16_C13": 90.1891
+    },
+    "B_equal_25_25_25_25": {
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "spearman_vs_A": 0.993374,
+      "kendall_tau_b_vs_A": 0.940673,
+      "top5_overlap": "5/5",
+      "top10_overlap": "8/10",
+      "top31_tail_overlap": "28/31",
+      "max_rank_change": 52,
+      "mean_abs_rank_change": 6.832,
+      "rank_of_R16_C13": 1,
+      "risk_of_R16_C13": 90.3432
+    },
+    "C_35_30_20_15": {
+      "weights": [
+        0.35,
+        0.3,
+        0.2,
+        0.15
+      ],
+      "spearman_vs_A": 0.999561,
+      "kendall_tau_b_vs_A": 0.985563,
+      "top5_overlap": "5/5",
+      "top10_overlap": "9/10",
+      "top31_tail_overlap": "30/31",
+      "max_rank_change": 11,
+      "mean_abs_rank_change": 1.886,
+      "rank_of_R16_C13": 1,
+      "risk_of_R16_C13": 90.9924
+    },
+    "D_45_20_20_15": {
+      "weights": [
+        0.45,
+        0.2,
+        0.2,
+        0.15
+      ],
+      "spearman_vs_A": 0.999524,
+      "kendall_tau_b_vs_A": 0.984632,
+      "top5_overlap": "5/5",
+      "top10_overlap": "10/10",
+      "top31_tail_overlap": "30/31",
+      "max_rank_change": 10,
+      "mean_abs_rank_change": 1.937,
+      "rank_of_R16_C13": 1,
+      "risk_of_R16_C13": 89.3857
+    }
+  },
+  "perturbation": {
+    "method": "Dirichlet(alpha = original_weights * 80), 10000 draws, numpy default_rng seed 20261107",
+    "note": "spread describes rank stability under weight uncertainty only; it is NOT a probability forecast",
+    "tie_note": "no score ties in any draw",
+    "kendall_tau_b_vs_A": {
+      "median": 0.97,
+      "p5": 0.9355,
+      "p95": 0.9895,
+      "min": 0.875
+    },
+    "R16_C13_rank": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "p95": 1
+    },
+    "R16_C13_top10_probability": 1.0,
+    "original_top10_probabilities": {
+      "R16-C13": 1.0,
+      "R14-C14": 1.0,
+      "R15-C14": 1.0,
+      "R16-C14": 1.0,
+      "R13-C14": 1.0,
+      "R14-C16": 1.0,
+      "R13-C16": 0.9997,
+      "R14-C15": 0.9991,
+      "R15-C13": 0.9151,
+      "R14-C19": 0.7601
+    },
+    "top10_set_flip_probability": 0.3231
+  },
+  "limitations": [
+    "Heuristic weights have no evidence-based optimum; none of these scenarios is 'better'.",
+    "Rank stability under weight changes does NOT validate health-outcome prediction or causal intervention effects.",
+    "315 analyzable land grids only; 85 water-excluded grids have no score and are excluded from all rankings."
+  ]
+}
