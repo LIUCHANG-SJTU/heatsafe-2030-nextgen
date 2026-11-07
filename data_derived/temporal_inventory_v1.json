@@ -1,0 +1,96 @@
+{
+  "inventory_version": "TEMPORAL_INVENTORY_V2",
+  "generated_from": {
+    "landsat_scene_metadata": "data/provenance/landsat/scenes/LC09_L2SP_119039_20260731_02_T1.metadata.json",
+    "era5_event_metadata": "data/provenance/era5/event.metadata.json",
+    "era5_baseline_metadata": "data/provenance/era5/baseline.metadata.json",
+    "worldpop_metadata": "data/provenance/worldpop/HZP-WHOLE-AREA.json",
+    "sentinel2_scene_metadata_count": 1,
+    "era5_event_parquet": "era5_event_2026.parquet"
+  },
+  "artifact_sha256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+  "satellite_event_count": 1,
+  "satellite_events": [
+    {
+      "source_product": "Landsat Collection 2 Level-2",
+      "platform": "landsat-9",
+      "scene_id": "LC09_L2SP_119039_20260731_02_T1",
+      "observation_time_utc": "2026-07-31T02:31:22.083707Z",
+      "observation_time_precision": "datetime_utc",
+      "observation_date": "2026-07-31",
+      "product_processing_date": null,
+      "product_processing_date_note": "not asserted: no dedicated metadata field (product_id slicing is unverified)",
+      "retrieved_at": "2026-08-25T05:42:11.066132Z",
+      "data_mode": "REAL_OBSERVATION"
+    }
+  ],
+  "reanalysis_coverage": {
+    "source_product": "reanalysis-era5-land-timeseries",
+    "requested_coverage_start": "2026-07-27",
+    "requested_coverage_end": "2026-08-01",
+    "requested_coverage_hours": 144,
+    "actual_coverage": {
+      "status": "VERIFIED",
+      "source_file": "era5_event_2026.parquet",
+      "time_source": "datetime_index(UTC)",
+      "earliest_time_utc": "2026-07-27 00:00:00+00:00",
+      "latest_time_utc": "2026-08-01 23:00:00+00:00",
+      "unique_timestamp_count": 144,
+      "valid_sample_count": 144,
+      "invalid_time_values": 0,
+      "duplicate_timestamps": 0,
+      "interval_counts": {
+        "0 days 01:00:00": 143
+      },
+      "regular_hourly_intervals": true,
+      "missing_hours_vs_requested": 0,
+      "within_requested_bounds": true,
+      "requested_vs_actual": "FULL",
+      "time_zone": "UTC",
+      "requested_coverage": "2026-07-27/2026-08-01"
+    },
+    "time_resolution": "hourly",
+    "grid_point": [
+      "30.200000000000998",
+      "120.09999999999746"
+    ],
+    "spatial_resolution_note": "~9 km reanalysis grid point; NOT a 250 m measurement",
+    "data_mode": "REANALYSIS"
+  },
+  "baseline_period": {
+    "source_product": "ERA5_LAND_TIMESERIES",
+    "reference_period": "1991-01-01/2020-12-31",
+    "data_mode": "REANALYSIS"
+  },
+  "population_reference": {
+    "dataset": "worldpop_R2025A_2026_100m",
+    "reference_year": 2026,
+    "resolution": "100m",
+    "data_mode": "MODEL_ESTIMATE",
+    "note": "annual gridded population model estimate; NOT an observation on the event date"
+  },
+  "optical_scenes": [
+    {
+      "scene_id": "S2C_MSIL2A_20260731T023551_R089_T50RQU_20260731T060913",
+      "observation_time": "2026-07-31T02:35:51.025000Z",
+      "time_precision": "datetime"
+    }
+  ],
+  "comparable_lst_timepoint_count": 1,
+  "cross_file_time_consistency": {
+    "artifact_matches_scene_metadata": true,
+    "era5_reference_time": "2026-07-31T03:00:00+00:00",
+    "time_offset_minutes": 28.631938216666665,
+    "event_window_complete": true
+  },
+  "multi_temporal_comparison_available": false,
+  "time_precision_statement": "Urban surface-temperature analysis uses one satellite event with UTC datetime precision; ERA5 provides a 6-day hourly reanalysis window at ~9 km; population is a 2026 annual model estimate. These are different time scales and must not be presented as one observation day.",
+  "data_quality": {
+    "landsat_time": "OK (precise UTC)",
+    "era5_requested_window": "OK",
+    "era5_actual_coverage": "VERIFIED",
+    "worldpop_reference_year": "OK",
+    "sentinel2_times": "OK",
+    "hardcoded_fallbacks": "none"
+  }
+}

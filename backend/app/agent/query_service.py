@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable
 from math import floor
+from pathlib import Path
 from typing import Any
 
 from app.services.demo_repository import DemoRepository
@@ -300,29 +302,58 @@ class HeatSafeQueryService:
 
 
     def data_times(self) -> ToolResult:
-        """NEXTGEN_P20_B: temporal inventory. Exactly ONE main observation
-        timepoint exists in the frozen pipeline (Landsat 2026-07-31 + same-day
-        ERA5 event) plus the 1991-2020 ERA5 climatology baseline. Multi-temporal
-        comparison is NOT implemented (TEMPORAL_INVENTORY_V1)."""
-        artifact = self.repository.get_summary()
-        event = artifact.get("event", {})
-        date = str(event.get("date", "2026-07-31"))
-        scene = str(event.get("landsat_scene_id", "LC09_L2SP_119039_20260731_02_T1"))
+        """NEXTGEN_P21_A: temporal inventory driven by the versioned artifact
+        temporal_inventory_v1.json, generated from real provenance metadata by
+        scripts/phase21/build_temporal_inventory.py. No hardcoded dates: a
+        missing time field surfaces as quality_flag=TEMPORAL_METADATA_INCOMPLETE
+        (TEMPORAL_INVENTORY_V2). Mirrors the Cloudflare worker."""
+        # NEXTGEN_P21_A1: consume the derived inventory from the Next-Gen tree
+        # (same file the Worker bundles); fall back to artifact-adjacent for
+        # alternative deployments. Missing → controlled degraded response.
+        derived_inventory = Path(__file__).resolve().parents[3] / "data_derived" / "temporal_inventory_v1.json"
+        adjacent_inventory = self.repository.artifact_path.parent / "temporal_inventory_v1.json"
+        inventory_path = derived_inventory if derived_inventory.exists() else adjacent_inventory
+        if not inventory_path.exists():
+            return ToolResult(
+                tool_name="get_data_times",
+                data={"data_mode": "REAL", "quality_flag": "TEMPORAL_METADATA_INCOMPLETE", "records": [], "missing_source": str(inventory_path.name)},
+                evidence=[fact("temporal_quality_flag", "Temporal metadata quality flag", "TEMPORAL_METADATA_INCOMPLETE", source_component="DATA_TIMES", method="TEMPORAL_INVENTORY_V2")],
+                result_count=0,
+            )
+        inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+        sat = (inventory.get("satellite_events") or [{}])[0]
+        rea = inventory.get("reanalysis_coverage", {})
+        actual = rea.get("actual_coverage") or {}
+        pop = inventory.get("population_reference", {})
+        baseline = inventory.get("baseline_period", {})
+        if not sat.get("observation_time_utc") or not rea.get("requested_coverage_start"):
+            return ToolResult(
+                tool_name="get_data_times",
+                data={"data_mode": "REAL", "quality_flag": "TEMPORAL_METADATA_INCOMPLETE", "records": []},
+                evidence=[fact("temporal_quality_flag", "Temporal metadata quality flag", "TEMPORAL_METADATA_INCOMPLETE", source_component="DATA_TIMES", method="TEMPORAL_INVENTORY_V2")],
+                result_count=0,
+            )
         records = [
-            {"record_id": f"landsat_lst_{date}", "source_product": "LANDSAT_9_C2_L2_SP", "variable": "land_surface_temperature", "unit": "°C", "observation_time": date, "valid_time": date, "spatial_resolution": "100 m thermal source aggregated to 250 m grids", "temporal_resolution": "single overpass", "data_mode": "REAL_OBSERVATION", "quality": "QA-screened in the M2 pipeline", "scene_id": scene},
-            {"record_id": f"era5_event_{date}", "source_product": "ERA5_LAND_TIMESERIES", "variable": "air_temperature_2m", "unit": "°C", "observation_time": date, "valid_time": date, "spatial_resolution": "~9 km reanalysis grid point (NOT a 250 m measurement)", "temporal_resolution": "hourly", "data_mode": "REANALYSIS", "quality": "single grid point near the AOI centroid; release delay applies", "scene_id": None},
-            {"record_id": "era5_baseline_1991_2020", "source_product": "ERA5_LAND_TIMESERIES", "variable": "air_temperature_2m_climatology", "unit": "°C", "observation_time": None, "valid_time": "1991-01-01/2020-12-31", "spatial_resolution": "~9 km reanalysis grid point", "temporal_resolution": "climatological mean", "data_mode": "REANALYSIS", "quality": "30-year climatology baseline", "scene_id": None},
+            {"record_id": f"landsat_lst_{sat.get('observation_date')}", "source_product": sat.get("source_product"), "platform": sat.get("platform"), "scene_id": sat.get("scene_id"), "variable": "land_surface_temperature", "unit": "°C", "observation_time": sat.get("observation_time_utc"), "time_precision": sat.get("observation_time_precision"), "valid_time": sat.get("observation_date"), "spatial_resolution": "100 m thermal source aggregated to 250 m grids", "temporal_resolution": "single overpass", "data_mode": sat.get("data_mode"), "quality": "QA-screened in the M2 pipeline"},
+            {"record_id": f"era5_event_{rea.get('requested_coverage_start')}_{rea.get('requested_coverage_end')}", "source_product": rea.get("source_product"), "variable": "air_temperature_2m", "unit": "°C", "requested_coverage_start": rea.get("requested_coverage_start"), "requested_coverage_end": rea.get("requested_coverage_end"), "requested_coverage_hours": rea.get("requested_coverage_hours"), "actual_coverage_status": actual.get("status", "UNKNOWN"), "actual_earliest_time_utc": actual.get("earliest_time_utc"), "actual_latest_time_utc": actual.get("latest_time_utc"), "actual_unique_timestamp_count": actual.get("unique_timestamp_count"), "requested_vs_actual": actual.get("requested_vs_actual", "UNKNOWN"), "time_precision": "hourly_window", "valid_time": f"{rea.get('requested_coverage_start')}/{rea.get('requested_coverage_end')}", "spatial_resolution": rea.get("spatial_resolution_note"), "temporal_resolution": rea.get("time_resolution"), "data_mode": rea.get("data_mode"), "quality": "single grid point near the AOI centroid; release delay applies"},
+            {"record_id": "worldpop_reference", "source_product": pop.get("dataset"), "variable": "population_count", "unit": "people", "reference_year": pop.get("reference_year"), "time_precision": "model_reference_year", "valid_time": str(pop.get("reference_year")), "spatial_resolution": f"{pop.get('resolution')} gridded model", "data_mode": pop.get("data_mode"), "quality": pop.get("note")},
+            {"record_id": "era5_baseline_climatology", "source_product": baseline.get("source_product"), "variable": "air_temperature_2m_climatology", "unit": "°C", "reference_period": baseline.get("reference_period"), "time_precision": "climatological_period", "valid_time": baseline.get("reference_period"), "spatial_resolution": "~9 km reanalysis grid point", "temporal_resolution": "climatological mean", "data_mode": baseline.get("data_mode"), "quality": "30-year climatology baseline"},
         ]
         evidence = [
-            fact("observation_timepoint_count", "Independent main observation timepoints", 1, source_component="DATA_TIMES", unit="timepoints", method="TEMPORAL_INVENTORY_V1"),
-            fact("multi_temporal_comparison_available", "Multi-temporal comparison available", False, source_component="DATA_TIMES", method="TEMPORAL_INVENTORY_V1"),
-            fact("time_scope_limitation", "Time scope limitation", "Single-event diagnostic; ERA5-Land is a ~9 km reanalysis with release delay, NOT continuous 250 m monitoring", source_component="DATA_TIMES", method="TEMPORAL_INVENTORY_V1"),
+            fact("satellite_event_count", "Independent satellite thermal events in the analysis", inventory.get("satellite_event_count"), source_component="DATA_TIMES", unit="events", method="TEMPORAL_INVENTORY_V2"),
+            fact("comparable_lst_timepoint_count", "Comparable LST timepoints", inventory.get("comparable_lst_timepoint_count"), source_component="DATA_TIMES", unit="timepoints", method="TEMPORAL_INVENTORY_V2"),
+            fact("multi_temporal_comparison_available", "Multi-temporal comparison available", inventory.get("multi_temporal_comparison_available"), source_component="DATA_TIMES", method="TEMPORAL_INVENTORY_V2"),
+            fact("era5_requested_coverage_hours", "ERA5 requested window coverage", rea.get("requested_coverage_hours"), source_component="DATA_TIMES", unit="hours", method="TEMPORAL_INVENTORY_V2"),
+            fact("era5_actual_coverage_class", "ERA5 actual coverage vs requested", actual.get("requested_vs_actual", "UNKNOWN"), source_component="DATA_TIMES", method="TEMPORAL_INVENTORY_V2"),
+            fact("era5_actual_unique_timestamps", "ERA5 actual unique hourly timestamps", actual.get("unique_timestamp_count"), source_component="DATA_TIMES", unit="timestamps", method="TEMPORAL_INVENTORY_V2"),
+            fact("population_reference_year", "Population model reference year", pop.get("reference_year"), source_component="DATA_TIMES", unit="year", method="TEMPORAL_INVENTORY_V2"),
+            fact("time_precision_statement", "Time precision statement", inventory.get("time_precision_statement"), source_component="DATA_TIMES", method="TEMPORAL_INVENTORY_V2"),
         ]
         for record in records:
-            evidence.append(fact("data_time_record", f"Temporal record {record['record_id']}", record["record_id"], source_component="DATA_TIMES", source_ref=record["scene_id"] or "era5", method="TEMPORAL_INVENTORY_V1"))
+            evidence.append(fact("data_time_record", f"Temporal record {record['record_id']}", record["record_id"], source_component="DATA_TIMES", source_ref=record.get("scene_id") or record.get("source_product"), method="TEMPORAL_INVENTORY_V2"))
         return ToolResult(
             tool_name="get_data_times",
-            data={"data_mode": "REAL", "time_display": f"{records[0]['observation_time']} (Landsat overpass + same-day ERA5 event); climatology baseline 1991-2020", "records": records, "comparison_available": False},
+            data={"data_mode": "REAL", "quality_flag": "OK", "inventory_version": inventory.get("inventory_version"), "artifact_sha256": inventory.get("artifact_sha256"), "time_display": f"Landsat-9 overpass {sat.get('observation_time_utc')} (UTC); ERA5 requested window {rea.get('requested_coverage_start')}/{rea.get('requested_coverage_end')} (actual: {actual.get('requested_vs_actual', 'UNKNOWN')}, {actual.get('unique_timestamp_count', '?')} hourly timestamps); population reference year {pop.get('reference_year')}", "records": records, "comparison_available": inventory.get("multi_temporal_comparison_available")},
             evidence=evidence,
             result_count=len(records),
         )

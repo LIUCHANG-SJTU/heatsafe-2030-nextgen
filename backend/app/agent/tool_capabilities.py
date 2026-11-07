@@ -159,9 +159,14 @@ class ToolEvidenceCapabilities:
             ),
             "get_data_times": ToolEvidenceCapability(
                 always_provides=frozenset({
-                    "observation_timepoint_count",
+                    "satellite_event_count",
+                    "comparable_lst_timepoint_count",
                     "multi_temporal_comparison_available",
-                    "time_scope_limitation",
+                    "era5_requested_coverage_hours",
+                    "era5_actual_coverage_class",
+                    "era5_actual_unique_timestamps",
+                    "population_reference_year",
+                    "time_precision_statement",
                     "data_time_record",
                 }),
                 conditionally_provides=frozenset(),
