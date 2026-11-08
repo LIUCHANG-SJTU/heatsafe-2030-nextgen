@@ -1,0 +1,199 @@
+{
+  "study": "REAL 2026 external validation: GHCNh XIAOSHAN vs frozen ERA5-Land window",
+  "window_utc": [
+    "2026-07-27T00:00Z",
+    "2026-08-01T23:00Z"
+  ],
+  "station": {
+    "product": "NOAA GHCNh (official; S3 noaa-ghcnh-pds, by-year parquet)",
+    "ghcn_id": "CHI0000ZSHC",
+    "name": "XIAOSHAN (airport)",
+    "latitude": 30.2283,
+    "longitude": 120.4317,
+    "note": "same physical station as legacy ISD 58457099999; ISD is discontinued (last update 2025-08-24)"
+  },
+  "matching_schemes": {
+    "A": {
+      "metrics": {
+        "n_pairs": 144,
+        "n_effective_ar1": 13,
+        "mae_c": 2.473,
+        "rmse_c": 2.699,
+        "mean_bias_error_c": 2.005,
+        "pearson_r": 0.8509,
+        "station_diurnal_amplitude_c": 14.0,
+        "era5_diurnal_amplitude_c": 10.4,
+        "hottest_pair_hour_utc": "2026-07-30 06:00:00+00:00",
+        "hottest_hour_residual_c": 4.359,
+        "note": "adjacent hours are autocorrelated; n_effective_ar1 is the honest sample size for any interval estimate",
+        "diagnostics": {
+          "reports_total": 14957,
+          "scheme": "A",
+          "reports_after_tolerance": 14957,
+          "hours_with_report": 7365,
+          "max_offset_min": 55.0
+        },
+        "max_time_offset_min_reported": 55.0
+      },
+      "pairing": {
+        "lag1_autocorr": 0.8301
+      }
+    },
+    "B": {
+      "metrics": {
+        "n_pairs": 144,
+        "n_effective_ar1": 13,
+        "mae_c": 2.473,
+        "rmse_c": 2.699,
+        "mean_bias_error_c": 2.005,
+        "pearson_r": 0.8509,
+        "station_diurnal_amplitude_c": 14.0,
+        "era5_diurnal_amplitude_c": 10.4,
+        "hottest_pair_hour_utc": "2026-07-30 06:00:00+00:00",
+        "hottest_hour_residual_c": 4.359,
+        "note": "adjacent hours are autocorrelated; n_effective_ar1 is the honest sample size for any interval estimate",
+        "diagnostics": {
+          "reports_total": 14957,
+          "scheme": "B",
+          "reports_after_tolerance": 14853,
+          "hours_with_report": 7365,
+          "max_offset_min": 30.0
+        },
+        "max_time_offset_min_reported": 30.0
+      },
+      "pairing": {
+        "lag1_autocorr": 0.8301
+      }
+    },
+    "C": {
+      "metrics": {
+        "n_pairs": 144,
+        "n_effective_ar1": 13,
+        "mae_c": 2.473,
+        "rmse_c": 2.699,
+        "mean_bias_error_c": 2.005,
+        "pearson_r": 0.8509,
+        "station_diurnal_amplitude_c": 14.0,
+        "era5_diurnal_amplitude_c": 10.4,
+        "hottest_pair_hour_utc": "2026-07-30 06:00:00+00:00",
+        "hottest_hour_residual_c": 4.359,
+        "note": "adjacent hours are autocorrelated; n_effective_ar1 is the honest sample size for any interval estimate",
+        "diagnostics": {
+          "reports_total": 14957,
+          "scheme": "C",
+          "reports_after_tolerance": 7403,
+          "hours_with_report": 7363,
+          "max_offset_min": 10.0
+        },
+        "max_time_offset_min_reported": 10.0
+      },
+      "pairing": {
+        "lag1_autocorr": 0.8301
+      }
+    }
+  },
+  "standard_scheme": "B (closest report within ±30 min of the hour; fixed before running)",
+  "work_windows": [
+    {
+      "window": "early_0600_1000",
+      "local_hours": "06:00-10:00",
+      "n_hours": 24,
+      "mean_temp_c": 30.29,
+      "peak_temp_c": 33.0,
+      "hours_ge_32c": 5,
+      "hours_ge_35c": 0,
+      "share_ge_32c": 0.2083,
+      "share_ge_35c": 0.0
+    },
+    {
+      "window": "standard_0800_1200",
+      "local_hours": "08:00-12:00",
+      "n_hours": 24,
+      "mean_temp_c": 32.96,
+      "peak_temp_c": 37.0,
+      "hours_ge_32c": 17,
+      "hours_ge_35c": 5,
+      "share_ge_32c": 0.7083,
+      "share_ge_35c": 0.2083
+    },
+    {
+      "window": "afternoon_1300_1700",
+      "local_hours": "13:00-17:00",
+      "n_hours": 24,
+      "mean_temp_c": 36.62,
+      "peak_temp_c": 39.0,
+      "hours_ge_32c": 24,
+      "hours_ge_35c": 21,
+      "share_ge_32c": 1.0,
+      "share_ge_35c": 0.875
+    },
+    {
+      "window": "late_1500_1900",
+      "local_hours": "15:00-19:00",
+      "n_hours": 24,
+      "mean_temp_c": 36.0,
+      "peak_temp_c": 39.0,
+      "hours_ge_32c": 24,
+      "hours_ge_35c": 19,
+      "share_ge_32c": 1.0,
+      "share_ge_35c": 0.7917
+    }
+  ],
+  "window_contrasts": {
+    "standard_vs_early": {
+      "baseline_window": "standard_0800_1200",
+      "compare_window": "early_0600_1000",
+      "mean_temp_diff_c": -2.67,
+      "peak_temp_diff_c": -4.0,
+      "hours_ge_35c_diff": -5,
+      "scope": "environmental heat-load proxy only; no health-risk or productivity claims"
+    },
+    "standard_vs_afternoon": {
+      "baseline_window": "standard_0800_1200",
+      "compare_window": "afternoon_1300_1700",
+      "mean_temp_diff_c": 3.66,
+      "peak_temp_diff_c": 2.0,
+      "hours_ge_35c_diff": 16,
+      "scope": "environmental heat-load proxy only; no health-risk or productivity claims"
+    }
+  },
+  "complete_date_pairs": [
+    {
+      "local_date": "2026-07-28",
+      "early_mean_c": 30.0,
+      "afternoon_mean_c": 34.75
+    },
+    {
+      "local_date": "2026-07-29",
+      "early_mean_c": 30.5,
+      "afternoon_mean_c": 36.5
+    },
+    {
+      "local_date": "2026-07-30",
+      "early_mean_c": 31.0,
+      "afternoon_mean_c": 37.75
+    },
+    {
+      "local_date": "2026-07-31",
+      "early_mean_c": 30.5,
+      "afternoon_mean_c": 37.75
+    },
+    {
+      "local_date": "2026-08-01",
+      "early_mean_c": 30.75,
+      "afternoon_mean_c": 38.5
+    }
+  ],
+  "scope": {
+    "kind": "RESEARCH_ONLY",
+    "estimates": "MODEL_ESTIMATE / SCENARIO (hypothetical shift windows)",
+    "forbidden_claims": [
+      "health-risk probability",
+      "heatstroke incidence",
+      "mortality",
+      "productivity loss",
+      "measured WBGT",
+      "policy intervention effects"
+    ]
+  }
+}

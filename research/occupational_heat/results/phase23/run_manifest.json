@@ -1,0 +1,31 @@
+{
+  "generated_at_utc": "2026-11-08T14:51:40.348145+00:00",
+  "python": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.13.11"
+  },
+  "inputs": {
+    "ghcnh_2026_parquet_sha256": "5ade70afd6dfac3bf86aa813cfe3323a0381d0facb766c7f7ecc655bf2a756d5",
+    "era5_frozen_parquet_sha256": "2d56da30518f20135170b1ec99d52ccb49bd814b67ae15aae3a29a09ae08b311"
+  },
+  "config": {
+    "window_utc": [
+      "2026-07-27T00:00Z",
+      "2026-08-01T23:00Z"
+    ],
+    "standard_scheme": "B"
+  },
+  "outputs": {},
+  "scope": {
+    "kind": "RESEARCH_ONLY",
+    "estimates": "MODEL_ESTIMATE / SCENARIO (hypothetical shift windows)",
+    "forbidden_claims": [
+      "health-risk probability",
+      "heatstroke incidence",
+      "mortality",
+      "productivity loss",
+      "measured WBGT",
+      "policy intervention effects"
+    ]
+  }
+}

@@ -1,12 +1,19 @@
-"""Phase 2.2 — GHCNh (Global Historical Climatology Network hourly) reader.
+"""Phase 2.2 — LEGACY ISD / Global Hourly reader (NOT GHCNh!).
 
-Parses the official NCEI per-station yearly CSV (open data, S3
-noaa-global-hourly-pds). Handles the ISD-style packed fields:
+PHASE 2.3 CORRECTION: the noaa-global-hourly-pds S3 bucket this parser reads
+is the DISCONTINUED ISD / Global Hourly product (last update 2025-08-24),
+NOT the Global Historical Climatology Network-hourly (GHCNh). The official
+GHCNh lives at S3 noaa-ghcnh-pds with Parquet files; use io_ghcnh_v2.py for
+it. This module is retained as the versioned parser for the Phase 2.2
+historical baseline (2025 ISD data), kept under its original interface for
+reproducibility of past experiments.
+
+Parses the ISD-style packed fields:
   TMP = value,quality  (value in tenths of °C, 9999 = missing)
   DEW = value,quality  (tenths of °C)
   WND = direction,quality_code,type,speed(tenths m/s),speed_quality
 
-Hourly subsampling: GHCNh rows are report-type mixed (FM-12 SYNOP,
+Hourly subsampling: ISD rows are report-type mixed (FM-12 SYNOP,
 FM-15 METAR, FM-16 SPECI). For hourly pairing we keep, per UTC hour, the
 highest-priority report of that hour (FM-15 > FM-12 > FM-16) — SPECI are
 non-hourly specials and would double-count. Validity flags are preserved,
