@@ -1,0 +1,79 @@
+{
+  "design": "PRE-REGISTERED: train=2025 window, test=2026 window (frozen event); reverse run as robustness. Models: A raw ERA5, B constant-bias (train-only), C bias + diurnal sin/cos (train-only).",
+  "constant_bias_train_2025_c": 1.422,
+  "test_2026": [
+    {
+      "model": "A_raw_era5",
+      "n_pairs": 144,
+      "mae_c": 1.845,
+      "rmse_c": 2.119,
+      "mbe_c": 1.308,
+      "hot32_detected": 51,
+      "hot32_actual": 76,
+      "hot32_true_positive": 50,
+      "hot32_false_positive": 1,
+      "hot32_false_negative": 26,
+      "pearson_r": 0.0269
+    },
+    {
+      "model": "B_constant_bias",
+      "n_pairs": 144,
+      "mae_c": 1.196,
+      "rmse_c": 1.671,
+      "mbe_c": -0.113,
+      "hot32_detected": 66,
+      "hot32_actual": 76,
+      "hot32_true_positive": 62,
+      "hot32_false_positive": 4,
+      "hot32_false_negative": 14,
+      "pearson_r": 0.0269
+    },
+    {
+      "model": "C_diurnal_harmonic",
+      "n_pairs": 144,
+      "mae_c": 1.194,
+      "rmse_c": 1.673,
+      "mbe_c": -0.112,
+      "hot32_detected": 68,
+      "hot32_actual": 76,
+      "hot32_true_positive": 63,
+      "hot32_false_positive": 5,
+      "hot32_false_negative": 13,
+      "pearson_r": 0.0266
+    }
+  ],
+  "model_C_coefficients": [
+    1.4206,
+    0.0185,
+    -0.0833
+  ],
+  "constant_bias_train_2026_c": 1.308,
+  "test_2025_reverse": [
+    {
+      "model": "A_raw_era5",
+      "n_pairs": 141,
+      "mae_c": 1.516,
+      "rmse_c": 1.808,
+      "mbe_c": 1.422,
+      "hot32_detected": 6,
+      "hot32_actual": 20,
+      "hot32_true_positive": 6,
+      "hot32_false_positive": 0,
+      "hot32_false_negative": 14,
+      "pearson_r": 0.0364
+    },
+    {
+      "model": "B_constant_bias_from_2026",
+      "n_pairs": 141,
+      "mae_c": 0.904,
+      "rmse_c": 1.122,
+      "mbe_c": 0.113,
+      "hot32_detected": 10,
+      "hot32_actual": 20,
+      "hot32_true_positive": 9,
+      "hot32_false_positive": 1,
+      "hot32_false_negative": 11,
+      "pearson_r": 0.0364
+    }
+  ]
+}
