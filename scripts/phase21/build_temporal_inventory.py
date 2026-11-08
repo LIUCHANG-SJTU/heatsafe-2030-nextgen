@@ -256,9 +256,31 @@ def main() -> None:
             "hardcoded_fallbacks": "none",
         },
     }
-    out_dir = output / "data/processed/analysis"
+    # NEXTGEN_P22_P0: the derived artifact goes to output/data_derived — a
+    # REAL directory. Phase 2.0/2.1 wrote through output/data/processed/
+    # analysis, which in the Next-Gen tree is a symlink into the ORIGINAL
+    # repo (Phase 1.5 test scaffolding), silently violating read-only
+    # guarantees. Defense in depth:
+    #   (1) resolve the full output path — symlink traversal is evaluated;
+    #   (2) refuse if the resolved destination lands inside the source tree;
+    #   (3) refuse if any parent of the destination is a symlink pointing
+    #       outside the output root.
+    out_dir = output / "data_derived"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "temporal_inventory_v1.json"
+    resolved_out = out_path.resolve()
+    resolved_source = source.resolve()
+    resolved_output = output.resolve()
+    if resolved_source in resolved_out.parents or resolved_out == resolved_source:
+        print(f"FATAL: resolved output {resolved_out} lies inside the read-only source tree {resolved_source}", file=sys.stderr)
+        sys.exit(2)
+    if not str(resolved_out).startswith(str(resolved_output)):
+        print(f"FATAL: resolved output {resolved_out} escapes the output root {resolved_output} (symlink traversal suspected)", file=sys.stderr)
+        sys.exit(2)
+    for parent in out_path.parents:
+        if parent.is_symlink() and not str(parent.resolve()).startswith(str(resolved_output)):
+            print(f"FATAL: symlinked parent {parent} redirects outside the output root", file=sys.stderr)
+            sys.exit(2)
     out_path.write_text(json.dumps(inventory, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"wrote {out_path}")
     summary = {k: inventory[k] for k in ("satellite_event_count", "reanalysis_coverage", "population_reference", "comparable_lst_timepoint_count", "data_quality")}

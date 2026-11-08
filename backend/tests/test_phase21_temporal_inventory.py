@@ -46,7 +46,7 @@ def run_generator(root: Path, out: Path | None = None) -> subprocess.CompletedPr
 
 
 def out_inventory(root: Path) -> dict:
-    return json.loads((root.parent / "out" / "data/processed/analysis/temporal_inventory_v1.json").read_text(encoding="utf-8"))
+    return json.loads((root.parent / "out" / "data_derived" / "temporal_inventory_v1.json").read_text(encoding="utf-8"))
 
 
 def test_happy_path_precise_times_and_no_writes_to_source(sandbox: Path) -> None:
@@ -152,3 +152,42 @@ def test_generic_date_never_appears_as_fallback(sandbox: Path) -> None:
     assert "2026-07-31" not in json.dumps(inv.get("population_reference"))
     assert "2026-07-31" not in json.dumps(inv.get("baseline_period"))
     assert "2026-07-31" not in json.dumps(inv.get("reanalysis_coverage"))
+
+def test_symlink_traversal_via_legacy_path_is_contained(sandbox: Path) -> None:
+    """Reproduce the Phase 2.1 incident: output/data/processed/analysis is a
+    symlink into the source tree. The generator must NOT write through it."""
+    out = sandbox.parent / "out"
+    legacy = out / "data" / "processed" / "analysis"
+    legacy.mkdir(parents=True)
+    legacy.rmdir()
+    legacy.symlink_to(sandbox / "data" / "processed" / "analysis")
+    result = run_generator(sandbox, out)
+    assert result.returncode == 0, result.stderr
+    # artifact must live in the REAL data_derived dir, never through the symlink
+    assert (out / "data_derived" / "temporal_inventory_v1.json").exists()
+    assert not (legacy / "temporal_inventory_v1.json").exists(), "symlink traversal wrote into the source tree"
+    source_file = sandbox / "data" / "processed" / "analysis" / "temporal_inventory_v1.json"
+    assert not source_file.exists()
+
+
+def test_symlinked_data_derived_pointing_at_source_is_fatal(sandbox: Path) -> None:
+    """If data_derived itself is a symlink into the source tree, the resolved-
+    path guard must refuse to write."""
+    out = sandbox.parent / "out2"
+    (out / "data_derived").mkdir(parents=True)
+    (out / "data_derived").rmdir()
+    (out / "data_derived").symlink_to(sandbox)  # redirects into the source tree
+    result = run_generator(sandbox, out)
+    assert result.returncode == 2
+    assert "symlink" in result.stderr or "read-only source tree" in result.stderr
+    assert not (sandbox / "data_derived" / "temporal_inventory_v1.json").exists()
+
+
+def test_regenerated_inventory_is_deterministic(sandbox: Path) -> None:
+    out1 = sandbox.parent / "outA"
+    out2 = sandbox.parent / "outB"
+    assert run_generator(sandbox, out1).returncode == 0
+    assert run_generator(sandbox, out2).returncode == 0
+    a = (out1 / "data_derived" / "temporal_inventory_v1.json").read_bytes()
+    b = (out2 / "data_derived" / "temporal_inventory_v1.json").read_bytes()
+    assert a == b, "same inputs must produce byte-identical inventory"
