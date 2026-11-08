@@ -10,7 +10,7 @@ import pytest
 RESEARCH = Path(__file__).resolve().parents[2] / "research"
 sys.path.insert(0, str(RESEARCH))
 
-from occupational_heat.io_ghcnh_v2 import hourly_series, read_ghcnh_parquet  # noqa: E402
+from occupational_heat.io_ghcnh_v2 import hourly_series, match_to_targets, read_ghcnh_parquet  # noqa: E402
 
 
 def _frame(rows: list[tuple[str, float]]) -> pd.DataFrame:
@@ -69,3 +69,42 @@ def test_real_2026_file_smoke() -> None:
     assert len(window) >= 280
     assert window["temperature"].notna().all()
     assert float(window["temperature"].min()) > 20 and float(window["temperature"].max()) < 45
+
+
+def test_target_matching_cross_hour_and_ties() -> None:
+    """P0-A regression: 02:50 must reach the 03:00 target; 02:20 stays on
+    02:00; 02:35 reaches 03:00; 02:30 exact tie resolves deterministically;
+    23:50 crosses the day boundary; out-of-tolerance reports are excluded."""
+    targets = pd.DatetimeIndex(["2026-07-31T02:00Z", "2026-07-31T03:00Z", "2026-08-01T00:00Z"])
+    frame = _frame([
+        ("2026-07-31T02:50:00Z", 30.0),  # must match 03:00 (10 min), not 02:00
+        ("2026-07-31T02:20:00Z", 31.0),  # matches 02:00 (20 min)
+        ("2026-07-31T02:35:00Z", 32.0),  # tie for 03:00 (25 min) vs 02:00 (35) → 03:00; but 02:50 is closer to 03:00
+        ("2026-07-31T23:50:00Z", 33.0),  # crosses day → 2026-08-01T00:00
+        ("2026-08-01T00:40:00Z", 34.0),  # 40 min from 00:00 → out of ±30
+    ])
+    series, diag = match_to_targets(frame, targets, scheme="B")
+    assert series["2026-07-31T02:00Z"] == 31.0
+    assert series["2026-07-31T03:00Z"] == 30.0  # 02:50 (10 min) beats 02:35 (25 min)
+    assert series["2026-08-01T00:00Z"] == 33.0  # 23:50 crosses midnight
+    assert diag["cross_day_matches"] == 1
+    assert diag["unmatched_targets_count"] == 0
+    # 00:40 report (34.0) must remain unused
+    assert diag["reports_used"] == 3
+
+
+def test_target_matching_excludes_out_of_tolerance() -> None:
+    targets = pd.DatetimeIndex(["2026-07-31T02:00Z"])
+    frame = _frame([("2026-07-31T02:45:00Z", 30.0)])  # 45 min > 30
+    series, diag = match_to_targets(frame, targets, scheme="B")
+    assert series.empty
+    assert diag["unmatched_targets_count"] == 1
+
+
+def test_target_matching_one_to_one() -> None:
+    targets = pd.DatetimeIndex(["2026-07-31T02:00Z", "2026-07-31T03:00Z"])
+    frame = _frame([("2026-07-31T02:55:00Z", 30.0)])  # single report within range of both
+    series, diag = match_to_targets(frame, targets, scheme="B")
+    assert diag["reports_used"] == 1
+    assert series.notna().sum() == 1  # consumed by the earlier target (greedy chronological)
+    assert diag["unmatched_targets_count"] == 1

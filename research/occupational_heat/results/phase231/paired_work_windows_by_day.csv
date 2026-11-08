@@ -1,0 +1,8 @@
+local_date,hours_present,early_complete,early_mean_c,standard_complete,standard_mean_c,afternoon_complete,afternoon_mean_c,late_complete,late_mean_c,early_minus_standard_c,afternoon_minus_standard_c
+2026-07-27,16,False,,True,32.0,True,34.5,True,34.0,,
+2026-07-28,24,True,30.0,True,32.0,True,34.75,True,34.5,-2.0,2.75
+2026-07-29,24,True,30.5,True,32.5,True,36.5,True,36.5,-2.0,4.0
+2026-07-30,24,True,31.0,True,33.75,True,37.75,True,37.0,-2.75,4.0
+2026-07-31,24,True,30.5,True,33.25,True,37.75,True,36.0,-2.75,4.5
+2026-08-01,24,True,30.75,True,34.25,True,38.5,True,38.0,-3.5,4.25
+2026-08-02,8,False,,False,,False,,False,,,

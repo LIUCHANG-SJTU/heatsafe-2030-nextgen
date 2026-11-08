@@ -1,0 +1,20 @@
+{
+  "frozen_era5_grid_point": {
+    "lat": 30.200000000000998,
+    "lon": 120.09999999999746,
+    "requested": [
+      30.211,
+      120.093
+    ],
+    "selection": "CDS nearest 0.1 degree ERA5-Land grid point"
+  },
+  "station": {
+    "lat": 30.2283,
+    "lon": 120.4317,
+    "name": "XIAOSHAN (GHCNh CHI0000ZSHC)"
+  },
+  "distance_station_to_frozen_grid_km": 32.03,
+  "distance_station_to_aoi_center_km": 27.69,
+  "frozen_grid_to_aoi_center_km": 7.56,
+  "representativeness_note": "ERA5-Land ~9 km grid point vs point observation; distances computed by haversine on WGS84"
+}

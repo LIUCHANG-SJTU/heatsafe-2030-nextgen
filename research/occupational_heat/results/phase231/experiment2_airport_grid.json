@@ -1,0 +1,22 @@
+{
+ "experiment": "station vs airport-nearest valid ERA5 grid point (2026 frozen window)",
+ "nearest_grid_point": {
+  "latitude": 30.2,
+  "longitude": 120.5
+ },
+ "distance_station_km": 7.28,
+ "matching": "scheme B",
+ "metrics": {
+  "n_pairs": 144,
+  "n_effective_ar1": 14,
+  "mae_c": 1.845,
+  "rmse_c": 2.119,
+  "mean_bias_error_c": 1.308,
+  "pearson_r": 0.8787,
+  "station_diurnal_amplitude_c": 14.0,
+  "era5_diurnal_amplitude_c": 9.52,
+  "hottest_pair_hour_utc": "2026-07-30 06:00:00+00:00",
+  "hottest_hour_residual_c": 4.05,
+  "note": "adjacent hours are autocorrelated; n_effective_ar1 is the honest sample size for any interval estimate"
+ }
+}
