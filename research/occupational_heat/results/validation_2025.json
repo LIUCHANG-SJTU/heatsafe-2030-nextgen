@@ -1,0 +1,128 @@
+{
+  "study": "Observation-constrained outdoor working-hour heat exposure proxy (2025 calendar window)",
+  "window_utc": [
+    "2025-07-27T00",
+    "2025-08-01T23"
+  ],
+  "station": {
+    "source": "NOAA GHCNh (open data, S3 noaa-global-hourly-pds)",
+    "station_id": "58457099999",
+    "name": "XIAOSHAN, CH",
+    "latitude": 30.228333,
+    "longitude": 120.431667,
+    "note": "Xiaoshan airport station, ~26 km ENE of the HeatSafe AOI; represents the airport environment, not the AOI",
+    "summary": {
+      "hours_total": 5630,
+      "temp_valid": 5630,
+      "temp_missing": 0,
+      "missing_rate": 0.0,
+      "dewpoint_valid": 5630,
+      "wind_valid": 5630,
+      "report_types": [
+        "FM-12",
+        "FM-15"
+      ]
+    }
+  },
+  "reanalysis": {
+    "source": "CDS reanalysis-era5-land (2025 request)",
+    "nearest_grid_point": {
+      "latitude": 30.2,
+      "longitude": 120.4
+    },
+    "note": "~9 km grid point; representative-error sources: coastal/urban gradient, elevation, airport siting"
+  },
+  "pairing": {
+    "lag1_autocorr": 0.7832,
+    "coverage_class": "UNASSESSED"
+  },
+  "validation_metrics": {
+    "n_pairs": 141,
+    "n_effective_ar1": 17,
+    "mae_c": 1.758,
+    "rmse_c": 2.0,
+    "mean_bias_error_c": 1.681,
+    "pearson_r": 0.9208,
+    "station_diurnal_amplitude_c": 12.0,
+    "era5_diurnal_amplitude_c": 9.19,
+    "hottest_pair_hour_utc": "2025-08-01 05:00:00+00:00",
+    "hottest_hour_residual_c": 2.714,
+    "note": "adjacent hours are autocorrelated; n_effective_ar1 is the honest sample size for any interval estimate"
+  },
+  "work_windows": [
+    {
+      "window": "early_0600_1000",
+      "local_hours": "06:00-10:00",
+      "n_hours": 24,
+      "mean_temp_c": 28.29,
+      "peak_temp_c": 32.0,
+      "hours_ge_32c": 1,
+      "hours_ge_35c": 0,
+      "share_ge_32c": 0.0417,
+      "share_ge_35c": 0.0
+    },
+    {
+      "window": "standard_0800_1200",
+      "local_hours": "08:00-12:00",
+      "n_hours": 22,
+      "mean_temp_c": 29.59,
+      "peak_temp_c": 34.0,
+      "hours_ge_32c": 4,
+      "hours_ge_35c": 0,
+      "share_ge_32c": 0.1818,
+      "share_ge_35c": 0.0
+    },
+    {
+      "window": "afternoon_1300_1700",
+      "local_hours": "13:00-17:00",
+      "n_hours": 24,
+      "mean_temp_c": 31.29,
+      "peak_temp_c": 36.0,
+      "hours_ge_32c": 13,
+      "hours_ge_35c": 4,
+      "share_ge_32c": 0.5417,
+      "share_ge_35c": 0.1667
+    },
+    {
+      "window": "late_1500_1900",
+      "local_hours": "15:00-19:00",
+      "n_hours": 24,
+      "mean_temp_c": 30.29,
+      "peak_temp_c": 35.0,
+      "hours_ge_32c": 7,
+      "hours_ge_35c": 2,
+      "share_ge_32c": 0.2917,
+      "share_ge_35c": 0.0833
+    }
+  ],
+  "window_contrasts": {
+    "standard_vs_early": {
+      "baseline_window": "standard_0800_1200",
+      "compare_window": "early_0600_1000",
+      "mean_temp_diff_c": -1.3,
+      "peak_temp_diff_c": -2.0,
+      "hours_ge_35c_diff": 0,
+      "scope": "environmental heat-load proxy only; no health-risk or productivity claims"
+    },
+    "standard_vs_afternoon": {
+      "baseline_window": "standard_0800_1200",
+      "compare_window": "afternoon_1300_1700",
+      "mean_temp_diff_c": 1.7,
+      "peak_temp_diff_c": 2.0,
+      "hours_ge_35c_diff": 4,
+      "scope": "environmental heat-load proxy only; no health-risk or productivity claims"
+    }
+  },
+  "scope": {
+    "kind": "RESEARCH_ONLY",
+    "estimates": "MODEL_ESTIMATE / SCENARIO (hypothetical shift windows)",
+    "forbidden_claims": [
+      "health-risk probability",
+      "heatstroke incidence",
+      "mortality",
+      "productivity loss",
+      "measured WBGT",
+      "policy intervention effects"
+    ]
+  }
+}
