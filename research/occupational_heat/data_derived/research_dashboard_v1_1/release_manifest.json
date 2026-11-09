@@ -1,0 +1,206 @@
+{
+  "artifact": "research_dashboard_v1.1",
+  "schema_version": "2",
+  "data_version": "seasonal_v1 (frozen) + phase25 + phase251",
+  "code_commit": "a93299305e23e8d02f89c0ed6a335b9c429d5484",
+  "git_head": "a93299305e23e8d02f89c0ed6a335b9c429d5484",
+  "git_head_note": "generated at this HEAD; the commit containing the artifact is its child",
+  "supersedes": {
+    "artifact": "research_dashboard_v1",
+    "commit": "a932993",
+    "retained_for_revision_tracking": true
+  },
+  "sources": {
+    "/home/liuchang/Projects/heatsafe-2030/data/processed/analysis/heatsafe_demo_v1_2026.geojson": {
+      "source_path": "/home/liuchang/Projects/heatsafe-2030/data/processed/analysis/heatsafe_demo_v1_2026.geojson",
+      "source_role": "frozen_aoi_geometry",
+      "sha256": "7afb32b7a666cf7020576309c245822e3723085f7b36a83a9433146296ccb8ec",
+      "verification_status": "HASH_RECORDED_ONLY",
+      "evidence_refs": [
+        "EV-AOI"
+      ]
+    },
+    "/home/liuchang/Projects/heatsafe-2030/data/processed/analysis/heatsafe_demo_v1_2026.json": {
+      "source_path": "/home/liuchang/Projects/heatsafe-2030/data/processed/analysis/heatsafe_demo_v1_2026.json",
+      "source_role": "frozen_competition_artifact",
+      "sha256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
+      "verification_status": "HASH_RECORDED_ONLY",
+      "evidence_refs": [
+        "EV-AOI"
+      ]
+    },
+    "research/occupational_heat/data_derived/research_dashboard_v1/release_manifest.json": {
+      "source_path": "research/occupational_heat/data_derived/research_dashboard_v1/release_manifest.json",
+      "source_role": "prior_release_manifest",
+      "sha256": "6e0735b2b327f7bff212ba308c97e913c3ad38f4fc641802971f76ef389be8fb",
+      "verification_status": "HASH_RECORDED_ONLY",
+      "evidence_refs": [
+        "EV-SEASONAL-V1"
+      ]
+    },
+    "research/occupational_heat/data_derived/seasonal_v1/dataset_manifest.json": {
+      "source_path": "research/occupational_heat/data_derived/seasonal_v1/dataset_manifest.json",
+      "source_role": "dataset_manifest",
+      "sha256": "e4195cdc653c22d5532fc77063c7d5dea25f2f73617546545bd40ea8ba943905",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-SEASONAL-V1"
+      ]
+    },
+    "research/occupational_heat/data_derived/seasonal_v1/pairs_2023.csv": {
+      "source_path": "research/occupational_heat/data_derived/seasonal_v1/pairs_2023.csv",
+      "source_role": "frozen_pairs",
+      "sha256": "ba8e79bc92efe7f9e175142bdfe4e463971d01dc17c3cf0b6a24ac717bb236dd",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-SEASONAL-V1"
+      ]
+    },
+    "research/occupational_heat/data_derived/seasonal_v1/pairs_2024.csv": {
+      "source_path": "research/occupational_heat/data_derived/seasonal_v1/pairs_2024.csv",
+      "source_role": "frozen_pairs",
+      "sha256": "3daeea47fa062aa8c6fa247e27c38c48e6f5568946a7d09eb3f3f1af64243304",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-SEASONAL-V1"
+      ]
+    },
+    "research/occupational_heat/data_derived/seasonal_v1/pairs_2025.csv": {
+      "source_path": "research/occupational_heat/data_derived/seasonal_v1/pairs_2025.csv",
+      "source_role": "frozen_pairs",
+      "sha256": "63f7eb36aa515167b4371111e58794b74696b5c95d883434652a43531613d0b7",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-SEASONAL-V1"
+      ]
+    },
+    "research/occupational_heat/data_derived/seasonal_v1/pairs_2026.csv": {
+      "source_path": "research/occupational_heat/data_derived/seasonal_v1/pairs_2026.csv",
+      "source_role": "frozen_pairs",
+      "sha256": "22600e9e81de6caa9577e8879bed0b5e38a806e057e7e1870049ee942ec0e304",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-SEASONAL-V1"
+      ]
+    },
+    "research/occupational_heat/data_derived/seasonal_v1/validation_report.json": {
+      "source_path": "research/occupational_heat/data_derived/seasonal_v1/validation_report.json",
+      "source_role": "seasonal_v1_validation_report",
+      "sha256": "c1699dde213a2b9e2e1fb8a94828fe8dab9427a5d4bdc0019d19129c47fb2d42",
+      "verification_status": "KNOWN_MISMATCH",
+      "evidence_refs": [
+        "EV-SEASONAL-V1"
+      ]
+    },
+    "research/occupational_heat/results/phase25/cross_year_evaluation.json": {
+      "source_path": "research/occupational_heat/results/phase25/cross_year_evaluation.json",
+      "source_role": "phase25_evaluation",
+      "sha256": "def8e7dcded2cde3f4548875499de091bb1444be13bea56077e8c69c46b8fd20",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-P25-EVAL"
+      ]
+    },
+    "research/occupational_heat/results/phase25/model_selection.json": {
+      "source_path": "research/occupational_heat/results/phase25/model_selection.json",
+      "source_role": "phase25_model_selection",
+      "sha256": "08681a46a160d847a6698f3834cf7673a6c9559cb0ff96e18511a715f80331e1",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-P25-EVAL"
+      ]
+    },
+    "research/occupational_heat/results/phase25/occupational_exposure_windows.json": {
+      "source_path": "research/occupational_heat/results/phase25/occupational_exposure_windows.json",
+      "source_role": "phase25_occupational",
+      "sha256": "afc1ec296fd80f74fcf7e7a2b2105c2e5630f70644cc8f1fa19ca09b448b4dc3",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-EXPOSURE"
+      ]
+    },
+    "research/occupational_heat/results/phase251/bias_distribution_by_year.json": {
+      "source_path": "research/occupational_heat/results/phase251/bias_distribution_by_year.json",
+      "source_role": "phase251_bias_distribution",
+      "sha256": "343e98135ee8213ca348c485d4d503fcf578ea58b5baf93b449a0078e6d60c0f",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-P251-NEG24"
+      ]
+    },
+    "research/occupational_heat/results/phase251/bootstrap_sensitivity.json": {
+      "source_path": "research/occupational_heat/results/phase251/bootstrap_sensitivity.json",
+      "source_role": "phase251_bootstrap",
+      "sha256": "5fc27cc16e5ec070b5da147936b85d38802a3810f48d133dfd88e14f653ac24b",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-P251-BOOT"
+      ]
+    },
+    "research/occupational_heat/results/phase251/ghcnh_qc_audit.json": {
+      "source_path": "research/occupational_heat/results/phase251/ghcnh_qc_audit.json",
+      "source_role": "phase251_qc",
+      "sha256": "c9068327034df1adab9656e7251314485e125ec2146fa933df26f72de3e36d30",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-P251-QC"
+      ]
+    },
+    "research/occupational_heat/results/phase251/manifest_integrity_audit.json": {
+      "source_path": "research/occupational_heat/results/phase251/manifest_integrity_audit.json",
+      "source_role": "phase251_manifest_audit",
+      "sha256": "9667bbfbb883e4962781216231ba8285ddfb30e48af69cc620e702059e7c79dd",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-SEASONAL-V1"
+      ]
+    },
+    "research/occupational_heat/results/phase251/strict_nonexposed_evaluation.json": {
+      "source_path": "research/occupational_heat/results/phase251/strict_nonexposed_evaluation.json",
+      "source_role": "phase251_exposure",
+      "sha256": "ab7c866b3e7598806b848787ba931f1020b0b74aea0727582307f72a892cb46c",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-P25-EVAL"
+      ]
+    },
+    "research/occupational_heat/results/phase251/timezone_corrected_evaluation.json": {
+      "source_path": "research/occupational_heat/results/phase251/timezone_corrected_evaluation.json",
+      "source_role": "phase251_timezone",
+      "sha256": "769ff072f79efe5237e4dbbcbc16cde966cdf2dd6eb5f87c6cb78a70f7576e7d",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-P251-TZ"
+      ]
+    },
+    "research/occupational_heat/results/phase251/year_2024_negative_transfer.json": {
+      "source_path": "research/occupational_heat/results/phase251/year_2024_negative_transfer.json",
+      "source_role": "phase251_negative_transfer",
+      "sha256": "ac913b5df4538ff4e479a6582b2c1445737e11bfe22767681b6b97806d9a9826",
+      "verification_status": "VERIFIED",
+      "evidence_refs": [
+        "EV-P251-NEG24"
+      ]
+    }
+  },
+  "verification_summary": {
+    "VERIFIED": 15,
+    "KNOWN_MISMATCH": 1,
+    "HASH_RECORDED_ONLY": 3,
+    "all_source_hashes_verified": null
+  },
+  "outputs": {
+    "research_dashboard_v1_1.json": "c4994eb581f1fb1a3d4f3691e70dff9129623dba6b908496fa31eeffba4d73d3"
+  },
+  "frontend_copy": {
+    "path": "frontend/public/research/research_dashboard_v1_1.json",
+    "sha256": "c4994eb581f1fb1a3d4f3691e70dff9129623dba6b908496fa31eeffba4d73d3"
+  },
+  "display_limits": [
+    "RESEARCH ONLY",
+    "historical analysis",
+    "not real-time",
+    "site-specific validation",
+    "not transferable to city-wide scores"
+  ]
+}

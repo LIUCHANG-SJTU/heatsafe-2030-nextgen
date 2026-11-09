@@ -25,7 +25,19 @@ function qcClass(grade: string): string {
 function metricOf(block: MetricBlock | undefined, key: MetricKey): number | null {
   if (!block) return null;
   const value = block[key];
-  return typeof value === "number" ? value : null;
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+/** Model-color palette; label passed straight through — missing models are
+ *  rendered as N/A by the chart, never as zero bars. */
+const MODEL_COLORS: Record<string, string> = { A: "#8aa9c6", B: "#ff8a4c", C: "#2fbf9b" };
+
+function modelBars(models: Record<string, MetricBlock | undefined>, metric: MetricKey, modelsOrder: string[]): { label: string; color: string; value: number | null }[] {
+  return modelsOrder.map((model) => ({
+    label: model,
+    color: MODEL_COLORS[model] ?? "#7d93ad",
+    value: metricOf(models[model], metric),
+  }));
 }
 
 function OverviewTab({ data, year }: { data: ResearchDashboard; year: string }) {
@@ -42,10 +54,9 @@ function OverviewTab({ data, year }: { data: ResearchDashboard; year: string }) 
     : entry.role === "retrospective_test_partial_window_previously_used" ? t("research.role.testPartial")
     : t("research.role.test");
 
-  const groups: { label: string; bars: { label: string; color: string; value: number }[] }[] = [];
+  const groups: { label: string; bars: { label: string; color: string; value: number | null }[] }[] = [];
+  const modelsOrder = ["A", "B", "C"];
   if (year === "2025" || year === "2026") {
-    const subset = entry.exposure_variants ? undefined : undefined;
-    void subset;
     const metrics = entry.metrics as Record<string, Record<string, MetricBlock>> | undefined;
     if (metrics) {
       for (const [subsetName, models] of Object.entries(metrics)) {
@@ -54,12 +65,22 @@ function OverviewTab({ data, year }: { data: ResearchDashboard; year: string }) 
           label: subsetName === "full_summer" ? t("research.full")
             : subsetName === "non_exposed_summer" ? t("research.excludeNote")
             : subsetName,
-          bars: [
-            { label: "A", color: "#8aa9c6", value: metricOf(models.A, metric) ?? 0 },
-            { label: chosen, color: "#ff8a4c", value: metricOf(models[chosen] as MetricBlock, metric) ?? 0 },
-          ],
+          bars: modelBars(models, metric, modelsOrder),
         });
       }
+    }
+  } else if (year === "2024") {
+    const metrics = entry.metrics as Record<string, Record<string, unknown>> | undefined;
+    const selectionModels = (metrics?.selection_year_committed ?? {}) as Record<string, MetricBlock>;
+    groups.push({
+      label: t("research.role.selection"),
+      bars: modelBars({ ...selectionModels, C: (metrics?.C_from_train_coefficients ?? undefined) as MetricBlock | undefined }, metric, modelsOrder),
+    });
+  } else if (year === "2023") {
+    const metrics = entry.metrics as Record<string, Record<string, MetricBlock>> | undefined;
+    const inSample = metrics?.in_sample_training_descriptive;
+    if (inSample) {
+      groups.push({ label: t("research.role.training"), bars: modelBars(inSample, metric, modelsOrder) });
     }
   }
   return (
@@ -134,17 +155,19 @@ function TimeseriesTab({ data, year }: { data: ResearchDashboard; year: string }
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
   const bias = data.calibration.bias_train_2023_c;
+  // date-range filter is ALWAYS interpreted in Beijing local dates (stated
+  // below the chart); only the DISPLAY toggles between BJT and UTC
   const points = useMemo(() => {
     const from = start ? new Date(`${start}T00:00:00+08:00`).getTime() / 1000 : -Infinity;
-    const to = end ? new Date(`${end}T23:00:00+08:00`).getTime() / 1000 : Infinity;
+    const to = end ? new Date(`${end}T23:59:59+08:00`).getTime() / 1000 : Infinity;
     return entry.timeseries.filter((p) => p.t >= from && p.t <= to);
   }, [entry.timeseries, start, end]);
-  const fmt = (t: number) => {
+  const formatTime = (t: number) => {
     const date = new Date(t * 1000);
-    return useUtc ? date.toISOString().slice(0, 16).replace("T", " ") + "Z"
+    return useUtc
+      ? date.toISOString().slice(0, 16).replace("T", " ") + "Z"
       : date.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", dateStyle: "short", timeStyle: "short" });
   };
-  void fmt;
   const series = [
     { label: t("research.ts.station"), color: "#2fbf9b", points: points.map((p) => ({ t: p.t, v: p.s })) },
     { label: t("research.ts.era5"), color: "#8aa9c6", points: points.map((p) => ({ t: p.t, v: p.e })) },
@@ -161,8 +184,13 @@ function TimeseriesTab({ data, year }: { data: ResearchDashboard; year: string }
           {useUtc ? t("research.ts.utc") : t("research.ts.bjt")}
         </label>
       </div>
-      <LineChart series={series} unit="°C" />
-      <p className="research-note">Asia/Shanghai default; missing hours stay missing — no synthetic fill.</p>
+      <LineChart series={series} unit="°C" formatTime={formatTime} />
+      <p className="research-note">
+        {useUtc
+          ? "Axis labels in UTC. Date-range filter still uses Beijing local dates (stated to avoid display/filter timezone mismatch)."
+          : "北京时间坐标轴；日期筛选按北京时间本地日期。"}
+        Missing hours stay missing — no synthetic fill.
+      </p>
     </section>
   );
 }
@@ -173,10 +201,10 @@ function DayNightTab({ data }: { data: ResearchDashboard }) {
   const groups = Object.entries(years).map(([year, models]) => ({
     label: year,
     bars: [
-      { label: `${t("research.daynight.day")} A`, color: "#8aa9c6", value: models.A.day_mae_bjt ?? 0 },
-      { label: `${t("research.daynight.night")} A`, color: "#4d6d94", value: models.A.night_mae_bjt ?? 0 },
-      { label: `${t("research.daynight.day")} B`, color: "#ff8a4c", value: models.B.day_mae_bjt ?? 0 },
-      { label: `${t("research.daynight.night")} B`, color: "#c96a3a", value: models.B.night_mae_bjt ?? 0 },
+      { label: `${t("research.daynight.day")} A`, color: "#8aa9c6", value: models.A.day_mae_bjt ?? null },
+      { label: `${t("research.daynight.night")} A`, color: "#4d6d94", value: models.A.night_mae_bjt ?? null },
+      { label: `${t("research.daynight.day")} B`, color: "#ff8a4c", value: models.B.day_mae_bjt ?? null },
+      { label: `${t("research.daynight.night")} B`, color: "#c96a3a", value: models.B.night_mae_bjt ?? null },
     ],
   }));
   const mislabelled = years["2025"].A.hours_mislabelled_by_utc_split ?? 0;
@@ -222,8 +250,8 @@ function UncertaintyTab({ data }: { data: ResearchDashboard }) {
         <>
           <h4>{t("research.unc.train")}</h4>
           <CiBars items={[
-            { label: "bias 2023", point: train.bias_point_c ?? 0, lo: train.bias_ci95_c[0], hi: train.bias_ci95_c[1], containsZero: train.bias_ci95_c[0] <= 0 },
-            { label: "adv. 2025", point: train.advantage_point_c ?? 0, lo: train.advantage_ci95_c[0], hi: train.advantage_ci95_c[1], containsZero: train.advantage_ci95_c[0] <= 0 },
+            { label: "bias 2023", point: train.bias_point_c ?? train.bias_ci95_c[0], lo: train.bias_ci95_c[0], hi: train.bias_ci95_c[1], containsZero: train.bias_ci95_c[0] <= 0 },
+            { label: "adv. 2025", point: train.advantage_point_c ?? train.advantage_ci95_c[0], lo: train.advantage_ci95_c[0], hi: train.advantage_ci95_c[1], containsZero: train.advantage_ci95_c[0] <= 0 },
           ]} unit="°C" />
         </>
       )}
@@ -243,7 +271,7 @@ function ExposureTab({ data }: { data: ResearchDashboard }) {
     bars: windowNames.map((name, i) => {
       const stats = occ.years[year][name] as { mean_c?: number } | undefined;
       const colors = ["#4d6d94", "#2fbf9b", "#ff8a4c", "#c96a3a"];
-      return { label: name, color: colors[i % colors.length], value: stats?.mean_c ?? 0 };
+      return { label: name, color: colors[i % colors.length], value: typeof stats?.mean_c === "number" ? stats.mean_c : null };
     }),
   }));
   return (
@@ -270,14 +298,16 @@ function EvidenceTab({ data }: { data: ResearchDashboard }) {
         ))}
       </ul>
       <h4>{t("research.ev.sources")}</h4>
-      <table className="research-table">
-        <thead><tr><th>source</th><th>sha256 (16)</th></tr></thead>
-        <tbody>
-          {Object.entries(data.meta.sources).map(([path, info]) => (
-            <tr key={path}><td>{path}</td><td><code>{info.sha256.slice(0, 16)}…</code></td></tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="research-table-wrap">
+        <table className="research-table">
+          <thead><tr><th>source</th><th>sha256 (16)</th><th>status</th></tr></thead>
+          <tbody>
+            {Object.entries(data.meta.sources).map(([path, info]) => (
+              <tr key={path}><td>{path}</td><td><code>{info.sha256.slice(0, 16)}…</code></td><td>{info.verification_status}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <h4>Evidence index</h4>
       <ul className="research-flags">
         {data.evidence.map((ev) => <li key={ev.id}><Activity size={13} aria-hidden /><div><strong>{ev.id}</strong> {ev.desc} <code>{ev.source}</code></div></li>)}

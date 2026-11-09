@@ -96,3 +96,6 @@ section[id]{scroll-margin-top:90px}
 .research-marker b { background: #0d1b2ccc; color: #e8eef5; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
 .research-nav-link { display: inline-flex; align-items: center; gap: 4px; color: #ffb590 !important; }
 @media (max-width: 720px) { .research-shell { padding: 8px 10px 32px; } .research-tabs button { padding: 5px 8px; font-size: 11px; } }
+.research-table-wrap { overflow-x: auto; max-width: 100%; }
+.research-table { table-layout: fixed; word-break: break-all; }
+.research-table td code { word-break: break-all; }
