@@ -1,0 +1,351 @@
+// Phase 2.6 — Research Validation Studio. Every number on this page comes
+// from the research_dashboard_v1 contract (frontend/public/research/),
+// never from literals. Tab set: overview / failure / timeseries /
+// day-night / spatial / uncertainty / exposure / evidence.
+import { useMemo, useState } from "react";
+import { FlaskConical, AlertTriangle, MapPin, BookOpen, Activity } from "lucide-react";
+import { useResearchDashboard } from "./api";
+import type { MetricBlock, ResearchDashboard, YearEntry } from "./types";
+import { CiBars, GroupedBars, LineChart } from "./charts";
+import { StationMap } from "./StationMap";
+import { useI18n } from "../i18n/useI18n";
+
+const YEARS = ["2023", "2024", "2025", "2026"] as const;
+type Tab = "overview" | "failure" | "timeseries" | "daynight" | "spatial" | "uncertainty" | "exposure" | "evidence";
+type MetricKey = "mae_c" | "rmse_c" | "mbe_c" | "pearson_r";
+
+const BANNER_ICONS = [FlaskConical, AlertTriangle, MapPin, BookOpen] as const;
+
+function qcClass(grade: string): string {
+  if (grade === "QC-LABELLED") return "qc-ok";
+  if (grade === "PARTIAL-QC") return "qc-warn";
+  return "qc-bad";
+}
+
+function metricOf(block: MetricBlock | undefined, key: MetricKey): number | null {
+  if (!block) return null;
+  const value = block[key];
+  return typeof value === "number" ? value : null;
+}
+
+function OverviewTab({ data, year }: { data: ResearchDashboard; year: string }) {
+  const { t } = useI18n();
+  const [metric, setMetric] = useState<MetricKey>("mae_c");
+  const entry: YearEntry = data.years[year];
+  const chosen = entry.chosen_model || "B";
+  const metricLabels: Record<MetricKey, string> = {
+    mae_c: t("research.metric.mae"), rmse_c: t("research.metric.rmse"),
+    mbe_c: t("research.metric.mbe"), pearson_r: t("research.metric.r"),
+  };
+  const roleLabel = entry.role === "training" ? t("research.role.training")
+    : entry.role === "model_selection_validation" ? t("research.role.selection")
+    : entry.role === "retrospective_test_partial_window_previously_used" ? t("research.role.testPartial")
+    : t("research.role.test");
+
+  const groups: { label: string; bars: { label: string; color: string; value: number }[] }[] = [];
+  if (year === "2025" || year === "2026") {
+    const subset = entry.exposure_variants ? undefined : undefined;
+    void subset;
+    const metrics = entry.metrics as Record<string, Record<string, MetricBlock>> | undefined;
+    if (metrics) {
+      for (const [subsetName, models] of Object.entries(metrics)) {
+        if (subsetName === "chosen") continue;
+        groups.push({
+          label: subsetName === "full_summer" ? t("research.full")
+            : subsetName === "non_exposed_summer" ? t("research.excludeNote")
+            : subsetName,
+          bars: [
+            { label: "A", color: "#8aa9c6", value: metricOf(models.A, metric) ?? 0 },
+            { label: chosen, color: "#ff8a4c", value: metricOf(models[chosen] as MetricBlock, metric) ?? 0 },
+          ],
+        });
+      }
+    }
+  }
+  return (
+    <section className="research-section">
+      <div className="research-toolbar">
+        <label htmlFor="rv-metric">{t("research.metric")}</label>
+        <select id="rv-metric" value={metric} onChange={(e) => setMetric(e.target.value as MetricKey)}>
+          {(["mae_c", "rmse_c", "mbe_c", "pearson_r"] as MetricKey[]).map((key) => (
+            <option key={key} value={key}>{metricLabels[key]}</option>
+          ))}
+        </select>
+        <span className="research-pill">{roleLabel}</span>
+        <span className={`research-pill ${qcClass(entry.qc_grade)}`}>{entry.qc_grade}</span>
+        <span className="research-pill">{t("research.overview.n", { n: entry.sample_count, d: entry.local_dates })}</span>
+      </div>
+      {groups.length > 0 ? (
+        <GroupedBars groups={groups} unit={metricLabels[metric]} />
+      ) : year === "2024" ? (
+        <p className="research-note">{entry.role_label} — see the “Calibration Failure” tab; the selection-year A/B gap is {entry.failure ? Math.abs(entry.failure.delta_c).toFixed(4) : "—"} °C.</p>
+      ) : (
+        <p className="research-note">{entry.note || entry.role_label}</p>
+      )}
+      {entry.failure && (
+        <p className="research-note research-warn">{t("research.failure.intro", {
+          train: entry.failure.train_bias_2023_c.toFixed(4),
+          actual: entry.failure.actual_bias_2024_c.toFixed(4),
+          over: entry.failure.overcorrection_c.toFixed(4),
+          delta: Math.abs(entry.failure.delta_c).toFixed(4),
+        })}</p>
+      )}
+    </section>
+  );
+}
+
+function FailureTab({ data }: { data: ResearchDashboard }) {
+  const { t } = useI18n();
+  const failure = data.years["2024"].failure;
+  if (!failure) return null;
+  const monthNames = ["Jun", "Jul", "Aug", "Sep"];
+  const groups = failure.monthly.map((m) => ({
+    label: monthNames[m.month - 6] ?? String(m.month),
+    bars: [
+      { label: "A", color: "#8aa9c6", value: m.mae_A },
+      { label: "B", color: m.delta_B_minus_A > 0 ? "#ff9b6a" : "#ff8a4c", value: m.mae_B },
+    ],
+  }));
+  const biasYears = Object.entries(data.years).map(([year, entry]) => ({
+    label: year, color: "#7d93ad", value: entry.bias_mean_c,
+  }));
+  return (
+    <section className="research-section">
+      <h3>{t("research.failure.title")}</h3>
+      <p className="research-note research-warn">{t("research.failure.intro", {
+        train: failure.train_bias_2023_c.toFixed(4), actual: failure.actual_bias_2024_c.toFixed(4),
+        over: failure.overcorrection_c.toFixed(4), delta: Math.abs(failure.delta_c).toFixed(4),
+      })}</p>
+      <p className="research-note research-warn">{t("research.failure.days", { worse: failure.days_calibration_worse, total: failure.days_total })}</p>
+      <h4>{t("research.failure.monthly")}</h4>
+      <GroupedBars groups={groups} unit={t("research.metric.mae")} highlightLabels={["B"]} />
+      <h4>{t("research.failure.biasDist")}</h4>
+      <GroupedBars groups={[{ label: "", bars: biasYears }]} unit={t("research.metric.mbe")} />
+      <p className="research-note">{t("research.failure.thresholdNote")}</p>
+      <p className="research-note">{failure.label}</p>
+    </section>
+  );
+}
+
+function TimeseriesTab({ data, year }: { data: ResearchDashboard; year: string }) {
+  const { t } = useI18n();
+  const entry = data.years[year];
+  const [useUtc, setUseUtc] = useState(false);
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+  const bias = data.calibration.bias_train_2023_c;
+  const points = useMemo(() => {
+    const from = start ? new Date(`${start}T00:00:00+08:00`).getTime() / 1000 : -Infinity;
+    const to = end ? new Date(`${end}T23:00:00+08:00`).getTime() / 1000 : Infinity;
+    return entry.timeseries.filter((p) => p.t >= from && p.t <= to);
+  }, [entry.timeseries, start, end]);
+  const fmt = (t: number) => {
+    const date = new Date(t * 1000);
+    return useUtc ? date.toISOString().slice(0, 16).replace("T", " ") + "Z"
+      : date.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", dateStyle: "short", timeStyle: "short" });
+  };
+  void fmt;
+  const series = [
+    { label: t("research.ts.station"), color: "#2fbf9b", points: points.map((p) => ({ t: p.t, v: p.s })) },
+    { label: t("research.ts.era5"), color: "#8aa9c6", points: points.map((p) => ({ t: p.t, v: p.e })) },
+    { label: t("research.ts.calibrated", { bias: bias.toFixed(2) }), color: "#ff8a4c", points: points.map((p) => ({ t: p.t, v: p.e + bias })) },
+  ];
+  return (
+    <section className="research-section">
+      <div className="research-toolbar">
+        <label htmlFor="rv-start">{t("research.ts.range")}</label>
+        <input id="rv-start" type="date" value={start} onChange={(e) => setStart(e.target.value)} />
+        <input id="rv-end" type="date" aria-label="end date" value={end} onChange={(e) => setEnd(e.target.value)} />
+        <label htmlFor="rv-utc">
+          <input id="rv-utc" type="checkbox" checked={useUtc} onChange={(e) => setUseUtc(e.target.checked)} />
+          {useUtc ? t("research.ts.utc") : t("research.ts.bjt")}
+        </label>
+      </div>
+      <LineChart series={series} unit="°C" />
+      <p className="research-note">Asia/Shanghai default; missing hours stay missing — no synthetic fill.</p>
+    </section>
+  );
+}
+
+function DayNightTab({ data }: { data: ResearchDashboard }) {
+  const { t } = useI18n();
+  const years = data.day_night.years;
+  const groups = Object.entries(years).map(([year, models]) => ({
+    label: year,
+    bars: [
+      { label: `${t("research.daynight.day")} A`, color: "#8aa9c6", value: models.A.day_mae_bjt ?? 0 },
+      { label: `${t("research.daynight.night")} A`, color: "#4d6d94", value: models.A.night_mae_bjt ?? 0 },
+      { label: `${t("research.daynight.day")} B`, color: "#ff8a4c", value: models.B.day_mae_bjt ?? 0 },
+      { label: `${t("research.daynight.night")} B`, color: "#c96a3a", value: models.B.night_mae_bjt ?? 0 },
+    ],
+  }));
+  const mislabelled = years["2025"].A.hours_mislabelled_by_utc_split ?? 0;
+  const total = years["2025"].A.n_hours ?? 1;
+  return (
+    <section className="research-section">
+      <h3>{t("research.daynight.title")}</h3>
+      <p className="research-note research-warn">{t("research.daynight.warning")}</p>
+      <p className="research-note">{t("research.daynight.mislabelled", { n: mislabelled, total })}</p>
+      <GroupedBars groups={groups} unit={t("research.metric.mae")} />
+    </section>
+  );
+}
+
+function SpatialTab({ data }: { data: ResearchDashboard }) {
+  const { t } = useI18n();
+  return (
+    <section className="research-section">
+      <h3>{t("research.spatial.title")}</h3>
+      <StationMap spatial={data.spatial} />
+      <ul className="research-flags">
+        {data.spatial.limitation_flags.map((flag) => (
+          <li key={flag}><AlertTriangle size={13} aria-hidden />{flag}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function UncertaintyTab({ data }: { data: ResearchDashboard }) {
+  const { t } = useI18n();
+  const blocks = Object.entries(data.uncertainty.blocks);
+  const items = blocks.map(([key, b]) => ({
+    label: key.replace("_block", " · "), point: b.point_hour_weighted_c,
+    lo: b.ci95_c[0], hi: b.ci95_c[1], containsZero: b.contains_zero,
+  }));
+  const train = data.uncertainty.train_resample_scored_on_2025;
+  return (
+    <section className="research-section">
+      <h3>{t("research.unc.title")}</h3>
+      <CiBars items={items} unit="°C" />
+      {train && (
+        <>
+          <h4>{t("research.unc.train")}</h4>
+          <CiBars items={[
+            { label: "bias 2023", point: train.bias_point_c ?? 0, lo: train.bias_ci95_c[0], hi: train.bias_ci95_c[1], containsZero: train.bias_ci95_c[0] <= 0 },
+            { label: "adv. 2025", point: train.advantage_point_c ?? 0, lo: train.advantage_ci95_c[0], hi: train.advantage_ci95_c[1], containsZero: train.advantage_ci95_c[0] <= 0 },
+          ]} unit="°C" />
+        </>
+      )}
+      <p className="research-note">{t("research.unc.limit")}</p>
+      <p className="research-note">{data.uncertainty.method_limit}</p>
+    </section>
+  );
+}
+
+function ExposureTab({ data }: { data: ResearchDashboard }) {
+  const { t } = useI18n();
+  const occ = data.occupational;
+  const windowNames = Object.keys(occ.windows_bjt);
+  const years = Object.keys(occ.years);
+  const groups = years.map((year) => ({
+    label: year,
+    bars: windowNames.map((name, i) => {
+      const stats = occ.years[year][name] as { mean_c?: number } | undefined;
+      const colors = ["#4d6d94", "#2fbf9b", "#ff8a4c", "#c96a3a"];
+      return { label: name, color: colors[i % colors.length], value: stats?.mean_c ?? 0 };
+    }),
+  }));
+  return (
+    <section className="research-section">
+      <h3>{t("research.exp.title")}</h3>
+      <p className="research-note research-warn">{t("research.exp.note")}</p>
+      <GroupedBars groups={groups} unit="°C mean" />
+      <ul className="research-flags">
+        {occ.restrictions.map((r) => <li key={r}><AlertTriangle size={13} aria-hidden />{r}</li>)}
+      </ul>
+    </section>
+  );
+}
+
+function EvidenceTab({ data }: { data: ResearchDashboard }) {
+  const { t } = useI18n();
+  return (
+    <section className="research-section">
+      <h3><BookOpen size={15} aria-hidden /> {t("research.ev.title")}</h3>
+      <h4>{t("research.ev.knownIssues")}</h4>
+      <ul className="research-flags">
+        {data.meta.known_issues.map((issue) => (
+          <li key={issue.id}><AlertTriangle size={13} aria-hidden /><div><strong>{issue.id}</strong> [{issue.status}]<br />{issue.disclosure}</div></li>
+        ))}
+      </ul>
+      <h4>{t("research.ev.sources")}</h4>
+      <table className="research-table">
+        <thead><tr><th>source</th><th>sha256 (16)</th></tr></thead>
+        <tbody>
+          {Object.entries(data.meta.sources).map(([path, info]) => (
+            <tr key={path}><td>{path}</td><td><code>{info.sha256.slice(0, 16)}…</code></td></tr>
+          ))}
+        </tbody>
+      </table>
+      <h4>Evidence index</h4>
+      <ul className="research-flags">
+        {data.evidence.map((ev) => <li key={ev.id}><Activity size={13} aria-hidden /><div><strong>{ev.id}</strong> {ev.desc} <code>{ev.source}</code></div></li>)}
+      </ul>
+    </section>
+  );
+}
+
+export function ResearchValidation() {
+  const { t } = useI18n();
+  const query = useResearchDashboard();
+  const [tab, setTab] = useState<Tab>("overview");
+  const [year, setYear] = useState<string>("2025");
+  const tabs: { key: Tab; label: string }[] = [
+    { key: "overview", label: t("research.tab.overview") },
+    { key: "failure", label: t("research.tab.failure") },
+    { key: "timeseries", label: t("research.tab.timeseries") },
+    { key: "daynight", label: t("research.tab.daynight") },
+    { key: "spatial", label: t("research.tab.spatial") },
+    { key: "uncertainty", label: t("research.tab.uncertainty") },
+    { key: "exposure", label: t("research.tab.exposure") },
+    { key: "evidence", label: t("research.tab.evidence") },
+  ];
+  if (query.isLoading) return <main className="app-shell research-shell"><p className="research-note">{t("research.loading")}</p></main>;
+  if (query.isError || !query.data) {
+    return (
+      <main className="app-shell research-shell">
+        <div className="error-screen"><span className="eyebrow">RESEARCH ONLY</span><h1>{t("research.error")}</h1><ul className="research-flags">{(query.error as string[]).map((e) => <li key={e}>{e}</li>)}</ul></div>
+      </main>
+    );
+  }
+  const data = query.data;
+  return (
+    <main className="app-shell research-shell">
+      <div className="research-banner" role="note" aria-label={t("research.banner")}>
+        {BANNER_ICONS.map((Icon, i) => <Icon key={i} size={14} aria-hidden />)}
+        <span>{t("research.banner")}</span>
+        <span className="research-version">{data.meta.research_version} · method {data.meta.method_version} · git {data.meta.git_head.slice(0, 7)}</span>
+      </div>
+      <header className="research-header">
+        <h2>{t("research.title")}</h2>
+        <p>{t("research.subtitle")}</p>
+      </header>
+      <nav className="research-tabs" aria-label="research sections">
+        {tabs.map((item) => (
+          <button key={item.key} className={tab === item.key ? "active" : ""} onClick={() => setTab(item.key)} aria-current={tab === item.key ? "page" : undefined}>
+            {item.label}
+          </button>
+        ))}
+      </nav>
+      {(tab === "overview" || tab === "timeseries") && (
+        <div className="research-toolbar" role="group" aria-label={t("research.year")}>
+          {YEARS.map((y) => (
+            <button key={y} className={`research-year ${year === y ? "active" : ""}`} onClick={() => setYear(y)} aria-pressed={year === y}>
+              {y}
+              <span className={`qc-dot ${qcClass(data.years[y].qc_grade)}`} aria-hidden />
+            </button>
+          ))}
+        </div>
+      )}
+      {tab === "overview" && <OverviewTab data={data} year={year} />}
+      {tab === "failure" && <FailureTab data={data} />}
+      {tab === "timeseries" && <TimeseriesTab data={data} year={year} />}
+      {tab === "daynight" && <DayNightTab data={data} />}
+      {tab === "spatial" && <SpatialTab data={data} />}
+      {tab === "uncertainty" && <UncertaintyTab data={data} />}
+      {tab === "exposure" && <ExposureTab data={data} />}
+      {tab === "evidence" && <EvidenceTab data={data} />}
+    </main>
+  );
+}

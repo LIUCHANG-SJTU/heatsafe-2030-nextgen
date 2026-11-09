@@ -1,0 +1,79 @@
+{
+  "artifact": "research_dashboard_v1",
+  "git_head": "022a3d6c1e44d4ce3a1de097c0829902bc1a9fb3",
+  "created_from_head_note": "generated at this HEAD; the commit containing it is its child",
+  "sources": {
+    "research/occupational_heat/data_derived/seasonal_v1/dataset_manifest.json": {
+      "sha256": "e4195cdc653c22d5532fc77063c7d5dea25f2f73617546545bd40ea8ba943905",
+      "role": "json_source"
+    },
+    "research/occupational_heat/data_derived/seasonal_v1/pairs_2023.csv": {
+      "sha256": "ba8e79bc92efe7f9e175142bdfe4e463971d01dc17c3cf0b6a24ac717bb236dd",
+      "role": "frozen_pairs"
+    },
+    "research/occupational_heat/data_derived/seasonal_v1/pairs_2024.csv": {
+      "sha256": "3daeea47fa062aa8c6fa247e27c38c48e6f5568946a7d09eb3f3f1af64243304",
+      "role": "frozen_pairs"
+    },
+    "research/occupational_heat/data_derived/seasonal_v1/pairs_2025.csv": {
+      "sha256": "63f7eb36aa515167b4371111e58794b74696b5c95d883434652a43531613d0b7",
+      "role": "frozen_pairs"
+    },
+    "research/occupational_heat/data_derived/seasonal_v1/pairs_2026.csv": {
+      "sha256": "22600e9e81de6caa9577e8879bed0b5e38a806e057e7e1870049ee942ec0e304",
+      "role": "frozen_pairs"
+    },
+    "research/occupational_heat/results/phase25/cross_year_evaluation.json": {
+      "sha256": "def8e7dcded2cde3f4548875499de091bb1444be13bea56077e8c69c46b8fd20",
+      "role": "json_source"
+    },
+    "research/occupational_heat/results/phase25/model_selection.json": {
+      "sha256": "08681a46a160d847a6698f3834cf7673a6c9559cb0ff96e18511a715f80331e1",
+      "role": "json_source"
+    },
+    "research/occupational_heat/results/phase25/occupational_exposure_windows.json": {
+      "sha256": "afc1ec296fd80f74fcf7e7a2b2105c2e5630f70644cc8f1fa19ca09b448b4dc3",
+      "role": "json_source"
+    },
+    "research/occupational_heat/results/phase251/bias_distribution_by_year.json": {
+      "sha256": "343e98135ee8213ca348c485d4d503fcf578ea58b5baf93b449a0078e6d60c0f",
+      "role": "json_source"
+    },
+    "research/occupational_heat/results/phase251/bootstrap_sensitivity.json": {
+      "sha256": "5fc27cc16e5ec070b5da147936b85d38802a3810f48d133dfd88e14f653ac24b",
+      "role": "json_source"
+    },
+    "research/occupational_heat/results/phase251/ghcnh_qc_audit.json": {
+      "sha256": "c9068327034df1adab9656e7251314485e125ec2146fa933df26f72de3e36d30",
+      "role": "json_source"
+    },
+    "research/occupational_heat/results/phase251/manifest_integrity_audit.json": {
+      "sha256": "9667bbfbb883e4962781216231ba8285ddfb30e48af69cc620e702059e7c79dd",
+      "role": "json_source"
+    },
+    "research/occupational_heat/results/phase251/strict_nonexposed_evaluation.json": {
+      "sha256": "ab7c866b3e7598806b848787ba931f1020b0b74aea0727582307f72a892cb46c",
+      "role": "json_source"
+    },
+    "research/occupational_heat/results/phase251/timezone_corrected_evaluation.json": {
+      "sha256": "769ff072f79efe5237e4dbbcbc16cde966cdf2dd6eb5f87c6cb78a70f7576e7d",
+      "role": "json_source"
+    },
+    "research/occupational_heat/results/phase251/year_2024_negative_transfer.json": {
+      "sha256": "ac913b5df4538ff4e479a6582b2c1445737e11bfe22767681b6b97806d9a9826",
+      "role": "json_source"
+    }
+  },
+  "outputs": {
+    "research_dashboard_v1.json": "ad7859cf5af5de8a7d4d02202cffb35afb24252e3733d0c77c63c513eada00b2"
+  },
+  "frontend_copy": {
+    "path": "frontend/public/research/research_dashboard_v1.json",
+    "sha256": "ad7859cf5af5de8a7d4d02202cffb35afb24252e3733d0c77c63c513eada00b2"
+  },
+  "checks": {
+    "all_source_hashes_verified": true,
+    "schema_sections_present": true,
+    "known_issues_disclosed": true
+  }
+}

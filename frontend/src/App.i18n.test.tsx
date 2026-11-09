@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
 vi.mock("./components/MapView", () => ({ MapView: () => <div data-testid="map" /> }));
+vi.mock("./research/StationMap", () => ({ StationMap: () => <div data-testid="station-map" /> }));
 vi.mock("./hooks/useDemo", () => ({
   useDemo: () => ({
     data: {

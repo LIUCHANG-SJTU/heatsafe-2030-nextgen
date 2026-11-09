@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { ResearchValidation } from "./research/ResearchValidation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Bot, Download, ExternalLink, Layers3, Menu, X } from "lucide-react";
+import { Bot, Download, ExternalLink, FlaskConical, Layers3, Menu, X } from "lucide-react";
 import type { MetricKey } from "./api/types";
 import { useDemo, useDemoGrids, useGridActions, useGridDetail } from "./hooks/useDemo";
 import { useFixture } from "./api/demoApi";
@@ -16,7 +17,7 @@ import "./styles/globals.css";
 const queryClient = new QueryClient();
 const layers: MetricKey[] = ["risk_score", "hazard_score", "exposure_score", "vulnerability_score", "adaptive_capacity_gap", "population_total", "lst_median_c", "green_fraction_land", "water_fraction_grid"];
 
-function Dashboard() {
+function Dashboard({ onOpenResearch }: { onOpenResearch: () => void }) {
   const { locale, setLocale, t } = useI18n();
   const demo = useDemo(); const grids = useDemoGrids();
   const [metric, setMetric] = useState<MetricKey>("risk_score"); const [selected, setSelected] = useState<string | null>(null); const [navOpen, setNavOpen] = useState(false); const [agentOpen, setAgentOpen] = useState(false); const [agentHighlights, setAgentHighlights] = useState<string[]>([]);
@@ -40,7 +41,7 @@ function Dashboard() {
     [t("kpi.riskP90"), summary?.risk_p90 == null ? "—" : formatScore(summary.risk_p90), t("kpi.riskP90Sub")],
     [t("kpi.temporal"), demo.data?.temporal_context?.temporal_severity_score?.toFixed(4) || "—", t("kpi.temporalSub")],
   ];
-  return <main className="app-shell"><header className="topbar"><div className="brand"><div className="brand-mark">HS</div><div><h1>HeatSafe 2030</h1><p>{t("brand.subtitle")}</p></div></div><nav className={navOpen ? "mobile-nav open" : "mobile-nav"}>{[["overview", "nav.overview"], ["map", "nav.map"], ["hotspots", "nav.hotspots"], ["drivers", "nav.drivers"], ["methodology", "nav.methodology"]].map(([id, key]) => <a href={`#${id}`} key={id} onClick={() => setNavOpen(false)}>{t(key as Parameters<typeof t>[0])}</a>)}</nav><div className="top-actions"><span className="badge real">{t("status.realData")}</span><span className="badge dark">{t("status.hangzhouDemo")}</span><div className="locale-switch" role="group" aria-label={t("aria.language")}><button aria-pressed={locale === "zh-CN"} onClick={() => setLocale("zh-CN")}>{t("language.zh")}</button><button aria-pressed={locale === "en"} onClick={() => setLocale("en")}>{t("language.en")}</button></div><button className="icon-button agent-open-button" aria-label={t("aria.openAgent")} title={t("aria.openAgent")} onClick={() => setAgentOpen(true)}><Bot size={18} /><span className="agent-entry-label">{t("agent.entry")}</span></button><button className="icon-button menu-button" aria-label={t("aria.toggleNav")} onClick={() => setNavOpen(!navOpen)}>{navOpen ? <X size={20} /> : <Menu size={20} />}</button></div></header>
+  return <main className="app-shell"><header className="topbar"><div className="brand"><div className="brand-mark">HS</div><div><h1>HeatSafe 2030</h1><p>{t("brand.subtitle")}</p></div></div><nav className={navOpen ? "mobile-nav open" : "mobile-nav"}>{[["overview", "nav.overview"], ["map", "nav.map"], ["hotspots", "nav.hotspots"], ["drivers", "nav.drivers"], ["methodology", "nav.methodology"]].map(([id, key]) => <a href={`#${id}`} key={id} onClick={() => setNavOpen(false)}>{t(key as Parameters<typeof t>[0])}</a>)}<a href="#/research/validation" className="research-nav-link" onClick={(e) => { e.preventDefault(); setNavOpen(false); onOpenResearch(); }}><FlaskConical size={13} aria-hidden /> {t("nav.research")}</a></nav><div className="top-actions"><span className="badge real">{t("status.realData")}</span><span className="badge dark">{t("status.hangzhouDemo")}</span><div className="locale-switch" role="group" aria-label={t("aria.language")}><button aria-pressed={locale === "zh-CN"} onClick={() => setLocale("zh-CN")}>{t("language.zh")}</button><button aria-pressed={locale === "en"} onClick={() => setLocale("en")}>{t("language.en")}</button></div><button className="icon-button agent-open-button" aria-label={t("aria.openAgent")} title={t("aria.openAgent")} onClick={() => setAgentOpen(true)}><Bot size={18} /><span className="agent-entry-label">{t("agent.entry")}</span></button><button className="icon-button menu-button" aria-label={t("aria.toggleNav")} onClick={() => setNavOpen(!navOpen)}>{navOpen ? <X size={20} /> : <Menu size={20} />}</button></div></header>
     <div className="content"><section id="overview" className="hero"><div><span className="eyebrow">{t("hero.eyebrow")}</span><h2 aria-label={t("hero.slogan")}>{t("hero.titleBefore")}<em>{t("hero.titleEmphasis")}</em>{t("hero.titleAfter")}</h2><p>{t("hero.description")}</p></div><div className="hero-meta"><span>{t("hero.event")}</span><strong>{String(demo.data?.aoi?.event?.date || demo.data?.event?.acquisition_datetime || "—").slice(0, 10)}</strong><small>{t("hero.scope")}</small></div></section>
       <section className="kpi-row">{kpis.map(([label, value, sub]) => <div className="kpi" key={String(label)}><span>{label}</span><strong>{value ?? "—"}</strong><small>{sub}</small></div>)}</section>
       <section id="map" className="map-section"><div className="section-title"><div><span className="eyebrow">{t("map.eyebrow")}</span><h2>{t("map.title")}</h2></div><div className="map-actions"><button className="outline-button" onClick={exportGeoJson} disabled={!grids.data}><Download size={16} />{t("map.export")}</button><span className="api-status"><span /> API v1 · {demo.data?.qa_contract_version || t("status.apiLoading")}</span></div></div><div className="map-layout"><div className="map-frame">{grids.data ? <MapView grids={grids.data} metric={metric} selectedId={selectedId} agentHighlightIds={agentHighlights} onSelect={setSelected} /> : <div className="loading-map">{t("map.loading", { count: 400 })}</div>}<div className="layer-control"><div className="layer-header"><Layers3 size={16} /><strong>{t("map.layerControl")}</strong></div>{layers.map((layer) => <button key={layer} aria-pressed={metric === layer} className={metric === layer ? "active" : ""} onClick={() => setMetric(layer)}>{t(`layers.${layer}` as Parameters<typeof t>[0])}</button>)}<MapLegend metric={metric} /></div></div><SelectedGridPanel grid={detail.data || null} loading={detail.isLoading && Boolean(selectedId)} actionPlan={gridActions.data || null} actionLoading={gridActions.isLoading && detail.data?.analysis_status === "ANALYZABLE_LAND"} actionError={gridActions.error instanceof Error ? gridActions.error.message : null} /></div></section>
@@ -60,4 +61,32 @@ function MapLegend({ metric }: { metric: MetricKey }) {
 }
 
 function Source({ title, role, detail }: { title: string; role: string; detail: string }) { return <article className="source-card"><span className="source-dot" /><h3>{title}</h3><b>{role}</b><p>{detail}</p></article>; }
-export default function App() { return <I18nProvider><QueryClientProvider client={queryClient}><Dashboard /></QueryClientProvider></I18nProvider>; }
+
+// Phase 2.6: hash-based view switch keeps the production dashboard and the
+// RESEARCH_ONLY studio in separate data domains — research data is never
+// rendered inside the risk-map analysis flow.
+function useHashView(): ["dashboard" | "research", (view: "dashboard" | "research") => void] {
+  const read = (): "dashboard" | "research" => (window.location.hash === "#/research/validation" ? "research" : "dashboard");
+  const [view, setView] = useState<"dashboard" | "research">(read);
+  useEffect(() => {
+    const onChange = () => setView(read());
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+  const navigate = (next: "dashboard" | "research") => {
+    window.location.hash = next === "research" ? "#/research/validation" : "";
+    setView(next);
+  };
+  return [view, navigate];
+}
+
+export default function App() {
+  const [view, navigate] = useHashView();
+  return (
+    <I18nProvider>
+      <QueryClientProvider client={queryClient}>
+        {view === "research" ? <ResearchValidation /> : <Dashboard onOpenResearch={() => navigate("research")} />}
+      </QueryClientProvider>
+    </I18nProvider>
+  );
+}
