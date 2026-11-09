@@ -1,0 +1,27 @@
+[
+  {
+    "train_length_days": 6,
+    "bias_2023_c": 0.8776,
+    "bias_2024_c": 1.0358
+  },
+  {
+    "train_length_days": 14,
+    "bias_2023_c": 1.2505,
+    "bias_2024_c": 1.194
+  },
+  {
+    "train_length_days": 30,
+    "bias_2023_c": 1.1762,
+    "bias_2024_c": 0.874
+  },
+  {
+    "train_length_days": 60,
+    "bias_2023_c": 1.1733,
+    "bias_2024_c": 0.8705
+  },
+  {
+    "train_length_days": "full",
+    "bias_2023_c": 1.2475,
+    "bias_2024_c": 0.4835
+  }
+]

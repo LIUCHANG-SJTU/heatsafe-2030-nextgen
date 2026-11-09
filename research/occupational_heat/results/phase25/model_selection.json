@@ -1,0 +1,86 @@
+{
+  "train_year": 2023,
+  "select_year": 2024,
+  "metrics": {
+    "A": {
+      "n_hours": 2200,
+      "n_days": 93,
+      "mae_c": 1.35,
+      "rmse_c": 1.715,
+      "mbe_c": 0.484,
+      "pearson_r": 0.946,
+      "th32": {
+        "tp": 599,
+        "fp": 50,
+        "tn": 1345,
+        "fn": 206,
+        "precision": 0.923,
+        "recall": 0.7441
+      },
+      "th35": {
+        "tp": 281,
+        "fp": 39,
+        "tn": 1749,
+        "fn": 131,
+        "precision": 0.8781,
+        "recall": 0.682
+      },
+      "day_mae_c": 1.485,
+      "night_mae_c": 1.215
+    },
+    "B": {
+      "n_hours": 2200,
+      "n_days": 93,
+      "mae_c": 1.346,
+      "rmse_c": 1.814,
+      "mbe_c": -0.764,
+      "pearson_r": 0.946,
+      "th32": {
+        "tp": 721,
+        "fp": 126,
+        "tn": 1269,
+        "fn": 84,
+        "precision": 0.8512,
+        "recall": 0.8957
+      },
+      "th35": {
+        "tp": 349,
+        "fp": 88,
+        "tn": 1700,
+        "fn": 63,
+        "precision": 0.7986,
+        "recall": 0.8471
+      },
+      "day_mae_c": 1.464,
+      "night_mae_c": 1.227
+    },
+    "C": {
+      "n_hours": 2200,
+      "n_days": 93,
+      "mae_c": 1.354,
+      "rmse_c": 1.825,
+      "mbe_c": -0.763,
+      "pearson_r": 0.9458,
+      "th32": {
+        "tp": 714,
+        "fp": 123,
+        "tn": 1272,
+        "fn": 91,
+        "precision": 0.853,
+        "recall": 0.887
+      },
+      "th35": {
+        "tp": 352,
+        "fp": 93,
+        "tn": 1695,
+        "fn": 60,
+        "precision": 0.791,
+        "recall": 0.8544
+      },
+      "day_mae_c": 1.465,
+      "night_mae_c": 1.242
+    }
+  },
+  "chosen_model": "B",
+  "rule": "lowest MAE on select year; decided before any test-year metric was computed"
+}

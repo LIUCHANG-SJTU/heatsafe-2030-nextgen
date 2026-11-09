@@ -1,0 +1,132 @@
+{
+  "dataset": "seasonal_v1",
+  "git_head": "294e88ce188963fca0247213cdce3cc65416c786",
+  "created_at": "2026-11-09T09:23:18.906366+00:00",
+  "config": {
+    "window": "Jun01-Aug31 (UTC)",
+    "years": [
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "era5_cell": {
+      "lat": 30.2,
+      "lon": 120.4
+    },
+    "matching": "match_to_targets scheme B",
+    "local_tz": "Asia/Shanghai",
+    "columns": [
+      "station_id",
+      "observation_time_utc",
+      "era5_valid_time_utc",
+      "local_date",
+      "local_hour",
+      "station_temperature_c",
+      "era5_temperature_c",
+      "residual_c",
+      "observation_quality",
+      "report_type",
+      "source_product",
+      "source_version",
+      "station_latitude",
+      "station_longitude",
+      "era5_grid_latitude",
+      "era5_grid_longitude",
+      "time_offset_minutes",
+      "source_sha256"
+    ]
+  },
+  "inputs": {
+    "GHCNh_CHI0000ZSHC_2023.parquet": "628bc5f2839f06ad843026ad713959ecef4dcf41da4421d8c9f796b10e687980",
+    "GHCNh_CHI0000ZSHC_2024.parquet": "9ff5e5dcdb1e398e42f5dae11918440bccdc087341fca52edc0abcc5751271de",
+    "GHCNh_CHI0000ZSHC_2025.parquet": "ee8bc79316f326b5ea623b0fd19c8eb0fbd7e2b3cc1ee19d4333defabf382748",
+    "GHCNh_CHI0000ZSHC_2026.parquet": "5ade70afd6dfac3bf86aa813cfe3323a0381d0facb766c7f7ecc655bf2a756d5"
+  },
+  "era5_raw": {
+    "era5_summer_2023_06.inner.nc": "c3584e7dd338f88c8a7266459dd7441e6e6b3496057d641864aa13327fa21de8",
+    "era5_summer_2023_06.nc": "0c68050e8962c422c510b50c1f9028338f296fd1a7159173ddf97f1d65a81b17",
+    "era5_summer_2023_07.inner.nc": "da84b4540f9a847583dc5b90bb31e34c6b6cc55a748c6708ee67f03f6360f428",
+    "era5_summer_2023_07.nc": "2e1bf4390f08b00a5a73e7ff4bf06401614f562f3883774cdede103ff7d04cb9",
+    "era5_summer_2023_08.inner.nc": "867877c0a37585d04abe1aafaa138852dccc8dea6057c4666446463aacf273d6",
+    "era5_summer_2023_08.nc": "6f4bb29fed1117e74aee3c950118b678d86293d7c6ec2888e2b1cefdcdd0425c",
+    "era5_summer_2023_hourly.csv": "f4ee40fda9d6fb61fb9625c3f43c3542efc0182f75582e7cf5758798ed7642e9",
+    "era5_summer_2024_06.inner.nc": "ece5eb25b283cdb41789072ce2ff4eae74c8c1d8f30d86941779413641ffbb02",
+    "era5_summer_2024_06.nc": "4c604f27d129c4506aade0cea50d1f15ed232be2d86e614ccf50365c4d6c095e",
+    "era5_summer_2024_07.inner.nc": "a515e9e221c705245b48f42415977ceca859704d7aef547154176f3b1fb0cd4e",
+    "era5_summer_2024_07.nc": "f84f517b233de9614ddd8b983394bdc98fba30068c79448e07f9ecfbae43a281",
+    "era5_summer_2024_08.inner.nc": "72d0dd52e801243f89947924348eaa5aa1c1a2d92dfee4e60a767b8820de3e80",
+    "era5_summer_2024_08.nc": "991263b9d499dc0393552a631912d51223b29143685873e1b94e969cd4b8eb34",
+    "era5_summer_2024_hourly.csv": "8c01d6f165ea8ce9cd57b720a5ef71e21ba48dbe23442b6ecbb14ce03fe63f83",
+    "era5_summer_2025_06.inner.nc": "50557636830a9d82ab3d732cc5fb06aeacdb7ece5d02d83331bb951aa6c94242",
+    "era5_summer_2025_06.nc": "f51d4725715e30b37c86547f6d9d1dabeae45c6ee54103a2631bc33411cae9dd",
+    "era5_summer_2025_07.inner.nc": "c87905509a485b31f32337dc6fcc682c2af3f4d667cf92ac541603aff439c219",
+    "era5_summer_2025_07.nc": "50dbe9c814d78ae195f6a6f1c345cdd6accd000d669b6a39e6b747c7bd049156",
+    "era5_summer_2025_08.inner.nc": "fb9445dcca54012b5fb4870a2fe691c61fec52165cc9959a94b2bb58a7bee596",
+    "era5_summer_2025_08.nc": "b72923d1d011b2df85048a87b2680ebbbcf58017130d9b00cd06dd8a9b56cea9",
+    "era5_summer_2025_hourly.csv": "d28603739104da0167014c0f61891d78dac370a86b0d4660928e19ca36f533f8",
+    "era5_summer_2026_06.inner.nc": "545d63f3a0bb2d7b15daeb88b96f2df5d6593e717910bc3905f03bfd4656607c",
+    "era5_summer_2026_06.nc": "c734cc682ff5e3bd36d846a2193cc222c1ba96e1622abab674333dd9bfa6d09d",
+    "era5_summer_2026_07.inner.nc": "a304305cb4509edd894e7478d7b953c9f7e0acac7df444559ea95e7270f32ed4",
+    "era5_summer_2026_07.nc": "ed197f286971a1936288e832a2c2f5f962b407a042d284973e7c977512f0b5ce",
+    "era5_summer_2026_08.inner.nc": "04cf0ba29982ac8250536e974e15349c0cea69bade2f70f2aa967f8e2715adef",
+    "era5_summer_2026_08.nc": "6880680877e9c48a17cc6505ce6736f7ed7d01760253f3227e07f10e03c287b2",
+    "era5_summer_2026_hourly.csv": "a537ba4d30a45c178d634171f37fc041fdef2977818b7a86b248e2a6d7bd4c88",
+    "fetch_log.json": "bdd275a49d1009cc27f352c595d92b25325ce7902dc40bccc73bf7fe94a97e12",
+    "pilot_2023-06-01_14d.inner.nc": "d3c637f0be60a38131377fe6d6e3822150fb35da41af3efab40329853101f2b9",
+    "pilot_2023-06-01_14d.nc": "10dc7c3db9b63a6ac73bde8e3adda3fe145dad6659ff1d0064b56583733ce27f"
+  },
+  "outputs": {
+    "pairs_2023.csv": "ba8e79bc92efe7f9e175142bdfe4e463971d01dc17c3cf0b6a24ac717bb236dd",
+    "pairs_2024.csv": "3daeea47fa062aa8c6fa247e27c38c48e6f5568946a7d09eb3f3f1af64243304",
+    "pairs_2025.csv": "63f7eb36aa515167b4371111e58794b74696b5c95d883434652a43531613d0b7",
+    "pairs_2026.csv": "22600e9e81de6caa9577e8879bed0b5e38a806e057e7e1870049ee942ec0e304",
+    "unmatched_2023.csv": "81fd7406049f828e44fe2ddcf105f0959dd9ea01f2c7813646e046477e9fb075",
+    "unmatched_2024.csv": "f880f1125f876b131164968f7f9226391681890f8be44957e0d3dd8306610778",
+    "unmatched_2025.csv": "d061dc1f6dad5e10c54e7d246045cd6299e3a25542abf8fe5089e6b8ace2a2cf",
+    "unmatched_2026.csv": "4d501d9736d2dcf390ab4f6d2144f2d1ac8de6069a02a163961f1402a83fee5d",
+    "validation_report.json": "3e45d808eed7152e94fd27d517e76c16238eb90db9c221e8710af572e32d9951"
+  },
+  "coverage": {
+    "2023": {
+      "year": 2023,
+      "era5_hours": 2208,
+      "matched_hours": 2203,
+      "unmatched_hours": 5,
+      "local_date_count": 93,
+      "coverage_fraction": 0.9977,
+      "max_offset_min": 30.0,
+      "cross_day_matches": 1
+    },
+    "2024": {
+      "year": 2024,
+      "era5_hours": 2208,
+      "matched_hours": 2200,
+      "unmatched_hours": 8,
+      "local_date_count": 93,
+      "coverage_fraction": 0.9964,
+      "max_offset_min": 30.0,
+      "cross_day_matches": 0
+    },
+    "2025": {
+      "year": 2025,
+      "era5_hours": 2208,
+      "matched_hours": 2203,
+      "unmatched_hours": 5,
+      "local_date_count": 93,
+      "coverage_fraction": 0.9977,
+      "max_offset_min": 30.0,
+      "cross_day_matches": 0
+    },
+    "2026": {
+      "year": 2026,
+      "era5_hours": 2208,
+      "matched_hours": 2207,
+      "unmatched_hours": 1,
+      "local_date_count": 93,
+      "coverage_fraction": 0.9995,
+      "max_offset_min": 30.0,
+      "cross_day_matches": 0
+    }
+  }
+}

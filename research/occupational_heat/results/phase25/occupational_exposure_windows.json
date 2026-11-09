@@ -1,0 +1,216 @@
+{
+  "windows_bjt": {
+    "early": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "standard": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "afternoon": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "late": [
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "truth_source": "station observations (GHCNh); no reanalysis values enter these statistics",
+  "heat_index_note": "no WBGT/heat index computed — required wet-bulb/globe inputs unavailable; dew point QC audited separately",
+  "years": {
+    "2023": {
+      "early": {
+        "n_complete_days": 91,
+        "mean_c": 27.92,
+        "peak_c": 35.0,
+        "hours_ge32": 41,
+        "hours_ge35": 4
+      },
+      "standard": {
+        "n_complete_days": 92,
+        "mean_c": 29.62,
+        "peak_c": 37.0,
+        "hours_ge32": 108,
+        "hours_ge35": 20
+      },
+      "afternoon": {
+        "n_complete_days": 92,
+        "mean_c": 31.74,
+        "peak_c": 39.2,
+        "hours_ge32": 212,
+        "hours_ge35": 87
+      },
+      "late": {
+        "n_complete_days": 92,
+        "mean_c": 31.0,
+        "peak_c": 39.0,
+        "hours_ge32": 173,
+        "hours_ge35": 64
+      },
+      "contrast_early_vs_standard": {
+        "n_paired_days": 91,
+        "early_minus_standard_mean_c": -1.72,
+        "early_minus_standard_median_c": -1.9,
+        "early_direction_consistent_days": 86
+      },
+      "contrast_afternoon_vs_standard": {
+        "n_paired_days": 92,
+        "afternoon_minus_standard_mean_c": 2.12,
+        "afternoon_minus_standard_median_c": 2.5,
+        "afternoon_direction_consistent_days": 77
+      },
+      "extreme_hot_days_station_ge35": 32,
+      "dewpoint_audit": {
+        "note": "dew_point_temperature not part of seasonal_v1 contract; exposure uses temperature only"
+      }
+    },
+    "2024": {
+      "early": {
+        "n_complete_days": 88,
+        "mean_c": 28.49,
+        "peak_c": 37.0,
+        "hours_ge32": 89,
+        "hours_ge35": 11
+      },
+      "standard": {
+        "n_complete_days": 90,
+        "mean_c": 30.25,
+        "peak_c": 39.0,
+        "hours_ge32": 168,
+        "hours_ge35": 69
+      },
+      "afternoon": {
+        "n_complete_days": 91,
+        "mean_c": 33.2,
+        "peak_c": 42.0,
+        "hours_ge32": 231,
+        "hours_ge35": 188
+      },
+      "late": {
+        "n_complete_days": 92,
+        "mean_c": 32.46,
+        "peak_c": 41.0,
+        "hours_ge32": 213,
+        "hours_ge35": 158
+      },
+      "contrast_early_vs_standard": {
+        "n_paired_days": 87,
+        "early_minus_standard_mean_c": -1.91,
+        "early_minus_standard_median_c": -2.15,
+        "early_direction_consistent_days": 83
+      },
+      "contrast_afternoon_vs_standard": {
+        "n_paired_days": 90,
+        "afternoon_minus_standard_mean_c": 2.88,
+        "afternoon_minus_standard_median_c": 3.44,
+        "afternoon_direction_consistent_days": 84
+      },
+      "extreme_hot_days_station_ge35": 54,
+      "dewpoint_audit": {
+        "note": "dew_point_temperature not part of seasonal_v1 contract; exposure uses temperature only"
+      }
+    },
+    "2025": {
+      "early": {
+        "n_complete_days": 91,
+        "mean_c": 28.72,
+        "peak_c": 35.0,
+        "hours_ge32": 57,
+        "hours_ge35": 2
+      },
+      "standard": {
+        "n_complete_days": 91,
+        "mean_c": 30.49,
+        "peak_c": 37.0,
+        "hours_ge32": 166,
+        "hours_ge35": 32
+      },
+      "afternoon": {
+        "n_complete_days": 92,
+        "mean_c": 33.11,
+        "peak_c": 39.2,
+        "hours_ge32": 264,
+        "hours_ge35": 182
+      },
+      "late": {
+        "n_complete_days": 92,
+        "mean_c": 32.29,
+        "peak_c": 39.0,
+        "hours_ge32": 231,
+        "hours_ge35": 136
+      },
+      "contrast_early_vs_standard": {
+        "n_paired_days": 90,
+        "early_minus_standard_mean_c": -1.87,
+        "early_minus_standard_median_c": -2.0,
+        "early_direction_consistent_days": 85
+      },
+      "contrast_afternoon_vs_standard": {
+        "n_paired_days": 91,
+        "afternoon_minus_standard_mean_c": 2.64,
+        "afternoon_minus_standard_median_c": 2.85,
+        "afternoon_direction_consistent_days": 81
+      },
+      "extreme_hot_days_station_ge35": 51,
+      "dewpoint_audit": {
+        "note": "dew_point_temperature not part of seasonal_v1 contract; exposure uses temperature only"
+      }
+    },
+    "2026": {
+      "early": {
+        "n_complete_days": 91,
+        "mean_c": 27.79,
+        "peak_c": 35.0,
+        "hours_ge32": 40,
+        "hours_ge35": 2
+      },
+      "standard": {
+        "n_complete_days": 92,
+        "mean_c": 29.65,
+        "peak_c": 37.0,
+        "hours_ge32": 126,
+        "hours_ge35": 33
+      },
+      "afternoon": {
+        "n_complete_days": 92,
+        "mean_c": 31.77,
+        "peak_c": 39.0,
+        "hours_ge32": 194,
+        "hours_ge35": 106
+      },
+      "late": {
+        "n_complete_days": 92,
+        "mean_c": 31.02,
+        "peak_c": 39.0,
+        "hours_ge32": 159,
+        "hours_ge35": 79
+      },
+      "contrast_early_vs_standard": {
+        "n_paired_days": 91,
+        "early_minus_standard_mean_c": -1.88,
+        "early_minus_standard_median_c": -2.0,
+        "early_direction_consistent_days": 86
+      },
+      "contrast_afternoon_vs_standard": {
+        "n_paired_days": 92,
+        "afternoon_minus_standard_mean_c": 2.12,
+        "afternoon_minus_standard_median_c": 2.25,
+        "afternoon_direction_consistent_days": 82
+      },
+      "extreme_hot_days_station_ge35": 34,
+      "dewpoint_audit": {
+        "note": "dew_point_temperature not part of seasonal_v1 contract; exposure uses temperature only"
+      }
+    }
+  }
+}

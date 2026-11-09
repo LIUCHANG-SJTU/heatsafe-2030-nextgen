@@ -1,0 +1,329 @@
+{
+  "requests": [
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2023-06-01/2023-06-14",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2023-06-01",
+        "2023-06-14"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/pilot_2023-06-01_14d.nc",
+      "sha256": "10dc7c3db9b63a6ac73bde8e3adda3fe145dad6659ff1d0064b56583733ce27f",
+      "bytes": 25542,
+      "fetched_at": "2026-11-09T08:56:21.822584+00:00",
+      "elapsed_s": 26.3
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2023-06-01/2023-06-30",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2023-06-01",
+        "2023-06-30"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2023_06.nc",
+      "sha256": "0c68050e8962c422c510b50c1f9028338f296fd1a7159173ddf97f1d65a81b17",
+      "bytes": 31686,
+      "fetched_at": "2026-11-09T08:58:52.132531+00:00",
+      "elapsed_s": 26.1
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2023-07-01/2023-07-31",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2023-07-01",
+        "2023-07-31"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2023_07.nc",
+      "sha256": "2e1bf4390f08b00a5a73e7ff4bf06401614f562f3883774cdede103ff7d04cb9",
+      "bytes": 32070,
+      "fetched_at": "2026-11-09T08:59:19.598568+00:00",
+      "elapsed_s": 25.5
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2023-08-01/2023-08-31",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2023-08-01",
+        "2023-08-31"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2023_08.nc",
+      "sha256": "6f4bb29fed1117e74aee3c950118b678d86293d7c6ec2888e2b1cefdcdd0425c",
+      "bytes": 32070,
+      "fetched_at": "2026-11-09T08:59:58.935877+00:00",
+      "elapsed_s": 37.5
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2024-06-01/2024-06-30",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2024-06-01",
+        "2024-06-30"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2024_06.nc",
+      "sha256": "4c604f27d129c4506aade0cea50d1f15ed232be2d86e614ccf50365c4d6c095e",
+      "bytes": 31686,
+      "fetched_at": "2026-11-09T09:00:26.897647+00:00",
+      "elapsed_s": 26.2
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2024-07-01/2024-07-31",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2024-07-01",
+        "2024-07-31"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2024_07.nc",
+      "sha256": "f84f517b233de9614ddd8b983394bdc98fba30068c79448e07f9ecfbae43a281",
+      "bytes": 32070,
+      "fetched_at": "2026-11-09T09:00:56.630439+00:00",
+      "elapsed_s": 28.0
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2024-08-01/2024-08-31",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2024-08-01",
+        "2024-08-31"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2024_08.nc",
+      "sha256": "991263b9d499dc0393552a631912d51223b29143685873e1b94e969cd4b8eb34",
+      "bytes": 32070,
+      "fetched_at": "2026-11-09T09:01:34.700203+00:00",
+      "elapsed_s": 36.4
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2025-06-01/2025-06-30",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2025-06-01",
+        "2025-06-30"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2025_06.nc",
+      "sha256": "f51d4725715e30b37c86547f6d9d1dabeae45c6ee54103a2631bc33411cae9dd",
+      "bytes": 31686,
+      "fetched_at": "2026-11-09T09:02:32.700371+00:00",
+      "elapsed_s": 54.4
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2025-07-01/2025-07-31",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2025-07-01",
+        "2025-07-31"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2025_07.nc",
+      "sha256": "50dbe9c814d78ae195f6a6f1c345cdd6accd000d669b6a39e6b747c7bd049156",
+      "bytes": 32070,
+      "fetched_at": "2026-11-09T09:03:12.107429+00:00",
+      "elapsed_s": 37.4
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2025-08-01/2025-08-31",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2025-08-01",
+        "2025-08-31"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2025_08.nc",
+      "sha256": "b72923d1d011b2df85048a87b2680ebbbcf58017130d9b00cd06dd8a9b56cea9",
+      "bytes": 32070,
+      "fetched_at": "2026-11-09T09:03:52.962147+00:00",
+      "elapsed_s": 38.8
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2026-06-01/2026-06-30",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2026-06-01",
+        "2026-06-30"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2026_06.nc",
+      "sha256": "c734cc682ff5e3bd36d846a2193cc222c1ba96e1622abab674333dd9bfa6d09d",
+      "bytes": 31686,
+      "fetched_at": "2026-11-09T09:04:32.076115+00:00",
+      "elapsed_s": 37.4
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2026-07-01/2026-07-31",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2026-07-01",
+        "2026-07-31"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2026_07.nc",
+      "sha256": "ed197f286971a1936288e832a2c2f5f962b407a042d284973e7c977512f0b5ce",
+      "bytes": 32070,
+      "fetched_at": "2026-11-09T09:05:29.388635+00:00",
+      "elapsed_s": 53.8
+    },
+    {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "date": "2026-08-01/2026-08-31",
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf"
+      },
+      "target_range": [
+        "2026-08-01",
+        "2026-08-31"
+      ],
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data_derived/seasonal_v1/raw_era5/era5_summer_2026_08.nc",
+      "sha256": "6880680877e9c48a17cc6505ce6736f7ed7d01760253f3227e07f10e03c287b2",
+      "bytes": 32070,
+      "fetched_at": "2026-11-09T09:06:07.960866+00:00",
+      "elapsed_s": 36.8
+    }
+  ]
+}

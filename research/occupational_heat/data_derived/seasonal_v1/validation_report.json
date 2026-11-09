@@ -1,0 +1,24 @@
+{
+  "pair_time_uniqueness": {
+    "passed": true
+  },
+  "observation_report_single_use": {
+    "passed": true
+  },
+  "same_instant_alignment": {
+    "passed": true
+  },
+  "units_consistent_c": {
+    "passed": true
+  },
+  "grid_cell_correct": {
+    "passed": true
+  },
+  "residual_identity": {
+    "passed": true
+  },
+  "no_year_overlap": {
+    "passed": true
+  },
+  "all_passed": true
+}

@@ -1,0 +1,350 @@
+{
+  "protocol": "lowest MAE on select year; decided before any test-year metric was computed",
+  "chosen_model": "B",
+  "years": {
+    "2025": {
+      "full_summer": {
+        "A": {
+          "n_hours": 2203,
+          "n_days": 93,
+          "mae_c": 1.657,
+          "rmse_c": 1.952,
+          "mbe_c": 1.385,
+          "pearson_r": 0.9442,
+          "th32": {
+            "tp": 409,
+            "fp": 9,
+            "tn": 1431,
+            "fn": 354,
+            "precision": 0.9785,
+            "recall": 0.536
+          },
+          "th35": {
+            "tp": 89,
+            "fp": 6,
+            "tn": 1885,
+            "fn": 223,
+            "precision": 0.9368,
+            "recall": 0.2853
+          },
+          "day_mae_c": 1.847,
+          "night_mae_c": 1.467
+        },
+        "B": {
+          "n_hours": 2203,
+          "n_days": 93,
+          "mae_c": 1.071,
+          "rmse_c": 1.382,
+          "mbe_c": 0.138,
+          "pearson_r": 0.9442,
+          "th32": {
+            "tp": 560,
+            "fp": 36,
+            "tn": 1404,
+            "fn": 203,
+            "precision": 0.9396,
+            "recall": 0.7339
+          },
+          "th35": {
+            "tp": 181,
+            "fp": 22,
+            "tn": 1869,
+            "fn": 131,
+            "precision": 0.8916,
+            "recall": 0.5801
+          },
+          "day_mae_c": 1.241,
+          "night_mae_c": 0.9
+        }
+      },
+      "exposed_6day_window": {
+        "A": {
+          "n_hours": 141,
+          "n_days": 7,
+          "mae_c": 1.516,
+          "rmse_c": 1.808,
+          "mbe_c": 1.422,
+          "pearson_r": 0.9094,
+          "th32": {
+            "tp": 6,
+            "fp": 0,
+            "tn": 121,
+            "fn": 14,
+            "precision": 1.0,
+            "recall": 0.3
+          },
+          "th35": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 138,
+            "fn": 3,
+            "precision": null,
+            "recall": 0.0
+          },
+          "day_mae_c": 1.652,
+          "night_mae_c": 1.374
+        },
+        "B": {
+          "n_hours": 141,
+          "n_days": 7,
+          "mae_c": 0.91,
+          "rmse_c": 1.13,
+          "mbe_c": 0.174,
+          "pearson_r": 0.9094,
+          "th32": {
+            "tp": 8,
+            "fp": 1,
+            "tn": 120,
+            "fn": 12,
+            "precision": 0.8889,
+            "recall": 0.4
+          },
+          "th35": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 138,
+            "fn": 3,
+            "precision": null,
+            "recall": 0.0
+          },
+          "day_mae_c": 1.117,
+          "night_mae_c": 0.694
+        }
+      },
+      "non_exposed_summer": {
+        "A": {
+          "n_hours": 2062,
+          "n_days": 88,
+          "mae_c": 1.667,
+          "rmse_c": 1.962,
+          "mbe_c": 1.383,
+          "pearson_r": 0.9448,
+          "th32": {
+            "tp": 403,
+            "fp": 9,
+            "tn": 1310,
+            "fn": 340,
+            "precision": 0.9782,
+            "recall": 0.5424
+          },
+          "th35": {
+            "tp": 89,
+            "fp": 6,
+            "tn": 1747,
+            "fn": 220,
+            "precision": 0.9368,
+            "recall": 0.288
+          },
+          "day_mae_c": 1.86,
+          "night_mae_c": 1.473
+        },
+        "B": {
+          "n_hours": 2062,
+          "n_days": 88,
+          "mae_c": 1.082,
+          "rmse_c": 1.398,
+          "mbe_c": 0.135,
+          "pearson_r": 0.9448,
+          "th32": {
+            "tp": 552,
+            "fp": 35,
+            "tn": 1284,
+            "fn": 191,
+            "precision": 0.9404,
+            "recall": 0.7429
+          },
+          "th35": {
+            "tp": 181,
+            "fp": 22,
+            "tn": 1731,
+            "fn": 128,
+            "precision": 0.8916,
+            "recall": 0.5858
+          },
+          "day_mae_c": 1.25,
+          "night_mae_c": 0.914
+        }
+      },
+      "bootstrap_mae_diff_A_vs_chosen_full": {
+        "mae_advantage_c": 0.5739,
+        "ci95_c": [
+          0.4455,
+          0.6954
+        ],
+        "note": "day-level block bootstrap, 1000 resamples; positive = B better"
+      }
+    },
+    "2026": {
+      "full_summer": {
+        "A": {
+          "n_hours": 2207,
+          "n_days": 93,
+          "mae_c": 1.652,
+          "rmse_c": 1.957,
+          "mbe_c": 1.379,
+          "pearson_r": 0.9377,
+          "th32": {
+            "tp": 234,
+            "fp": 8,
+            "tn": 1665,
+            "fn": 300,
+            "precision": 0.9669,
+            "recall": 0.4382
+          },
+          "th35": {
+            "tp": 37,
+            "fp": 0,
+            "tn": 2003,
+            "fn": 167,
+            "precision": 1.0,
+            "recall": 0.1814
+          },
+          "day_mae_c": 1.658,
+          "night_mae_c": 1.645
+        },
+        "B": {
+          "n_hours": 2207,
+          "n_days": 93,
+          "mae_c": 1.063,
+          "rmse_c": 1.395,
+          "mbe_c": 0.131,
+          "pearson_r": 0.9377,
+          "th32": {
+            "tp": 350,
+            "fp": 36,
+            "tn": 1637,
+            "fn": 184,
+            "precision": 0.9067,
+            "recall": 0.6554
+          },
+          "th35": {
+            "tp": 100,
+            "fp": 5,
+            "tn": 1998,
+            "fn": 104,
+            "precision": 0.9524,
+            "recall": 0.4902
+          },
+          "day_mae_c": 1.106,
+          "night_mae_c": 1.021
+        }
+      },
+      "exposed_6day_window": {
+        "A": {
+          "n_hours": 144,
+          "n_days": 7,
+          "mae_c": 2.082,
+          "rmse_c": 2.314,
+          "mbe_c": 1.653,
+          "pearson_r": 0.8864,
+          "th32": {
+            "tp": 48,
+            "fp": 1,
+            "tn": 67,
+            "fn": 28,
+            "precision": 0.9796,
+            "recall": 0.6316
+          },
+          "th35": {
+            "tp": 10,
+            "fp": 0,
+            "tn": 106,
+            "fn": 28,
+            "precision": 1.0,
+            "recall": 0.2632
+          },
+          "day_mae_c": 2.309,
+          "night_mae_c": 1.855
+        },
+        "B": {
+          "n_hours": 144,
+          "n_days": 7,
+          "mae_c": 1.26,
+          "rmse_c": 1.669,
+          "mbe_c": 0.406,
+          "pearson_r": 0.8864,
+          "th32": {
+            "tp": 60,
+            "fp": 3,
+            "tn": 65,
+            "fn": 16,
+            "precision": 0.9524,
+            "recall": 0.7895
+          },
+          "th35": {
+            "tp": 21,
+            "fp": 0,
+            "tn": 106,
+            "fn": 17,
+            "precision": 1.0,
+            "recall": 0.5526
+          },
+          "day_mae_c": 1.54,
+          "night_mae_c": 0.98
+        }
+      },
+      "non_exposed_summer": {
+        "A": {
+          "n_hours": 2063,
+          "n_days": 88,
+          "mae_c": 1.622,
+          "rmse_c": 1.929,
+          "mbe_c": 1.36,
+          "pearson_r": 0.9373,
+          "th32": {
+            "tp": 186,
+            "fp": 7,
+            "tn": 1598,
+            "fn": 272,
+            "precision": 0.9637,
+            "recall": 0.4061
+          },
+          "th35": {
+            "tp": 27,
+            "fp": 0,
+            "tn": 1897,
+            "fn": 139,
+            "precision": 1.0,
+            "recall": 0.1627
+          },
+          "day_mae_c": 1.612,
+          "night_mae_c": 1.631
+        },
+        "B": {
+          "n_hours": 2063,
+          "n_days": 88,
+          "mae_c": 1.05,
+          "rmse_c": 1.373,
+          "mbe_c": 0.112,
+          "pearson_r": 0.9373,
+          "th32": {
+            "tp": 290,
+            "fp": 33,
+            "tn": 1572,
+            "fn": 168,
+            "precision": 0.8978,
+            "recall": 0.6332
+          },
+          "th35": {
+            "tp": 79,
+            "fp": 5,
+            "tn": 1892,
+            "fn": 87,
+            "precision": 0.9405,
+            "recall": 0.4759
+          },
+          "day_mae_c": 1.076,
+          "night_mae_c": 1.024
+        }
+      },
+      "bootstrap_mae_diff_A_vs_chosen_full": {
+        "mae_advantage_c": 0.5894,
+        "ci95_c": [
+          0.4677,
+          0.7069
+        ],
+        "note": "day-level block bootstrap, 1000 resamples; positive = B better"
+      }
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "station_id": "CHI0000ZSHC",
+  "study_window": "Jun 01 – Aug 31 (UTC), +1-day read padding",
+  "years": [
+    {
+      "year": 2023,
+      "file_reports_total": 17315,
+      "window_read": [
+        "2023-05-31 00:00:00+00:00",
+        "2023-09-01 23:59:59+00:00"
+      ],
+      "calendar_days_in_read": 94,
+      "raw_reports_in_window": 4449,
+      "valid_temperature_reports": 4449,
+      "valid_dewpoint_reports": 4449,
+      "valid_utc_days_covered": 94,
+      "missing_utc_days": 0,
+      "first_valid": "2023-05-31 00:00:00+00:00",
+      "last_valid": "2023-09-01 23:30:00+00:00",
+      "duplicate_hour_reports": 0,
+      "hour_of_day_distribution": {
+        "0": 187,
+        "1": 188,
+        "2": 187,
+        "3": 188,
+        "4": 188,
+        "5": 187,
+        "6": 188,
+        "7": 188,
+        "8": 188,
+        "9": 187,
+        "10": 188,
+        "11": 182,
+        "12": 179,
+        "13": 176,
+        "14": 179,
+        "15": 184,
+        "16": 187,
+        "17": 185,
+        "18": 186,
+        "19": 184,
+        "20": 185,
+        "21": 186,
+        "22": 187,
+        "23": 185
+      },
+      "temperature_quality_codes": {
+        "1": 4449
+      },
+      "report_types": {
+        "FM12": 669,
+        "FM15": 3780
+      },
+      "station_metadata": {}
+    },
+    {
+      "year": 2024,
+      "file_reports_total": 17621,
+      "window_read": [
+        "2024-05-31 00:00:00+00:00",
+        "2024-09-01 23:59:59+00:00"
+      ],
+      "calendar_days_in_read": 94,
+      "raw_reports_in_window": 4561,
+      "valid_temperature_reports": 4561,
+      "valid_dewpoint_reports": 4561,
+      "valid_utc_days_covered": 94,
+      "missing_utc_days": 0,
+      "first_valid": "2024-05-31 00:00:00+00:00",
+      "last_valid": "2024-09-01 23:30:00+00:00",
+      "duplicate_hour_reports": 0,
+      "hour_of_day_distribution": {
+        "0": 193,
+        "1": 183,
+        "2": 188,
+        "3": 191,
+        "4": 189,
+        "5": 189,
+        "6": 194,
+        "7": 205,
+        "8": 197,
+        "9": 194,
+        "10": 191,
+        "11": 191,
+        "12": 191,
+        "13": 194,
+        "14": 185,
+        "15": 188,
+        "16": 186,
+        "17": 188,
+        "18": 190,
+        "19": 187,
+        "20": 186,
+        "21": 185,
+        "22": 189,
+        "23": 187
+      },
+      "temperature_quality_codes": {
+        "1": 4560,
+        "2": 1
+      },
+      "report_types": {
+        "FM12": 738,
+        "FM15": 3714,
+        "FM16": 109
+      },
+      "station_metadata": {}
+    },
+    {
+      "year": 2025,
+      "file_reports_total": 17759,
+      "window_read": [
+        "2025-05-31 00:00:00+00:00",
+        "2025-09-01 23:59:59+00:00"
+      ],
+      "calendar_days_in_read": 94,
+      "raw_reports_in_window": 4681,
+      "valid_temperature_reports": 4681,
+      "valid_dewpoint_reports": 4681,
+      "valid_utc_days_covered": 94,
+      "missing_utc_days": 0,
+      "first_valid": "2025-05-31 00:00:00+00:00",
+      "last_valid": "2025-09-01 23:30:00+00:00",
+      "duplicate_hour_reports": 0,
+      "hour_of_day_distribution": {
+        "0": 198,
+        "1": 192,
+        "2": 192,
+        "3": 192,
+        "4": 191,
+        "5": 196,
+        "6": 205,
+        "7": 207,
+        "8": 203,
+        "9": 202,
+        "10": 196,
+        "11": 190,
+        "12": 193,
+        "13": 190,
+        "14": 192,
+        "15": 192,
+        "16": 196,
+        "17": 188,
+        "18": 194,
+        "19": 196,
+        "20": 195,
+        "21": 192,
+        "22": 196,
+        "23": 193
+      },
+      "temperature_quality_codes": {
+        "1": 4481,
+        "2": 1,
+        "UNKNOWN_EMPTY": 199
+      },
+      "report_types": {
+        "FM12": 712,
+        "FM15": 3672,
+        "FM16": 297
+      },
+      "station_metadata": {}
+    },
+    {
+      "year": 2026,
+      "file_reports_total": 14957,
+      "window_read": [
+        "2026-05-31 00:00:00+00:00",
+        "2026-09-01 23:59:59+00:00"
+      ],
+      "calendar_days_in_read": 94,
+      "raw_reports_in_window": 4663,
+      "valid_temperature_reports": 4663,
+      "valid_dewpoint_reports": 4663,
+      "valid_utc_days_covered": 94,
+      "missing_utc_days": 0,
+      "first_valid": "2026-05-31 00:00:00+00:00",
+      "last_valid": "2026-09-01 23:30:00+00:00",
+      "duplicate_hour_reports": 0,
+      "hour_of_day_distribution": {
+        "0": 198,
+        "1": 194,
+        "2": 191,
+        "3": 196,
+        "4": 192,
+        "5": 195,
+        "6": 195,
+        "7": 194,
+        "8": 199,
+        "9": 201,
+        "10": 196,
+        "11": 201,
+        "12": 200,
+        "13": 197,
+        "14": 191,
+        "15": 194,
+        "16": 191,
+        "17": 190,
+        "18": 189,
+        "19": 192,
+        "20": 192,
+        "21": 193,
+        "22": 193,
+        "23": 189
+      },
+      "temperature_quality_codes": {
+        "UNKNOWN_EMPTY": 4663
+      },
+      "report_types": {
+        "FM15": 2289,
+        "FM16": 2374
+      },
+      "station_metadata": {}
+    }
+  ],
+  "cross_year_continuity": {
+    "same_station_name_all_years": true,
+    "same_coords_all_years": true
+  },
+  "qc_interpretation": "NOAA GHCNh quality-code semantics UNVERIFIED against official documentation in this audit; empty/absent codes are recorded as UNKNOWN_EMPTY and are NOT evidence of passing QC."
+}

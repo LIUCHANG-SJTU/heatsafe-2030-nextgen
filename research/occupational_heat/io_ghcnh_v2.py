@@ -25,12 +25,84 @@ _SCHEME_TOLERANCE_MIN = {"A": None, "B": 30, "C": 10}
 _SCHEME_PREFER = {"A": "first", "B": "closest", "C": "closest"}
 
 
+def _match_to_targets_fast(
+    work: pd.DataFrame,
+    targets: pd.DatetimeIndex,
+    tol_min: int,
+    value_col: str,
+    one_to_one: bool,
+) -> tuple[pd.Series, dict]:
+    """Vectorised twin of the original per-row scan (identical results)."""
+    import numpy as np
+
+    times = work["time_utc"].astype("int64").to_numpy()  # int64 ns, sorted
+    values = work[value_col].to_numpy(dtype=float)
+    fm15 = work["is_fm15"].to_numpy()
+    tol_ns = int(tol_min * 60 * 1_000_000_000)
+    used = np.zeros(len(work), dtype=bool)
+    matched: dict = {}
+    unmatched_targets: list[str] = []
+    trace: list[dict] = []
+    cross_day = 0
+    for target in targets:
+        t_ns = target.value
+        lo = np.searchsorted(times, t_ns - tol_ns, side="left")
+        hi = np.searchsorted(times, t_ns + tol_ns, side="right")
+        best = None
+        for i in range(lo, hi):
+            if one_to_one and used[i]:
+                continue
+            offset = abs(times[i] - t_ns) / 60 / 1e9  # minutes
+            key = (offset, times[i], 0 if fm15[i] else 1, values[i])
+            if best is None or key < best[0]:
+                best = (key, i, offset)
+        if best is None:
+            unmatched_targets.append(str(target))
+            trace.append({"target_utc": str(target), "matched": False})
+            continue
+        _, i, offset = best
+        used[i] = True
+        row_time = pd.Timestamp(times[i], tz="UTC")
+        if row_time.date() != target.date():
+            cross_day += 1
+        matched[target] = float(values[i])
+        trace.append({
+            "target_utc": str(target), "matched": True,
+            "report_time_utc": str(row_time), "offset_min": round(offset, 1),
+            "report_type": "FM15" if fm15[i] else "FM16/other",
+            "value_c": float(values[i]),
+        })
+    series = pd.Series(
+        {pd.Timestamp(t): v for t, v in matched.items()},
+        index=pd.DatetimeIndex(list(matched.keys()), tz="UTC"),
+    ).sort_index()
+    offsets = [e["offset_min"] for e in trace if e["matched"]]
+    diagnostics = {
+        "scheme": "B" if tol_min == 30 else ("C" if tol_min == 10 else str(tol_min)),
+        "targets": len(targets),
+        "matched": len(matched),
+        "unmatched_targets": unmatched_targets,
+        "unmatched_targets_count": len(unmatched_targets),
+        "reports_total_in_file": int(len(work)),
+        "reports_used": int(used.sum()),
+        "duplicate_reports_reused": 0 if one_to_one else None,
+        "cross_day_matches": cross_day,
+        "offset_distribution_min": {str(k): v for k, v in pd.Series(offsets).value_counts().items()} if offsets else {},
+        "max_offset_min": max(offsets) if offsets else None,
+        "one_to_one": one_to_one,
+        "trace": trace,
+        "fast_path": True,
+    }
+    return series, diagnostics
+
+
 def match_to_targets(
     frame: pd.DataFrame,
     targets: pd.DatetimeIndex,
     scheme: str = "B",
     value_col: str = "temperature",
     one_to_one: bool = True,
+    fast: bool = True,
 ) -> tuple[pd.Series, dict]:
     """Phase 2.3.1 P0-A: nearest-to-TARGET matching (fixes the floor bug).
 
@@ -40,10 +112,12 @@ def match_to_targets(
     EXPLICIT target axis (e.g. the 144 frozen ERA5 valid instants), allowing
     cross-hour and cross-day matches, one-to-one (a report consumed by one
     target is removed from the pool), with deterministic tie-breaking:
-    (offset, report_time, FM15-before-FM16, then file order).
+    (offset, report_time, FM15-before-FM16, then value order).
 
     Schemes: A legacy floor replication handled by hourly_series(); B ±30 min
     nearest-to-target; C ±10 min nearest-to-target.
+    fast=True (default, Phase 2.5) uses a vectorised scan with identical
+    semantics; fast=False reproduces the original row-by-row path.
     Returns (series over targets, diagnostics with a per-target trace).
     """
     if scheme == "A":
@@ -51,6 +125,12 @@ def match_to_targets(
     tol_min = _SCHEME_TOLERANCE_MIN[scheme]
     work = frame.dropna(subset=[value_col]).copy().sort_values(["time_utc", value_col])
     work["is_fm15"] = work.get("temperature_Report_Type", pd.Series(["FM15"] * len(work), index=work.index)).astype(str).eq("FM15")
+    # Phase 2.5: vectorised fast path. Semantics are IDENTICAL to the
+    # original row-by-row scan (one-to-one, greedy chronological targets,
+    # ties by (offset, report_time, FM15-first, then value)); verified by
+    # test_match_to_targets_fast_path_identical.
+    if fast:
+        return _match_to_targets_fast(work, targets, tol_min, value_col, one_to_one)
     matched: dict[pd.Timestamp, dict] = {}
     used: set[int] = set()
     unmatched_targets: list[str] = []
