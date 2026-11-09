@@ -1,0 +1,117 @@
+{
+  "definition": "air-temperature thresholds on ERA5-vs-station pairs; NOT occupational heat-stress alerts",
+  "train_2025_test_2026": {
+    "A_raw_era5": {
+      "32c": {
+        "tp": 48,
+        "fp": 1,
+        "tn": 67,
+        "fn": 28,
+        "precision": 0.9796,
+        "recall": 0.6316,
+        "specificity": 0.9853,
+        "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+      },
+      "35c": {
+        "tp": 10,
+        "fp": 0,
+        "tn": 106,
+        "fn": 28,
+        "precision": 1.0,
+        "recall": 0.2632,
+        "specificity": 1.0,
+        "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+      }
+    },
+    "B_constant_bias": {
+      "32c": {
+        "tp": 61,
+        "fp": 3,
+        "tn": 65,
+        "fn": 15,
+        "precision": 0.9531,
+        "recall": 0.8026,
+        "specificity": 0.9559,
+        "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+      },
+      "35c": {
+        "tp": 23,
+        "fp": 0,
+        "tn": 106,
+        "fn": 15,
+        "precision": 1.0,
+        "recall": 0.6053,
+        "specificity": 1.0,
+        "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+      }
+    },
+    "C_diurnal_harmonic": {
+      "32c": {
+        "tp": 61,
+        "fp": 3,
+        "tn": 65,
+        "fn": 15,
+        "precision": 0.9531,
+        "recall": 0.8026,
+        "specificity": 0.9559,
+        "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+      },
+      "35c": {
+        "tp": 23,
+        "fp": 0,
+        "tn": 106,
+        "fn": 15,
+        "precision": 1.0,
+        "recall": 0.6053,
+        "specificity": 1.0,
+        "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+      }
+    }
+  },
+  "train_2026_test_2025": {
+    "A_raw_era5": {
+      "32c": {
+        "tp": 6,
+        "fp": 0,
+        "tn": 121,
+        "fn": 14,
+        "precision": 1.0,
+        "recall": 0.3,
+        "specificity": 1.0,
+        "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+      },
+      "35c": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 138,
+        "fn": 3,
+        "precision": null,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+      }
+    },
+    "B_constant_bias_from_2026": {
+      "32c": {
+        "tp": 10,
+        "fp": 1,
+        "tn": 120,
+        "fn": 10,
+        "precision": 0.9091,
+        "recall": 0.5,
+        "specificity": 0.9917,
+        "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+      },
+      "35c": {
+        "tp": 1,
+        "fp": 1,
+        "tn": 137,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.3333,
+        "specificity": 0.9928,
+        "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+      }
+    }
+  }
+}

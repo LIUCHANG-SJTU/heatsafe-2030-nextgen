@@ -1,0 +1,70 @@
+{
+  "convention": "CDS area = [North, West, South, East]",
+  "corrected_area": [
+    30.3,
+    120.35,
+    30.15,
+    120.5
+  ],
+  "validated": {
+    "north": 30.3,
+    "west": 120.35,
+    "south": 30.15,
+    "east": 120.5,
+    "crosses_dateline": false
+  },
+  "old_2026_request_was": [
+    30.3,
+    120.5,
+    30.15,
+    120.35
+  ],
+  "old_2026_defect": "West(120.50) > East(120.35): E/W swapped → anomalous 3599-longitude ring",
+  "window_split": {
+    "2025": [
+      {
+        "year": 2025,
+        "month": 7,
+        "days": [
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "n_days": 5
+      },
+      {
+        "year": 2025,
+        "month": 8,
+        "days": [
+          1
+        ],
+        "n_days": 1
+      }
+    ],
+    "2026": [
+      {
+        "year": 2026,
+        "month": 7,
+        "days": [
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "n_days": 5
+      },
+      {
+        "year": 2026,
+        "month": 8,
+        "days": [
+          1
+        ],
+        "n_days": 1
+      }
+    ]
+  },
+  "target_hours_per_year": 144
+}

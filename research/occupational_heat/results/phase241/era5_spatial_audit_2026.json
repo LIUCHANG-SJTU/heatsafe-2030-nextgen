@@ -1,0 +1,57 @@
+{
+  "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/era5_241/era5_land_2026_airport_fixed.nc",
+  "station": {
+    "lat": 30.228333,
+    "lon": 120.431667,
+    "name": "XIAOSHAN (GHCNh CHI0000ZSHC)"
+  },
+  "n_candidates": 4,
+  "n_valid_cells": 4,
+  "n_all_nan_cells": 0,
+  "candidates_sorted_by_distance": [
+    {
+      "lat": 30.2,
+      "lon_raw": 120.4,
+      "lon_normalized": 120.4,
+      "distance_km": 4.38,
+      "valid_hours": 144
+    },
+    {
+      "lat": 30.2,
+      "lon_raw": 120.5,
+      "lon_normalized": 120.5,
+      "distance_km": 7.28,
+      "valid_hours": 144
+    },
+    {
+      "lat": 30.3,
+      "lon_raw": 120.4,
+      "lon_normalized": 120.4,
+      "distance_km": 8.53,
+      "valid_hours": 144
+    },
+    {
+      "lat": 30.3,
+      "lon_raw": 120.5,
+      "lon_normalized": 120.5,
+      "distance_km": 10.32,
+      "valid_hours": 144
+    }
+  ],
+  "nearest_valid_cell": {
+    "lat": 30.2,
+    "lon_raw": 120.4,
+    "lon_normalized": 120.4,
+    "distance_km": 4.38,
+    "valid_hours": 144
+  },
+  "nearest_cell_ignoring_validity": {
+    "lat": 30.2,
+    "lon_raw": 120.4,
+    "lon_normalized": 120.4,
+    "distance_km": 4.38,
+    "valid_hours": 144
+  },
+  "nearest_valid_distance_km": 4.38,
+  "longitude_convention_note": "raw values may use any CDS convention; distances computed on normalized longitudes by haversine on WGS84"
+}

@@ -1,0 +1,5 @@
+year,method,n_pairs,mae_c,rmse_c,mbe_c,pearson_r
+2025,match_to_targets,141,1.516,1.808,1.422,0.9094
+2025,floor_hour_legacy,141,1.516,1.808,1.422,0.9094
+2026,match_to_targets,144,2.082,2.314,1.653,0.8864
+2026,floor_hour_legacy,144,2.082,2.314,1.653,0.8864

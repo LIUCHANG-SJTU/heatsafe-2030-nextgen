@@ -1,0 +1,22 @@
+{
+  "known_value_checks": {
+    "identical_series_r": 1.0,
+    "reversed_series_r": -1.0,
+    "zero_variance_is_none": null
+  },
+  "constant_shift_invariance_2026_pairs": {
+    "r_raw": 0.8863639373635047,
+    "r_shifted": 0.8863639373635047
+  },
+  "library_crosscheck_2026_pairs": {
+    "own_r": 0.8863639373635047,
+    "numpy_corrcoef_r": 0.8863639373635049,
+    "scipy_pearsonr_r": 0.8863639373635048
+  },
+  "library_crosscheck_2025_pairs": {
+    "own_r": 0.9094185322861666,
+    "numpy_corrcoef_r": 0.9094185322861666,
+    "scipy_pearsonr_r": 0.9094185322861665
+  },
+  "phase24_superseded": "Phase 2.4's r≈0.027 came from a transcription error (missing sqrt on the second denominator term); this file is the corrected record."
+}

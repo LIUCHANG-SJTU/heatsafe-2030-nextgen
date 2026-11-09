@@ -1,0 +1,18 @@
+{
+  "year": 2026,
+  "dataset": "reanalysis-era5-land-timeseries",
+  "request_form": "date=YYYY-MM-DD/YYYY-MM-DD + area [N,W,S,E]",
+  "independently_verified": true,
+  "n_hours": 144,
+  "mean_c": 30.402,
+  "returned_grid": {
+    "latitudes": [
+      30.2
+    ],
+    "longitudes": [
+      120.4,
+      120.5
+    ]
+  },
+  "csv": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/results/phase241/point_crosscheck_2026.csv"
+}

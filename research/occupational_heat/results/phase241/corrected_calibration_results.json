@@ -1,0 +1,233 @@
+{
+  "design": "Phase 2.4.1 re-validation: corrected ERA5 extraction + corrected Pearson + match_to_targets. train=2025 window → test=2026 frozen window; reverse as robustness. Model params fitted on TRAIN only.",
+  "era5_inputs": {
+    "2025": {
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/era5_241/era5_land_2025_airport_fixed.nc",
+      "sha256": "964946d6b689f79cfdc3114516954856ea12a59e52504af6ab78239a6c6c4130",
+      "cell": {
+        "lat": 30.2,
+        "lon_raw": 120.4,
+        "lon_normalized": 120.4,
+        "distance_km": 4.38,
+        "valid_hours": 144
+      },
+      "expver_merged": false,
+      "window_hours": 144,
+      "window_valid_hours": 144,
+      "matching": {
+        "scheme": "B ±30 min nearest-to-target, one-to-one",
+        "targets": 144,
+        "matched": 141,
+        "unmatched_targets": [
+          "2025-07-29 02:00:00+00:00",
+          "2025-07-29 03:00:00+00:00",
+          "2025-07-29 04:00:00+00:00"
+        ],
+        "cross_day_matches": 0,
+        "max_offset_min": 30.0
+      }
+    },
+    "2026": {
+      "file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/era5_241/era5_land_2026_airport_fixed.nc",
+      "sha256": "d11a27f4bc7b9617a950a19267c439a8754c68930617486767678e8df01f5d73",
+      "cell": {
+        "lat": 30.2,
+        "lon_raw": 120.4,
+        "lon_normalized": 120.4,
+        "distance_km": 4.38,
+        "valid_hours": 144
+      },
+      "expver_merged": false,
+      "window_hours": 144,
+      "window_valid_hours": 144,
+      "matching": {
+        "scheme": "B ±30 min nearest-to-target, one-to-one",
+        "targets": 144,
+        "matched": 144,
+        "unmatched_targets": [],
+        "cross_day_matches": 0,
+        "max_offset_min": 0.0
+      }
+    }
+  },
+  "station_matching": {
+    "2025": {
+      "scheme": "B ±30 min nearest-to-target, one-to-one",
+      "targets": 144,
+      "matched": 141,
+      "unmatched_targets": [
+        "2025-07-29 02:00:00+00:00",
+        "2025-07-29 03:00:00+00:00",
+        "2025-07-29 04:00:00+00:00"
+      ],
+      "cross_day_matches": 0,
+      "max_offset_min": 30.0
+    },
+    "2026": {
+      "scheme": "B ±30 min nearest-to-target, one-to-one",
+      "targets": 144,
+      "matched": 144,
+      "unmatched_targets": [],
+      "cross_day_matches": 0,
+      "max_offset_min": 0.0
+    }
+  },
+  "train_2025_test_2026": {
+    "constant_bias_train_c": 1.4216,
+    "forward": [
+      {
+        "n_pairs": 144,
+        "mae_c": 2.082,
+        "rmse_c": 2.314,
+        "mbe_c": 1.653,
+        "pearson_r": 0.8864,
+        "threshold_32c": {
+          "tp": 48,
+          "fp": 1,
+          "tn": 67,
+          "fn": 28,
+          "precision": 0.9796,
+          "recall": 0.6316,
+          "specificity": 0.9853,
+          "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+        },
+        "threshold_35c": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 106,
+          "fn": 28,
+          "precision": 1.0,
+          "recall": 0.2632,
+          "specificity": 1.0,
+          "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+        },
+        "model": "A_raw_era5"
+      },
+      {
+        "n_pairs": 144,
+        "mae_c": 1.194,
+        "rmse_c": 1.635,
+        "mbe_c": 0.232,
+        "pearson_r": 0.8864,
+        "threshold_32c": {
+          "tp": 61,
+          "fp": 3,
+          "tn": 65,
+          "fn": 15,
+          "precision": 0.9531,
+          "recall": 0.8026,
+          "specificity": 0.9559,
+          "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+        },
+        "threshold_35c": {
+          "tp": 23,
+          "fp": 0,
+          "tn": 106,
+          "fn": 15,
+          "precision": 1.0,
+          "recall": 0.6053,
+          "specificity": 1.0,
+          "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+        },
+        "model": "B_constant_bias"
+      },
+      {
+        "n_pairs": 144,
+        "mae_c": 1.198,
+        "rmse_c": 1.638,
+        "mbe_c": 0.233,
+        "pearson_r": 0.8852,
+        "threshold_32c": {
+          "tp": 61,
+          "fp": 3,
+          "tn": 65,
+          "fn": 15,
+          "precision": 0.9531,
+          "recall": 0.8026,
+          "specificity": 0.9559,
+          "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+        },
+        "threshold_35c": {
+          "tp": 23,
+          "fp": 0,
+          "tn": 106,
+          "fn": 15,
+          "precision": 1.0,
+          "recall": 0.6053,
+          "specificity": 1.0,
+          "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+        },
+        "model": "C_diurnal_harmonic"
+      }
+    ],
+    "harmonic_coefficients_a_sin_cos": [
+      1.4206,
+      0.0185,
+      -0.0833
+    ],
+    "train_hours_used": 141,
+    "test_hours_used": 144
+  },
+  "train_2026_test_2025_reverse": {
+    "constant_bias_train_2026_c": 1.6535,
+    "test_2025": [
+      {
+        "n_pairs": 141,
+        "mae_c": 1.516,
+        "rmse_c": 1.808,
+        "mbe_c": 1.422,
+        "pearson_r": 0.9094,
+        "threshold_32c": {
+          "tp": 6,
+          "fp": 0,
+          "tn": 121,
+          "fn": 14,
+          "precision": 1.0,
+          "recall": 0.3,
+          "specificity": 1.0,
+          "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+        },
+        "threshold_35c": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 138,
+          "fn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+        },
+        "model": "A_raw_era5"
+      },
+      {
+        "n_pairs": 141,
+        "mae_c": 0.916,
+        "rmse_c": 1.141,
+        "mbe_c": -0.232,
+        "pearson_r": 0.9094,
+        "threshold_32c": {
+          "tp": 10,
+          "fp": 1,
+          "tn": 120,
+          "fn": 10,
+          "precision": 0.9091,
+          "recall": 0.5,
+          "specificity": 0.9917,
+          "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+        },
+        "threshold_35c": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 137,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.3333,
+          "specificity": 0.9928,
+          "note": "air-temperature threshold, NOT an occupational heat-stress alert"
+        },
+        "model": "B_constant_bias_from_2026"
+      }
+    ]
+  },
+  "chart_error": "ModuleNotFoundError: No module named 'matplotlib'"
+}

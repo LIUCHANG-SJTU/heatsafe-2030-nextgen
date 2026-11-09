@@ -1,0 +1,243 @@
+{
+  "requests": [
+    {
+      "year": 2025,
+      "month": 7,
+      "days": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "year": "2025",
+        "month": "07",
+        "day": [
+          "27",
+          "28",
+          "29",
+          "30",
+          "31"
+        ],
+        "time": [
+          "00:00",
+          "01:00",
+          "02:00",
+          "03:00",
+          "04:00",
+          "05:00",
+          "06:00",
+          "07:00",
+          "08:00",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00",
+          "19:00",
+          "20:00",
+          "21:00",
+          "22:00",
+          "23:00"
+        ],
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf",
+        "download_format": "unarchived"
+      },
+      "raw_file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/era5_241/raw/era5_land_2025_m07.nc",
+      "raw_sha256": "44160e96e2458b864ea4a29ac1c524263d168292abb109b59d51b189a8a0ce6d",
+      "downloaded_at": "2026-11-09T07:16:05.970662+00:00"
+    },
+    {
+      "year": 2025,
+      "month": 8,
+      "days": [
+        1
+      ],
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "year": "2025",
+        "month": "08",
+        "day": [
+          "01"
+        ],
+        "time": [
+          "00:00",
+          "01:00",
+          "02:00",
+          "03:00",
+          "04:00",
+          "05:00",
+          "06:00",
+          "07:00",
+          "08:00",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00",
+          "19:00",
+          "20:00",
+          "21:00",
+          "22:00",
+          "23:00"
+        ],
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf",
+        "download_format": "unarchived"
+      },
+      "raw_file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/era5_241/raw/era5_land_2025_m08.nc",
+      "raw_sha256": "67e8f6dfc64721f28709f7859f5cf14e2da64b9a525c48e033933cc7e2378f4f",
+      "downloaded_at": "2026-11-09T07:16:44.987144+00:00"
+    },
+    {
+      "year": 2026,
+      "month": 7,
+      "days": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "year": "2026",
+        "month": "07",
+        "day": [
+          "27",
+          "28",
+          "29",
+          "30",
+          "31"
+        ],
+        "time": [
+          "00:00",
+          "01:00",
+          "02:00",
+          "03:00",
+          "04:00",
+          "05:00",
+          "06:00",
+          "07:00",
+          "08:00",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00",
+          "19:00",
+          "20:00",
+          "21:00",
+          "22:00",
+          "23:00"
+        ],
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf",
+        "download_format": "unarchived"
+      },
+      "raw_file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/era5_241/raw/era5_land_2026_m07.nc",
+      "raw_sha256": "38b6b180550fe5d9aca97408633e25b499ea08f57a2d8f664f25d944ac36d660",
+      "downloaded_at": "2026-11-09T07:17:47.207552+00:00"
+    },
+    {
+      "year": 2026,
+      "month": 8,
+      "days": [
+        1
+      ],
+      "request": {
+        "variable": [
+          "2m_temperature"
+        ],
+        "year": "2026",
+        "month": "08",
+        "day": [
+          "01"
+        ],
+        "time": [
+          "00:00",
+          "01:00",
+          "02:00",
+          "03:00",
+          "04:00",
+          "05:00",
+          "06:00",
+          "07:00",
+          "08:00",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00",
+          "19:00",
+          "20:00",
+          "21:00",
+          "22:00",
+          "23:00"
+        ],
+        "area": [
+          30.3,
+          120.35,
+          30.15,
+          120.5
+        ],
+        "data_format": "netcdf",
+        "download_format": "unarchived"
+      },
+      "raw_file": "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/era5_241/raw/era5_land_2026_m08.nc",
+      "raw_sha256": "a71b3c86f0f6eb6efb8ec4d92bb8939c955c1e33c6d74d4477fa5bc93133ca19",
+      "downloaded_at": "2026-11-09T07:18:13.259985+00:00"
+    }
+  ],
+  "area_contract": "CDS [North, West, South, East]",
+  "corrected_area": [
+    30.3,
+    120.35,
+    30.15,
+    120.5
+  ]
+}

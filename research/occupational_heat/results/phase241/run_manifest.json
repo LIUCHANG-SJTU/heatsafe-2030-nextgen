@@ -1,0 +1,57 @@
+{
+  "generated_by": "research/occupational_heat/calibrate_v2.py",
+  "git_head": "ea7bf9c5ae3e9d8b0fa3a3d519060f417ff8251e",
+  "generated_at": "2026-11-09T08:11:42.271938+00:00",
+  "inputs": {
+    "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/ghcnh_multirun/GHCNh_CHI0000ZSHC_2025.parquet": "ee8bc79316f326b5ea623b0fd19c8eb0fbd7e2b3cc1ee19d4333defabf382748",
+    "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/ghcnh_multirun/GHCNh_CHI0000ZSHC_2026.parquet": "5ade70afd6dfac3bf86aa813cfe3323a0381d0facb766c7f7ecc655bf2a756d5",
+    "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/era5_241/era5_land_2025_airport_fixed.nc": "964946d6b689f79cfdc3114516954856ea12a59e52504af6ab78239a6c6c4130",
+    "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/era5_241/era5_land_2026_airport_fixed.nc": "d11a27f4bc7b9617a950a19267c439a8754c68930617486767678e8df01f5d73"
+  },
+  "outputs": {
+    "corrected_calibration_results.json": "e4f1cea2290cb72105b7cbb10281c4f4baedfa8bba5505e686ac654d52794ec3",
+    "corrected_cds_requests.json": "b58f00bdd1027ff484ec9cf8175b6656464b3b767dea6e66e6c2c940476825ac",
+    "correlation_validation.json": "db5abcb3a146ee7832e4a17f5cd571a38bc69dd1a08d272fcdb69f9320ffcf43",
+    "era5_spatial_audit.json": "e972cb3436446be290163de6a3b4ec2d242af1f85faa41bd00a0c3e794626a3d",
+    "era5_spatial_audit_2025.json": "145344a1c8881137a116cb91ee1489a415123cd6ec6af061a926f87f1ac3f32b",
+    "era5_spatial_audit_2026.json": "79b21a46c7acd4518ccec4f739eed67ec1902398b7f196b864cde35d5f7a8417",
+    "matched_pairs_2025.csv": "7d43f859f023f3e8726f7c5f7ca8276b6b28ab48c812bff0f561bd812b2dba36",
+    "matched_pairs_2026.csv": "c8663bd26eaa54d473322945bf50668e6a40dca15a969d220bc590d08c63ea03",
+    "old_vs_new_comparison.csv": "5e153ed00c43a5888a7df554806ffac6d6a8fc702c63ad263052550458b8474d",
+    "point_crosscheck_2025.csv": "1d468e2c0eff3dd687a9da4efd0898f2f8ac4d1f2806db3fb8124357d315566f",
+    "point_crosscheck_2025.nc": "ee477c9ff44d70d5aa46eaf6150552706b9b72d36fde68647d96fbf1a660ee77",
+    "point_crosscheck_2025.zip": "1ccd415ae7c3e9d9c7d2954eea53888d6c3aec8c618fab905d272dfb2e654062",
+    "point_crosscheck_2026.csv": "d21a74ebcf2742dc2e93cf17204aad450c88b3e7e7da9204b8866be246be66da",
+    "point_crosscheck_2026.nc": "141ba865e89a2631aa400484e69188d0823bd578fe90cdb2f9ffb8e42cc23697",
+    "point_crosscheck_2026.zip": "dab796f41d3ab5e6ee8e048cf205b4276ea980e28facd06ddbe82dfdd290d4e1",
+    "point_crosscheck_comparison.json": "679236c448abaa5298e0c4d56e609bba0294b32deb03de4c7a0e3df1f4e0c36c",
+    "point_crosscheck_status_2025.json": "db03f9e114ff869eaf81f2126f5959f91ac2a6b4c9e0ac95edb5bb503802633f",
+    "point_crosscheck_status_2026.json": "bab0d9bebfd6952bd3abbfce2db9cc62a62b760330263b0fc177c4de1df02f77",
+    "threshold_metrics.json": "c504297028efd6cbe2c79469ad0a3ee324302dfd7f2b9ccbbfe3901c512d8d95"
+  },
+  "config": {
+    "area_convention": "[North, West, South, East]",
+    "corrected_area": [
+      30.3,
+      120.35,
+      30.15,
+      120.5
+    ],
+    "matching": "match_to_targets scheme B (±30 min, one-to-one, deterministic ties)",
+    "pearson": "occupational_heat.correlation.pearson_r (scipy/numpy cross-checked)",
+    "windows": {
+      "2025": [
+        "2025-07-27",
+        "2025-08-01"
+      ],
+      "2026": [
+        "2026-07-27",
+        "2026-08-01"
+      ]
+    },
+    "thresholds_c": [
+      32.0,
+      35.0
+    ]
+  }
+}

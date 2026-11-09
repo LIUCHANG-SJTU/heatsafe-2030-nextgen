@@ -1,0 +1,54 @@
+{
+  "2025": {
+    "independently_verified": true,
+    "dataset": "reanalysis-era5-land-timeseries",
+    "returned_grid": {
+      "latitudes": [
+        30.2
+      ],
+      "longitudes": [
+        120.4,
+        120.5
+      ]
+    },
+    "audited_nearest_cell": {
+      "lat": 30.2,
+      "lon_raw": 120.4,
+      "lon_normalized": 120.4,
+      "distance_km": 4.38,
+      "valid_hours": 144
+    },
+    "nearest_cell_confirmed_by_point_product": false,
+    "n_common_hours": 144,
+    "point_minus_area_mae_c": 0.0,
+    "point_minus_area_max_abs_c": 0.0,
+    "point_minus_area_mean_c": -0.0,
+    "pearson_r_area_vs_point": 1.0
+  },
+  "2026": {
+    "independently_verified": true,
+    "dataset": "reanalysis-era5-land-timeseries",
+    "returned_grid": {
+      "latitudes": [
+        30.2
+      ],
+      "longitudes": [
+        120.4,
+        120.5
+      ]
+    },
+    "audited_nearest_cell": {
+      "lat": 30.2,
+      "lon_raw": 120.4,
+      "lon_normalized": 120.4,
+      "distance_km": 4.38,
+      "valid_hours": 144
+    },
+    "nearest_cell_confirmed_by_point_product": false,
+    "n_common_hours": 144,
+    "point_minus_area_mae_c": 0.0,
+    "point_minus_area_max_abs_c": 0.0,
+    "point_minus_area_mean_c": -0.0,
+    "pearson_r_area_vs_point": 1.0
+  }
+}
