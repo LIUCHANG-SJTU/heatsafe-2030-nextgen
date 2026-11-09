@@ -228,6 +228,5 @@
         "model": "B_constant_bias_from_2026"
       }
     ]
-  },
-  "chart_error": "ModuleNotFoundError: No module named 'matplotlib'"
+  }
 }

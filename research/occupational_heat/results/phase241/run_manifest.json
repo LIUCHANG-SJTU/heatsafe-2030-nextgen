@@ -1,7 +1,7 @@
 {
   "generated_by": "research/occupational_heat/calibrate_v2.py",
-  "git_head": "ea7bf9c5ae3e9d8b0fa3a3d519060f417ff8251e",
-  "generated_at": "2026-11-09T08:11:42.271938+00:00",
+  "git_head": "4945de6ca9f8983c45503cf0eb3f51133d15a6fd",
+  "generated_at": "2026-11-09T08:53:04.217005+00:00",
   "inputs": {
     "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/ghcnh_multirun/GHCNh_CHI0000ZSHC_2025.parquet": "ee8bc79316f326b5ea623b0fd19c8eb0fbd7e2b3cc1ee19d4333defabf382748",
     "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/ghcnh_multirun/GHCNh_CHI0000ZSHC_2026.parquet": "5ade70afd6dfac3bf86aa813cfe3323a0381d0facb766c7f7ecc655bf2a756d5",
@@ -9,6 +9,7 @@
     "/home/liuchang/Projects/heatsafe-2030-nextgen/research/occupational_heat/data/external/era5_241/era5_land_2026_airport_fixed.nc": "d11a27f4bc7b9617a950a19267c439a8754c68930617486767678e8df01f5d73"
   },
   "outputs": {
+    "calibration_2026_timeseries.png": "9a79a3ba930585dc2b54d1c30a1644afb79e90f7e8a42c93151a88b93f54e2d5",
     "corrected_calibration_results.json": "e4f1cea2290cb72105b7cbb10281c4f4baedfa8bba5505e686ac654d52794ec3",
     "corrected_cds_requests.json": "b58f00bdd1027ff484ec9cf8175b6656464b3b767dea6e66e6c2c940476825ac",
     "correlation_validation.json": "db5abcb3a146ee7832e4a17f5cd571a38bc69dd1a08d272fcdb69f9320ffcf43",
