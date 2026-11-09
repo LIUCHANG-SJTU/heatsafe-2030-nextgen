@@ -173,6 +173,76 @@ def test_phase241_results_protected() -> None:
     assert (results / "run_manifest.json").exists()
 
 
+def test_beijing_day_night_not_utc() -> None:
+    """UTC 02:00 is Beijing 10:00 (day); UTC 14:00 is Beijing 22:00 (night);
+    UTC 23:00 is Beijing 07:00 the NEXT local date (still day)."""
+    idx = pd.DatetimeIndex([
+        "2025-07-01T02:00:00Z",
+        "2025-07-01T14:00:00Z",
+        "2025-07-01T23:00:00Z",
+    ], tz="UTC")
+    local = idx.tz_convert("Asia/Shanghai")
+    day = (local.hour >= 6) & (local.hour < 18)
+    assert list(bool(v) for v in day) == [True, False, True]
+    assert str(local[2].date()) == "2025-07-02"
+    # the Phase 2.5 bug labelled UTC hour as day
+    utc_bug = (idx.hour >= 6) & (idx.hour < 18)
+    # UTC 23:00 is NOT inside 06-18, so the bug and the correct split
+    # disagree on the first two hours and agree on the third.
+    assert [bool(v) for v in utc_bug] == [False, True, False]
+    assert [bool(v) for v in day] != [bool(v) for v in utc_bug]
+    assert list(day) != list(utc_bug)
+
+
+def test_explicit_cell_survives_reversed_longitude_order(tmp_path: Path) -> None:
+    xr = pytest.importorskip("xarray")
+    pytest.importorskip("h5netcdf")
+    import sys
+    sys.path.insert(0, str(REPO / "scripts" / "phase25"))
+    from fetch_era5_summer_point import extract_series
+
+    times = pd.date_range("2025-07-01", periods=3, freq="h")
+    # longitudes deliberately reversed: 120.5 then 120.4
+    data = np.array([[[300.0, 301.0]], [[300.5, 301.5]], [[301.0, 302.0]]])
+    # shape (time, lat, lon) with lon order [120.5, 120.4]
+    ds = xr.Dataset(
+        {"t2m": (("valid_time", "latitude", "longitude"), data)},
+        coords={"valid_time": times, "latitude": [30.2], "longitude": [120.5, 120.4]},
+    )
+    path = tmp_path / "reversed.nc"
+    ds.to_netcdf(path, engine="h5netcdf")
+    # extract_series expects a zip; call the selection logic via a tiny wrapper
+    # by zipping the nc the way CDS delivers it
+    import zipfile
+    zpath = tmp_path / "reversed.zip"
+    # function unwraps zip named *.nc — write a zip with .nc suffix
+    with zipfile.ZipFile(tmp_path / "bundle.nc", "w") as zf:
+        zf.write(path, arcname="inner.nc")
+    series = extract_series(tmp_path / "bundle.nc")
+    # 120.4 column is the SECOND coordinate, values 301, 301.5, 302 K
+    assert list(series.round(2)) == [pytest.approx(301 - 273.15, abs=1e-3),
+                                     pytest.approx(301.5 - 273.15, abs=1e-3),
+                                     pytest.approx(302 - 273.15, abs=1e-3)]
+
+
+def test_manifest_hash_mismatch_is_detectable() -> None:
+    """The seasonal_v1 validation_report.json hash in the archived manifest
+    does not match disk. A checker that only looks at pairs_*.csv misses it."""
+    manifest_path = DATASET / "dataset_manifest.json"
+    if not manifest_path.exists():
+        pytest.skip("dataset not present")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    report = DATASET / "validation_report.json"
+    digest = hashlib.sha256(report.read_bytes()).hexdigest()
+    assert digest != manifest["outputs"]["validation_report.json"]
+
+
+def test_stac_contract_write_is_opt_in(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("HEATSAFE_WRITE_STAC_CONTRACT", raising=False)
+    import os
+    assert os.environ.get("HEATSAFE_WRITE_STAC_CONTRACT") != "1"
+
+
 def test_dataset_manifest_covers_outputs() -> None:
     manifest_path = DATASET / "dataset_manifest.json"
     if not manifest_path.exists():

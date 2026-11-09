@@ -1,0 +1,58 @@
+{
+  "documentation_status": "UNVERIFIED",
+  "attempted_sources": [
+    "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ (404)",
+    "s3://noaa-ghcnh-pds/doc (no such prefix; bucket root only has hourly/)"
+  ],
+  "rule": "Empty quality codes stay UNKNOWN_EMPTY. They are not treated as passed QC, and 2026 is not dropped.",
+  "years": [
+    {
+      "year": 2023,
+      "valid_temperature_reports": 4449,
+      "numeric_validity": "all non-null temperatures in the summer window (see ghcnh_summer_audit)",
+      "qc_codes": {
+        "1": 4449
+      },
+      "qc_labelled_fraction": 1.0,
+      "unknown_empty": 0,
+      "evidence_grade": "QC-LABELLED"
+    },
+    {
+      "year": 2024,
+      "valid_temperature_reports": 4561,
+      "numeric_validity": "all non-null temperatures in the summer window (see ghcnh_summer_audit)",
+      "qc_codes": {
+        "1": 4560,
+        "2": 1
+      },
+      "qc_labelled_fraction": 1.0,
+      "unknown_empty": 0,
+      "evidence_grade": "QC-LABELLED"
+    },
+    {
+      "year": 2025,
+      "valid_temperature_reports": 4681,
+      "numeric_validity": "all non-null temperatures in the summer window (see ghcnh_summer_audit)",
+      "qc_codes": {
+        "1": 4481,
+        "2": 1,
+        "UNKNOWN_EMPTY": 199
+      },
+      "qc_labelled_fraction": 0.9575,
+      "unknown_empty": 199,
+      "evidence_grade": "PARTIAL-QC"
+    },
+    {
+      "year": 2026,
+      "valid_temperature_reports": 4663,
+      "numeric_validity": "all non-null temperatures in the summer window (see ghcnh_summer_audit)",
+      "qc_codes": {
+        "UNKNOWN_EMPTY": 4663
+      },
+      "qc_labelled_fraction": 0.0,
+      "unknown_empty": 4663,
+      "evidence_grade": "QC-UNLABELLED"
+    }
+  ],
+  "interpretation": "Code '1' dominates 2023-2025 and code '2' appears twice. Official GHCNh dictionary for these codes was not retrievable (404 / no doc prefix), so neither code is translated into 'passed' or 'failed'. 2026 is entirely QC-UNLABELLED: usable as a temperature series with stated quality uncertainty, not as a QC-screened subset."
+}

@@ -1,0 +1,18 @@
+{
+  "manifest_git_head": "294e88ce188963fca0247213cdce3cc65416c786",
+  "final_delivery_commit": "fe18dcb",
+  "relationship": "manifest git_head 294e88c is the parent code that GENERATED seasonal_v1; fe18dcb is the commit that CONTAINS the dataset. They are not the same object and must not be described as one.",
+  "n_checked": 44,
+  "n_mismatch": 1,
+  "mismatches": [
+    {
+      "section": "outputs",
+      "file": "validation_report.json",
+      "status": "MISMATCH",
+      "manifest_sha": "3e45d808eed7152e",
+      "disk_sha": "c1699dde213a2b9e"
+    }
+  ],
+  "cause": "build_seasonal_v1.py hashed validation_report.json before writing the final report (all_passed added after the hash). Fixed in the generator for future builds. seasonal_v1 on disk is NOT rewritten.",
+  "pairs_and_inputs": "all MATCH except validation_report.json"
+}

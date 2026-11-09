@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -215,7 +216,11 @@ conflicting scale/offset; it is recorded as `NOT_EXPOSED_BY_STAC`.
         )
         scaling, _ = self.stac.product_metadata(sample)
         self._validate_scaling_metadata(sample, scaling)
-        self._write_contract(items, sample, scaling)
+        # Phase 2.5.1: do not rewrite docs/sentinel2/STAC_CONTRACT.md on every
+        # search. Full pytest previously changed the historical "Accessed"
+        # timestamp. Opt in only for an intentional contract refresh.
+        if os.environ.get("HEATSAFE_WRITE_STAC_CONTRACT") == "1":
+            self._write_contract(items, sample, scaling)
         return items, scaling
 
     @staticmethod

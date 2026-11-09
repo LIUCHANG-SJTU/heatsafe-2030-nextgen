@@ -1,0 +1,43 @@
+{
+  "label": "POST-HOC sensitivity. Historical model choice (B, lowest 2024 MAE) is NOT rewritten.",
+  "train_bias_2023_c": 1.2475,
+  "actual_bias_2024_c": 0.4835,
+  "overcorrection_c": 0.764,
+  "mae_A": 1.3505,
+  "mae_B": 1.3458,
+  "delta_c": -0.0047,
+  "days_total": 93,
+  "days_calibration_worse": 46,
+  "days_calibration_better": 47,
+  "monthly": [
+    {
+      "month": 6,
+      "n_hours": 712,
+      "mae_A": 1.417,
+      "mae_B": 1.1873,
+      "delta_B_minus_A": -0.2297
+    },
+    {
+      "month": 7,
+      "n_hours": 742,
+      "mae_A": 1.4195,
+      "mae_B": 1.1458,
+      "delta_B_minus_A": -0.2737
+    },
+    {
+      "month": 8,
+      "n_hours": 738,
+      "mae_A": 1.2194,
+      "mae_B": 1.7096,
+      "delta_B_minus_A": 0.4902
+    },
+    {
+      "month": 9,
+      "n_hours": 8,
+      "mae_A": 1.1208,
+      "mae_B": 0.4443,
+      "delta_B_minus_A": -0.6765
+    }
+  ],
+  "practical_threshold_note": "A practical-significance threshold of 0.1 C (an order of magnitude above typical thermometer resolution ~0.1 C and far above the 0.004 C A-vs-B gap) would have retained model A on the 2024 selection year. This threshold is stated for the sensitivity analysis only; it was NOT used to change the historical selection."
+}

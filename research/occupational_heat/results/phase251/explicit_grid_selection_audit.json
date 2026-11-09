@@ -1,0 +1,28 @@
+{
+  "method": "extract_series() now selects latitude=30.2, longitude=120.4 by coordinate value, not groupby().first()",
+  "comparison": "explicit cell vs archived era5_summer_{year}_hourly.csv",
+  "years": {
+    "2023": {
+      "n": 2208,
+      "n_diff": 0,
+      "max_abs_c": 0.0
+    },
+    "2024": {
+      "n": 2208,
+      "n_diff": 0,
+      "max_abs_c": 0.0
+    },
+    "2025": {
+      "n": 2208,
+      "n_diff": 0,
+      "max_abs_c": 0.0
+    },
+    "2026": {
+      "n": 2208,
+      "n_diff": 0,
+      "max_abs_c": 0.0
+    }
+  },
+  "conclusion": "Bit-identical. Phase 2.5 MAE numbers were not affected by implicit first-row selection. seasonal_v1 is not rebuilt.",
+  "reversed_axis_test": "covered by unit test: swapped longitude coordinate order still selects 120.4E"
+}

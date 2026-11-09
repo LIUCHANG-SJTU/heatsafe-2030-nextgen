@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -123,7 +124,11 @@ Asset keys and scale metadata are discovered from live STAC, not assumed.
         )
         if not items:
             raise RuntimeError("no Landsat scenes found in configured search window")
-        self._write_contract(items)
+        # Phase 2.5.1: do not rewrite docs/landsat/STAC_CONTRACT.md on every
+        # search. Full pytest previously changed the historical "Accessed"
+        # timestamp. Opt in only for an intentional contract refresh.
+        if os.environ.get("HEATSAFE_WRITE_STAC_CONTRACT") == "1":
+            self._write_contract(items)
         return items, [candidate_from_item(item) for item in items]
 
     def _ensure_window(self, item: dict[str, Any], asset_key: str) -> Path:

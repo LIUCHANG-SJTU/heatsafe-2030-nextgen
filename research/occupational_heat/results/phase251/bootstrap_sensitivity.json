@@ -1,0 +1,104 @@
+{
+  "caveat": "Intervals are conditional on the fixed 2023 bias except where train resampling is stated. They are NOT a guarantee for future years.",
+  "blocks": {
+    "2025_block1d": {
+      "estimand": "hour-weighted MAE(A)-MAE(B), °C; positive = B better",
+      "point_hour_weighted_c": 0.5862,
+      "boot_mean_c": 0.5869,
+      "ci95_c": [
+        0.4657,
+        0.7079
+      ],
+      "block_days": 1,
+      "n_local_dates": 93,
+      "n_resamples": 1000,
+      "seed": 20252627,
+      "contains_zero": false
+    },
+    "2025_block3d": {
+      "estimand": "hour-weighted MAE(A)-MAE(B), °C; positive = B better",
+      "point_hour_weighted_c": 0.5862,
+      "boot_mean_c": 0.5976,
+      "ci95_c": [
+        0.4206,
+        0.7724
+      ],
+      "block_days": 3,
+      "n_local_dates": 93,
+      "n_resamples": 1000,
+      "seed": 20252629,
+      "contains_zero": false
+    },
+    "2025_block7d": {
+      "estimand": "hour-weighted MAE(A)-MAE(B), °C; positive = B better",
+      "point_hour_weighted_c": 0.5862,
+      "boot_mean_c": 0.6158,
+      "ci95_c": [
+        0.3883,
+        0.8281
+      ],
+      "block_days": 7,
+      "n_local_dates": 93,
+      "n_resamples": 1000,
+      "seed": 20252633,
+      "contains_zero": false
+    },
+    "2026_block1d": {
+      "estimand": "hour-weighted MAE(A)-MAE(B), °C; positive = B better",
+      "point_hour_weighted_c": 0.5881,
+      "boot_mean_c": 0.5901,
+      "ci95_c": [
+        0.4687,
+        0.7159
+      ],
+      "block_days": 1,
+      "n_local_dates": 93,
+      "n_resamples": 1000,
+      "seed": 20252628,
+      "contains_zero": false
+    },
+    "2026_block3d": {
+      "estimand": "hour-weighted MAE(A)-MAE(B), °C; positive = B better",
+      "point_hour_weighted_c": 0.5881,
+      "boot_mean_c": 0.5832,
+      "ci95_c": [
+        0.399,
+        0.7361
+      ],
+      "block_days": 3,
+      "n_local_dates": 93,
+      "n_resamples": 1000,
+      "seed": 20252630,
+      "contains_zero": false
+    },
+    "2026_block7d": {
+      "estimand": "hour-weighted MAE(A)-MAE(B), °C; positive = B better",
+      "point_hour_weighted_c": 0.5881,
+      "boot_mean_c": 0.5768,
+      "ci95_c": [
+        0.3836,
+        0.7695
+      ],
+      "block_days": 7,
+      "n_local_dates": 93,
+      "n_resamples": 1000,
+      "seed": 20252634,
+      "contains_zero": false
+    }
+  },
+  "train_resample_scored_on_2025": {
+    "estimand": "MAE advantage on fixed 2025 after refitting bias on resampled 2023 days",
+    "bias_point_c": 1.2475,
+    "bias_ci95_c": [
+      1.0862,
+      1.4131
+    ],
+    "advantage_point_c": 0.5845,
+    "advantage_ci95_c": [
+      0.5523,
+      0.6042
+    ],
+    "n_resamples": 1000,
+    "note": "training-parameter uncertainty only; 2025 is treated as fixed"
+  }
+}

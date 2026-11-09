@@ -115,14 +115,31 @@ def extract_series(nc_path: Path) -> pd.Series:
             piece = field.isel(expver=int(ev), drop=True)
             merged = piece if merged is None else merged.combine_first(piece)
         field = merged
-    frame = field.to_dataframe().reset_index()
+    # Phase 2.5.1: select the audited cell explicitly. groupby().first()
+    # depended on row order and could silently switch to 120.5E.
+    target_lat, target_lon = 30.2, 120.4
+    lat_vals = [float(v) for v in field["latitude"].values]
+    lon_vals = [float(v) for v in field["longitude"].values]
+    lats = [round(v, 4) for v in lat_vals]
+    lons = [round(v, 4) for v in lon_vals]
+    if target_lat not in lats or target_lon not in lons:
+        raise RuntimeError(
+            f"{nc_path.name}: audited cell {target_lat}N/{target_lon}E absent "
+            f"(lat={lats}, lon={lons}); refusing implicit first-row selection"
+        )
+    cell = field.sel(
+        latitude=lat_vals[lats.index(target_lat)],
+        longitude=lon_vals[lons.index(target_lon)],
+    )
+    if int(cell.notnull().sum()) == 0:
+        raise RuntimeError(f"{nc_path.name}: cell {target_lat}/{target_lon} is entirely NaN")
+    frame = cell.to_dataframe().reset_index()
     time_col = "valid_time" if "valid_time" in frame.columns else "time"
     series = pd.to_datetime(frame[time_col], utc=True)
     out = pd.DataFrame({"t2m_c": frame["t2m"].to_numpy() - 273.15},
                        index=series.dt.floor("h")).dropna().groupby(level=0).first()["t2m_c"]
-    grid = {"lat": [round(float(v), 4) for v in ds.latitude.values],
-            "lon": [round(float(v), 4) for v in ds.longitude.values]}
-    out.attrs = {"grid": json.dumps(grid)}
+    out.attrs = {"grid": json.dumps({"lat": target_lat, "lon": target_lon,
+                                     "file_lats": lats, "file_lons": lons})}
     return out.astype(float)
 
 

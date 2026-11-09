@@ -184,11 +184,18 @@ def main() -> None:
 
     report = validate(pairs_by_year, None)
     all_passed = all(v["passed"] for v in report.values())
+    report["all_passed"] = all_passed
+    # Phase 2.5.1: write every recorded file BEFORE hashing it. The previous
+    # order hashed validation_report.json and then overwrote it, so the
+    # manifest hash could not match the file on disk.
+    (OUT / "validation_report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     git_head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"],
                               capture_output=True, text=True).stdout.strip()
     manifest = {
         "dataset": "seasonal_v1",
         "git_head": git_head,
+        "git_head_meaning": "HEAD when the manifest was written; the commit that contains this manifest is the child of this hash",
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "config": {"window": "Jun01-Aug31 (UTC)", "years": list(YEARS),
                    "era5_cell": ERA5_CELL, "matching": "match_to_targets scheme B",
@@ -200,9 +207,6 @@ def main() -> None:
     }
     (OUT / "dataset_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    report["all_passed"] = all_passed
-    (OUT / "validation_report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("validation:", json.dumps(report, ensure_ascii=False))
     if not all_passed:
         print("VALIDATION FAILED — dataset NOT frozen", file=sys.stderr)
