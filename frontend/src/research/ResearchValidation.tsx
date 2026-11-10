@@ -30,18 +30,18 @@ function metricOf(block: MetricBlock | undefined, key: MetricKey): number | null
 
 /** Model-color palette; label passed straight through — missing models are
  *  rendered as N/A by the chart, never as zero bars. */
-const MODEL_COLORS: Record<string, string> = { A: "#8aa9c6", B: "#ff8a4c", C: "#2fbf9b" };
+const MODEL_COLORS: Record<string, string> = { A: "#3f6e99", B: "#e4573e", C: "#2e8764" };
 
 function modelBars(models: Record<string, MetricBlock | undefined>, metric: MetricKey, modelsOrder: string[]): { label: string; color: string; value: number | null }[] {
   return modelsOrder.map((model) => ({
     label: model,
-    color: MODEL_COLORS[model] ?? "#7d93ad",
+    color: MODEL_COLORS[model] ?? "#657183",
     value: metricOf(models[model], metric),
   }));
 }
 
 function OverviewTab({ data, year }: { data: ResearchDashboard; year: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [metric, setMetric] = useState<MetricKey>("mae_c");
   const entry: YearEntry = data.years[year];
   const chosen = entry.chosen_model || "B";
@@ -56,6 +56,16 @@ function OverviewTab({ data, year }: { data: ResearchDashboard; year: string }) 
 
   const groups: { label: string; bars: { label: string; color: string; value: number | null }[] }[] = [];
   const modelsOrder = ["A", "B", "C"];
+  // LEFT half of the two-column layout: all four years on one chart
+  const fourYearGroups: { label: string; bars: { label: string; color: string; value: number | null }[] }[] = YEARS.map((y) => {
+    const e = data.years[y];
+    const models = e.metrics as Record<string, Record<string, MetricBlock>> | undefined;
+    let perModel: Record<string, MetricBlock> = {};
+    if (y === "2023") perModel = models?.in_sample_training_descriptive ?? {};
+    else if (y === "2024") perModel = { ...((models?.selection_year_committed ?? {}) as Record<string, MetricBlock>), ...(models?.C_from_train_coefficients ? { C: models.C_from_train_coefficients as MetricBlock } : {}) };
+    else perModel = models?.full_summer ?? {};
+    return { label: y, bars: modelBars(perModel, metric, modelsOrder) };
+  });
   if (year === "2025" || year === "2026") {
     const metrics = entry.metrics as Record<string, Record<string, MetricBlock>> | undefined;
     if (metrics) {
@@ -85,31 +95,56 @@ function OverviewTab({ data, year }: { data: ResearchDashboard; year: string }) 
   }
   return (
     <section className="research-section">
+      <h3>{t("research.section.models")}</h3>
+      <div className="research-two-col">
+        <div>
+          <div className="research-toolbar">
+            <label htmlFor="rv-metric">{t("research.metric")}</label>
+            <select id="rv-metric" value={metric} onChange={(e) => setMetric(e.target.value as MetricKey)}>
+              {(["mae_c", "rmse_c", "mbe_c", "pearson_r"] as MetricKey[]).map((key) => (
+                <option key={key} value={key}>{metricLabels[key]}</option>
+              ))}
+            </select>
+          </div>
+          <GroupedBars groups={fourYearGroups} unit={metricLabels[metric]} />
+          <p className="research-find">
+            {locale === "zh-CN"
+              ? "同一位点、同一方法：2025 与 2026 完整夏季误差下降约 35%；2024 年增益接近零（8 月恶化）——改善是有条件的，失败年份与成功年份并列呈现。"
+              : "Same site, same method: full-summer error drops ~35% on 2025 and 2026; the 2024 gain is near zero (August worsens) — the gain is conditional, and failure years are shown next to successes."}
+          </p>
+        </div>
+        <div>
+          <h4 style={{ marginTop: 0 }}>{t("research.section.failure")}</h4>
+          {entry.failure && (
+            <>
+              <p className="research-note research-warn">{t("research.failure.intro", {
+                train: entry.failure.train_bias_2023_c.toFixed(4),
+                actual: entry.failure.actual_bias_2024_c.toFixed(4),
+                over: entry.failure.overcorrection_c.toFixed(4),
+                delta: Math.abs(entry.failure.delta_c).toFixed(4),
+              })}</p>
+              <p className="research-note">{t("research.failure.days", { worse: entry.failure.days_calibration_worse, total: entry.failure.days_total })}</p>
+              <GroupedBars groups={entry.failure.monthly.map((m) => ({
+                label: ["Jun", "Jul", "Aug", "Sep"][m.month - 6] ?? String(m.month),
+                bars: [
+                  { label: "A", color: "#3f6e99", value: m.mae_A },
+                  { label: "B", color: m.delta_B_minus_A > 0 ? "#a13d28" : "#e4573e", value: m.mae_B },
+                ],
+              }))} unit={t("research.metric.mae")} highlightLabels={["B"]} height={180} />
+            </>
+          )}
+        </div>
+      </div>
+      <h4>{entry.role_label}</h4>
       <div className="research-toolbar">
-        <label htmlFor="rv-metric">{t("research.metric")}</label>
-        <select id="rv-metric" value={metric} onChange={(e) => setMetric(e.target.value as MetricKey)}>
-          {(["mae_c", "rmse_c", "mbe_c", "pearson_r"] as MetricKey[]).map((key) => (
-            <option key={key} value={key}>{metricLabels[key]}</option>
-          ))}
-        </select>
         <span className="research-pill">{roleLabel}</span>
         <span className={`research-pill ${qcClass(entry.qc_grade)}`}>{entry.qc_grade}</span>
         <span className="research-pill">{t("research.overview.n", { n: entry.sample_count, d: entry.local_dates })}</span>
       </div>
       {groups.length > 0 ? (
         <GroupedBars groups={groups} unit={metricLabels[metric]} />
-      ) : year === "2024" ? (
-        <p className="research-note">{entry.role_label} — see the “Calibration Failure” tab; the selection-year A/B gap is {entry.failure ? Math.abs(entry.failure.delta_c).toFixed(4) : "—"} °C.</p>
       ) : (
         <p className="research-note">{entry.note || entry.role_label}</p>
-      )}
-      {entry.failure && (
-        <p className="research-note research-warn">{t("research.failure.intro", {
-          train: entry.failure.train_bias_2023_c.toFixed(4),
-          actual: entry.failure.actual_bias_2024_c.toFixed(4),
-          over: entry.failure.overcorrection_c.toFixed(4),
-          delta: Math.abs(entry.failure.delta_c).toFixed(4),
-        })}</p>
       )}
     </section>
   );
@@ -123,12 +158,12 @@ function FailureTab({ data }: { data: ResearchDashboard }) {
   const groups = failure.monthly.map((m) => ({
     label: monthNames[m.month - 6] ?? String(m.month),
     bars: [
-      { label: "A", color: "#8aa9c6", value: m.mae_A },
-      { label: "B", color: m.delta_B_minus_A > 0 ? "#ff9b6a" : "#ff8a4c", value: m.mae_B },
+      { label: "A", color: "#3f6e99", value: m.mae_A },
+      { label: "B", color: m.delta_B_minus_A > 0 ? "#a13d28" : "#e4573e", value: m.mae_B },
     ],
   }));
   const biasYears = Object.entries(data.years).map(([year, entry]) => ({
-    label: year, color: "#7d93ad", value: entry.bias_mean_c,
+    label: year, color: "#657183", value: entry.bias_mean_c,
   }));
   return (
     <section className="research-section">
@@ -169,9 +204,9 @@ function TimeseriesTab({ data, year }: { data: ResearchDashboard; year: string }
       : date.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", dateStyle: "short", timeStyle: "short" });
   };
   const series = [
-    { label: t("research.ts.station"), color: "#2fbf9b", points: points.map((p) => ({ t: p.t, v: p.s })) },
-    { label: t("research.ts.era5"), color: "#8aa9c6", points: points.map((p) => ({ t: p.t, v: p.e })) },
-    { label: t("research.ts.calibrated", { bias: bias.toFixed(2) }), color: "#ff8a4c", points: points.map((p) => ({ t: p.t, v: p.e + bias })) },
+    { label: t("research.ts.station"), color: "#2e8764", points: points.map((p) => ({ t: p.t, v: p.s })) },
+    { label: t("research.ts.era5"), color: "#3f6e99", points: points.map((p) => ({ t: p.t, v: p.e })) },
+    { label: t("research.ts.calibrated", { bias: bias.toFixed(2) }), color: "#e4573e", points: points.map((p) => ({ t: p.t, v: p.e + bias })) },
   ];
   return (
     <section className="research-section">
@@ -201,10 +236,10 @@ function DayNightTab({ data }: { data: ResearchDashboard }) {
   const groups = Object.entries(years).map(([year, models]) => ({
     label: year,
     bars: [
-      { label: `${t("research.daynight.day")} A`, color: "#8aa9c6", value: models.A.day_mae_bjt ?? null },
-      { label: `${t("research.daynight.night")} A`, color: "#4d6d94", value: models.A.night_mae_bjt ?? null },
-      { label: `${t("research.daynight.day")} B`, color: "#ff8a4c", value: models.B.day_mae_bjt ?? null },
-      { label: `${t("research.daynight.night")} B`, color: "#c96a3a", value: models.B.night_mae_bjt ?? null },
+      { label: `${t("research.daynight.day")} A`, color: "#3f6e99", value: models.A.day_mae_bjt ?? null },
+      { label: `${t("research.daynight.night")} A`, color: "#31527a", value: models.A.night_mae_bjt ?? null },
+      { label: `${t("research.daynight.day")} B`, color: "#e4573e", value: models.B.day_mae_bjt ?? null },
+      { label: `${t("research.daynight.night")} B`, color: "#b0713f", value: models.B.night_mae_bjt ?? null },
     ],
   }));
   const mislabelled = years["2025"].A.hours_mislabelled_by_utc_split ?? 0;
@@ -270,7 +305,7 @@ function ExposureTab({ data }: { data: ResearchDashboard }) {
     label: year,
     bars: windowNames.map((name, i) => {
       const stats = occ.years[year][name] as { mean_c?: number } | undefined;
-      const colors = ["#4d6d94", "#2fbf9b", "#ff8a4c", "#c96a3a"];
+      const colors = ["#31527a", "#2e8764", "#e4573e", "#b0713f"];
       return { label: name, color: colors[i % colors.length], value: typeof stats?.mean_c === "number" ? stats.mean_c : null };
     }),
   }));
@@ -387,17 +422,64 @@ export function ResearchValidation() {
     );
   }
   const data = query.data;
+
+  // ---- first-screen research KPIs, all derived from the contract -------
+  const pct = (raw: number, cal: number) => Math.round((1 - cal / raw) * 100);
+  const fullSummer = (y: string): Record<string, MetricBlock> => {
+    const models = data.years[y].metrics as Record<string, Record<string, MetricBlock>>;
+    return models.full_summer;
+  };
+  const m25 = fullSummer("2025");
+  const m26 = fullSummer("2026");
+  const gain2025 = pct(m25.A.mae_c!, m25.B.mae_c!);
+  const gain2026 = pct(m26.A.mae_c!, m26.B.mae_c!);
+  const totalHours = YEARS.reduce((sum, y) => sum + data.years[y].sample_count, 0);
+  const delta24 = data.years["2024"].failure;
+  const worstQc = ["QC-LABELLED", "PARTIAL-QC", "QC-UNLABELLED"].find(g => YEARS.some(y => data.years[y].qc_grade === g)) ?? "UNKNOWN";
+  const kpis: { label: string; value: string; unit?: string; sub: string; tone?: "good" | "warn"; evidence: string }[] = [
+    { label: t("research.kpi.coverage"), value: totalHours.toLocaleString(), sub: t("research.kpi.coverageSub"), evidence: "EV-SEASONAL-V1" },
+    { label: t("research.kpi.mae2025"), value: `−${gain2025}`, unit: "%", sub: `${m25.A.mae_c} → ${m25.B.mae_c} °C · ${t("research.kpi.mae2025Sub")}`, tone: "good", evidence: "EV-P25-EVAL" },
+    { label: t("research.kpi.mae2026"), value: `−${gain2026}`, unit: "%", sub: `${m26.A.mae_c} → ${m26.B.mae_c} °C · ${t("research.kpi.mae2026Sub")}`, tone: "good", evidence: "EV-P25-EVAL" },
+    { label: t("research.kpi.mae2024"), value: delta24 ? `${delta24.delta_c >= 0 ? "+" : "−"}${Math.abs(delta24.delta_c).toFixed(3)}` : "—", unit: "°C", sub: t("research.kpi.mae2024Sub"), tone: "warn", evidence: "EV-P251-NEG24" },
+    { label: t("research.kpi.qc"), value: worstQc.replace("QC-", ""), sub: t("research.kpi.qcSub"), tone: "warn", evidence: "EV-P251-QC" },
+    { label: t("research.kpi.spatial"), value: `${data.spatial.distance_km}`, unit: "km", sub: t("research.kpi.spatialSub"), evidence: "EV-GRID" },
+  ];
+
   return (
     <main className="app-shell research-shell">
+      <div className="content" style={{ maxWidth: "100%", padding: 0 }}>
+        <section className="hero" style={{ padding: "30px 0 22px" }}>
+          <div>
+            <span className="eyebrow">{t("research.hero.eyebrow")}</span>
+            <h2 aria-label={t("research.hero.title1") + t("research.hero.title2")}>{t("research.hero.title1")}<em>{t("research.hero.title2")}</em></h2>
+            <p>{t("research.hero.sub")}</p>
+            <div className="research-hero-badges">
+              <span className="badge research-only">RESEARCH ONLY</span>
+              <span className="badge dark">{t("research.banner").split("·").slice(1, 3).join("·")}</span>
+              <span className="badge real">Site-specific validation</span>
+              <span className="badge real">{data.meta.research_version} · {data.meta.method_version}</span>
+            </div>
+          </div>
+          <div className="hero-meta">
+            <span>{t("research.year")}s</span>
+            <strong>2023–2026</strong>
+            <small>{t("research.banner")}</small>
+          </div>
+        </section>
+        <section className="research-kpi-row" aria-label="research KPIs">
+          {kpis.map((k) => (
+            <div className="research-kpi" key={k.label}>
+              <span>{k.label}</span>
+              <strong className={k.tone === "good" ? "good" : k.tone === "warn" ? "warn" : ""}>{k.value}{k.unit && <span className="kpi-unit">{k.unit}</span>}</strong>
+              <small>{k.sub} · <code title={k.evidence}>{k.evidence}</code></small>
+            </div>
+          ))}
+        </section>
+      </div>
       <div className="research-banner" role="note" aria-label={t("research.banner")}>
-        {BANNER_ICONS.map((Icon, i) => <Icon key={i} size={14} aria-hidden />)}
         <span>{t("research.banner")}</span>
         <span className="research-version">{data.meta.research_version} · method {data.meta.method_version} · git {data.meta.git_head.slice(0, 7)}</span>
       </div>
-      <header className="research-header">
-        <h2>{t("research.title")}</h2>
-        <p>{t("research.subtitle")}</p>
-      </header>
       <nav className="research-tabs" aria-label="research sections">
         {tabs.map((item) => (
           <button key={item.key} className={tab === item.key ? "active" : ""} onClick={() => setTab(item.key)} aria-current={tab === item.key ? "page" : undefined}>

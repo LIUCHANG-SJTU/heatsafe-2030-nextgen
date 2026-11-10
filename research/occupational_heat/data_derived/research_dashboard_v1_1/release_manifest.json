@@ -2,8 +2,8 @@
   "artifact": "research_dashboard_v1.1",
   "schema_version": "2",
   "data_version": "seasonal_v1 (frozen) + phase25 + phase251",
-  "code_commit": "97eb5bd23aee909afe0c4e09f5f599e8589c5191",
-  "git_head": "97eb5bd23aee909afe0c4e09f5f599e8589c5191",
+  "code_commit": "ad7f8ff58769aae120ad757870bf6121b59a7d70",
+  "git_head": "ad7f8ff58769aae120ad757870bf6121b59a7d70",
   "git_head_note": "generated at this HEAD; the commit containing the artifact is its child",
   "supersedes": {
     "artifact": "research_dashboard_v1",
@@ -190,11 +190,11 @@
     "all_source_hashes_verified": null
   },
   "outputs": {
-    "research_dashboard_v1_1.json": "3e9d11f7108dece6286d899ea5a027d16cadeafcb32284dcb24d74706bea11da"
+    "research_dashboard_v1_1.json": "f6f6a6043881943a92fac3317d1bfd963750d2e650dbe87be136fe19f8ca069e"
   },
   "frontend_copy": {
     "path": "frontend/public/research/research_dashboard_v1_1.json",
-    "sha256": "3e9d11f7108dece6286d899ea5a027d16cadeafcb32284dcb24d74706bea11da"
+    "sha256": "f6f6a6043881943a92fac3317d1bfd963750d2e650dbe87be136fe19f8ca069e"
   },
   "display_limits": [
     "RESEARCH ONLY",

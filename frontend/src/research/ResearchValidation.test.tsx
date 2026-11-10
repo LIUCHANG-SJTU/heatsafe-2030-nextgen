@@ -85,17 +85,19 @@ describe("ResearchValidation page", () => {
 
   it("renders banner, year switcher and overview bars", async () => {
     renderPage();
-    expect(await screen.findByText(/仅限科研|RESEARCH ONLY/i)).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByText("2023")).toBeInTheDocument());
-    expect(screen.getByText(/1\.657|1\.66/)).toBeInTheDocument(); // A MAE visible
+    await screen.findByRole("note"); // research banner renders (hero badges also say RESEARCH ONLY)
+    await waitFor(() => expect(screen.getByRole("button", { name: /^2023/ })).toBeInTheDocument());
+    const maeTexts = await screen.findAllByText(/1\.657|1\.66/);
+    expect(maeTexts.length).toBeGreaterThan(0); // A MAE visible (KPI + chart)
   });
 
   it("switching year to 2026 shows QC-UNLABELLED pill", async () => {
     const user = userEvent.setup();
     renderPage();
-    await waitFor(() => expect(screen.getByText("2026")).toBeInTheDocument());
-    await user.click(screen.getByText("2026"));
-    expect(await screen.findByText("QC-UNLABELLED")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getAllByRole("button", { name: /^2026/ }).length).toBeGreaterThan(0));
+    await user.click(screen.getAllByRole("button", { name: /^2026/ })[0]);
+    await waitFor(() => expect(document.querySelector(".research-pill.qc-bad")).toBeTruthy());
+    expect(document.querySelector(".research-pill.qc-bad")!.textContent).toBe("QC-UNLABELLED");
   });
 
   it("failure tab shows August worsening and 46/93 days", async () => {

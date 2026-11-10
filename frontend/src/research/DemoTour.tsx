@@ -14,8 +14,11 @@ export function DemoTour() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
+    // Phase 2.7 visual pass: the tour NEVER auto-expands — first-time
+    // visitors see only the small "Demo Tour" entry pill, so the page is
+    // never dimmed or covered on arrival.
     const dismissed = window.localStorage.getItem("heatsafe-tour-done") === "1";
-    if (!dismissed) setOpen(true);
+    if (dismissed) setOpen(false);
   }, []);
 
   const close = () => { setOpen(false); window.localStorage.setItem("heatsafe-tour-done", "1"); };

@@ -99,8 +99,8 @@ export function LineChart({ series, height = 220, unit, downsampleTo = 400, form
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`time series in ${unit}`} style={{ width: "100%", height: "auto" }}>
         {gridLines.map((v, i) => (
           <g key={i}>
-            <line x1={padL} x2={W - 8} y1={y(v)} y2={y(v)} stroke="#26364a" strokeWidth={0.6} />
-            <text x={4} y={y(v) + 3} fontSize={9} fill="#7d93ad">{v.toFixed(0)}</text>
+            <line x1={padL} x2={W - 8} y1={y(v)} y2={y(v)} stroke="#d8e0e7" strokeWidth={0.6} />
+            <text x={4} y={y(v) + 3} fontSize={9} fill="#657183">{v.toFixed(0)}</text>
           </g>
         ))}
         {prepared.map((s) => (
@@ -118,11 +118,11 @@ export function LineChart({ series, height = 220, unit, downsampleTo = 400, form
         ))}
         {/* real time axis labels — the UTC/BJT toggle changes these */}
         {ticks.map((t, i) => (
-          <text key={i} x={x(t)} y={H - 16} fontSize={9} fill="#7d93ad" textAnchor={i === 0 ? "start" : i === 4 ? "end" : "middle"}>
+          <text key={i} x={x(t)} y={H - 16} fontSize={9} fill="#657183" textAnchor={i === 0 ? "start" : i === 4 ? "end" : "middle"}>
             {fmt(t)}
           </text>
         ))}
-        <line x1={padL} x2={W - 8} y1={H - padB + 2} y2={H - padB + 2} stroke="#3b4f68" />
+        <line x1={padL} x2={W - 8} y1={H - padB + 2} y2={H - padB + 2} stroke="#8a97a5" />
       </svg>
       <figcaption className="research-caption">
         {prepared.map((s) => (
@@ -172,7 +172,7 @@ export function GroupedBars({ groups, unit, height = 200, highlightLabels = [], 
   return (
     <figure className="research-chart">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`bar chart in ${unit}`} style={{ width: "100%", height: "auto" }}>
-        <line x1={10} x2={W - 10} y1={zeroY} y2={zeroY} stroke="#3b4f68" />
+        <line x1={10} x2={W - 10} y1={zeroY} y2={zeroY} stroke="#8a97a5" />
         {groups.map((g, gi) => (
           <g key={g.label || gi}>
             {g.bars.map((b, bi) => {
@@ -180,7 +180,7 @@ export function GroupedBars({ groups, unit, height = 200, highlightLabels = [], 
               if (b.value === null || !Number.isFinite(b.value)) {
                 return (
                   <g key={bi}>
-                    <text x={bx + barW / 2} y={zeroY - 4} fontSize={9} fill="#5c7189" textAnchor="middle">N/A</text>
+                    <text x={bx + barW / 2} y={zeroY - 4} fontSize={9} fill="#9aa4b1" textAnchor="middle">N/A</text>
                   </g>
                 );
               }
@@ -195,7 +195,7 @@ export function GroupedBars({ groups, unit, height = 200, highlightLabels = [], 
                 </g>
               );
             })}
-            <text x={20 + gi * groupW + groupW / 2} y={H - 10} fontSize={10} fill="#a9bdd6" textAnchor="middle">{g.label}</text>
+            <text x={20 + gi * groupW + groupW / 2} y={H - 10} fontSize={10} fill="#33415c" textAnchor="middle">{g.label}</text>
           </g>
         ))}
       </svg>
@@ -219,15 +219,15 @@ export function CiBars({ items, unit }: { items: { label: string; point: number;
   return (
     <figure className="research-chart">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`confidence intervals in ${unit}`} style={{ width: "100%", height: "auto" }}>
-        <line x1={x(0)} x2={x(0)} y1={6} y2={H - 10} stroke="#3b4f68" />
-        <text x={x(0)} y={H} fontSize={9} fill="#7d93ad" textAnchor="middle">0</text>
+        <line x1={x(0)} x2={x(0)} y1={6} y2={H - 10} stroke="#8a97a5" />
+        <text x={x(0)} y={H} fontSize={9} fill="#657183" textAnchor="middle">0</text>
         {usable.map((item, i) => {
           const cy = 30 + i * 30;
           return (
             <g key={item.label}>
-              <text x={8} y={cy + 3} fontSize={10} fill="#c9d8ea">{item.label}</text>
+              <text x={8} y={cy + 3} fontSize={10} fill="#33415c">{item.label}</text>
               <line x1={x(item.lo)} x2={x(item.hi)} y1={cy} y2={cy} stroke={item.containsZero ? "#e6a23c" : "#2fbf9b"} strokeWidth={2} />
-              <circle cx={x(item.point)} cy={cy} r={3} fill="#e8eef5" />
+              <circle cx={x(item.point)} cy={cy} r={3} fill="#0c192c" />
               <text x={x(item.hi) + 6} y={cy + 3} fontSize={8.5} fill={item.containsZero ? "#e6a23c" : "#2fbf9b"}>
                 [{item.lo.toFixed(2)}, {item.hi.toFixed(2)}]{item.containsZero ? " ⚠0" : ""}
               </text>

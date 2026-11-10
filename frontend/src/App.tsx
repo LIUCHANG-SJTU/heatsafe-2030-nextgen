@@ -19,9 +19,14 @@ const queryClient = new QueryClient();
 const layers: MetricKey[] = ["risk_score", "hazard_score", "exposure_score", "vulnerability_score", "adaptive_capacity_gap", "population_total", "lst_median_c", "green_fraction_land", "water_fraction_grid"];
 
 function Dashboard({ onOpenResearch }: { onOpenResearch: () => void }) {
-  const { locale, setLocale, t } = useI18n();
+  const { locale, t } = useI18n();
   const demo = useDemo(); const grids = useDemoGrids();
   const [metric, setMetric] = useState<MetricKey>("risk_score"); const [selected, setSelected] = useState<string | null>(null); const [navOpen, setNavOpen] = useState(false); const [agentOpen, setAgentOpen] = useState(false); const [agentHighlights, setAgentHighlights] = useState<string[]>([]);
+  useEffect(() => {
+    const open = () => setAgentOpen(true);
+    window.addEventListener("heatsafe:open-agent", open);
+    return () => window.removeEventListener("heatsafe:open-agent", open);
+  }, []);
   const firstHotspot = demo.data?.summary.top_10_hotspots[0]?.grid_id || null;
   const selectedId = selected || firstHotspot;
   const detail = useGridDetail(selectedId);
@@ -42,7 +47,7 @@ function Dashboard({ onOpenResearch }: { onOpenResearch: () => void }) {
     [t("kpi.riskP90"), summary?.risk_p90 == null ? "—" : formatScore(summary.risk_p90), t("kpi.riskP90Sub")],
     [t("kpi.temporal"), demo.data?.temporal_context?.temporal_severity_score?.toFixed(4) || "—", t("kpi.temporalSub")],
   ];
-  return <main className="app-shell"><header className="topbar"><div className="brand"><div className="brand-mark">HS</div><div><h1>HeatSafe 2030</h1><p>{t("brand.subtitle")}</p></div></div><nav className={navOpen ? "mobile-nav open" : "mobile-nav"}>{[["overview", "nav.overview"], ["map", "nav.map"], ["hotspots", "nav.hotspots"], ["drivers", "nav.drivers"], ["methodology", "nav.methodology"]].map(([id, key]) => <a href={`#${id}`} key={id} onClick={() => setNavOpen(false)}>{t(key as Parameters<typeof t>[0])}</a>)}<a href="#/research/validation" className="research-nav-link" onClick={(e) => { e.preventDefault(); setNavOpen(false); onOpenResearch(); }}><FlaskConical size={13} aria-hidden /> {t("nav.research")}</a></nav><div className="top-actions"><span className="badge real">{t("status.realData")}</span><span className="badge dark">{t("status.hangzhouDemo")}</span><div className="locale-switch" role="group" aria-label={t("aria.language")}><button aria-pressed={locale === "zh-CN"} onClick={() => setLocale("zh-CN")}>{t("language.zh")}</button><button aria-pressed={locale === "en"} onClick={() => setLocale("en")}>{t("language.en")}</button></div><button className="icon-button agent-open-button" aria-label={t("aria.openAgent")} title={t("aria.openAgent")} onClick={() => setAgentOpen(true)}><Bot size={18} /><span className="agent-entry-label">{t("agent.entry")}</span></button><button className="icon-button menu-button" aria-label={t("aria.toggleNav")} onClick={() => setNavOpen(!navOpen)}>{navOpen ? <X size={20} /> : <Menu size={20} />}</button></div></header>
+  return <main className="app-shell"><Topbar view="dashboard" navOpen={navOpen} setNavOpen={setNavOpen} onOpenResearch={onOpenResearch} onOpenDashboard={() => {}} />
     <div className="content"><section id="overview" className="hero"><div><span className="eyebrow">{t("hero.eyebrow")}</span><h2 aria-label={t("hero.slogan")}>{t("hero.titleBefore")}<em>{t("hero.titleEmphasis")}</em>{t("hero.titleAfter")}</h2><p>{t("hero.description")}</p></div><div className="hero-meta"><span>{t("hero.event")}</span><strong>{String(demo.data?.aoi?.event?.date || demo.data?.event?.acquisition_datetime || "—").slice(0, 10)}</strong><small>{t("hero.scope")}</small></div></section>
       <section className="kpi-row">{kpis.map(([label, value, sub]) => <div className="kpi" key={String(label)}><span>{label}</span><strong>{value ?? "—"}</strong><small>{sub}</small></div>)}</section>
       <section id="map" className="map-section"><div className="section-title"><div><span className="eyebrow">{t("map.eyebrow")}</span><h2>{t("map.title")}</h2></div><div className="map-actions"><button className="outline-button" onClick={exportGeoJson} disabled={!grids.data}><Download size={16} />{t("map.export")}</button><span className="api-status"><span /> API v1 · {demo.data?.qa_contract_version || t("status.apiLoading")}</span></div></div><div className="map-layout"><div className="map-frame">{grids.data ? <MapView grids={grids.data} metric={metric} selectedId={selectedId} agentHighlightIds={agentHighlights} onSelect={setSelected} /> : <div className="loading-map">{t("map.loading", { count: 400 })}</div>}<div className="layer-control"><div className="layer-header"><Layers3 size={16} /><strong>{t("map.layerControl")}</strong></div>{layers.map((layer) => <button key={layer} aria-pressed={metric === layer} className={metric === layer ? "active" : ""} onClick={() => setMetric(layer)}>{t(`layers.${layer}` as Parameters<typeof t>[0])}</button>)}<MapLegend metric={metric} /></div></div><SelectedGridPanel grid={detail.data || null} loading={detail.isLoading && Boolean(selectedId)} actionPlan={gridActions.data || null} actionLoading={gridActions.isLoading && detail.data?.analysis_status === "ANALYZABLE_LAND"} actionError={gridActions.error instanceof Error ? gridActions.error.message : null} /></div></section>
@@ -62,6 +67,27 @@ function MapLegend({ metric }: { metric: MetricKey }) {
 }
 
 function Source({ title, role, detail }: { title: string; role: string; detail: string }) { return <article className="source-card"><span className="source-dot" /><h3>{title}</h3><b>{role}</b><p>{detail}</p></article>; }
+
+// Phase 2.7 visual unification: ONE shared topbar for both views, so the
+// research studio reads as the same product — same brand, same nav, same
+// actions row — with "科研验证" highlighted when active.
+function Topbar({ view, navOpen, setNavOpen, onOpenResearch, onOpenDashboard }: {
+  view: "dashboard" | "research";
+  navOpen: boolean;
+  setNavOpen: (open: boolean) => void;
+  onOpenResearch: () => void;
+  onOpenDashboard: () => void;
+}) {
+  const { locale, setLocale, t } = useI18n();
+  const dashboardLinks: [string, string][] = [["overview", "nav.overview"], ["map", "nav.map"], ["hotspots", "nav.hotspots"], ["drivers", "nav.drivers"], ["methodology", "nav.methodology"]];
+  return <header className="topbar"><div className="brand"><div className="brand-mark">HS</div><div><h1>HeatSafe 2030</h1><p>{t("brand.subtitle")}</p></div></div><nav className={navOpen ? "mobile-nav open" : "mobile-nav"}>{dashboardLinks.map(([id, key]) => view === "dashboard"
+    ? <a href={`#${id}`} key={id} onClick={() => setNavOpen(false)}>{t(key as Parameters<typeof t>[0])}</a>
+    : <a href={`#/${id}`} key={id} onClick={(e) => { e.preventDefault(); setNavOpen(false); onOpenDashboard(); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 80); }}>{t(key as Parameters<typeof t>[0])}</a>)}
+    <a href="#/research/validation" className={`research-nav-link ${view === "research" ? "active" : ""}`} aria-current={view === "research" ? "page" : undefined} onClick={(e) => { e.preventDefault(); setNavOpen(false); if (view !== "research") onOpenResearch(); }}><FlaskConical size={13} aria-hidden /> {t("nav.research")}</a></nav><div className="top-actions">{view === "dashboard"
+      ? <><span className="badge real">{t("status.realData")}</span><span className="badge dark">{t("status.hangzhouDemo")}</span></>
+      : <><span className="badge research-only">RESEARCH ONLY</span><span className="badge dark">Historical · Site-specific</span></>}
+    <div className="locale-switch" role="group" aria-label={t("aria.language")}><button aria-pressed={locale === "zh-CN"} onClick={() => setLocale("zh-CN")}>{t("language.zh")}</button><button aria-pressed={locale === "en"} onClick={() => setLocale("en")}>{t("language.en")}</button></div>{view === "dashboard" && <button className="icon-button agent-open-button" aria-label={t("aria.openAgent")} title={t("aria.openAgent")} onClick={() => window.dispatchEvent(new CustomEvent("heatsafe:open-agent"))}><Bot size={18} /><span className="agent-entry-label">{t("agent.entry")}</span></button>}<button className="icon-button menu-button" aria-label={t("aria.toggleNav")} onClick={() => setNavOpen(!navOpen)}>{navOpen ? <X size={20} /> : <Menu size={20} />}</button></div></header>;
+}
 
 // Phase 2.6: hash-based view switch keeps the production dashboard and the
 // RESEARCH_ONLY studio in separate data domains — research data is never
@@ -83,10 +109,16 @@ function useHashView(): ["dashboard" | "research", (view: "dashboard" | "researc
 
 export default function App() {
   const [view, navigate] = useHashView();
+  const [navOpen, setNavOpen] = useState(false);
   return (
     <I18nProvider>
       <QueryClientProvider client={queryClient}>
-        {view === "research" ? <ResearchValidation /> : <Dashboard onOpenResearch={() => navigate("research")} />}
+        {view === "research"
+          ? <>
+            <Topbar view="research" navOpen={navOpen} setNavOpen={setNavOpen} onOpenResearch={() => {}} onOpenDashboard={() => { window.location.hash = ""; }} />
+            <ResearchValidation />
+          </>
+          : <Dashboard onOpenResearch={() => navigate("research")} />}
         <DemoTour />
       </QueryClientProvider>
     </I18nProvider>

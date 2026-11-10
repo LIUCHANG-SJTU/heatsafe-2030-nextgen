@@ -52,7 +52,7 @@ const zhCN = {
   "nav.research": "科研验证",
   "research.banner": "仅限科研 · 历史分析 · 非实时 · 站点专项验证",
   "research.title": "科研验证工作台",
-  "research.subtitle": "2023–2026 观测 × ERA5-Land 校准研究 · 结果为回顾性时间分离验证，非前瞻盲测",
+  "research.subtitle": "基于 2023–2026 年地面观测与 ERA5-Land 的气象校准研究 · 回顾性留出验证，非前瞻盲测",
   "research.tab.overview": "四年对照", "research.tab.failure": "校准失败案例", "research.tab.timeseries": "时间序列",
   "research.tab.daynight": "昼夜误差", "research.tab.spatial": "空间来源", "research.tab.uncertainty": "不确定性",
   "research.tab.exposure": "作业时段研究", "research.tab.evidence": "证据与QC",
@@ -87,6 +87,17 @@ const zhCN = {
   "research.ev.sources": "来源与 SHA-256",
   "research.loading": "研究数据加载中…", "research.error": "研究数据契约校验失败",
   "research.excludeNote": "非暴露（UTC 小时排除）", "research.excludeStrict": "非暴露（本地日严格排除）", "research.full": "完整夏季",
+  "research.hero.eyebrow": "RESEARCH VALIDATION",
+  "research.hero.title1": "科研验证与",
+  "research.hero.title2": "模型可靠性",
+  "research.hero.sub": "基于 2023–2026 年地面观测（GHCNh 萧山站）与 ERA5-Land 再分析的气象校准研究 · 回顾性留出验证",
+  "research.kpi.coverage": "四年小时级覆盖", "research.kpi.coverageSub": "315/85 格网研究区外独立验证",
+  "research.kpi.mae2025": "2025 留出 MAE 改善", "research.kpi.mae2025Sub": "2023 训练常数偏差 · 全夏",
+  "research.kpi.mae2026": "2026 留出 MAE 改善", "research.kpi.mae2026Sub": "同一系数跨年外推 · 全夏",
+  "research.kpi.mae2024": "2024 校准增益", "research.kpi.mae2024Sub": "8 月负迁移 · 失败案例保留",
+  "research.kpi.qc": "数据质量分级", "research.kpi.qcSub": "2026 质量码全空 UNVERIFIED",
+  "research.kpi.spatial": "空间适用半径", "research.kpi.spatialSub": "萧山站↔ERA5 格点 · 不可外推城区",
+  "research.section.models": "模型有效性对照", "research.section.failure": "失败案例：2024 年 8 月",
 } as const;
 
 const en: Record<keyof typeof zhCN, string> = {
@@ -178,6 +189,17 @@ const en: Record<keyof typeof zhCN, string> = {
   "research.ev.sources": "Sources and SHA-256",
   "research.loading": "Loading research data…", "research.error": "Research data contract validation failed",
   "research.excludeNote": "non-exposed (UTC-hour exclusion)", "research.excludeStrict": "non-exposed (strict local-date exclusion)", "research.full": "full summer",
+  "research.hero.eyebrow": "RESEARCH VALIDATION",
+  "research.hero.title1": "Research Validation & ",
+  "research.hero.title2": "Model Reliability",
+  "research.hero.sub": "Temperature calibration study on 2023–2026 ground observations (GHCNh XIAOSHAN) vs ERA5-Land · retrospective held-out validation",
+  "research.kpi.coverage": "Four-year hourly coverage", "research.kpi.coverageSub": "independent of the 315-grid AOI scoring",
+  "research.kpi.mae2025": "2025 held-out MAE gain", "research.kpi.mae2025Sub": "2023-trained constant bias · full summer",
+  "research.kpi.mae2026": "2026 held-out MAE gain", "research.kpi.mae2026Sub": "same coefficients, next year · full summer",
+  "research.kpi.mae2024": "2024 calibration gain", "research.kpi.mae2024Sub": "Aug negative transfer · failure kept visible",
+  "research.kpi.qc": "Data quality grade", "research.kpi.qcSub": "2026 codes all empty UNVERIFIED",
+  "research.kpi.spatial": "Spatial validity radius", "research.kpi.spatialSub": "station ↔ ERA5 cell · not urban-transferable",
+  "research.section.models": "Model effectiveness", "research.section.failure": "Failure case: August 2024",
 };
 
 export const messages = { "zh-CN": zhCN, en } as const;
