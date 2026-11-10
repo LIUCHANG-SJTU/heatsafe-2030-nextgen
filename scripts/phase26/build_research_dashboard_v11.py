@@ -30,7 +30,7 @@ import hashlib
 import json
 import math
 import subprocess
-import sys
+import sys  # subprocess imported above for git_show_json
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -63,6 +63,20 @@ def fail(message: str) -> None:
     sys.exit(6)
 
 
+def git_show_json(commit: str, path: str):
+    """Read a JSON blob from an immutable commit. Refuses the working tree."""
+    result = subprocess.run(
+        ["git", "-C", str(REPO), "show", f"{commit}:{path}"],
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        fail(f"git show {commit}:{path} failed — baseline commit/path unverifiable: {result.stderr.decode()[:200]}")
+    try:
+        return json.loads(result.stdout.decode("utf-8"))
+    except json.JSONDecodeError as error:
+        fail(f"git show {commit}:{path} is not valid JSON: {error}")
+
+
 def sha_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -79,14 +93,31 @@ class Sources:
         self._expected: dict[str, str] = {}
 
     def load_expected_baseline(self) -> None:
-        """Trusted expectations from committed manifests only."""
-        dataset_manifest = json.loads((DATASET / "dataset_manifest.json").read_text(encoding="utf-8"))
-        for section in ("inputs", "era5_raw", "outputs"):
-            for name, sha in dataset_manifest.get(section, {}).items():
-                self._expected[name] = sha
-        old_release = json.loads((OLD_ARTIFACT / "release_manifest.json").read_text(encoding="utf-8"))
-        for rel, entry in old_release.get("sources", {}).items():
-            self._expected[Path(rel).name] = entry["sha256"]
+        """Trusted expectations pinned to IMMUTABLE git objects.
+
+        Baselines are read with `git show <commit>:<path>` — never from the
+        working tree — so a source file and its manifest being edited
+        together cannot launder a change. Keys are repo-relative paths,
+        never basenames (two files may share a name).
+        """
+        # seasonal_v1 manifest as committed in the Phase 2.5 commit
+        pinned = git_show_json("fe18dcb", "research/occupational_heat/data_derived/seasonal_v1/dataset_manifest.json")
+        section_dirs = {
+            "inputs": "research/occupational_heat/data/external/ghcnh_multirun",
+            "era5_raw": "research/occupational_heat/data_derived/seasonal_v1/raw_era5",
+            "outputs": "research/occupational_heat/data_derived/seasonal_v1",
+        }
+        for section, sha_map in ((s, pinned.get(s, {})) for s in section_dirs):
+            for name, sha in sha_map.items():
+                self._expected[f"{section_dirs[section]}/{name}"] = sha
+        # v1 release manifest as committed in the Phase 2.6 commit
+        v1 = git_show_json("a932993", "research/occupational_heat/data_derived/research_dashboard_v1/release_manifest.json")
+        for rel, entry in v1.get("sources", {}).items():
+            self._expected[rel] = entry["sha256"]
+        # the frozen artifact's FULL sha (64 hex), pinned by constant
+        self._expected[str(FROZEN)] = (
+            "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da"
+        )
 
     def read_json(self, path: Path, role: str, evidence_refs: list[str]):
         data = path.read_bytes()
@@ -108,7 +139,8 @@ class Sources:
             key = str(path.relative_to(REPO))
         except ValueError:
             key = str(path)  # external file (e.g. the frozen artifact in the original repo)
-        expected = self._expected.get(path.name)
+        rel_key = key if key.startswith("/") else key
+        expected = self._expected.get(rel_key)
         if expected is None:
             status = "HASH_RECORDED_ONLY"
         elif digest == expected:

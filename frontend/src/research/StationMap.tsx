@@ -7,6 +7,27 @@ import type { SpatialInfo } from "./types";
 
 interface Props { spatial: SpatialInfo }
 
+function graticule(
+  aoi: SpatialInfo["aoi"],
+  station: SpatialInfo["station"],
+  cell: SpatialInfo["era5_grid"],
+): GeoJSON.Feature[] {
+  const pad = 0.05;
+  const west = Math.min(aoi.west, station.lon, cell.lon) - pad;
+  const east = Math.max(aoi.east, station.lon, cell.lon) + pad;
+  const south = Math.min(aoi.south, station.lat, cell.lat) - pad;
+  const north = Math.max(aoi.north, station.lat, cell.lat) + pad;
+  const step = 0.05;
+  const lines: GeoJSON.Feature[] = [];
+  for (let lon = Math.floor(west / step) * step; lon <= east; lon += step) {
+    lines.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[lon, south], [lon, north]] } });
+  }
+  for (let lat = Math.floor(south / step) * step; lat <= north; lat += step) {
+    lines.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[west, lat], [east, lat]] } });
+  }
+  return lines;
+}
+
 export function StationMap({ spatial }: Props) {
   const container = useRef<HTMLDivElement | null>(null);
   const station = spatial.station;
@@ -27,6 +48,17 @@ export function StationMap({ spatial }: Props) {
           tileSize: 256,
           attribution: "© OpenStreetMap contributors",
         },
+        // Local graticule drawn from the coordinates we already hold — it
+        // stays visible when the online basemap cannot be reached, so the
+        // offline demo is never a blank grey box. It is a reference grid,
+        // not a street map, and is labelled as such.
+        graticule: {
+          type: "geojson",
+          data: {
+            type: "FeatureCollection",
+            features: graticule(aoi, station, cell),
+          },
+        },
         aoi: {
           type: "geojson",
           data: {
@@ -45,6 +77,7 @@ export function StationMap({ spatial }: Props) {
       },
       layers: [
         { id: "base", type: "raster", source: "base" },
+        { id: "graticule", type: "line", source: "graticule", paint: { "line-color": "#3b4f68", "line-width": 0.6 } },
         { id: "aoi-fill", type: "fill", source: "aoi", paint: { "fill-color": "#2c5f8a", "fill-opacity": 0.12 } },
         { id: "aoi-line", type: "line", source: "aoi", paint: { "line-color": "#3f89c9", "line-width": 1.4 } },
       ],

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ResearchValidation } from "./research/ResearchValidation";
+import { DemoTour } from "./research/DemoTour";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Bot, Download, ExternalLink, FlaskConical, Layers3, Menu, X } from "lucide-react";
 import type { MetricKey } from "./api/types";
@@ -86,6 +87,7 @@ export default function App() {
     <I18nProvider>
       <QueryClientProvider client={queryClient}>
         {view === "research" ? <ResearchValidation /> : <Dashboard onOpenResearch={() => navigate("research")} />}
+        <DemoTour />
       </QueryClientProvider>
     </I18nProvider>
   );

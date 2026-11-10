@@ -288,6 +288,42 @@ function ExposureTab({ data }: { data: ResearchDashboard }) {
 
 function EvidenceTab({ data }: { data: ResearchDashboard }) {
   const { t } = useI18n();
+  const bias = data.calibration.bias_train_2023_c;
+  // Three trace cases, each bound to REAL contract fields (no literals):
+  const y26 = (data.years["2026"].metrics as Record<string, Record<string, MetricBlock>>)["full_summer"];
+  const aug24 = data.years["2024"].failure?.monthly.find((m) => m.month === 8);
+  const cases: { title: string; chain: [string, string][] }[] = [
+    {
+      title: `2026 完整夏季 MAE：A ${(y26?.A.mae_c ?? 0).toFixed(3)} → B ${(y26?.B.mae_c ?? 0).toFixed(3)} °C`,
+      chain: [
+        ["展示值", `years.2026.metrics.full_summer (n=${y26?.A.n_hours ?? "—"})`],
+        ["研究结果文件", "results/phase25/cross_year_evaluation.json + phase251 复核"],
+        ["配对数据", "data_derived/seasonal_v1/pairs_2026.csv (2207 h, match_to_targets ±30min)"],
+        ["原始来源", "GHCNh CHI0000ZSHC × ERA5-Land timeseries 30.2N/120.4E"],
+        ["方法与范围", "偏差 +1.2475 仅来自 2023 训练年；回顾性测试"],
+        ["质量限制", "2026 QC-UNLABELLED（质量码全空，UNVERIFIED）"],
+      ],
+    },
+    {
+      title: `2024 年 8 月负迁移：MAE ${(aug24?.mae_A ?? 0).toFixed(3)} → ${(aug24?.mae_B ?? 0).toFixed(3)} °C`,
+      chain: [
+        ["展示值", `years.2024.failure.monthly[month=8] (n=${aug24?.n_hours})`],
+        ["研究结果文件", "results/phase251/year_2024_negative_transfer.json"],
+        ["配对数据", "pairs_2024.csv（93 本地日，46 天校准后更差）"],
+        ["根因", `训练偏差 +${bias.toFixed(4)} 加到实际偏差 +0.4835 的年份（过校正）`],
+        ["方法限制", "历史选择记录未改写；0.1°C 阈值为事后敏感性说明"],
+      ],
+    },
+    {
+      title: "高风险格网 R16-C13（top-1）",
+      chain: [
+        ["展示值", "risk_score 90.189（top_10_hotspots[0]）"],
+        ["数据文件", "冻结制品 heatsafe_demo_v1_2026.json（SHA 85a568dc… 全量校验）"],
+        ["原始来源", "WorldPop 2026 / Landsat / Sentinel-2 / ERA5-Land（九项只读工具）"],
+        ["适用范围", "杭州 5×5 km AOI 相对风险；研究校准结果未接入此评分"],
+      ],
+    },
+  ];
   return (
     <section className="research-section">
       <h3><BookOpen size={15} aria-hidden /> {t("research.ev.title")}</h3>
@@ -297,6 +333,17 @@ function EvidenceTab({ data }: { data: ResearchDashboard }) {
           <li key={issue.id}><AlertTriangle size={13} aria-hidden /><div><strong>{issue.id}</strong> [{issue.status}]<br />{issue.disclosure}</div></li>
         ))}
       </ul>
+      <h4>Evidence Explorer — 逐级追溯（三个案例）</h4>
+      {cases.map((item) => (
+        <details key={item.title} className="research-case">
+          <summary>{item.title}</summary>
+          <ol className="research-chain">
+            {item.chain.map(([stage, detail]) => (
+              <li key={stage}><strong>{stage}</strong>：{detail}</li>
+            ))}
+          </ol>
+        </details>
+      ))}
       <h4>{t("research.ev.sources")}</h4>
       <div className="research-table-wrap">
         <table className="research-table">

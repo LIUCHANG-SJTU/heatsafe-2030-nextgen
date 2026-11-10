@@ -9,46 +9,66 @@ import { useMemo } from "react";
 export interface SeriesPoint { t: number; v: number }
 type BarValue = number | null; // null = MISSING/NOT_COMPUTED — never drawn as 0
 
-function chunkByIndex(points: SeriesPoint[], targetBins: number): { bins: { t: number; lo: number; hi: number; n: number }[]; binHours: number; nOriginal: number } {
-  if (points.length === 0) return { bins: [], binHours: 0, nOriginal: 0 };
-  const finite = points.filter((p) => Number.isFinite(p.v));
-  if (finite.length === 0) return { bins: [], binHours: 0, nOriginal: points.length };
+const HOUR = 3600;
+const GAP_HOURS = 2; // a gap longer than this between valid hours is a real hole
+
+export interface TimeBin { t0: number; t1: number; lo: number; hi: number; n: number; gapBefore: boolean }
+
+/** Time-aware bins. Points are grouped by their REAL timestamps into equal
+ *  time windows, so a multi-hour hole stays an empty stretch on the axis
+ *  instead of being glued to the next observation. The first and last valid
+ *  timestamps are the bin edges, never a midpoint. */
+export function timeBins(points: SeriesPoint[], targetBins: number): { bins: TimeBin[]; nOriginal: number; nFinite: number } {
+  const finite = points.filter((p) => Number.isFinite(p.v)).slice().sort((a, b) => a.t - b.t);
+  if (finite.length === 0) return { bins: [], nOriginal: points.length, nFinite: 0 };
+  const t0 = finite[0].t;
+  const t1 = finite[finite.length - 1].t;
+  const span = Math.max(HOUR, t1 - t0);
   const nBins = Math.max(1, Math.min(targetBins, finite.length));
-  const perBin = Math.ceil(finite.length / nBins);
-  const bins: { t: number; lo: number; hi: number; n: number }[] = [];
-  for (let start = 0; start < finite.length; start += perBin) {
-    const chunk = finite.slice(start, start + perBin);
-    const values = chunk.map((p) => p.v);
-    bins.push({
-      t: chunk[Math.floor(chunk.length / 2)].t,
-      lo: Math.min(...values),
-      hi: Math.max(...values),
-      n: chunk.length,
-    });
+  const width = span / nBins;
+  const bins: TimeBin[] = [];
+  let cursor = 0;
+  let prevEnd = t0;
+  for (let b = 0; b < nBins; b++) {
+    const start = t0 + b * width;
+    const end = b === nBins - 1 ? t1 + 1 : t0 + (b + 1) * width;
+    let lo = Infinity; let hi = -Infinity; let n = 0; let first = Infinity; let last = -Infinity;
+    while (cursor < finite.length && finite[cursor].t < end) {
+      if (finite[cursor].t >= start) {
+        lo = Math.min(lo, finite[cursor].v); hi = Math.max(hi, finite[cursor].v);
+        first = Math.min(first, finite[cursor].t); last = Math.max(last, finite[cursor].t);
+        n++;
+      }
+      cursor++;
+    }
+    if (n === 0) continue;
+    const gapBefore = first - prevEnd > GAP_HOURS * HOUR;
+    bins.push({ t0: first, t1: last, lo, hi, n, gapBefore });
+    prevEnd = last;
   }
-  const span = finite[finite.length - 1].t - finite[0].t;
-  const binHours = Math.round(span / 3600 / Math.max(1, bins.length - 1)) || 1;
-  return { bins, binHours, nOriginal: points.length };
+  return { bins, nOriginal: points.length, nFinite: finite.length };
 }
 
 export function assertSeriesConservation(points: SeriesPoint[], targetBins: number): string[] {
-  /** Test helper: the binning must conserve first point, last point, and
-   *  the global extremes. Returns a list of violations (empty = ok). */
-  const { bins } = chunkByIndex(points, targetBins);
+  /** The binning must conserve the first and last VALID timestamps (as real
+   *  bin edges, not midpoints), the global extremes, and the point count. */
+  const { bins, nFinite } = timeBins(points, targetBins);
   const errors: string[] = [];
   if (points.length === 0) return errors;
-  const finite = points.filter((p) => Number.isFinite(p.v));
+  const finite = points.filter((p) => Number.isFinite(p.v)).slice().sort((a, b) => a.t - b.t);
   if (finite.length === 0) return errors;
   const first = finite[0];
   const last = finite[finite.length - 1];
-  if (!bins.some((b) => b.lo <= first.v && first.v <= b.hi && b.t >= first.t)) errors.push("first point lost");
-  if (!bins.some((b) => b.lo <= last.v && last.v <= b.hi)) errors.push("last point lost");
+  if (bins[0].t0 !== first.t) errors.push("first timestamp not at bin edge");
+  if (bins[bins.length - 1].t1 !== last.t) errors.push("last timestamp not at bin edge");
+  if (!bins.some((b) => b.lo <= first.v && first.v <= b.hi)) errors.push("first value lost");
+  if (!bins.some((b) => b.lo <= last.v && last.v <= b.hi)) errors.push("last value lost");
   const gMax = Math.max(...finite.map((p) => p.v));
   const gMin = Math.min(...finite.map((p) => p.v));
   if (!bins.some((b) => b.hi === gMax)) errors.push("global max lost");
   if (!bins.some((b) => b.lo === gMin)) errors.push("global min lost");
   const total = bins.reduce((sum, b) => sum + b.n, 0);
-  if (total !== finite.length) errors.push(`count conserved ${total} != ${finite.length}`);
+  if (total !== nFinite) errors.push(`count conserved ${total} != ${nFinite}`);
   return errors;
 }
 
@@ -61,7 +81,7 @@ interface LineChartProps {
 }
 
 export function LineChart({ series, height = 220, unit, downsampleTo = 400, formatTime }: LineChartProps) {
-  const prepared = useMemo(() => series.map((s) => ({ ...s, prep: chunkByIndex(s.points, downsampleTo) })), [series, downsampleTo]);
+  const prepared = useMemo(() => series.map((s) => ({ ...s, prep: timeBins(s.points, downsampleTo) })), [series, downsampleTo]);
   const all = prepared.flatMap((s) => s.points.map((p) => p.v)).filter(Number.isFinite);
   if (!all.length) return <div className="research-chart-empty">no data</div>;
   const t0 = Math.min(...prepared.flatMap((s) => s.points.map((p) => p.t)));
@@ -83,17 +103,19 @@ export function LineChart({ series, height = 220, unit, downsampleTo = 400, form
             <text x={4} y={y(v) + 3} fontSize={9} fill="#7d93ad">{v.toFixed(0)}</text>
           </g>
         ))}
-        {prepared.map((s) => {
-          const visible = s.prep.bins.filter((b) => b.n > 0);
-          if (!visible.length) return null;
-          return (
-            <g key={s.label}>
-              {visible.map((b, i) => (
-                <line key={i} x1={x(b.t)} x2={x(b.t)} y1={y(b.lo)} y2={y(b.hi)} stroke={s.color} strokeWidth={1.1} opacity={0.85} />
-              ))}
-            </g>
-          );
-        })}
+        {prepared.map((s) => (
+          <g key={s.label}>
+            {s.prep.bins.map((b, i) => (
+              <g key={i}>
+                {b.gapBefore && (
+                  <rect x={x(s.prep.bins[i - 1].t1)} y={8} width={Math.max(0, x(b.t0) - x(s.prep.bins[i - 1].t1))} height={H - padB - 8} fill="#ff8a4c" opacity={0.06} />
+                )}
+                <line x1={x(b.t0)} x2={x(b.t1)} y1={y((b.lo + b.hi) / 2)} y2={y((b.lo + b.hi) / 2)} stroke={s.color} strokeWidth={1.4} />
+                <line x1={x(b.t0)} x2={x(b.t0)} y1={y(b.lo)} y2={y(b.hi)} stroke={s.color} strokeWidth={1.1} opacity={0.85} />
+              </g>
+            ))}
+          </g>
+        ))}
         {/* real time axis labels — the UTC/BJT toggle changes these */}
         {ticks.map((t, i) => (
           <text key={i} x={x(t)} y={H - 16} fontSize={9} fill="#7d93ad" textAnchor={i === 0 ? "start" : i === 4 ? "end" : "middle"}>
@@ -107,7 +129,7 @@ export function LineChart({ series, height = 220, unit, downsampleTo = 400, form
           <span key={s.label} className="research-legend"><i style={{ background: s.color }} />{s.label}</span>
         ))}
         <span className="research-caption-note">
-          each bin shows its min–max RANGE (not a continuous raw line); gaps stay empty — no interpolation; {prepared[0]?.prep.nOriginal ?? 0} raw points
+          each mark spans its real time window (min–max); a tinted band marks a gap longer than {GAP_HOURS} h — no interpolation; {prepared[0]?.prep.nFinite ?? 0} valid of {prepared[0]?.prep.nOriginal ?? 0} points
         </span>
       </figcaption>
     </figure>

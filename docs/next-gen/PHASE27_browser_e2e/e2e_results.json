@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-11-10T15:12:52.635Z",
+  "target": "http://127.0.0.1:4199",
+  "browser": "system google-chrome (WSL-local playwright-core)",
+  "pass": 19,
+  "fail": 0,
+  "partial": 2,
+  "results": [
+    {
+      "id": "01.goto-dashboard",
+      "status": "PASS",
+      "evidence": "domcontentloaded ok"
+    },
+    {
+      "id": "02.kpi-frozen-values",
+      "status": "PASS",
+      "evidence": "400/315 KPI rendered (water excluded shown)"
+    },
+    {
+      "id": "03.map-canvas",
+      "status": "PASS",
+      "evidence": "maplibre canvas present"
+    },
+    {
+      "id": "04.grid-counts",
+      "status": "PASS",
+      "evidence": "land=315 water=85 total=400"
+    },
+    {
+      "id": "05.grid-detail-real",
+      "status": "PASS",
+      "evidence": "panel shows M4B-R-5EEC8B7710-G-R16-C13"
+    },
+    {
+      "id": "06.layer-switch",
+      "status": "PASS",
+      "evidence": "9 layers, switched to #3"
+    },
+    {
+      "id": "07.hotspot-actions",
+      "status": "PASS",
+      "evidence": "5 real captured plans"
+    },
+    {
+      "id": "08.offhotspot-honest",
+      "status": "PASS",
+      "evidence": "off-hotspot has no plan — UI shows OFFLINE_DEMO_ACTIONS_NOT_AVAILABLE"
+    },
+    {
+      "id": "09.research-page",
+      "status": "PASS",
+      "evidence": "banner rendered (v1.1 contract loaded)"
+    },
+    {
+      "id": "10.failure2024",
+      "status": "PASS",
+      "evidence": "failure tab present"
+    },
+    {
+      "id": "11.calibration",
+      "status": "PASS",
+      "evidence": "2025 MAE values visible"
+    },
+    {
+      "id": "12.timeseries-gap",
+      "status": "PASS",
+      "evidence": "caption: each mark spans its real time window (min–max); a tinted band marks a gap longer than 2 h ; gap bands=3"
+    },
+    {
+      "id": "13.utc-toggle",
+      "status": "PASS",
+      "evidence": "BJT \"2025/6/1 08:00\" vs UTC \"2025-06-01 00:00Z\""
+    },
+    {
+      "id": "14.evidence-explorer",
+      "status": "PASS",
+      "evidence": "3 trace cases; manifest mismatch disclosed=true"
+    },
+    {
+      "id": "15.demo-tour",
+      "status": "PASS",
+      "evidence": "step 1 / 10 → prev → 1 / 10; next/prev/skip all responded"
+    },
+    {
+      "id": "16.locale-en",
+      "status": "PASS",
+      "evidence": "RESEARCH ONLY · Historical Analysis · Not Real-Time · Site-S"
+    },
+    {
+      "id": "17.mobile-390",
+      "status": "PASS",
+      "evidence": "body overflow=false"
+    },
+    {
+      "id": "18.keyboard-nav",
+      "status": "PASS",
+      "evidence": "first Tab focus: BUTTON"
+    },
+    {
+      "id": "19.external-blocked",
+      "status": "PARTIAL",
+      "evidence": "no external requests attempted (graticule fallback active)"
+    },
+    {
+      "id": "20.local-errors",
+      "status": "PASS",
+      "evidence": "0 local failures; unexplained=0"
+    },
+    {
+      "id": "console.errors",
+      "status": "PARTIAL",
+      "evidence": "1 console errors: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "failedRequests": []
+}

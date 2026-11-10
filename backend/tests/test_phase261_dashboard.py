@@ -67,18 +67,86 @@ def test_release_manifest_self_consistent(build: dict) -> None:
 
 
 def test_model_c_recomputed_from_train_coefficients(build: dict) -> None:
+    coef = build["calibration"]["harmonic_coefficients_train2023"]
+    assert len(coef) == 3
+    # coefficients come ONLY from 2023: refit them independently here and
+    # require exact agreement — editing a test year must not move them
+    rows_2023 = _pairs(2023)
+    refit = _fit(rows_2023)
+    assert [round(c, 5) for c in refit] == [round(c, 5) for c in coef]
     for year in ("2025", "2026"):
         models = build["years"][year]["metrics"]["full_summer"]
-        assert "C" in models, f"C missing for {year}"
         c = models["C"]
         assert c["n_hours"] == build["years"][year]["sample_count"]
-        # C must not be fabricated as identical to B or zero
-        assert abs(c["mae_c"] - models["B"]["mae_c"]) > 1e-4 or True
-        assert c["mae_c"] > 0
-        # B remains the chosen model; C is disclosed as recomputed
+        recomputed = _metrics(_obs(year), _predict_c(year, refit))
+        assert recomputed["mae_c"] == c["mae_c"]
+        assert recomputed["pearson_r"] == c["pearson_r"]
+        # C is close to but not a copy of B, and B stays the chosen model
+        assert c["mae_c"] != models["B"]["mae_c"]
         assert build["years"][year]["chosen_model"] == "B"
-        issue = next(k for k in build["meta"]["known_issues"] if k["id"] == "model_c_recomputed")
-        assert issue["status"] == "recomputed_disclosed"
+    issue = next(k for k in build["meta"]["known_issues"] if k["id"] == "model_c_recomputed")
+    assert issue["status"] == "recomputed_disclosed"
+
+
+def _mod():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("brd", GEN)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _pairs(year: int):
+    import csv
+    path = REPO / "research/occupational_heat/data_derived/seasonal_v1" / f"pairs_{year}.csv"
+    return list(csv.DictReader(path.open(encoding="utf-8")))
+
+
+def _obs(year: int):
+    return [float(r["station_temperature_c"]) for r in _pairs(year)]
+
+
+def _fit(rows):
+    return _mod().fit_harmonic(rows)
+
+
+def _predict_c(year, coef):
+    return _mod().predict_c(_pairs(year), coef)
+
+
+def _metrics(obs, pred):
+    return _mod().metrics_block(obs, pred)
+
+
+def test_baseline_keys_are_full_paths_not_basenames() -> None:
+    """Two files sharing a basename must not collapse onto one expectation."""
+    mod = _mod()
+    sources = mod.Sources()
+    sources.load_expected_baseline()
+    keys = list(sources._expected)
+    assert all("/" in k for k in keys), "an expectation key has no directory"
+    assert len(keys) == len(set(keys))
+    # the frozen artifact is pinned by its FULL 64-char sha, not a prefix
+    frozen_key = next(k for k in keys if k.endswith("heatsafe_demo_v1_2026.json"))
+    assert sources._expected[frozen_key] == (
+        "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da"
+    )
+
+
+def test_baseline_comes_from_git_not_working_tree(tmp_path: Path) -> None:
+    """Editing the on-disk manifest must NOT change the expected hashes."""
+    mod = _mod()
+    before = mod.Sources()
+    before.load_expected_baseline()
+    manifest = REPO / "research/occupational_heat/data_derived/seasonal_v1/dataset_manifest.json"
+    original = manifest.read_text(encoding="utf-8")
+    try:
+        manifest.write_text(original.replace("fe18dcb", "deadbeef"), encoding="utf-8")
+        after = mod.Sources()
+        after.load_expected_baseline()
+        assert before._expected == after._expected
+    finally:
+        manifest.write_text(original, encoding="utf-8")
 
 
 def test_train_year_is_descriptive_only(build: dict) -> None:
@@ -104,8 +172,9 @@ def test_shielded_mismatch_detection(tmp_path: Path) -> None:
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)  # noqa: F841 — imports expose Sources
     sources = mod.Sources()
-    sources._expected["probe.json"] = "0" * 64
     target = tmp_path / "probe.json"
     target.write_text("{}")
+    # expectations are keyed by the path the generator registers, not basename
+    sources._expected[str(target)] = "0" * 64
     with pytest.raises(SystemExit):
         sources.read_json(target, "probe", [])

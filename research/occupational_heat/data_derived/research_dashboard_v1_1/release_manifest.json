@@ -2,8 +2,8 @@
   "artifact": "research_dashboard_v1.1",
   "schema_version": "2",
   "data_version": "seasonal_v1 (frozen) + phase25 + phase251",
-  "code_commit": "a93299305e23e8d02f89c0ed6a335b9c429d5484",
-  "git_head": "a93299305e23e8d02f89c0ed6a335b9c429d5484",
+  "code_commit": "97eb5bd23aee909afe0c4e09f5f599e8589c5191",
+  "git_head": "97eb5bd23aee909afe0c4e09f5f599e8589c5191",
   "git_head_note": "generated at this HEAD; the commit containing the artifact is its child",
   "supersedes": {
     "artifact": "research_dashboard_v1",
@@ -24,7 +24,7 @@
       "source_path": "/home/liuchang/Projects/heatsafe-2030/data/processed/analysis/heatsafe_demo_v1_2026.json",
       "source_role": "frozen_competition_artifact",
       "sha256": "85a568dc55c14288e9173d42815b4501369093ceda85ceb6edb47fa3e57632da",
-      "verification_status": "HASH_RECORDED_ONLY",
+      "verification_status": "VERIFIED",
       "evidence_refs": [
         "EV-AOI"
       ]
@@ -184,17 +184,17 @@
     }
   },
   "verification_summary": {
-    "VERIFIED": 15,
+    "VERIFIED": 16,
     "KNOWN_MISMATCH": 1,
-    "HASH_RECORDED_ONLY": 3,
+    "HASH_RECORDED_ONLY": 2,
     "all_source_hashes_verified": null
   },
   "outputs": {
-    "research_dashboard_v1_1.json": "c4994eb581f1fb1a3d4f3691e70dff9129623dba6b908496fa31eeffba4d73d3"
+    "research_dashboard_v1_1.json": "3e9d11f7108dece6286d899ea5a027d16cadeafcb32284dcb24d74706bea11da"
   },
   "frontend_copy": {
     "path": "frontend/public/research/research_dashboard_v1_1.json",
-    "sha256": "c4994eb581f1fb1a3d4f3691e70dff9129623dba6b908496fa31eeffba4d73d3"
+    "sha256": "3e9d11f7108dece6286d899ea5a027d16cadeafcb32284dcb24d74706bea11da"
   },
   "display_limits": [
     "RESEARCH ONLY",

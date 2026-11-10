@@ -1,0 +1,23 @@
+PASS    01.goto-dashboard — domcontentloaded ok
+PASS    02.kpi-frozen-values — 400/315 KPI rendered (water excluded shown)
+PASS    03.map-canvas — maplibre canvas present
+PASS    04.grid-counts — land=315 water=85 total=400
+PASS    05.grid-detail-real — panel shows M4B-R-5EEC8B7710-G-R16-C13
+PASS    06.layer-switch — 9 layers, switched to #3
+PASS    07.hotspot-actions — 5 real captured plans
+PASS    08.offhotspot-honest — off-hotspot has no plan — UI shows OFFLINE_DEMO_ACTIONS_NOT_AVAILABLE
+PASS    09.research-page — banner rendered (v1.1 contract loaded)
+PASS    10.failure2024 — failure tab present
+PASS    11.calibration — 2025 MAE values visible
+PASS    12.timeseries-gap — caption: each mark spans its real time window (min–max); a tinted band marks a gap longer than 2 h ; gap bands=3
+PASS    13.utc-toggle — BJT "2025/6/1 08:00" vs UTC "2025-06-01 00:00Z"
+PASS    14.evidence-explorer — 3 trace cases; manifest mismatch disclosed=true
+PASS    15.demo-tour — step 1 / 10 → prev → 1 / 10; next/prev/skip all responded
+PASS    16.locale-en — RESEARCH ONLY · Historical Analysis · Not Real-Time · Site-S
+PASS    17.mobile-390 — body overflow=false
+PASS    18.keyboard-nav — first Tab focus: BUTTON
+PARTIAL 19.external-blocked — no external requests attempted (graticule fallback active)
+PASS    20.local-errors — 0 local failures; unexplained=0
+PARTIAL console.errors — 1 console errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+
+SUMMARY: 19 PASS / 0 FAIL / 2 PARTIAL → /home/liuchang/Projects/heatsafe-2030-nextgen/docs/next-gen/PHASE27_browser_e2e/e2e_results.json

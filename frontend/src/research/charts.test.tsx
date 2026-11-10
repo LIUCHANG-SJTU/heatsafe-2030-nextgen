@@ -2,7 +2,7 @@
 // downsampling conservation, N/A for missing metrics, real UTC/BJT labels.
 import { describe, expect, it, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
-import { GroupedBars, LineChart, assertSeriesConservation } from "./charts";
+import { GroupedBars, LineChart, assertSeriesConservation, timeBins } from "./charts";
 
 afterEach(() => cleanup());
 
@@ -80,12 +80,33 @@ describe("LineChart downsampling conservation", () => {
     expect(assertSeriesConservation(dupes, 400)).toEqual([]);
   });
 
-  it("long gaps stay as empty space (missing bins have zero count)", () => {
-    const gap = [...Array.from({ length: 100 }, (_, i) => ({ t: i * 3600, v: 20 })),
-                 { t: 500 * 3600, v: 30 },
-                 ...Array.from({ length: 100 }, (_, i) => ({ t: (600 + i) * 3600, v: 22 }))];
-    const errors = assertSeriesConservation(gap, 50);
-    expect(errors).toEqual([]);
+  it("a multi-hour hole is a real gap, not glued to the next point", () => {
+    const base = Date.UTC(2025, 6, 1) / 1000;
+    const points = [
+      { t: base, v: 30 },
+      { t: base + 3600, v: 31 },
+      { t: base + 5 * 3600, v: 35 }, // 02:00, 03:00, 04:00 missing
+    ];
+    const { bins } = timeBins(points, 6);
+    const gapBin = bins.find((b) => b.gapBefore);
+    expect(gapBin).toBeTruthy();
+    expect(gapBin!.t0).toBe(base + 5 * 3600); // resumes at the real timestamp
+    expect(assertSeriesConservation(points, 6)).toEqual([]);
+  });
+
+  it("a 24-hour hole stays a gap and extremes keep their real time", () => {
+    const base = Date.UTC(2025, 6, 1) / 1000;
+    const points = [
+      { t: base, v: 20 },
+      { t: base + 3600, v: 42 },
+      { t: base + 26 * 3600, v: 15 },
+    ];
+    const { bins } = timeBins(points, 30);
+    expect(bins.some((b) => b.gapBefore)).toBe(true);
+    const peak = bins.find((b) => b.hi === 42)!;
+    expect(peak.t0).toBeLessThanOrEqual(base + 3600);
+    expect(peak.t1).toBeGreaterThanOrEqual(base + 3600);
+    expect(assertSeriesConservation(points, 30)).toEqual([]);
   });
 });
 

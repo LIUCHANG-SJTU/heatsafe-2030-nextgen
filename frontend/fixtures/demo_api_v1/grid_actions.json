@@ -1,0 +1,992 @@
+{
+ "M4B-R-5EEC8B7710-G-R16-C13": {
+  "scope": "grid",
+  "grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+  "risk_score": 90.18907524978329,
+  "risk_scope": "RELATIVE_WITHIN_DEMO_AOI",
+  "action_cards": [
+   {
+    "priority_rank": 1,
+    "action_family": "HEAT_EXPOSURE_MITIGATION",
+    "title_zh": "热暴露缓解",
+    "title_en": "Heat Exposure Mitigation",
+    "recommended_actions_zh": [
+     "优先评估步行与公共活动空间的遮阴条件",
+     "在高温时段加强重点热区的公共空间热暴露管理",
+     "评估被动降温与低吸热表面的适用机会"
+    ],
+    "recommended_actions_en": [
+     "Prioritize assessment of shade in walking and public activity spaces",
+     "Strengthen hot-period public-space heat exposure management",
+     "Assess suitable passive-cooling and lower-heat-absorption options"
+    ],
+    "why_zh": "热暴露缓解的排序依据是现有 hazard_contribution_points 加权贡献。",
+    "why_en": "Heat Exposure Mitigation is prioritized using the existing weighted contribution from hazard_contribution_points.",
+    "signal_metric": "hazard_contribution_points",
+    "signal_points": 33.57307581672488,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E9",
+      "metric": "hazard_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "value": 33.57307581672488
+     },
+     {
+      "evidence_id": "E4",
+      "metric": "lst_median_c",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "value": 51.247405310000005
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_REDUCE_EXPOSURE",
+     "UNHABITAT_UHM_2025_PASSIVE_COOLING"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   },
+   {
+    "priority_rank": 2,
+    "action_family": "POPULATION_EXPOSURE_MANAGEMENT",
+    "title_zh": "人口暴露管理",
+    "title_en": "Population Exposure Management",
+    "recommended_actions_zh": [
+     "优先评估高人口暴露区域的避暑服务承载能力",
+     "加强高温信息与公共服务的覆盖和触达",
+     "规划高温重点时段的现场服务与人流管理"
+    ],
+    "recommended_actions_en": [
+     "Prioritize assessment of cooling-service capacity in highly exposed areas",
+     "Strengthen the reach of heat information and public services",
+     "Plan on-site services and crowd management for priority hot periods"
+    ],
+    "why_zh": "人口暴露管理的排序依据是现有 exposure_contribution_points 加权贡献。",
+    "why_en": "Population Exposure Management is prioritized using the existing weighted contribution from exposure_contribution_points.",
+    "signal_metric": "exposure_contribution_points",
+    "signal_points": 25.0,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E10",
+      "metric": "exposure_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "value": 25.0
+     },
+     {
+      "evidence_id": "E3",
+      "metric": "population_total",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "value": 1589.32998904636
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_COMMUNICATION",
+     "UNHABITAT_UHM_2025_SUSTAINABLE_COOLING"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   },
+   {
+    "priority_rank": 3,
+    "action_family": "VULNERABLE_POPULATION_PROTECTION",
+    "title_zh": "脆弱人群保护",
+    "title_en": "Vulnerable Population Protection",
+    "recommended_actions_zh": [
+     "优先考虑老年人和儿童等重点人群的高温信息触达",
+     "加强社区主动联系与照护协同机制",
+     "评估重点人群获得避暑空间与健康服务的便利性"
+    ],
+    "recommended_actions_en": [
+     "Prioritize heat-information outreach for older adults, children, and other priority groups",
+     "Strengthen proactive community contact and care coordination",
+     "Assess priority groups' access to cooling spaces and health services"
+    ],
+    "why_zh": "脆弱人群保护的排序依据是现有 vulnerability_contribution_points 加权贡献。",
+    "why_en": "Vulnerable Population Protection is prioritized using the existing weighted contribution from vulnerability_contribution_points.",
+    "signal_metric": "vulnerability_contribution_points",
+    "signal_points": 19.9999994330584,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E11",
+      "metric": "vulnerability_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "value": 19.9999994330584
+     },
+     {
+      "evidence_id": "E7",
+      "metric": "elderly_share",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "value": 0.1581476528411109
+     },
+     {
+      "evidence_id": "E8",
+      "metric": "child_share",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C13",
+      "value": 0.10552452588331789
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_RISK_GROUPS",
+     "WHO_HHAP_2026_COMMUNICATION"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   }
+  ],
+  "guidance": [
+   {
+    "guidance_id": "WHO_HHAP_2026_REDUCE_EXPOSURE",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "减少室内外高温暴露",
+    "section_en": "Reduction in indoor and outdoor heat exposure",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   },
+   {
+    "guidance_id": "UNHABITAT_UHM_2025_PASSIVE_COOLING",
+    "organization_zh": "联合国人居署 / 世界银行 / 联合国环境署",
+    "organization_en": "UN-Habitat / World Bank / UNEP",
+    "title_zh": "全球南方城市高温管理手册",
+    "title_en": "Handbook on Urban Heat Management in the Global South",
+    "year": 2025,
+    "section_zh": "被动降温与热韧性公共空间",
+    "section_en": "Passive cooling and heat-resilient public space",
+    "url": "https://unhabitat.org/handbook-on-urban-heat-management-in-the-global-south"
+   },
+   {
+    "guidance_id": "WHO_HHAP_2026_COMMUNICATION",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "高温相关信息与沟通",
+    "section_en": "Heat-related information and communication",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   },
+   {
+    "guidance_id": "UNHABITAT_UHM_2025_SUSTAINABLE_COOLING",
+    "organization_zh": "联合国人居署 / 世界银行 / 联合国环境署",
+    "organization_en": "UN-Habitat / World Bank / UNEP",
+    "title_zh": "全球南方城市高温管理手册",
+    "title_en": "Handbook on Urban Heat Management in the Global South",
+    "year": 2025,
+    "section_zh": "可持续降温与城市高温治理",
+    "section_en": "Sustainable cooling and urban heat governance",
+    "url": "https://unhabitat.org/handbook-on-urban-heat-management-in-the-global-south"
+   },
+   {
+    "guidance_id": "WHO_HHAP_2026_RISK_GROUPS",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "重点照护脆弱人群",
+    "section_en": "Special care for vulnerable population groups",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   }
+  ],
+  "recommendation_status": "DECISION_SUPPORT_HEURISTIC"
+ },
+ "M4B-R-5EEC8B7710-G-R14-C14": {
+  "scope": "grid",
+  "grid_id": "M4B-R-5EEC8B7710-G-R14-C14",
+  "risk_score": 88.93290636846251,
+  "risk_scope": "RELATIVE_WITHIN_DEMO_AOI",
+  "action_cards": [
+   {
+    "priority_rank": 1,
+    "action_family": "HEAT_EXPOSURE_MITIGATION",
+    "title_zh": "热暴露缓解",
+    "title_en": "Heat Exposure Mitigation",
+    "recommended_actions_zh": [
+     "优先评估步行与公共活动空间的遮阴条件",
+     "在高温时段加强重点热区的公共空间热暴露管理",
+     "评估被动降温与低吸热表面的适用机会"
+    ],
+    "recommended_actions_en": [
+     "Prioritize assessment of shade in walking and public activity spaces",
+     "Strengthen hot-period public-space heat exposure management",
+     "Assess suitable passive-cooling and lower-heat-absorption options"
+    ],
+    "why_zh": "热暴露缓解的排序依据是现有 hazard_contribution_points 加权贡献。",
+    "why_en": "Heat Exposure Mitigation is prioritized using the existing weighted contribution from hazard_contribution_points.",
+    "signal_metric": "hazard_contribution_points",
+    "signal_points": 33.39473186768029,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E9",
+      "metric": "hazard_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R14-C14",
+      "value": 33.39473186768029
+     },
+     {
+      "evidence_id": "E4",
+      "metric": "lst_median_c",
+      "grid_id": "M4B-R-5EEC8B7710-G-R14-C14",
+      "value": 50.98763579000001
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_REDUCE_EXPOSURE",
+     "UNHABITAT_UHM_2025_PASSIVE_COOLING"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   },
+   {
+    "priority_rank": 2,
+    "action_family": "POPULATION_EXPOSURE_MANAGEMENT",
+    "title_zh": "人口暴露管理",
+    "title_en": "Population Exposure Management",
+    "recommended_actions_zh": [
+     "优先评估高人口暴露区域的避暑服务承载能力",
+     "加强高温信息与公共服务的覆盖和触达",
+     "规划高温重点时段的现场服务与人流管理"
+    ],
+    "recommended_actions_en": [
+     "Prioritize assessment of cooling-service capacity in highly exposed areas",
+     "Strengthen the reach of heat information and public services",
+     "Plan on-site services and crowd management for priority hot periods"
+    ],
+    "why_zh": "人口暴露管理的排序依据是现有 exposure_contribution_points 加权贡献。",
+    "why_en": "Population Exposure Management is prioritized using the existing weighted contribution from exposure_contribution_points.",
+    "signal_metric": "exposure_contribution_points",
+    "signal_points": 24.642174787652124,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E10",
+      "metric": "exposure_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R14-C14",
+      "value": 24.642174787652124
+     },
+     {
+      "evidence_id": "E3",
+      "metric": "population_total",
+      "grid_id": "M4B-R-5EEC8B7710-G-R14-C14",
+      "value": 1485.2093402256717
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_COMMUNICATION",
+     "UNHABITAT_UHM_2025_SUSTAINABLE_COOLING"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   },
+   {
+    "priority_rank": 3,
+    "action_family": "VULNERABLE_POPULATION_PROTECTION",
+    "title_zh": "脆弱人群保护",
+    "title_en": "Vulnerable Population Protection",
+    "recommended_actions_zh": [
+     "优先考虑老年人和儿童等重点人群的高温信息触达",
+     "加强社区主动联系与照护协同机制",
+     "评估重点人群获得避暑空间与健康服务的便利性"
+    ],
+    "recommended_actions_en": [
+     "Prioritize heat-information outreach for older adults, children, and other priority groups",
+     "Strengthen proactive community contact and care coordination",
+     "Assess priority groups' access to cooling spaces and health services"
+    ],
+    "why_zh": "脆弱人群保护的排序依据是现有 vulnerability_contribution_points 加权贡献。",
+    "why_en": "Vulnerable Population Protection is prioritized using the existing weighted contribution from vulnerability_contribution_points.",
+    "signal_metric": "vulnerability_contribution_points",
+    "signal_points": 19.99999971313009,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E11",
+      "metric": "vulnerability_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R14-C14",
+      "value": 19.99999971313009
+     },
+     {
+      "evidence_id": "E7",
+      "metric": "elderly_share",
+      "grid_id": "M4B-R-5EEC8B7710-G-R14-C14",
+      "value": 0.15814765356255264
+     },
+     {
+      "evidence_id": "E8",
+      "metric": "child_share",
+      "grid_id": "M4B-R-5EEC8B7710-G-R14-C14",
+      "value": 0.10552452606092365
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_RISK_GROUPS",
+     "WHO_HHAP_2026_COMMUNICATION"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   }
+  ],
+  "guidance": [
+   {
+    "guidance_id": "WHO_HHAP_2026_REDUCE_EXPOSURE",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "减少室内外高温暴露",
+    "section_en": "Reduction in indoor and outdoor heat exposure",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   },
+   {
+    "guidance_id": "UNHABITAT_UHM_2025_PASSIVE_COOLING",
+    "organization_zh": "联合国人居署 / 世界银行 / 联合国环境署",
+    "organization_en": "UN-Habitat / World Bank / UNEP",
+    "title_zh": "全球南方城市高温管理手册",
+    "title_en": "Handbook on Urban Heat Management in the Global South",
+    "year": 2025,
+    "section_zh": "被动降温与热韧性公共空间",
+    "section_en": "Passive cooling and heat-resilient public space",
+    "url": "https://unhabitat.org/handbook-on-urban-heat-management-in-the-global-south"
+   },
+   {
+    "guidance_id": "WHO_HHAP_2026_COMMUNICATION",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "高温相关信息与沟通",
+    "section_en": "Heat-related information and communication",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   },
+   {
+    "guidance_id": "UNHABITAT_UHM_2025_SUSTAINABLE_COOLING",
+    "organization_zh": "联合国人居署 / 世界银行 / 联合国环境署",
+    "organization_en": "UN-Habitat / World Bank / UNEP",
+    "title_zh": "全球南方城市高温管理手册",
+    "title_en": "Handbook on Urban Heat Management in the Global South",
+    "year": 2025,
+    "section_zh": "可持续降温与城市高温治理",
+    "section_en": "Sustainable cooling and urban heat governance",
+    "url": "https://unhabitat.org/handbook-on-urban-heat-management-in-the-global-south"
+   },
+   {
+    "guidance_id": "WHO_HHAP_2026_RISK_GROUPS",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "重点照护脆弱人群",
+    "section_en": "Special care for vulnerable population groups",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   }
+  ],
+  "recommendation_status": "DECISION_SUPPORT_HEURISTIC"
+ },
+ "M4B-R-5EEC8B7710-G-R15-C14": {
+  "scope": "grid",
+  "grid_id": "M4B-R-5EEC8B7710-G-R15-C14",
+  "risk_score": 88.31625944271596,
+  "risk_scope": "RELATIVE_WITHIN_DEMO_AOI",
+  "action_cards": [
+   {
+    "priority_rank": 1,
+    "action_family": "HEAT_EXPOSURE_MITIGATION",
+    "title_zh": "热暴露缓解",
+    "title_en": "Heat Exposure Mitigation",
+    "recommended_actions_zh": [
+     "优先评估步行与公共活动空间的遮阴条件",
+     "在高温时段加强重点热区的公共空间热暴露管理",
+     "评估被动降温与低吸热表面的适用机会"
+    ],
+    "recommended_actions_en": [
+     "Prioritize assessment of shade in walking and public activity spaces",
+     "Strengthen hot-period public-space heat exposure management",
+     "Assess suitable passive-cooling and lower-heat-absorption options"
+    ],
+    "why_zh": "热暴露缓解的排序依据是现有 hazard_contribution_points 加权贡献。",
+    "why_en": "Heat Exposure Mitigation is prioritized using the existing weighted contribution from hazard_contribution_points.",
+    "signal_metric": "hazard_contribution_points",
+    "signal_points": 33.305559893158005,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E9",
+      "metric": "hazard_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R15-C14",
+      "value": 33.305559893158005
+     },
+     {
+      "evidence_id": "E4",
+      "metric": "lst_median_c",
+      "grid_id": "M4B-R-5EEC8B7710-G-R15-C14",
+      "value": 50.94661955000004
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_REDUCE_EXPOSURE",
+     "UNHABITAT_UHM_2025_PASSIVE_COOLING"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   },
+   {
+    "priority_rank": 2,
+    "action_family": "POPULATION_EXPOSURE_MANAGEMENT",
+    "title_zh": "人口暴露管理",
+    "title_en": "Population Exposure Management",
+    "recommended_actions_zh": [
+     "优先评估高人口暴露区域的避暑服务承载能力",
+     "加强高温信息与公共服务的覆盖和触达",
+     "规划高温重点时段的现场服务与人流管理"
+    ],
+    "recommended_actions_en": [
+     "Prioritize assessment of cooling-service capacity in highly exposed areas",
+     "Strengthen the reach of heat information and public services",
+     "Plan on-site services and crowd management for priority hot periods"
+    ],
+    "why_zh": "人口暴露管理的排序依据是现有 exposure_contribution_points 加权贡献。",
+    "why_en": "Population Exposure Management is prioritized using the existing weighted contribution from exposure_contribution_points.",
+    "signal_metric": "exposure_contribution_points",
+    "signal_points": 24.810700059435366,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E10",
+      "metric": "exposure_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R15-C14",
+      "value": 24.810700059435366
+     },
+     {
+      "evidence_id": "E3",
+      "metric": "population_total",
+      "grid_id": "M4B-R-5EEC8B7710-G-R15-C14",
+      "value": 1533.3561293755356
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_COMMUNICATION",
+     "UNHABITAT_UHM_2025_SUSTAINABLE_COOLING"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   },
+   {
+    "priority_rank": 3,
+    "action_family": "VULNERABLE_POPULATION_PROTECTION",
+    "title_zh": "脆弱人群保护",
+    "title_en": "Vulnerable Population Protection",
+    "recommended_actions_zh": [
+     "优先考虑老年人和儿童等重点人群的高温信息触达",
+     "加强社区主动联系与照护协同机制",
+     "评估重点人群获得避暑空间与健康服务的便利性"
+    ],
+    "recommended_actions_en": [
+     "Prioritize heat-information outreach for older adults, children, and other priority groups",
+     "Strengthen proactive community contact and care coordination",
+     "Assess priority groups' access to cooling spaces and health services"
+    ],
+    "why_zh": "脆弱人群保护的排序依据是现有 vulnerability_contribution_points 加权贡献。",
+    "why_en": "Vulnerable Population Protection is prioritized using the existing weighted contribution from vulnerability_contribution_points.",
+    "signal_metric": "vulnerability_contribution_points",
+    "signal_points": 19.99999949012259,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E11",
+      "metric": "vulnerability_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R15-C14",
+      "value": 19.99999949012259
+     },
+     {
+      "evidence_id": "E7",
+      "metric": "elderly_share",
+      "grid_id": "M4B-R-5EEC8B7710-G-R15-C14",
+      "value": 0.1581476526849378
+     },
+     {
+      "evidence_id": "E8",
+      "metric": "child_share",
+      "grid_id": "M4B-R-5EEC8B7710-G-R15-C14",
+      "value": 0.10552452662689157
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_RISK_GROUPS",
+     "WHO_HHAP_2026_COMMUNICATION"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   }
+  ],
+  "guidance": [
+   {
+    "guidance_id": "WHO_HHAP_2026_REDUCE_EXPOSURE",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "减少室内外高温暴露",
+    "section_en": "Reduction in indoor and outdoor heat exposure",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   },
+   {
+    "guidance_id": "UNHABITAT_UHM_2025_PASSIVE_COOLING",
+    "organization_zh": "联合国人居署 / 世界银行 / 联合国环境署",
+    "organization_en": "UN-Habitat / World Bank / UNEP",
+    "title_zh": "全球南方城市高温管理手册",
+    "title_en": "Handbook on Urban Heat Management in the Global South",
+    "year": 2025,
+    "section_zh": "被动降温与热韧性公共空间",
+    "section_en": "Passive cooling and heat-resilient public space",
+    "url": "https://unhabitat.org/handbook-on-urban-heat-management-in-the-global-south"
+   },
+   {
+    "guidance_id": "WHO_HHAP_2026_COMMUNICATION",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "高温相关信息与沟通",
+    "section_en": "Heat-related information and communication",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   },
+   {
+    "guidance_id": "UNHABITAT_UHM_2025_SUSTAINABLE_COOLING",
+    "organization_zh": "联合国人居署 / 世界银行 / 联合国环境署",
+    "organization_en": "UN-Habitat / World Bank / UNEP",
+    "title_zh": "全球南方城市高温管理手册",
+    "title_en": "Handbook on Urban Heat Management in the Global South",
+    "year": 2025,
+    "section_zh": "可持续降温与城市高温治理",
+    "section_en": "Sustainable cooling and urban heat governance",
+    "url": "https://unhabitat.org/handbook-on-urban-heat-management-in-the-global-south"
+   },
+   {
+    "guidance_id": "WHO_HHAP_2026_RISK_GROUPS",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "重点照护脆弱人群",
+    "section_en": "Special care for vulnerable population groups",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   }
+  ],
+  "recommendation_status": "DECISION_SUPPORT_HEURISTIC"
+ },
+ "M4B-R-5EEC8B7710-G-R16-C14": {
+  "scope": "grid",
+  "grid_id": "M4B-R-5EEC8B7710-G-R16-C14",
+  "risk_score": 88.01756769162579,
+  "risk_scope": "RELATIVE_WITHIN_DEMO_AOI",
+  "action_cards": [
+   {
+    "priority_rank": 1,
+    "action_family": "HEAT_EXPOSURE_MITIGATION",
+    "title_zh": "热暴露缓解",
+    "title_en": "Heat Exposure Mitigation",
+    "recommended_actions_zh": [
+     "优先评估步行与公共活动空间的遮阴条件",
+     "在高温时段加强重点热区的公共空间热暴露管理",
+     "评估被动降温与低吸热表面的适用机会"
+    ],
+    "recommended_actions_en": [
+     "Prioritize assessment of shade in walking and public activity spaces",
+     "Strengthen hot-period public-space heat exposure management",
+     "Assess suitable passive-cooling and lower-heat-absorption options"
+    ],
+    "why_zh": "热暴露缓解的排序依据是现有 hazard_contribution_points 加权贡献。",
+    "why_en": "Heat Exposure Mitigation is prioritized using the existing weighted contribution from hazard_contribution_points.",
+    "signal_metric": "hazard_contribution_points",
+    "signal_points": 32.94887199506883,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E9",
+      "metric": "hazard_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C14",
+      "value": 32.94887199506883
+     },
+     {
+      "evidence_id": "E4",
+      "metric": "lst_median_c",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C14",
+      "value": 50.65779686000002
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_REDUCE_EXPOSURE",
+     "UNHABITAT_UHM_2025_PASSIVE_COOLING"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   },
+   {
+    "priority_rank": 2,
+    "action_family": "POPULATION_EXPOSURE_MANAGEMENT",
+    "title_zh": "人口暴露管理",
+    "title_en": "Population Exposure Management",
+    "recommended_actions_zh": [
+     "优先评估高人口暴露区域的避暑服务承载能力",
+     "加强高温信息与公共服务的覆盖和触达",
+     "规划高温重点时段的现场服务与人流管理"
+    ],
+    "recommended_actions_en": [
+     "Prioritize assessment of cooling-service capacity in highly exposed areas",
+     "Strengthen the reach of heat information and public services",
+     "Plan on-site services and crowd management for priority hot periods"
+    ],
+    "why_zh": "人口暴露管理的排序依据是现有 exposure_contribution_points 加权贡献。",
+    "why_en": "Population Exposure Management is prioritized using the existing weighted contribution from exposure_contribution_points.",
+    "signal_metric": "exposure_contribution_points",
+    "signal_points": 24.46069569655696,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E10",
+      "metric": "exposure_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C14",
+      "value": 24.46069569655696
+     },
+     {
+      "evidence_id": "E3",
+      "metric": "population_total",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C14",
+      "value": 1435.0498065163338
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_COMMUNICATION",
+     "UNHABITAT_UHM_2025_SUSTAINABLE_COOLING"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   },
+   {
+    "priority_rank": 3,
+    "action_family": "VULNERABLE_POPULATION_PROTECTION",
+    "title_zh": "脆弱人群保护",
+    "title_en": "Vulnerable Population Protection",
+    "recommended_actions_zh": [
+     "优先考虑老年人和儿童等重点人群的高温信息触达",
+     "加强社区主动联系与照护协同机制",
+     "评估重点人群获得避暑空间与健康服务的便利性"
+    ],
+    "recommended_actions_en": [
+     "Prioritize heat-information outreach for older adults, children, and other priority groups",
+     "Strengthen proactive community contact and care coordination",
+     "Assess priority groups' access to cooling spaces and health services"
+    ],
+    "why_zh": "脆弱人群保护的排序依据是现有 vulnerability_contribution_points 加权贡献。",
+    "why_en": "Vulnerable Population Protection is prioritized using the existing weighted contribution from vulnerability_contribution_points.",
+    "signal_metric": "vulnerability_contribution_points",
+    "signal_points": 20.0,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E11",
+      "metric": "vulnerability_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C14",
+      "value": 20.0
+     },
+     {
+      "evidence_id": "E7",
+      "metric": "elderly_share",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C14",
+      "value": 0.15814765559824148
+     },
+     {
+      "evidence_id": "E8",
+      "metric": "child_share",
+      "grid_id": "M4B-R-5EEC8B7710-G-R16-C14",
+      "value": 0.10552452615080751
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_RISK_GROUPS",
+     "WHO_HHAP_2026_COMMUNICATION"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   }
+  ],
+  "guidance": [
+   {
+    "guidance_id": "WHO_HHAP_2026_REDUCE_EXPOSURE",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "减少室内外高温暴露",
+    "section_en": "Reduction in indoor and outdoor heat exposure",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   },
+   {
+    "guidance_id": "UNHABITAT_UHM_2025_PASSIVE_COOLING",
+    "organization_zh": "联合国人居署 / 世界银行 / 联合国环境署",
+    "organization_en": "UN-Habitat / World Bank / UNEP",
+    "title_zh": "全球南方城市高温管理手册",
+    "title_en": "Handbook on Urban Heat Management in the Global South",
+    "year": 2025,
+    "section_zh": "被动降温与热韧性公共空间",
+    "section_en": "Passive cooling and heat-resilient public space",
+    "url": "https://unhabitat.org/handbook-on-urban-heat-management-in-the-global-south"
+   },
+   {
+    "guidance_id": "WHO_HHAP_2026_COMMUNICATION",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "高温相关信息与沟通",
+    "section_en": "Heat-related information and communication",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   },
+   {
+    "guidance_id": "UNHABITAT_UHM_2025_SUSTAINABLE_COOLING",
+    "organization_zh": "联合国人居署 / 世界银行 / 联合国环境署",
+    "organization_en": "UN-Habitat / World Bank / UNEP",
+    "title_zh": "全球南方城市高温管理手册",
+    "title_en": "Handbook on Urban Heat Management in the Global South",
+    "year": 2025,
+    "section_zh": "可持续降温与城市高温治理",
+    "section_en": "Sustainable cooling and urban heat governance",
+    "url": "https://unhabitat.org/handbook-on-urban-heat-management-in-the-global-south"
+   },
+   {
+    "guidance_id": "WHO_HHAP_2026_RISK_GROUPS",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "重点照护脆弱人群",
+    "section_en": "Special care for vulnerable population groups",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   }
+  ],
+  "recommendation_status": "DECISION_SUPPORT_HEURISTIC"
+ },
+ "M4B-R-5EEC8B7710-G-R13-C14": {
+  "scope": "grid",
+  "grid_id": "M4B-R-5EEC8B7710-G-R13-C14",
+  "risk_score": 87.61261910169318,
+  "risk_scope": "RELATIVE_WITHIN_DEMO_AOI",
+  "action_cards": [
+   {
+    "priority_rank": 1,
+    "action_family": "HEAT_EXPOSURE_MITIGATION",
+    "title_zh": "热暴露缓解",
+    "title_en": "Heat Exposure Mitigation",
+    "recommended_actions_zh": [
+     "优先评估步行与公共活动空间的遮阴条件",
+     "在高温时段加强重点热区的公共空间热暴露管理",
+     "评估被动降温与低吸热表面的适用机会"
+    ],
+    "recommended_actions_en": [
+     "Prioritize assessment of shade in walking and public activity spaces",
+     "Strengthen hot-period public-space heat exposure management",
+     "Assess suitable passive-cooling and lower-heat-absorption options"
+    ],
+    "why_zh": "热暴露缓解的排序依据是现有 hazard_contribution_points 加权贡献。",
+    "why_en": "Heat Exposure Mitigation is prioritized using the existing weighted contribution from hazard_contribution_points.",
+    "signal_metric": "hazard_contribution_points",
+    "signal_points": 31.70046435175673,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E9",
+      "metric": "hazard_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R13-C14",
+      "value": 31.70046435175673
+     },
+     {
+      "evidence_id": "E4",
+      "metric": "lst_median_c",
+      "grid_id": "M4B-R-5EEC8B7710-G-R13-C14",
+      "value": 50.093823560000004
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_REDUCE_EXPOSURE",
+     "UNHABITAT_UHM_2025_PASSIVE_COOLING"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   },
+   {
+    "priority_rank": 2,
+    "action_family": "POPULATION_EXPOSURE_MANAGEMENT",
+    "title_zh": "人口暴露管理",
+    "title_en": "Population Exposure Management",
+    "recommended_actions_zh": [
+     "优先评估高人口暴露区域的避暑服务承载能力",
+     "加强高温信息与公共服务的覆盖和触达",
+     "规划高温重点时段的现场服务与人流管理"
+    ],
+    "recommended_actions_en": [
+     "Prioritize assessment of cooling-service capacity in highly exposed areas",
+     "Strengthen the reach of heat information and public services",
+     "Plan on-site services and crowd management for priority hot periods"
+    ],
+    "why_zh": "人口暴露管理的排序依据是现有 exposure_contribution_points 加权贡献。",
+    "why_en": "Population Exposure Management is prioritized using the existing weighted contribution from exposure_contribution_points.",
+    "signal_metric": "exposure_contribution_points",
+    "signal_points": 23.840154749936463,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E10",
+      "metric": "exposure_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R13-C14",
+      "value": 23.840154749936463
+     },
+     {
+      "evidence_id": "E3",
+      "metric": "population_total",
+      "grid_id": "M4B-R-5EEC8B7710-G-R13-C14",
+      "value": 1275.9835615807485
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_COMMUNICATION",
+     "UNHABITAT_UHM_2025_SUSTAINABLE_COOLING"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   },
+   {
+    "priority_rank": 3,
+    "action_family": "VULNERABLE_POPULATION_PROTECTION",
+    "title_zh": "脆弱人群保护",
+    "title_en": "Vulnerable Population Protection",
+    "recommended_actions_zh": [
+     "优先考虑老年人和儿童等重点人群的高温信息触达",
+     "加强社区主动联系与照护协同机制",
+     "评估重点人群获得避暑空间与健康服务的便利性"
+    ],
+    "recommended_actions_en": [
+     "Prioritize heat-information outreach for older adults, children, and other priority groups",
+     "Strengthen proactive community contact and care coordination",
+     "Assess priority groups' access to cooling spaces and health services"
+    ],
+    "why_zh": "脆弱人群保护的排序依据是现有 vulnerability_contribution_points 加权贡献。",
+    "why_en": "Vulnerable Population Protection is prioritized using the existing weighted contribution from vulnerability_contribution_points.",
+    "signal_metric": "vulnerability_contribution_points",
+    "signal_points": 20.0,
+    "supporting_evidence": [
+     {
+      "evidence_id": "E11",
+      "metric": "vulnerability_contribution_points",
+      "grid_id": "M4B-R-5EEC8B7710-G-R13-C14",
+      "value": 20.0
+     },
+     {
+      "evidence_id": "E7",
+      "metric": "elderly_share",
+      "grid_id": "M4B-R-5EEC8B7710-G-R13-C14",
+      "value": 0.15814765515394888
+     },
+     {
+      "evidence_id": "E8",
+      "metric": "child_share",
+      "grid_id": "M4B-R-5EEC8B7710-G-R13-C14",
+      "value": 0.10552452472383717
+     }
+    ],
+    "guidance_ids": [
+     "WHO_HHAP_2026_RISK_GROUPS",
+     "WHO_HHAP_2026_COMMUNICATION"
+    ],
+    "recommendation_status": "DECISION_SUPPORT_HEURISTIC",
+    "effect_estimate": null,
+    "limitation_zh": "该建议用于基于当前 HeatSafe Evidence 的行动优先级辅助，不代表措施实施后的风险下降幅度，也不构成未来情景预测。",
+    "limitation_en": "These recommendations support action prioritization from current HeatSafe Evidence. They do not estimate risk reduction after implementation or constitute a future scenario forecast."
+   }
+  ],
+  "guidance": [
+   {
+    "guidance_id": "WHO_HHAP_2026_REDUCE_EXPOSURE",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "减少室内外高温暴露",
+    "section_en": "Reduction in indoor and outdoor heat exposure",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   },
+   {
+    "guidance_id": "UNHABITAT_UHM_2025_PASSIVE_COOLING",
+    "organization_zh": "联合国人居署 / 世界银行 / 联合国环境署",
+    "organization_en": "UN-Habitat / World Bank / UNEP",
+    "title_zh": "全球南方城市高温管理手册",
+    "title_en": "Handbook on Urban Heat Management in the Global South",
+    "year": 2025,
+    "section_zh": "被动降温与热韧性公共空间",
+    "section_en": "Passive cooling and heat-resilient public space",
+    "url": "https://unhabitat.org/handbook-on-urban-heat-management-in-the-global-south"
+   },
+   {
+    "guidance_id": "WHO_HHAP_2026_COMMUNICATION",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "高温相关信息与沟通",
+    "section_en": "Heat-related information and communication",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   },
+   {
+    "guidance_id": "UNHABITAT_UHM_2025_SUSTAINABLE_COOLING",
+    "organization_zh": "联合国人居署 / 世界银行 / 联合国环境署",
+    "organization_en": "UN-Habitat / World Bank / UNEP",
+    "title_zh": "全球南方城市高温管理手册",
+    "title_en": "Handbook on Urban Heat Management in the Global South",
+    "year": 2025,
+    "section_zh": "可持续降温与城市高温治理",
+    "section_en": "Sustainable cooling and urban heat governance",
+    "url": "https://unhabitat.org/handbook-on-urban-heat-management-in-the-global-south"
+   },
+   {
+    "guidance_id": "WHO_HHAP_2026_RISK_GROUPS",
+    "organization_zh": "世界卫生组织欧洲区域办事处",
+    "organization_en": "World Health Organization Regional Office for Europe",
+    "title_zh": "高温-健康行动计划：指南（第二版）",
+    "title_en": "Heat-health action plans: guidance, second edition",
+    "year": 2026,
+    "section_zh": "重点照护脆弱人群",
+    "section_en": "Special care for vulnerable population groups",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930"
+   }
+  ],
+  "recommendation_status": "DECISION_SUPPORT_HEURISTIC"
+ }
+}
