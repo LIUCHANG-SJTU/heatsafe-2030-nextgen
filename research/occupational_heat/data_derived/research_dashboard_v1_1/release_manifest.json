@@ -2,8 +2,8 @@
   "artifact": "research_dashboard_v1.1",
   "schema_version": "2",
   "data_version": "seasonal_v1 (frozen) + phase25 + phase251",
-  "code_commit": "ad7f8ff58769aae120ad757870bf6121b59a7d70",
-  "git_head": "ad7f8ff58769aae120ad757870bf6121b59a7d70",
+  "code_commit": "56162b6fd770b0fa72dd621535f2cc35889e433b",
+  "git_head": "56162b6fd770b0fa72dd621535f2cc35889e433b",
   "git_head_note": "generated at this HEAD; the commit containing the artifact is its child",
   "supersedes": {
     "artifact": "research_dashboard_v1",
@@ -190,11 +190,11 @@
     "all_source_hashes_verified": null
   },
   "outputs": {
-    "research_dashboard_v1_1.json": "f6f6a6043881943a92fac3317d1bfd963750d2e650dbe87be136fe19f8ca069e"
+    "research_dashboard_v1_1.json": "b0eaa3eff672b8021012199dc63580f310e7756c207d627fccf6962079aadf9f"
   },
   "frontend_copy": {
     "path": "frontend/public/research/research_dashboard_v1_1.json",
-    "sha256": "f6f6a6043881943a92fac3317d1bfd963750d2e650dbe87be136fe19f8ca069e"
+    "sha256": "b0eaa3eff672b8021012199dc63580f310e7756c207d627fccf6962079aadf9f"
   },
   "display_limits": [
     "RESEARCH ONLY",

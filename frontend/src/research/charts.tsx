@@ -110,8 +110,12 @@ export function LineChart({ series, height = 220, unit, downsampleTo = 400, form
                 {b.gapBefore && (
                   <rect x={x(s.prep.bins[i - 1].t1)} y={8} width={Math.max(0, x(b.t0) - x(s.prep.bins[i - 1].t1))} height={H - padB - 8} fill="#ff8a4c" opacity={0.06} />
                 )}
-                <line x1={x(b.t0)} x2={x(b.t1)} y1={y((b.lo + b.hi) / 2)} y2={y((b.lo + b.hi) / 2)} stroke={s.color} strokeWidth={1.4} />
-                <line x1={x(b.t0)} x2={x(b.t0)} y1={y(b.lo)} y2={y(b.hi)} stroke={s.color} strokeWidth={1.1} opacity={0.85} />
+                <line x1={x(b.t0)} x2={x(b.t1)} y1={y((b.lo + b.hi) / 2)} y2={y((b.lo + b.hi) / 2)} stroke={s.color} strokeWidth={1.4}>
+                  <title>{`${s.label}: ${fmt(b.t0)} – ${fmt(b.t1)} · range ${b.lo.toFixed(1)}–${b.hi.toFixed(1)} °C (${b.n} h)`}</title>
+                </line>
+                <line x1={x(b.t0)} x2={x(b.t0)} y1={y(b.lo)} y2={y(b.hi)} stroke={s.color} strokeWidth={1.1} opacity={0.85}>
+                  <title>{`${s.label}: ${fmt(b.t0)} · ${b.lo.toFixed(1)}–${b.hi.toFixed(1)} °C`}</title>
+                </line>
               </g>
             ))}
           </g>
@@ -215,20 +219,31 @@ export function CiBars({ items, unit }: { items: { label: string; point: number;
   const lo = Math.min(...usable.map((i) => i.lo), 0) - 0.05;
   const hi = Math.max(...usable.map((i) => i.hi)) + 0.05;
   const W = 900; const H = 46 + usable.length * 30;
-  const x = (v: number) => 150 + ((v - lo) / (hi - lo)) * (W - 170);
+  const labelW = 150; // reserved right margin so interval labels never clip
+  const x = (v: number) => 150 + ((v - lo) / (hi - lo)) * (W - 150 - labelW);
+  const axisTicks = [lo, 0, hi].filter((v, i, arr) => arr.findIndex(o => Math.abs(o - v) < 1e-9) === i);
   return (
     <figure className="research-chart">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`confidence intervals in ${unit}`} style={{ width: "100%", height: "auto" }}>
         <line x1={x(0)} x2={x(0)} y1={6} y2={H - 10} stroke="#8a97a5" />
-        <text x={x(0)} y={H} fontSize={9} fill="#657183" textAnchor="middle">0</text>
+        {axisTicks.map((v, i) => (
+          <text key={i} x={x(v)} y={H} fontSize={10} fill="#657183" textAnchor="middle">{v.toFixed(2)}</text>
+        ))}
         {usable.map((item, i) => {
           const cy = 30 + i * 30;
+          const labelRight = x(item.hi) + 6 + 130 <= W; // flip label inside if it would clip
           return (
             <g key={item.label}>
-              <text x={8} y={cy + 3} fontSize={10} fill="#33415c">{item.label}</text>
-              <line x1={x(item.lo)} x2={x(item.hi)} y1={cy} y2={cy} stroke={item.containsZero ? "#e6a23c" : "#2fbf9b"} strokeWidth={2} />
+              <text x={8} y={cy + 3} fontSize={11} fill="#33415c">{item.label}</text>
+              <line x1={x(item.lo)} x2={x(item.hi)} y1={cy} y2={cy} stroke={item.containsZero ? "#d29a35" : "#2e8764"} strokeWidth={2} />
               <circle cx={x(item.point)} cy={cy} r={3} fill="#0c192c" />
-              <text x={x(item.hi) + 6} y={cy + 3} fontSize={8.5} fill={item.containsZero ? "#e6a23c" : "#2fbf9b"}>
+              <text
+                x={labelRight ? x(item.hi) + 6 : x(item.hi) - 6}
+                y={cy + 3}
+                fontSize={11}
+                fill={item.containsZero ? "#9a6b1f" : "#2e8764"}
+                textAnchor={labelRight ? "start" : "end"}
+              >
                 [{item.lo.toFixed(2)}, {item.hi.toFixed(2)}]{item.containsZero ? " ⚠0" : ""}
               </text>
             </g>

@@ -64,7 +64,7 @@ function OverviewTab({ data, year }: { data: ResearchDashboard; year: string }) 
     if (y === "2023") perModel = models?.in_sample_training_descriptive ?? {};
     else if (y === "2024") perModel = { ...((models?.selection_year_committed ?? {}) as Record<string, MetricBlock>), ...(models?.C_from_train_coefficients ? { C: models.C_from_train_coefficients as MetricBlock } : {}) };
     else perModel = models?.full_summer ?? {};
-    return { label: y, bars: modelBars(perModel, metric, modelsOrder) };
+    return { label: y === "2023" ? "2023*" : y, bars: modelBars(perModel, metric, modelsOrder) };
   });
   if (year === "2025" || year === "2026") {
     const metrics = entry.metrics as Record<string, Record<string, MetricBlock>> | undefined;
@@ -111,6 +111,9 @@ function OverviewTab({ data, year }: { data: ResearchDashboard; year: string }) 
             {locale === "zh-CN"
               ? "同一位点、同一方法：2025 与 2026 完整夏季误差下降约 35%；2024 年增益接近零（8 月恶化）——改善是有条件的，失败年份与成功年份并列呈现。"
               : "Same site, same method: full-summer error drops ~35% on 2025 and 2026; the 2024 gain is near zero (August worsens) — the gain is conditional, and failure years are shown next to successes."}
+            {locale === "zh-CN"
+              ? "*2023 为训练年，柱值为样本内拟合结果，不能当作独立泛化证据；2024 为模型选择/验证年；2025、2026 为回顾性时间留出评价。"
+              : "*2023 is the training year — its bars are in-sample fit, NOT independent generalisation evidence; 2024 is the model-selection year; 2025 and 2026 are retrospective held-out evaluations."}
           </p>
         </div>
         <div>
@@ -124,13 +127,16 @@ function OverviewTab({ data, year }: { data: ResearchDashboard; year: string }) 
                 delta: Math.abs(entry.failure.delta_c).toFixed(4),
               })}</p>
               <p className="research-note">{t("research.failure.days", { worse: entry.failure.days_calibration_worse, total: entry.failure.days_total })}</p>
-              <GroupedBars groups={entry.failure.monthly.map((m) => ({
-                label: ["Jun", "Jul", "Aug", "Sep"][m.month - 6] ?? String(m.month),
+              <GroupedBars groups={entry.failure.monthly.filter(m => m.month <= 8).map((m) => ({
+                label: ["Jun", "Jul", "Aug"][m.month - 6] ?? String(m.month),
                 bars: [
                   { label: "A", color: "#3f6e99", value: m.mae_A },
                   { label: "B", color: m.delta_B_minus_A > 0 ? "#a13d28" : "#e4573e", value: m.mae_B },
                 ],
               }))} unit={t("research.metric.mae")} highlightLabels={["B"]} height={180} />
+              {entry.failure.monthly.some(m => m.month > 8) && (
+                <p className="research-note">9 月：仅北京时间边界残余 {entry.failure.monthly.filter(m => m.month > 8).reduce((s, m) => s + m.n_hours, 0)} 小时——样本不足，不纳入月度比较。</p>
+              )}
             </>
           )}
         </div>
@@ -154,8 +160,11 @@ function FailureTab({ data }: { data: ResearchDashboard }) {
   const { t } = useI18n();
   const failure = data.years["2024"].failure;
   if (!failure) return null;
-  const monthNames = ["Jun", "Jul", "Aug", "Sep"];
-  const groups = failure.monthly.map((m) => ({
+  const monthNames = ["Jun", "Jul", "Aug"];
+  const coreMonths = failure.monthly.filter(m => m.month <= 8); // Jun–Aug only:
+  // September rows are Beijing-time boundary residue (a few hours of Sep 1)
+  const boundaryHours = failure.monthly.filter(m => m.month > 8).reduce((s, m) => s + m.n_hours, 0);
+  const groups = coreMonths.map((m) => ({
     label: monthNames[m.month - 6] ?? String(m.month),
     bars: [
       { label: "A", color: "#3f6e99", value: m.mae_A },
@@ -175,6 +184,9 @@ function FailureTab({ data }: { data: ResearchDashboard }) {
       <p className="research-note research-warn">{t("research.failure.days", { worse: failure.days_calibration_worse, total: failure.days_total })}</p>
       <h4>{t("research.failure.monthly")}</h4>
       <GroupedBars groups={groups} unit={t("research.metric.mae")} highlightLabels={["B"]} />
+      {boundaryHours > 0 && (
+        <p className="research-note">9 月：仅北京时间边界残余 {boundaryHours} 小时——样本不足，不纳入月度比较。</p>
+      )}
       <h4>{t("research.failure.biasDist")}</h4>
       <GroupedBars groups={[{ label: "", bars: biasYears }]} unit={t("research.metric.mbe")} />
       <p className="research-note">{t("research.failure.thresholdNote")}</p>
@@ -184,19 +196,29 @@ function FailureTab({ data }: { data: ResearchDashboard }) {
 }
 
 function TimeseriesTab({ data, year }: { data: ResearchDashboard; year: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const entry = data.years[year];
   const [useUtc, setUseUtc] = useState(false);
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
+  // quick ranges: an entire summer squeezed into one chart is unreadable,
+  // so the DEFAULT is the last 7 days; 30-day and full-summer remain one click away
+  const [quickRange, setQuickRange] = useState<7 | 30 | "full">(7);
   const bias = data.calibration.bias_train_2023_c;
   // date-range filter is ALWAYS interpreted in Beijing local dates (stated
   // below the chart); only the DISPLAY toggles between BJT and UTC
   const points = useMemo(() => {
-    const from = start ? new Date(`${start}T00:00:00+08:00`).getTime() / 1000 : -Infinity;
-    const to = end ? new Date(`${end}T23:59:59+08:00`).getTime() / 1000 : Infinity;
-    return entry.timeseries.filter((p) => p.t >= from && p.t <= to);
-  }, [entry.timeseries, start, end]);
+    if (start || end) {
+      const from = start ? new Date(`${start}T00:00:00+08:00`).getTime() / 1000 : -Infinity;
+      const to = end ? new Date(`${end}T23:59:59+08:00`).getTime() / 1000 : Infinity;
+      return entry.timeseries.filter((p) => p.t >= from && p.t <= to);
+    }
+    if (quickRange === "full") return entry.timeseries;
+    const days = quickRange as number;
+    const last = entry.timeseries[entry.timeseries.length - 1];
+    const cutoff = last.t - days * 24 * 3600;
+    return entry.timeseries.filter((p) => p.t >= cutoff);
+  }, [entry.timeseries, start, end, quickRange]);
   const formatTime = (t: number) => {
     const date = new Date(t * 1000);
     return useUtc
@@ -211,6 +233,13 @@ function TimeseriesTab({ data, year }: { data: ResearchDashboard; year: string }
   return (
     <section className="research-section">
       <div className="research-toolbar">
+        <span>{t("research.ts.range")}</span>
+        {([7, 30, "full"] as const).map((r) => (
+          <button key={String(r)} className={`research-pill ${quickRange === r && !start && !end ? "qc-ok" : ""}`} style={{ cursor: "pointer" }} aria-pressed={quickRange === r && !start && !end}
+            onClick={() => { setQuickRange(r); setStart(""); setEnd(""); }}>
+            {r === "full" ? (locale === "zh-CN" ? "完整夏季" : "Full summer") : `${r}${locale === "zh-CN" ? " 天" : " days"}`}
+          </button>
+        ))}
         <label htmlFor="rv-start">{t("research.ts.range")}</label>
         <input id="rv-start" type="date" value={start} onChange={(e) => setStart(e.target.value)} />
         <input id="rv-end" type="date" aria-label="end date" value={end} onChange={(e) => setEnd(e.target.value)} />
@@ -321,6 +350,14 @@ function ExposureTab({ data }: { data: ResearchDashboard }) {
   );
 }
 
+function displaySourcePath(key: string): string {
+  // Public-facing label: repo-relative, never the user's home directory
+  if (key.startsWith("/home/liuchang/Projects/heatsafe-2030-nextgen/")) return key.replace("/home/liuchang/Projects/heatsafe-2030-nextgen/", "");
+  if (key.startsWith("/home/liuchang/Projects/heatsafe-2030/")) return `heatsafe-2030(原比赛仓)/${key.replace("/home/liuchang/Projects/heatsafe-2030/", "")}`;
+  if (key.startsWith("/home/liuchang/")) return key.replace("/home/liuchang/", "~/");
+  return key;
+}
+
 function EvidenceTab({ data }: { data: ResearchDashboard }) {
   const { t } = useI18n();
   const bias = data.calibration.bias_train_2023_c;
@@ -362,6 +399,24 @@ function EvidenceTab({ data }: { data: ResearchDashboard }) {
   return (
     <section className="research-section">
       <h3><BookOpen size={15} aria-hidden /> {t("research.ev.title")}</h3>
+      <div className="research-reliability">
+        <div>
+          <h4 style={{ color: "#287455", marginTop: 0 }}>可靠成立的研究结论（含边界）</h4>
+          <ul className="research-chain">
+            <li>同站跨年校准：2025/2026 完整夏季 MAE 降低约 35%（块自助法区间不含 0）——<strong>仅限萧山站与其 4.38 km 格点</strong>。</li>
+            <li>2024 为失败年：全年增益 ≈0，8 月恶化——改善是有条件的。</li>
+            <li>日周期谐波模型无增益；显式格点 30.2N/120.4E 逐位复核一致。</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style={{ color: "#9a6b1f", marginTop: 0 }}>存在限制、不作为泛化证据</h4>
+          <ul className="research-chain">
+            <li>回顾性时间分离验证，非前瞻盲测；6 天窗口曾用于开发。</li>
+            <li>偏差跨年漂移（+0.48 ~ +1.39）；区间不保证未来年份。</li>
+            <li>城市站不可得：跨站点/跨下垫面迁移 UNVERIFIED；校准未接入 H/E/V/A。</li>
+          </ul>
+        </div>
+      </div>
       <h4>{t("research.ev.knownIssues")}</h4>
       <ul className="research-flags">
         {data.meta.known_issues.map((issue) => (
@@ -385,7 +440,7 @@ function EvidenceTab({ data }: { data: ResearchDashboard }) {
           <thead><tr><th>source</th><th>sha256 (16)</th><th>status</th></tr></thead>
           <tbody>
             {Object.entries(data.meta.sources).map(([path, info]) => (
-              <tr key={path}><td>{path}</td><td><code>{info.sha256.slice(0, 16)}…</code></td><td>{info.verification_status}</td></tr>
+              <tr key={path}><td title={path}>{displaySourcePath(path)}</td><td><code>{info.sha256.slice(0, 16)}…</code></td><td>{info.verification_status}</td></tr>
             ))}
           </tbody>
         </table>
@@ -435,13 +490,17 @@ export function ResearchValidation() {
   const gain2026 = pct(m26.A.mae_c!, m26.B.mae_c!);
   const totalHours = YEARS.reduce((sum, y) => sum + data.years[y].sample_count, 0);
   const delta24 = data.years["2024"].failure;
-  const worstQc = ["QC-LABELLED", "PARTIAL-QC", "QC-UNLABELLED"].find(g => YEARS.some(y => data.years[y].qc_grade === g)) ?? "UNKNOWN";
+  // QC KPI: the WORST grade across years, stated with its year — not a
+  // dataset-wide label that could be misread as "2026 passed QC"
+  const worstQcGrade = ["QC-UNLABELLED", "PARTIAL-QC", "QC-LABELLED"].find(g => YEARS.some(y => data.years[y].qc_grade === g)) ?? "UNKNOWN";
+  const worstQcYear = YEARS.find(y => data.years[y].qc_grade === worstQcGrade);
+  const gainAb24 = delta24 ? -(delta24.delta_c) : null; // MAE_A − MAE_B: positive = calibration improved
   const kpis: { label: string; value: string; unit?: string; sub: string; tone?: "good" | "warn"; evidence: string }[] = [
     { label: t("research.kpi.coverage"), value: totalHours.toLocaleString(), sub: t("research.kpi.coverageSub"), evidence: "EV-SEASONAL-V1" },
-    { label: t("research.kpi.mae2025"), value: `−${gain2025}`, unit: "%", sub: `${m25.A.mae_c} → ${m25.B.mae_c} °C · ${t("research.kpi.mae2025Sub")}`, tone: "good", evidence: "EV-P25-EVAL" },
-    { label: t("research.kpi.mae2026"), value: `−${gain2026}`, unit: "%", sub: `${m26.A.mae_c} → ${m26.B.mae_c} °C · ${t("research.kpi.mae2026Sub")}`, tone: "good", evidence: "EV-P25-EVAL" },
-    { label: t("research.kpi.mae2024"), value: delta24 ? `${delta24.delta_c >= 0 ? "+" : "−"}${Math.abs(delta24.delta_c).toFixed(3)}` : "—", unit: "°C", sub: t("research.kpi.mae2024Sub"), tone: "warn", evidence: "EV-P251-NEG24" },
-    { label: t("research.kpi.qc"), value: worstQc.replace("QC-", ""), sub: t("research.kpi.qcSub"), tone: "warn", evidence: "EV-P251-QC" },
+    { label: t("research.kpi.mae2025"), value: `${gain2025}`, unit: "%", sub: `${t("research.kpi.maeDrop")}：${m25.A.mae_c} → ${m25.B.mae_c} °C · ${t("research.kpi.mae2025Sub")}`, tone: "good", evidence: "EV-P25-EVAL" },
+    { label: t("research.kpi.mae2026"), value: `${gain2026}`, unit: "%", sub: `${t("research.kpi.maeDrop")}：${m26.A.mae_c} → ${m26.B.mae_c} °C · ${t("research.kpi.mae2026Sub")}`, tone: "good", evidence: "EV-P25-EVAL" },
+    { label: t("research.kpi.mae2024"), value: gainAb24 === null ? "—" : `${gainAb24 >= 0 ? "+" : ""}${gainAb24.toFixed(3)}`, unit: "°C", sub: `${t("research.kpi.mae2024Sub")}${gainAb24 !== null && Math.abs(gainAb24) < 0.05 ? " · " + t("research.kpi.unclearGain") : ""}`, tone: "warn", evidence: "EV-P251-NEG24" },
+    { label: t("research.kpi.qc"), value: worstQcGrade.replace("QC-", ""), sub: `${worstQcYear} ${t("research.kpi.qcYearWorst")} · ${t("research.kpi.qcSub")}`, tone: "warn", evidence: "EV-P251-QC" },
     { label: t("research.kpi.spatial"), value: `${data.spatial.distance_km}`, unit: "km", sub: t("research.kpi.spatialSub"), evidence: "EV-GRID" },
   ];
 

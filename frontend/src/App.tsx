@@ -80,7 +80,7 @@ function Topbar({ view, navOpen, setNavOpen, onOpenResearch, onOpenDashboard }: 
 }) {
   const { locale, setLocale, t } = useI18n();
   const dashboardLinks: [string, string][] = [["overview", "nav.overview"], ["map", "nav.map"], ["hotspots", "nav.hotspots"], ["drivers", "nav.drivers"], ["methodology", "nav.methodology"]];
-  return <header className="topbar"><div className="brand"><div className="brand-mark">HS</div><div><h1>HeatSafe 2030</h1><p>{t("brand.subtitle")}</p></div></div><nav className={navOpen ? "mobile-nav open" : "mobile-nav"}>{dashboardLinks.map(([id, key]) => view === "dashboard"
+  return <header className={`topbar ${view === "research" ? "research-view" : ""}`}><div className="brand"><div className="brand-mark">HS</div><div><h1>HeatSafe 2030</h1><p>{t("brand.subtitle")}</p></div></div><nav className={navOpen ? "mobile-nav open" : "mobile-nav"}>{dashboardLinks.map(([id, key]) => view === "dashboard"
     ? <a href={`#${id}`} key={id} onClick={() => setNavOpen(false)}>{t(key as Parameters<typeof t>[0])}</a>
     : <a href={`#/${id}`} key={id} onClick={(e) => { e.preventDefault(); setNavOpen(false); onOpenDashboard(); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 80); }}>{t(key as Parameters<typeof t>[0])}</a>)}
     <a href="#/research/validation" className={`research-nav-link ${view === "research" ? "active" : ""}`} aria-current={view === "research" ? "page" : undefined} onClick={(e) => { e.preventDefault(); setNavOpen(false); if (view !== "research") onOpenResearch(); }}><FlaskConical size={13} aria-hidden /> {t("nav.research")}</a></nav><div className="top-actions">{view === "dashboard"

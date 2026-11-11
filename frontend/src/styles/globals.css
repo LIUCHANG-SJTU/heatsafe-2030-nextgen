@@ -149,3 +149,17 @@ section[id]{scroll-margin-top:90px}
 .tour-reopen { position: fixed; right: 20px; bottom: 20px; z-index: 60; border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 999px; padding: 8px 16px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px #16233718; }
 .tour-reopen:hover { background: var(--navy); color: #fff; }
 @media (max-width: 720px) { .tour-card { right: 10px; bottom: 10px; } .tour-reopen { right: 10px; bottom: 10px; } }
+
+/* ===== Phase 2.7 final pass ===== */
+/* nav: only the ACTIVE view shows the underline — previously
+   .mobile-nav a:first-child always highlighted 总览, even on the research
+   view, so 总览 and 科研验证 appeared active simultaneously. */
+.topbar.research-view .mobile-nav a { color: #768394; border-bottom-color: transparent; font-weight: 400; }
+.topbar.research-view .mobile-nav a:first-child { color: #768394; border-bottom-color: transparent; font-weight: 400; }
+.research-reliability { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 14px; }
+.research-reliability > div { border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; background: var(--soft); }
+.research-reliability ul { margin: 0; }
+.research-map-north { background: #ffffffe8; border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; text-align: center; font: 700 10px 'JetBrains Mono', monospace; color: var(--navy); }
+.research-map-north b { display: block; font-size: 11px; color: var(--accent); line-height: 1; }
+.research-map-north span { font-size: 9px; }
+@media (max-width: 900px) { .research-reliability { grid-template-columns: 1fr; } }

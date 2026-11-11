@@ -90,6 +90,15 @@ export function StationMap({ spatial }: Props) {
       attributionControl: false,
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    // real distance scale + north indicator: the graticule fallback is a
+    // reference grid, so explicit scale/orientation are required for it to
+    // read as a position map rather than abstract squares
+    map.addControl(new maplibregl.ScaleControl({ maxWidth: 140, unit: "metric" }), "bottom-left");
+    const north = document.createElement("div");
+    north.className = "research-map-north";
+    north.setAttribute("aria-hidden", "true");
+    north.innerHTML = "<b>▲</b><span>N</span>";
+    map.addControl({ onAdd: () => north, onRemove: () => north.remove() }, "top-left");
 
     const addMarkers = () => {
       map.addSource("link", {
