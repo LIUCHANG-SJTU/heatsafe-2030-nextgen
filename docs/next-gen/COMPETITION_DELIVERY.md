@@ -34,7 +34,7 @@
 
 ## 4. 四年验证关键结果
 
-- **改善**：2023 训练常数偏差（+1.25 °C）→ 2025 全夏 MAE 1.657→1.071（−35.4%）、2026 1.652→1.063（−35.7%）；1/3/7 日块自助法区间均不含 0
+- **改善**：2023 训练常数偏差（+1.25 °C）→ 2025 全夏 MAE 1.657→1.071（降低 35.4%）、2026 1.652→1.063（降低 35.7%）；1/3/7 日块自助法区间均不含 0
 - **失败**：2024 全年增益 ≈0（+0.005 °C，<0.05 °C 实际优势不明确）；2024-08 MAE 1.219→1.710（46/93 天变差）
 - **边界**：结论仅适用萧山站（30.228N/120.432E）与其 4.38 km ERA5 格点（30.2N/120.4E）；城区/315 格网迁移 UNVERIFIED；2026 质量码全空（QC-UNLABELLED）
 - 详见 `docs/next-gen/PHASE251_FINAL_ACCEPTANCE.md`、`PHASE27_FINAL_ACCEPTANCE.md`
@@ -52,11 +52,11 @@ bootstrap 区间条件于已观测年份；不输出 WBGT/健康结局/政策因
 
 | 文件 | 内容 |
 |---|---|
-| v4_dashboard_1920/1440/390.png | 主平台三视口 |
-| v4_research_1920/1440/390.png | 科研工作台三视口（KPI 首屏） |
-| v4_research_timeseries_1920.png | 时间序列（缺测带 + 范围切换） |
-| v4_research_evidence_1920.png | Evidence 摘要先行布局 |
-| v4_tour_open/closed_1920.png | Demo Tour 开/关（无遮罩） |
+| v5_dashboard_1920/1440/390.png | 主平台三视口 |
+| v5_research_1920/1440/390.png | 科研工作台三视口（KPI 首屏） |
+| v5_research_timeseries_1920.png | 时间序列（缺测带 + 范围切换） |
+| v5_research_evidence_1920.png | Evidence 摘要先行布局 |
+| v5_tour_open/closed_1920.png | Demo Tour 开/关（无遮罩） |
 | offline_dashboard/research/failure2024.png | 离线包实测 |
 | e2e_results.json / e2e_run.log | 自动化验收原始记录 |
 

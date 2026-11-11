@@ -66,7 +66,7 @@ const zhCN = {
   "research.failure.title": "2024：校准几乎无效，8 月明显恶化",
   "research.failure.intro": "训练年 2023 偏差 +{train}°C 加到实际偏差仅 +{actual}°C 的 2024 上，过校正 {over}°C。全年 A/B 差仅 {delta}°C，低于常见温度计分辨率（~0.1°C），不构成明确优势。",
   "research.failure.monthly": "2024 逐月 MAE（橙=校准后更差的月份）",
-  "research.failure.days": "{worse} / {total} 个本地日校准后日 MAE 更高",
+  "research.failure.days": "2024 UTC 夏季窗口的 {total} 个本地日中，{worse} 天校准后日 MAE 更高（非 8 月单月统计）",
   "research.failure.biasDist": "四年夏季偏差分布（站 − ERA5，°C）",
   "research.failure.thresholdNote": "0.1°C 的“实用意义阈值”是事后敏感性说明，不是事前标准；历史选择记录未改写。",
   "research.ts.station": "地面站实测", "research.ts.era5": "原始 ERA5", "research.ts.calibrated": "校准后 ERA5（+{bias}°C）",
@@ -96,7 +96,7 @@ const zhCN = {
   "research.kpi.mae2026": "2026 留出 MAE 降低", "research.kpi.mae2026Sub": "同一系数跨年外推 · 全夏",
   "research.kpi.mae2024": "2024 校准增益（MAE 原始−校准）", "research.kpi.mae2024Sub": "8 月负迁移 · 失败案例保留",
   "research.kpi.qc": "数据质量分级", "research.kpi.qcSub": "2026 质量码全空 UNVERIFIED", "research.kpi.maeDrop": "MAE 降低", "research.kpi.unclearGain": "增益 <0.05 °C，实际优势不明确", "research.kpi.qcYearWorst": "为质量分级最差年份",
-  "research.kpi.spatial": "空间适用半径", "research.kpi.spatialSub": "萧山站↔ERA5 格点 · 不可外推城区", "research.boundaryNote": "窗口按 UTC 定义（6月1日 00:00 – 8月31日 23:00），对应北京时间 6月1日 08:00 – 9月1日 07:00：6月1日缺 00:00–07:00 共 8 小时，9月1日仅含 07:00 后残余 8 小时——两个边界本地日期均不完整，不纳入月度比较。",
+  "research.kpi.spatial": "空间适用半径", "research.kpi.spatialSub": "萧山站↔ERA5 格点 · 不可外推城区", "research.boundaryNote": "窗口按 UTC 定义（6月1日 00:00 – 8月31日 23:00），对应北京时间 6月1日 08:00 – 9月1日 07:00。边界处理：9月1日仅含 00:00–07:00 共 8 小时，已从月度比较中排除；6月1日缺 00:00–07:00（当日仅 08:00–23:00 共 16 小时计入六月）——两个边界本地日期均不完整，月度数值不代表完整自然月。",
   "research.section.models": "模型有效性对照", "research.section.failure": "失败案例：2024 年 8 月",
 } as const;
 
@@ -168,7 +168,7 @@ const en: Record<keyof typeof zhCN, string> = {
   "research.failure.title": "2024: calibration nearly inert, August clearly worse",
   "research.failure.intro": "The 2023 training bias (+{train}°C) was added to a year whose true bias was only +{actual}°C — an over-correction of {over}°C. The full-year A/B gap is {delta}°C, below common thermometer resolution (~0.1°C); not a meaningful advantage.",
   "research.failure.monthly": "2024 monthly MAE (amber = calibration made it worse)",
-  "research.failure.days": "{worse} / {total} local days had higher daily MAE after calibration",
+  "research.failure.days": "{worse} / {total} local days of the 2024 UTC summer window had higher daily MAE after calibration (not an August-only count)",
   "research.failure.biasDist": "Summer bias by year (station − ERA5, °C)",
   "research.failure.thresholdNote": "The 0.1°C practical-significance threshold is a post-hoc sensitivity note, not a pre-registered standard; the historical selection record is not rewritten.",
   "research.ts.station": "Station observed", "research.ts.era5": "Raw ERA5", "research.ts.calibrated": "Calibrated ERA5 (+{bias}°C)",
@@ -198,7 +198,7 @@ const en: Record<keyof typeof zhCN, string> = {
   "research.kpi.mae2026": "2026 held-out MAE reduction", "research.kpi.mae2026Sub": "same coefficients, next year · full summer",
   "research.kpi.mae2024": "2024 gain (MAE raw−calibrated)", "research.kpi.mae2024Sub": "Aug negative transfer · failure kept visible",
   "research.kpi.qc": "Data quality grade", "research.kpi.qcSub": "2026 codes all empty UNVERIFIED", "research.kpi.maeDrop": "MAE reduced", "research.kpi.unclearGain": "gain <0.05 °C — practical advantage unclear", "research.kpi.qcYearWorst": "is the worst-graded year",
-  "research.kpi.spatial": "Spatial validity radius", "research.kpi.spatialSub": "station ↔ ERA5 cell · not urban-transferable", "research.boundaryNote": "The window is UTC-defined (Jun 1 00:00 – Aug 31 23:00) = Beijing time Jun 1 08:00 – Sep 1 07:00: Jun 1 lacks 8 hours (00:00–07:00) and Sep 1 keeps only an 8-hour residue — both edge local dates are incomplete and excluded from monthly comparisons.",
+  "research.kpi.spatial": "Spatial validity radius", "research.kpi.spatialSub": "station ↔ ERA5 cell · not urban-transferable", "research.boundaryNote": "The window is UTC-defined (Jun 1 00:00 – Aug 31 23:00) = Beijing time Jun 1 08:00 – Sep 1 07:00. Edge handling: Sep 1 (00:00–07:00 only, 8 h) is EXCLUDED from monthly comparisons; Jun 1 (08:00–23:00, 16 h) is INCLUDED in June but is not a complete day — monthly values do not represent full calendar months.",
   "research.section.models": "Model effectiveness", "research.section.failure": "Failure case: August 2024",
 };
 

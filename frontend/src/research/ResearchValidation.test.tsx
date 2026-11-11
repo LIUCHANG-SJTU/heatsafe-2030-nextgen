@@ -105,7 +105,7 @@ describe("ResearchValidation page", () => {
     renderPage();
     await waitFor(() => expect(screen.getByText(/校准失败案例|Calibration Failure/)).toBeInTheDocument());
     await user.click(screen.getByText(/校准失败案例|Calibration Failure/));
-    expect(await screen.findByText(/46 \/ 93/)).toBeInTheDocument();
+    expect(await screen.findByText(/2024 UTC 夏季窗口的 93 个本地日中，46 天/)).toBeInTheDocument();
     expect(screen.getByText(/1\.71/)).toBeInTheDocument();
   });
 
