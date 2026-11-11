@@ -86,7 +86,7 @@ const zhCN = {
   "research.ev.knownIssues": "已知问题披露",
   "research.ev.sources": "来源与 SHA-256",
   "research.loading": "研究数据加载中…", "research.error": "研究数据契约校验失败",
-  "research.excludeNote": "非暴露（UTC 小时排除）", "research.excludeStrict": "非暴露（本地日严格排除）", "research.full": "完整夏季",
+  "research.excludeNote": "非暴露（UTC 小时排除）", "research.excludeStrict": "非暴露（本地日严格排除）", "research.full": "完整夏季窗口（UTC 6/1–8/31）",
   "research.hero.eyebrow": "RESEARCH VALIDATION",
   "research.hero.title1": "科研验证与",
   "research.hero.title2": "模型可靠性",
@@ -96,7 +96,7 @@ const zhCN = {
   "research.kpi.mae2026": "2026 留出 MAE 降低", "research.kpi.mae2026Sub": "同一系数跨年外推 · 全夏",
   "research.kpi.mae2024": "2024 校准增益（MAE 原始−校准）", "research.kpi.mae2024Sub": "8 月负迁移 · 失败案例保留",
   "research.kpi.qc": "数据质量分级", "research.kpi.qcSub": "2026 质量码全空 UNVERIFIED", "research.kpi.maeDrop": "MAE 降低", "research.kpi.unclearGain": "增益 <0.05 °C，实际优势不明确", "research.kpi.qcYearWorst": "为质量分级最差年份",
-  "research.kpi.spatial": "空间适用半径", "research.kpi.spatialSub": "萧山站↔ERA5 格点 · 不可外推城区",
+  "research.kpi.spatial": "空间适用半径", "research.kpi.spatialSub": "萧山站↔ERA5 格点 · 不可外推城区", "research.boundaryNote": "窗口按 UTC 定义（6月1日 00:00 – 8月31日 23:00），对应北京时间 6月1日 08:00 – 9月1日 07:00：6月1日缺 00:00–07:00 共 8 小时，9月1日仅含 07:00 后残余 8 小时——两个边界本地日期均不完整，不纳入月度比较。",
   "research.section.models": "模型有效性对照", "research.section.failure": "失败案例：2024 年 8 月",
 } as const;
 
@@ -188,7 +188,7 @@ const en: Record<keyof typeof zhCN, string> = {
   "research.ev.knownIssues": "Known issues (disclosed)",
   "research.ev.sources": "Sources and SHA-256",
   "research.loading": "Loading research data…", "research.error": "Research data contract validation failed",
-  "research.excludeNote": "non-exposed (UTC-hour exclusion)", "research.excludeStrict": "non-exposed (strict local-date exclusion)", "research.full": "full summer",
+  "research.excludeNote": "non-exposed (UTC-hour exclusion)", "research.excludeStrict": "non-exposed (strict local-date exclusion)", "research.full": "full summer (UTC Jun 1–Aug 31)",
   "research.hero.eyebrow": "RESEARCH VALIDATION",
   "research.hero.title1": "Research Validation & ",
   "research.hero.title2": "Model Reliability",
@@ -198,7 +198,7 @@ const en: Record<keyof typeof zhCN, string> = {
   "research.kpi.mae2026": "2026 held-out MAE reduction", "research.kpi.mae2026Sub": "same coefficients, next year · full summer",
   "research.kpi.mae2024": "2024 gain (MAE raw−calibrated)", "research.kpi.mae2024Sub": "Aug negative transfer · failure kept visible",
   "research.kpi.qc": "Data quality grade", "research.kpi.qcSub": "2026 codes all empty UNVERIFIED", "research.kpi.maeDrop": "MAE reduced", "research.kpi.unclearGain": "gain <0.05 °C — practical advantage unclear", "research.kpi.qcYearWorst": "is the worst-graded year",
-  "research.kpi.spatial": "Spatial validity radius", "research.kpi.spatialSub": "station ↔ ERA5 cell · not urban-transferable",
+  "research.kpi.spatial": "Spatial validity radius", "research.kpi.spatialSub": "station ↔ ERA5 cell · not urban-transferable", "research.boundaryNote": "The window is UTC-defined (Jun 1 00:00 – Aug 31 23:00) = Beijing time Jun 1 08:00 – Sep 1 07:00: Jun 1 lacks 8 hours (00:00–07:00) and Sep 1 keeps only an 8-hour residue — both edge local dates are incomplete and excluded from monthly comparisons.",
   "research.section.models": "Model effectiveness", "research.section.failure": "Failure case: August 2024",
 };
 

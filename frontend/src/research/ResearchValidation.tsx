@@ -134,9 +134,7 @@ function OverviewTab({ data, year }: { data: ResearchDashboard; year: string }) 
                   { label: "B", color: m.delta_B_minus_A > 0 ? "#a13d28" : "#e4573e", value: m.mae_B },
                 ],
               }))} unit={t("research.metric.mae")} highlightLabels={["B"]} height={180} />
-              {entry.failure.monthly.some(m => m.month > 8) && (
-                <p className="research-note">9 月：仅北京时间边界残余 {entry.failure.monthly.filter(m => m.month > 8).reduce((s, m) => s + m.n_hours, 0)} 小时——样本不足，不纳入月度比较。</p>
-              )}
+              <p className="research-note">{t("research.boundaryNote")}</p>
             </>
           )}
         </div>
@@ -163,7 +161,6 @@ function FailureTab({ data }: { data: ResearchDashboard }) {
   const monthNames = ["Jun", "Jul", "Aug"];
   const coreMonths = failure.monthly.filter(m => m.month <= 8); // Jun–Aug only:
   // September rows are Beijing-time boundary residue (a few hours of Sep 1)
-  const boundaryHours = failure.monthly.filter(m => m.month > 8).reduce((s, m) => s + m.n_hours, 0);
   const groups = coreMonths.map((m) => ({
     label: monthNames[m.month - 6] ?? String(m.month),
     bars: [
@@ -184,9 +181,7 @@ function FailureTab({ data }: { data: ResearchDashboard }) {
       <p className="research-note research-warn">{t("research.failure.days", { worse: failure.days_calibration_worse, total: failure.days_total })}</p>
       <h4>{t("research.failure.monthly")}</h4>
       <GroupedBars groups={groups} unit={t("research.metric.mae")} highlightLabels={["B"]} />
-      {boundaryHours > 0 && (
-        <p className="research-note">9 月：仅北京时间边界残余 {boundaryHours} 小时——样本不足，不纳入月度比较。</p>
-      )}
+      <p className="research-note">{t("research.boundaryNote")}</p>
       <h4>{t("research.failure.biasDist")}</h4>
       <GroupedBars groups={[{ label: "", bars: biasYears }]} unit={t("research.metric.mbe")} />
       <p className="research-note">{t("research.failure.thresholdNote")}</p>
@@ -361,6 +356,10 @@ function displaySourcePath(key: string): string {
 function EvidenceTab({ data }: { data: ResearchDashboard }) {
   const { t } = useI18n();
   const bias = data.calibration.bias_train_2023_c;
+  const pctOf = (models: Record<string, MetricBlock>): number =>
+    Math.round((1 - models.B.mae_c! / models.A.mae_c!) * 100);
+  const fullSummer = (y: string): Record<string, MetricBlock> =>
+    (data.years[y].metrics as Record<string, Record<string, MetricBlock>>).full_summer;
   // Three trace cases, each bound to REAL contract fields (no literals):
   const y26 = (data.years["2026"].metrics as Record<string, Record<string, MetricBlock>>)["full_summer"];
   const aug24 = data.years["2024"].failure?.monthly.find((m) => m.month === 8);
@@ -403,9 +402,9 @@ function EvidenceTab({ data }: { data: ResearchDashboard }) {
         <div>
           <h4 style={{ color: "#287455", marginTop: 0 }}>可靠成立的研究结论（含边界）</h4>
           <ul className="research-chain">
-            <li>同站跨年校准：2025/2026 完整夏季 MAE 降低约 35%（块自助法区间不含 0）——<strong>仅限萧山站与其 4.38 km 格点</strong>。</li>
-            <li>2024 为失败年：全年增益 ≈0，8 月恶化——改善是有条件的。</li>
-            <li>日周期谐波模型无增益；显式格点 30.2N/120.4E 逐位复核一致。</li>
+            <li>同站跨年校准：2025 完整夏季 MAE 降低约 {pctOf(fullSummer("2025"))}%、2026 约 {pctOf(fullSummer("2026"))}%（块自助法区间不含 0）——<strong>仅限萧山站与其 {data.spatial.distance_km} km 格点</strong>。</li>
+            <li>2024 为失败年：全年增益 ≈0（{data.years["2024"].failure ? (-(data.years["2024"].failure.delta_c)).toFixed(3) : "—"} °C），8 月恶化——改善是有条件的。</li>
+            <li>日周期谐波模型无增益；显式格点 {data.spatial.era5_grid.lat}N/{data.spatial.era5_grid.lon}E 逐位复核一致。</li>
           </ul>
         </div>
         <div>
@@ -440,7 +439,7 @@ function EvidenceTab({ data }: { data: ResearchDashboard }) {
           <thead><tr><th>source</th><th>sha256 (16)</th><th>status</th></tr></thead>
           <tbody>
             {Object.entries(data.meta.sources).map(([path, info]) => (
-              <tr key={path}><td title={path}>{displaySourcePath(path)}</td><td><code>{info.sha256.slice(0, 16)}…</code></td><td>{info.verification_status}</td></tr>
+              <tr key={path}><td title={displaySourcePath(path)}>{displaySourcePath(path)}</td><td><code>{info.sha256.slice(0, 16)}…</code></td><td>{info.verification_status}</td></tr>
             ))}
           </tbody>
         </table>
