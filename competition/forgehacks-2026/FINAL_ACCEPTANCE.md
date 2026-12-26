@@ -27,12 +27,27 @@
 
 ## Live product states
 
-- Production `https://heatsafe-2030.pages.dev/` — **untouched** (deployment `de7ef484`, rollback `af116c8b`); it serves the pre-V4 NextGen build.
-- Competition preview: **pending Cloudflare authorization** (OAuth refresh token expired 2026-11-13; two `wrangler login` windows expired awaiting operator click). Deployment will be a **branch deploy** (`--branch forgehacks-v4`) → `https://forgehacks-v4.heatsafe-2030.pages.dev`, production untouched.
-- Git remote: branch not yet pushed (same authorization window; push is operator-authorized as part of the sprint — see report).
+- Production `https://heatsafe-2030.pages.dev/` — **untouched** (deployment `de7ef484`, rollback `af116c8b`); it serves the pre-V4 NextGen build until you choose to promote.
+- **Competition preview deployed 2026-12-26**: branch deploy `--branch forgehacks-v4`
+  - Deployment: `https://604cc3d1.heatsafe-2030.pages.dev`
+  - **Stable alias: `https://forgehacks-v4.heatsafe-2030.pages.dev`** ← use this on Devpost
+  - Functions + `_routes.json` + `HEATSAFE` Service Binding unchanged; frozen Worker unchanged.
+
+## Live acceptance on the preview URL (2026-12-26, real network + real browser)
+
+| Check | Result |
+|---|---|
+| `/` serves the V4 bundle (`assets/index-ClYPGlEv.js`) | 200 |
+| `/health` (Pages Function → Worker) | 200 |
+| `/api/v1/agent/status` | 200 |
+| `/research/research_dashboard_v1_1.json` (372 KB frozen artifact) | 200 |
+| Agent grounded query (top-risk grid) | **PASS** — validation PASS, 66 evidence items, grid risk 90.2 matches the UI; answers from data, not invention |
+| Agent out-of-domain ("weather in Paris") | **PASS** — fails closed with AOI facts, no fabricated forecast |
+| Real-browser (Chromium) dark UI + EN default + planner flag | PASS — hero "See the heat risk. Act on evidence.", body `rgb(10,20,34)`, "Historical case study · Not a forecast", `lang=en`, 0 console errors |
+| Deployed screenshot | `SCREENSHOTS/08_live_preview_deployed.png` |
 
 ## Known limitations (disclosed)
 
 - The production Worker/API still serves the pre-V4 UI until the operator promotes the preview — by design (no production overwrite without a separate confirmation).
-- E2E ran offline: the online agent path is exercised on production (previous acceptance) and will be re-verified on the preview URL after deploy.
+- Agent `answer_mode` reports `DETERMINISTIC_FALLBACK` on the preview (provider badge in the UI states this honestly); grounded evidence + fail-closed behavior fully verified.
 - Demo video not yet recorded (operator task; scripts provided at 120 s and 180 s).
