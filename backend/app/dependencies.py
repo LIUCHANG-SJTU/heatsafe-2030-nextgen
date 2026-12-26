@@ -4,7 +4,7 @@ from app.action.service import ActionRecommendationService
 from app.agent.orchestrator import HeatSafeOrchestrator
 from app.config import settings
 from app.agent.config import agent_settings
-from app.agent.orchestrator_v1 import GroundedAgent
+from app.agent.orchestrator import GroundedAgent
 from app.agent.providers.openai_compatible import OpenAICompatibleProvider
 from app.agent.query_service import HeatSafeQueryService
 from app.services.demo_repository import DemoRepository

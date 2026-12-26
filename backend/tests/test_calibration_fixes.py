@@ -26,9 +26,9 @@ sys.path.insert(0, str(RESEARCH))
 
 from occupational_heat import cds_requests as cr  # noqa: E402
 from occupational_heat import era5_qc  # noqa: E402
-from occupational_heat.calibrate_v2 import fit_models  # noqa: E402
+from occupational_heat.calibrate import fit_models  # noqa: E402
 from occupational_heat.correlation import crosscheck_against_libraries, pearson_r, pearson_r_series  # noqa: E402
-from occupational_heat.io_ghcnh_v2 import hourly_series, match_to_targets  # noqa: E402
+from occupational_heat.io_ghcnh import hourly_series, match_to_targets  # noqa: E402
 
 UTC = dt.timezone.utc
 

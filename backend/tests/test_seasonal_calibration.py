@@ -24,9 +24,9 @@ sys.path.insert(0, str(REPO / "research"))
 
 from occupational_heat import cds_requests as cr  # noqa: E402
 from occupational_heat.correlation import pearson_r_series  # noqa: E402
-from occupational_heat.io_ghcnh_v2 import match_to_targets  # noqa: E402
+from occupational_heat.io_ghcnh import match_to_targets  # noqa: E402
 
-DATASET = REPO / "research" / "occupational_heat" / "data_derived" / "seasonal_v1"
+DATASET = REPO / "research" / "occupational_heat" / "data" / "seasonal"
 YEARS = (2023, 2024, 2025, 2026)
 
 

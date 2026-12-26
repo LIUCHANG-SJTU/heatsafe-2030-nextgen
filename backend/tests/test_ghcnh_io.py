@@ -10,7 +10,7 @@ import pytest
 RESEARCH = Path(__file__).resolve().parents[2] / "research"
 sys.path.insert(0, str(RESEARCH))
 
-from occupational_heat.io_ghcnh_v2 import hourly_series, match_to_targets, read_ghcnh_parquet  # noqa: E402
+from occupational_heat.io_ghcnh import hourly_series, match_to_targets, read_ghcnh_parquet  # noqa: E402
 
 
 def _frame(rows: list[tuple[str, float]]) -> pd.DataFrame:

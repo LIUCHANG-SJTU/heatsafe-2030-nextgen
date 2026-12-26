@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from app.agent.orchestrator_v1 import GroundedAgent
+from app.agent.orchestrator import GroundedAgent
 from app.agent.query_service import HeatSafeQueryService
 from app.agent.schemas import AgentQueryRequest, ConversationState, AgentUIContext
 from app.services.demo_repository import DemoRepository

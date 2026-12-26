@@ -14,7 +14,7 @@ from .models import (
     WorldPopGridPopulation,
     WorldPopQuery,
 )
-from .legacy import WorldPopAgeSexAdapter, WorldPopPopulationAdapter
+from .adapters import WorldPopAgeSexAdapter, WorldPopPopulationAdapter
 from .raster_backend import (
     WORLDPOP_AGESEX_DOI,
     WORLDPOP_AGESEX_URLS,

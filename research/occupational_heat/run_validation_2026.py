@@ -20,7 +20,7 @@ import pandas as pd  # noqa: E402
 
 from occupational_heat import provenance  # noqa: E402
 from occupational_heat.io_era5 import read_era5_parquet  # noqa: E402
-from occupational_heat.io_ghcnh_v2 import hourly_series, read_ghcnh_parquet  # noqa: E402
+from occupational_heat.io_ghcnh import hourly_series, read_ghcnh_parquet  # noqa: E402
 from occupational_heat.validate import metrics, pair_hourly  # noqa: E402
 from occupational_heat.work_windows import pairwise_contrast, window_exposure  # noqa: E402
 

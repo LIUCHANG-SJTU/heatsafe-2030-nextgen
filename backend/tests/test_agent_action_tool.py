@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from app.agent.orchestrator_v1 import GroundedAgent
+from app.agent.orchestrator import GroundedAgent
 from app.agent.providers.base import ProviderTurn, ToolChoiceMode
 from app.agent.providers.mock import MockProvider
 from app.agent.query_service import HeatSafeQueryService

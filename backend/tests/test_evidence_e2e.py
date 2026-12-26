@@ -13,7 +13,7 @@ import pytest
 
 from app.agent.evidence import EvidenceFact
 from app.agent.localization import guard_message
-from app.agent.orchestrator_v1 import GroundedAgent
+from app.agent.orchestrator import GroundedAgent
 from app.agent.query_service import HeatSafeQueryService
 from app.agent.schemas import AgentQueryRequest
 from app.agent.validator import AgentResponseValidator

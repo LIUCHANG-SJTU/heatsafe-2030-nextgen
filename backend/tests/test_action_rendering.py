@@ -6,7 +6,7 @@ import pytest
 
 from app.action.service import ActionRecommendationService
 from app.agent.evidence_ledger import EvidenceLedger
-from app.agent.orchestrator_v1 import GroundedAgent
+from app.agent.orchestrator import GroundedAgent
 from app.agent.providers.base import ProviderTurn
 from app.agent.providers.mock import MockProvider
 from app.agent.query_service import HeatSafeQueryService

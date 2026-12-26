@@ -98,7 +98,7 @@ def _mod():
 
 def _pairs(year: int):
     import csv
-    path = REPO / "research/occupational_heat/data_derived/seasonal_v1" / f"pairs_{year}.csv"
+    path = REPO / "research/occupational_heat/data/seasonal" / f"pairs_{year}.csv"
     return list(csv.DictReader(path.open(encoding="utf-8")))
 
 
@@ -138,7 +138,7 @@ def test_baseline_comes_from_git_not_working_tree(tmp_path: Path) -> None:
     mod = _mod()
     before = mod.Sources()
     before.load_expected_baseline()
-    manifest = REPO / "research/occupational_heat/data_derived/seasonal_v1/dataset_manifest.json"
+    manifest = REPO / "research/occupational_heat/data/seasonal/dataset_manifest.json"
     original = manifest.read_text(encoding="utf-8")
     try:
         manifest.write_text(original.replace("fe18dcb", "deadbeef"), encoding="utf-8")

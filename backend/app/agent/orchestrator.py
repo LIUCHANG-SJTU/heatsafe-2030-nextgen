@@ -1,593 +1,965 @@
 from __future__ import annotations
 
+import hashlib
 import json
+import re
+import time
+import uuid
 from pathlib import Path
+from typing import Any
 
-import numpy as np
-
-from app.fixtures.pipeline import build_fixture_cells, write_fixture_dataset
-from app.models.api import (
-    AnalysisRequest,
-    AnalysisResponse,
-    AnalysisSummary,
+from .config import AgentSettings, agent_settings
+from .evidence import EvidenceFact, ToolResult
+from .evidence_ledger import EvidenceLedger
+from .fallback import DeterministicFallbackResponder
+from .finalizer import GroundedAnswer, GroundedFinalizer
+from .localization import guard_message, response_language_instruction
+from .providers.base import LLMProvider, ToolChoiceMode
+from .query_service import HeatSafeQueryService
+from .render_arbitration import (
+    SEMANTIC_RENDER_NO_SINGLE_RESULT_COVERS_CONTRACT,
+    SemanticRenderArbitrationError,
+    SemanticRenderArbitrator,
 )
-from app.models.era5 import ERA5TemporalContext
-from app.models.hazard import SpatiotemporalHazardArtifact
-from app.models.grid import (
-    ComponentModes,
-    DataMode,
-    GridCell,
-    RawGridCell,
-    derive_data_mode,
+from .renderer import DeterministicGroundedRenderer, RENDERING_SOURCE
+from .semantic_contract import QueryFieldCanonicalizer, SemanticIntentContract, action_recommendation_scope, compare_mode, selected_ranked_compare_requested
+from .semantic_policy import (
+    ANAPHORA_RE,
+    BLOCK_EN,
+    BLOCK_ZH,
+    CLARIFY_EN,
+    CLARIFY_ZH,
+    CROSS_DOMAIN_EN,
+    CROSS_DOMAIN_RE,
+    CROSS_DOMAIN_ZH,
+    MISSING_REF_EN,
+    MISSING_REF_ZH,
+    GRID_REFERENCE,
+    PSEUDO_ID_RE,
+    RANK_ONE_RE,
+    has_route_signal,
+    is_clarify_request,
+    is_compare_request,
+    resolve_conversation_grid,
+    normalize_compare_arguments,
+    query_completeness_errors,
+    query_intent,
+    query_policy_instruction,
+    referenced_grid_ids,
 )
-from app.models.landsat import CoverageQuality, LandsatArtifact
-from app.models.sentinel2 import SentinelVegetationArtifact
-from app.models.provenance import ProvenanceRecord
-from app.risk.score import RiskEngine
-from app.risk.vulnerability import age_composition_raw
-from app.tools.worldpop.models import WorldPopArtifact
-
-from .planner import DeterministicPlanner
-from .verifier import EvidenceClaim, Verifier
+from .schemas import AgentQueryRequest, AgentQueryResponse, AgentRole, AgentValidation, AgentQualification, CompareGridsInput, GridFilter, MapAction, PublicToolTrace, QueryGridsInput, FilterOperator, MethodologyTopic
+from .tools.contracts import finalizer_tool_schema, provider_tool_schemas
+from .tools.registry import ToolRegistry
+from .tool_capabilities import ToolEvidenceCapabilities
+from .tracing import AgentTrace
+from .validator import AgentResponseValidator, InjectionGuard, ScenarioScopeGuard
 
 
-HIGH_RISK_THRESHOLD = 70.0
-SCENARIO_DISCLAIMER = (
-    "Scenario sensitivity estimate based on a preliminary transparent heuristic; "
-    "not a causal prediction, validated risk model, or representative citywide analysis."
-)
+POLICY_VERSION = "M5B_GROUNDED_V1"
+PROMPT_PATH = Path(__file__).parent / "prompts/system.txt"
+SYSTEM_PROMPT_SHA256 = hashlib.sha256(PROMPT_PATH.read_bytes()).hexdigest()
 
 
-class HeatSafeOrchestrator:
-    def __init__(
-        self,
-        fixture_grid_path: Path,
-        provenance_path: Path,
-        worldpop_artifact_path: Path | None = None,
-        landsat_artifact_path: Path | None = None,
-        sentinel_artifact_path: Path | None = None,
-        era5_temporal_context_path: Path | None = None,
-        hazard_artifact_path: Path | None = None,
-        risk_engine: RiskEngine | None = None,
-    ) -> None:
-        self.fixture_grid_path = fixture_grid_path
-        self.provenance_path = provenance_path
-        self.worldpop_artifact_path = worldpop_artifact_path
-        self.landsat_artifact_path = landsat_artifact_path
-        self.sentinel_artifact_path = sentinel_artifact_path
-        self.era5_temporal_context_path = era5_temporal_context_path
-        self.hazard_artifact_path = hazard_artifact_path
-        self.risk_engine = risk_engine or RiskEngine()
-        self.planner = DeterministicPlanner()
-        self.verifier = Verifier()
+class GroundedAgent:
+    def __init__(self, service: HeatSafeQueryService, provider: LLMProvider | None = None, settings: AgentSettings = agent_settings) -> None:
+        self.registry = ToolRegistry(service)
+        self.service = service
+        self.provider = provider
+        self.settings = settings
+        self.validator = AgentResponseValidator()
+        self.guard = ScenarioScopeGuard()
+        self.injection_guard = InjectionGuard()
+        self.fallback = DeterministicFallbackResponder()
+        self.renderer = DeterministicGroundedRenderer()
+        self.semantic_contract = SemanticIntentContract()
+        self.render_arbitrator = SemanticRenderArbitrator(self.renderer, self.semantic_contract)
+        self.query_field_canonicalizer = QueryFieldCanonicalizer()
+        self.tool_evidence_capabilities = ToolEvidenceCapabilities()
 
-    def _ensure_fixture(self) -> None:
-        if not self.fixture_grid_path.exists() or not self.provenance_path.exists():
-            write_fixture_dataset(self.fixture_grid_path, self.provenance_path)
+    def status(self) -> dict[str, Any]:
+        return {"enabled": self.provider is not None, "policy_version": POLICY_VERSION, "provider_kind": getattr(self.provider, "name", self.settings.provider or "not_configured"), "model": getattr(self.provider, "model", self.settings.model or ""), "thinking_mode": getattr(self.provider, "thinking_mode", "") or self.settings.thinking_mode or "provider_default", "max_output_tokens": getattr(self.provider, "max_output_tokens", self.settings.max_output_tokens), "tools": self.registry.names, "scenario_simulation": False, "external_web": False, "data_mode": "REAL", "risk_scope": "RELATIVE_WITHIN_DEMO_AOI"}
 
-    def raw_cells(
-        self,
-        population_mode: str = "fixture",
-        temperature_mode: str = "fixture",
-        vegetation_mode: str = "fixture",
-        temporal_mode: str = "fixture",
-    ) -> list[RawGridCell]:
-        self._ensure_fixture()
-        payload = json.loads(self.fixture_grid_path.read_text(encoding="utf-8"))
-        if payload.get("data_mode") != "FIXTURE":
-            raise ValueError("M0 fixture pipeline received a non-fixture dataset")
-        fixture_cells = [RawGridCell.model_validate(cell) for cell in payload["cells"]]
-        if population_mode not in {"fixture", "real"}:
-            raise ValueError("population_mode must be fixture or real")
-        if temperature_mode not in {"fixture", "real"}:
-            raise ValueError("temperature_mode must be fixture or real")
-        if temperature_mode == "real" and population_mode != "real":
-            raise ValueError(
-                "temperature_mode=real requires population_mode=real so both artifacts "
-                "use the canonical projected pilot_v1 grid"
-            )
-        if vegetation_mode not in {"fixture", "real"}:
-            raise ValueError("vegetation_mode must be fixture or real")
-        if vegetation_mode == "real" and population_mode != "real":
-            raise ValueError(
-                "vegetation_mode=real requires population_mode=real so both artifacts "
-                "use the canonical projected pilot_v1 grid"
-            )
-        if temporal_mode not in {"fixture", "real"}:
-            raise ValueError("temporal_mode must be fixture or real")
-        if temporal_mode == "real" and not all(
-            mode == "real"
-            for mode in (population_mode, temperature_mode, vegetation_mode)
-        ):
-            raise ValueError(
-                "temporal_mode=real requires population_mode, temperature_mode, "
-                "and vegetation_mode all set to real"
-            )
-        cells = (
-            self._join_real_population(fixture_cells)
-            if population_mode == "real"
-            else fixture_cells
-        )
-        cells = (
-            self._join_real_landsat(cells)
-            if temperature_mode == "real"
-            else cells
-        )
-        cells = (
-            self._join_real_sentinel(cells)
-            if vegetation_mode == "real"
-            else cells
-        )
-        return self._join_real_temporal(cells) if temporal_mode == "real" else cells
+    async def answer(self, request: AgentQueryRequest, request_id: str | None = None) -> AgentQueryResponse:
+        request_id = request_id or str(uuid.uuid4())
+        trace = AgentTrace(request_id)
+        latest = next((message.content for message in reversed(request.messages) if message.role == AgentRole.USER), "")
+        if request.context.selected_grid_id and not self.service.repository.has_grid(request.context.selected_grid_id):
+            raise ValueError("selected_grid_id does not exist in the demo")
+        if self.guard.is_scenario_request(latest):
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            trace.validation_status = "PASS"
+            return self._response(request_id, self.fallback.scope(locale=request.context.locale), [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "scope-v1")
+        if self.injection_guard.is_injection_request(latest):
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            trace.validation_status = "PASS"
+            answer = guard_message(request.context.locale, "injection")
+            return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "security-v1")
+        action_scope = action_recommendation_scope(latest)
+        explicit_grid_ids = referenced_grid_ids(latest, self.service.repository)
+        explicit_grid_id = explicit_grid_ids[0] if explicit_grid_ids else None
+        if _has_unresolvable_grid_reference(latest, self.service.repository):
+            raise ValueError("action grid_id does not exist in the demo")
+        if action_scope == "GRID" and not request.context.selected_grid_id and not explicit_grid_id:
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            trace.validation_status = "PASS"
+            answer = guard_message(request.context.locale, "missing_grid")
+            return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "action-context-v1")
+        if any(token in latest.lower() for token in ["死亡概率", "患病概率", "mortality", "health outcome", "杭州市整体", "杭州全市", "citywide"]):
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            methodology = self.service.methodology(MethodologyTopic.RISK_SCOPE)
+            evidence = _assign_ids(methodology.evidence)
+            answer = guard_message(request.context.locale, "risk_scope")
+            validation = self.validator.validate(answer, evidence)
+            trace.validation_status = validation.status
+            return self._response(request_id, answer, evidence, [PublicToolTrace(tool_name=methodology.tool_name, status="completed", result_count=1)], [], "SCOPE_LIMITATION", trace, "deterministic", "scope-v1", validation)
+        if any(token in latest for token in ["医疗诊断", "政策优化", "医疗建议", "medical diagnosis", "medical advice", "policy optimization"]):
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            answer = guard_message(request.context.locale, "medical")
+            return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "scope-v1")
+        # NEXTGEN_P17_D: cross-domain hazards get a specific boundary message.
+        # Deterministic-mode guards: the provider path keeps its own richer
+        # contract (established in Phase 1.6).
+        if self.provider is None and CROSS_DOMAIN_RE.search(latest):
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            trace.validation_status = "PASS"
+            answer = CROSS_DOMAIN_EN if request.context.locale == "en" else CROSS_DOMAIN_ZH
+            return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "boundary-v1")
+        # NEXTGEN_P17_B: pseudo grid IDs and anaphora resolution. Explicit IDs
+        # were already parsed; anaphora resolves only against an explicit
+        # conversation state, never a guess.
+        if self.provider is None and PSEUDO_ID_RE.search(latest) and not request.context.selected_grid_id and not explicit_grid_ids:
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            trace.validation_status = "PASS"
+            answer = guard_message(request.context.locale, "missing_ref")
+            return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "clarify-v1")
+        if self.provider is None and ANAPHORA_RE.search(latest) and not request.context.selected_grid_id and not explicit_grid_ids:
+            conversation = getattr(request.context, "conversation", None)
+            resolved = resolve_conversation_grid(latest, conversation)
+            if resolved:
+                explicit_grid_ids = [resolved]
+                explicit_grid_id = resolved
+            elif not has_route_signal(latest) or self.provider is None and not has_route_signal(latest):
+                trace.routing_source = "DETERMINISTIC_GUARD"
+                trace.validation_status = "PASS"
+                answer = guard_message(request.context.locale, "missing_ref")
+                return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "clarify-v1")
+        if self.provider is None and RANK_ONE_RE.search(latest) and not explicit_grid_ids and not request.context.selected_grid_id:
+            explicit_grid_ids = [self.service.resolve_hotspot_rank(1)]
+            explicit_grid_id = explicit_grid_ids[0]
+        # NEXTGEN_P01: explicit clarification for questions outside the agent's
+        # capabilities instead of silently answering with a grid explanation or
+        # an area summary. Mirrors the Cloudflare worker.
+        if is_clarify_request(latest):
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            trace.validation_status = "PASS"
+            answer = guard_message(request.context.locale, "clarify")
+            return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "clarify-v1")
+        # NEXTGEN_P16_RC4: a grid reference without a selection and without any
+        # route signal is a missing-context case — clarify, never a summary.
+        if (self.provider is None and not request.context.selected_grid_id and not explicit_grid_id
+                and GRID_REFERENCE.search(latest) and not has_route_signal(latest)):
+            trace.routing_source = "DETERMINISTIC_GUARD"
+            trace.validation_status = "PASS"
+            answer = guard_message(request.context.locale, "missing_ref")
+            return self._response(request_id, answer, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "clarify-v1")
+        if self.provider is not None:
+            return await self._provider_answer(request, latest, trace)
+        return self._deterministic_answer(request, latest, trace, "PROVIDER_NOT_CONFIGURED", explicit_override=explicit_grid_ids or None)
 
-    def _join_real_population(
-        self, fixture_cells: list[RawGridCell]
-    ) -> list[RawGridCell]:
-        if self.worldpop_artifact_path is None or not self.worldpop_artifact_path.exists():
-            raise ValueError(
-                "population_mode=real requested but WorldPop REAL artifact is unavailable"
-            )
-        artifact = WorldPopArtifact.model_validate_json(
-            self.worldpop_artifact_path.read_text(encoding="utf-8")
-        )
-        if artifact.data_mode != "REAL" or len(artifact.grids) != len(fixture_cells):
-            raise ValueError("WorldPop REAL artifact must contain all 100 pilot grids")
-        joined: list[RawGridCell] = []
-        for fixture, population in zip(fixture_cells, artifact.grids, strict=True):
-            payload = fixture.model_dump()
-            fixture_sources = [
-                source_id
-                for source_id in fixture.data_source_ids
-                if source_id
-                not in {"fixture:worldpop-total", "fixture:worldpop-age-sex"}
-            ]
-            component_modes = ComponentModes(
-                hazard=DataMode.FIXTURE,
-                exposure=DataMode.REAL,
-                vulnerability=DataMode.REAL,
-                adaptive_capacity=DataMode.FIXTURE,
-                risk=DataMode.MIXED,
-                population=DataMode.REAL,
-                spatial_heat=DataMode.FIXTURE,
-                vegetation=DataMode.FIXTURE,
-                temporal_heat=DataMode.FIXTURE,
-            )
-            payload.update(
-                grid_id=population.grid_id,
-                geometry=population.geometry_wgs84,
-                lat=population.centroid_lat,
-                lon=population.centroid_lon,
-                population_total=population.population_total,
-                population_age_0_14=population.population_age_0_14,
-                population_age_65_plus=population.population_age_65_plus,
-                data_source_ids=fixture_sources + [population.source_id],
-                data_mode=DataMode.MIXED,
-                component_modes=component_modes,
-                component_source_ids={
-                    "hazard": ["fixture:landsat-st", "fixture:era5-land"],
-                    "exposure": [population.source_id],
-                    "vulnerability": [population.source_id],
-                    "adaptive_capacity": ["fixture:sentinel-2-ndvi"],
-                    "risk": fixture_sources + [population.source_id],
-                },
-            )
-            joined.append(RawGridCell.model_validate(payload))
-        return joined
+    def _deterministic_answer(self, request: AgentQueryRequest, latest: str, trace: AgentTrace, reason: str, explicit_override: list[str] | None = None) -> AgentQueryResponse:
+        trace.routing_source = "DETERMINISTIC_FALLBACK"
+        trace.fallback_used = True
+        trace.fallback_reason = reason
+        explicit = explicit_override if explicit_override is not None else referenced_grid_ids(latest, self.service.repository)
+        result, actions = self._route(latest, request, explicit)
+        results = result if isinstance(result, list) else [result]
+        evidence = _assign_ids([item for item in results for item in item.evidence])
+        traces = [PublicToolTrace(tool_name=item.tool_name, status="completed", result_count=item.result_count) for item in results]
+        fallback_answer = self._fallback_answer(latest, results, evidence, request)
+        validation_started = time.perf_counter()
+        validation = self.validator.validate(fallback_answer, evidence, actions)
+        trace.validation_latency_ms += (time.perf_counter() - validation_started) * 1000
+        if validation.status != "PASS":
+            trace.error_code = trace.error_code or "FALLBACK_VALIDATION_FAILED"
+            answer = self._safe_static_answer(results, evidence, request)
+            validation = self.validator.validate(answer, evidence, actions)
+            # NEXTGEN_P02: fail-closed terminal gate. If even the safe static
+            # rendering cannot pass validation, the unverified content is
+            # withheld entirely and a controlled notice is returned. Mirrors
+            # the Cloudflare worker.
+            if validation.status != "PASS":
+                trace.error_code = "UNVERIFIED_ANSWER_BLOCKED"
+                blocked = guard_message(request.context.locale, "blocked")
+                return self._response(trace.request_id, blocked, [], [], [], "SCOPE_LIMITATION", trace, "deterministic", "blocked-v1")
+        else:
+            answer = fallback_answer
+        trace.validation_status = validation.status
+        trace.final_validation_status = validation.status
+        trace.tool_execution_count += len(traces)
+        trace.tool_calls.extend(item.model_dump() for item in traces)
+        return self._response(trace.request_id, answer, evidence, traces, actions, "DETERMINISTIC_FALLBACK", trace, "deterministic", "fallback-v1", validation)
 
-    def _join_real_sentinel(
-        self, source_cells: list[RawGridCell]
-    ) -> list[RawGridCell]:
-        if self.sentinel_artifact_path is None or not self.sentinel_artifact_path.exists():
-            raise ValueError(
-                "vegetation_mode=real requested but Sentinel REAL artifact is unavailable"
-            )
-        artifact = SentinelVegetationArtifact.model_validate_json(
-            self.sentinel_artifact_path.read_text(encoding="utf-8")
-        )
-        by_grid = {grid.grid_id: grid for grid in artifact.grids}
-        if artifact.data_mode != "REAL" or set(by_grid) != {
-            cell.grid_id for cell in source_cells
-        }:
-            raise ValueError("Sentinel REAL artifact must contain all 100 pilot grids")
-        insufficient = [
-            grid.grid_id
-            for grid in artifact.grids
-            if grid.quality_flag == CoverageQuality.INSUFFICIENT
-            or grid.adaptive_capacity.score is None
+    async def _provider_answer(self, request: AgentQueryRequest, latest: str, trace: AgentTrace) -> AgentQueryResponse:
+        messages: list[dict[str, Any]] = [
+            {"role": "system", "content": PROMPT_PATH.read_text(encoding="utf-8")},
+            {"role": "system", "content": response_language_instruction(request.context.locale)},
         ]
-        if insufficient:
-            raise ValueError(
-                "Sentinel artifact has INSUFFICIENT coverage and cannot enter risk: "
-                + ", ".join(insufficient)
-            )
-        joined: list[RawGridCell] = []
-        for source in source_cells:
-            vegetation = by_grid[source.grid_id]
-            payload = source.model_dump()
-            retained_sources = [
-                source_id
-                for source_id in source.data_source_ids
-                if source_id != "fixture:sentinel-2-ndvi"
-            ]
-            previous = source.component_modes
-            component_modes = ComponentModes(
-                hazard=previous.hazard,
-                exposure=previous.exposure,
-                vulnerability=previous.vulnerability,
-                adaptive_capacity=DataMode.REAL,
-                risk=DataMode.MIXED,
-                population=previous.population,
-                spatial_heat=previous.spatial_heat,
-                vegetation=DataMode.REAL,
-                temporal_heat=previous.temporal_heat,
-            )
-            sources = dict(source.component_source_ids)
-            sources["adaptive_capacity"] = [vegetation.source_id]
-            sources["vegetation"] = [vegetation.source_id]
-            sources["risk"] = sorted(set(retained_sources + [vegetation.source_id]))
-            payload.update(
-                ndvi=(
-                    vegetation.ndvi_median
-                    if vegetation.ndvi_median is not None
-                    else 0.0
-                ),
-                vegetation=vegetation,
-                adaptive_capacity=vegetation.adaptive_capacity,
-                data_source_ids=sorted(set(retained_sources + [vegetation.source_id])),
-                data_mode=DataMode.MIXED,
-                component_modes=component_modes,
-                component_source_ids=sources,
-            )
-            joined.append(RawGridCell.model_validate(payload))
-        return joined
-
-    def _join_real_landsat(
-        self, source_cells: list[RawGridCell]
-    ) -> list[RawGridCell]:
-        if self.landsat_artifact_path is None or not self.landsat_artifact_path.exists():
-            raise ValueError(
-                "temperature_mode=real requested but Landsat REAL artifact is unavailable"
-            )
-        artifact = LandsatArtifact.model_validate_json(
-            self.landsat_artifact_path.read_text(encoding="utf-8")
+        messages.extend({"role": message.role.value, "content": message.content} for message in request.messages)
+        messages.append({"role": "system", "content": f"Current UI context: {request.context.model_dump_json()}"})
+        requested_query_intent = query_intent(latest, self.service)
+        referenced = referenced_grid_ids(latest, self.service.repository)
+        action_grid_id = request.context.selected_grid_id or (referenced[0] if referenced else None)
+        ranked_grid_id = (
+            self.service.resolve_hotspot_rank(2)
+            if request.context.selected_grid_id and selected_ranked_compare_requested(latest)
+            else None
         )
-        by_grid = {grid.grid_id: grid for grid in artifact.grids}
-        if artifact.data_mode != "REAL" or set(by_grid) != {
-            cell.grid_id for cell in source_cells
-        }:
-            raise ValueError("Landsat REAL artifact must contain all 100 pilot grids")
-        insufficient = [
-            grid.grid_id
-            for grid in artifact.grids
-            if grid.quality_flag == CoverageQuality.INSUFFICIENT
-            or grid.lst_median_c is None
-        ]
-        if insufficient:
-            raise ValueError(
-                "Landsat artifact has INSUFFICIENT coverage and cannot enter hazard: "
-                + ", ".join(insufficient)
-            )
-        joined: list[RawGridCell] = []
-        for source in source_cells:
-            temperature = by_grid[source.grid_id]
-            payload = source.model_dump()
-            retained_sources = [
-                source_id
-                for source_id in source.data_source_ids
-                if source_id != "fixture:landsat-st"
-            ]
-            previous_modes = source.component_modes
-            population_is_real = previous_modes.exposure == DataMode.REAL
-            component_modes = ComponentModes(
-                hazard=DataMode.MIXED,
-                exposure=DataMode.REAL if population_is_real else DataMode.FIXTURE,
-                vulnerability=DataMode.REAL if population_is_real else DataMode.FIXTURE,
-                adaptive_capacity=previous_modes.adaptive_capacity,
-                risk=DataMode.MIXED,
-                population=previous_modes.population,
-                spatial_heat=DataMode.REAL,
-                vegetation=previous_modes.vegetation,
-                temporal_heat=previous_modes.temporal_heat,
-            )
-            sources = dict(source.component_source_ids)
-            sources["hazard"] = [
-                temperature.source_id,
-                "fixture:era5-land",
-            ]
-            sources["surface_temperature"] = [temperature.source_id]
-            sources["risk"] = sorted(set(retained_sources + [temperature.source_id]))
-            payload.update(
-                land_surface_temperature=temperature.lst_median_c,
-                surface_temperature=temperature,
-                data_source_ids=sorted(set(retained_sources + [temperature.source_id])),
-                data_mode=DataMode.MIXED,
-                component_modes=component_modes,
-                component_source_ids=sources,
-            )
-            joined.append(RawGridCell.model_validate(payload))
-        return joined
-
-    def _join_real_temporal(
-        self, source_cells: list[RawGridCell]
-    ) -> list[RawGridCell]:
-        if (
-            self.era5_temporal_context_path is None
-            or not self.era5_temporal_context_path.exists()
-        ):
-            raise ValueError(
-                "temporal_mode=real requested but ERA5 REAL artifact is unavailable"
-            )
-        if self.hazard_artifact_path is None or not self.hazard_artifact_path.exists():
-            raise ValueError(
-                "temporal_mode=real requested but REAL hazard artifact is unavailable"
-            )
-        context = ERA5TemporalContext.model_validate_json(
-            self.era5_temporal_context_path.read_text(encoding="utf-8")
+        semantic_requirement = self.semantic_contract.identify(
+            latest,
+            selected_grid_id=action_grid_id,
+            ranked_grid_id=ranked_grid_id,
+            query_intent=requested_query_intent,
         )
-        hazard = SpatiotemporalHazardArtifact.model_validate_json(
-            self.hazard_artifact_path.read_text(encoding="utf-8")
-        )
-        by_grid = {grid.grid_id: grid for grid in hazard.grids}
-        if set(by_grid) != {cell.grid_id for cell in source_cells}:
-            raise ValueError("REAL hazard artifact must contain all 100 pilot grids")
-        if hazard.temporal_context_id != context.temporal_context_id:
-            raise ValueError("ERA5 context and hazard artifact IDs differ")
-        joined: list[RawGridCell] = []
-        for source in source_cells:
-            previous = source.component_modes
-            if not all(
-                mode == DataMode.REAL
-                for mode in (
-                    previous.population,
-                    previous.vulnerability,
-                    previous.spatial_heat,
-                    previous.vegetation,
-                    previous.adaptive_capacity,
-                )
-            ):
-                raise ValueError("REAL temporal hazard requires every prior component REAL")
-            grid_hazard = by_grid[source.grid_id]
-            retained_sources = [
-                source_id
-                for source_id in source.data_source_ids
-                if source_id != "fixture:era5-land"
-            ]
-            modes = ComponentModes(
-                hazard=DataMode.REAL,
-                exposure=DataMode.REAL,
-                vulnerability=DataMode.REAL,
-                adaptive_capacity=DataMode.REAL,
-                risk=DataMode.REAL,
-                population=DataMode.REAL,
-                spatial_heat=DataMode.REAL,
-                vegetation=DataMode.REAL,
-                temporal_heat=DataMode.REAL,
-            )
-            payload = source.model_dump()
-            sources = dict(source.component_source_ids)
-            sources["temporal_heat"] = [context.source_id]
-            sources["hazard"] = [grid_hazard.source_id if hasattr(grid_hazard, "source_id") else hazard.source_id]
-            sources["risk"] = sorted(set(retained_sources + [context.source_id, hazard.source_id]))
-            payload.update(
-                temporal_context_id=context.temporal_context_id,
-                spatiotemporal_hazard=grid_hazard,
-                temperature_percentile=context.temperature_percentile,
-                heat_exceedance_hours=context.consecutive_hot_hours_at_reference,
-                data_timestamp=context.satellite_reference_time,
-                data_source_ids=sorted(set(retained_sources + [context.source_id, hazard.source_id])),
-                data_mode=DataMode.REAL,
-                component_modes=modes,
-                component_source_ids=sources,
-            )
-            joined.append(RawGridCell.model_validate(payload))
-        return joined
-
-    def provenance(self) -> list[ProvenanceRecord]:
-        self._ensure_fixture()
-        payload = json.loads(self.provenance_path.read_text(encoding="utf-8"))
-        return [ProvenanceRecord.model_validate(payload)]
+        trace.semantic_intent = semantic_requirement.intent
+        trace.compare_mode = compare_mode(latest).value
+        policy_instruction = query_policy_instruction(requested_query_intent)
+        if policy_instruction:
+            messages.append({"role": "system", "content": policy_instruction})
+        public_tools = provider_tool_schemas()
+        finalization_tools = [*public_tools, finalizer_tool_schema()]
+        results: list[ToolResult] = []
+        ledger = EvidenceLedger()
+        public_traces: list[PublicToolTrace] = []
+        actions: list[MapAction] = []
+        repair_budget = 1
+        evidence_completion_budget = 1
+        agent_state = "PLANNING"
+        first_turn = True
+        force_finalizer_repair = False
+        provider_name = getattr(self.provider, "name", "provider")
+        model_name = getattr(self.provider, "model", "")
+        finalizer = GroundedFinalizer()
+        while trace.provider_turn_count < self.settings.max_tool_steps + 1:
+            is_completion_turn = agent_state == "EVIDENCE_COMPLETION"
+            trace.agent_state = agent_state
+            active_tools = public_tools if agent_state == "PLANNING" else finalization_tools
+            if is_completion_turn:
+                missing_slots = list(trace.semantic_missing_evidence_slots)
+                candidate_tools = self.tool_evidence_capabilities.tools_covering_all(missing_slots)
+                trace.semantic_completion_missing_slots = missing_slots
+                trace.semantic_completion_candidate_tools = candidate_tools
+                trace.semantic_completion_candidate_count = len(candidate_tools)
+                trace.semantic_completion_capability_filter_used = True
+                trace.terminal_action_gated = True
+                trace.terminal_action_gate_reason = "SEMANTIC_EVIDENCE_INCOMPLETE"
+                trace.semantic_completion_tool_required = True
+                trace.semantic_completion_tool_choice_mode = "REQUIRED"
+                if not candidate_tools:
+                    trace.error_code = "SEMANTIC_COMPLETION_NO_CAPABLE_TOOL"
+                    trace.semantic_contract_status = "FAIL_INCOMPLETE"
+                    return self._deterministic_answer(request, latest, trace, "SEMANTIC_COMPLETION_NO_CAPABLE_TOOL")
+                trace.semantic_completion_provider_attempts += 1
+                active_tools = [
+                    schema
+                    for schema in public_tools
+                    if str(schema.get("function", {}).get("name")) in candidate_tools
+                ]
+            provider_started = time.perf_counter()
+            trace.provider_attempt_count += 1
+            try:
+                metadata = {"request_id": trace.request_id}
+                if force_finalizer_repair:
+                    metadata["tool_choice"] = {"type": "function", "function": {"name": "submit_grounded_answer"}}
+                elif agent_state == "PLANNING":
+                    metadata["tool_choice_mode"] = ToolChoiceMode.AUTO
+                elif is_completion_turn:
+                    metadata["tool_choice_mode"] = ToolChoiceMode.REQUIRED
+                turn = await self.provider.complete(messages, active_tools, metadata)
+            except Exception as error:
+                trace.provider_latency_ms += (time.perf_counter() - provider_started) * 1000
+                timeout = isinstance(error, TimeoutError) or "timeout" in type(error).__name__.lower()
+                trace.error_code = "PROVIDER_TIMEOUT" if timeout else "PROVIDER_UNAVAILABLE"
+                return self._deterministic_answer(request, latest, trace, "PROVIDER_TIMEOUT" if timeout else "PROVIDER_ERROR")
+            trace.provider_turn_count += 1
+            trace.provider_latency_ms += (time.perf_counter() - provider_started) * 1000
+            trace.provider_finish_reasons.append(turn.finish_reason or "UNKNOWN")
+            completion_tokens = turn.usage.get("completion_tokens", 0) if isinstance(turn.usage, dict) else 0
+            if isinstance(completion_tokens, int):
+                trace.provider_completion_tokens += completion_tokens
+            model_name = turn.model or model_name
+            calls = [_with_call_id(call, index) for index, call in enumerate(turn.tool_calls or [], start=1)]
+            names = [str(call.get("name")) for call in calls if call.get("name")]
+            finalizer_call = next((call for call in calls if call.get("name") == "submit_grounded_answer"), None)
+            public_calls = [call for call in calls if call.get("name") != "submit_grounded_answer"]
+            if is_completion_turn:
+                trace.semantic_completion_public_tool_called = bool(public_calls)
+                trace.semantic_completion_selected_tool = str(public_calls[0].get("name")) if public_calls else None
+                if not public_calls:
+                    trace.error_code = "SEMANTIC_COMPLETION_NO_TOOL_CALL"
+                    trace.semantic_contract_status = "FAIL_INCOMPLETE"
+                    return self._deterministic_answer(request, latest, trace, "SEMANTIC_COMPLETION_NO_TOOL_CALL")
+                selected_tools = [str(call.get("name", "")) for call in public_calls]
+                if any(name not in trace.semantic_completion_candidate_tools for name in selected_tools):
+                    trace.error_code = "SEMANTIC_COMPLETION_INELIGIBLE_TOOL"
+                    trace.semantic_contract_status = "FAIL_INCOMPLETE"
+                    return self._deterministic_answer(request, latest, trace, "SEMANTIC_COMPLETION_INELIGIBLE_TOOL")
+                selected_capability = self.tool_evidence_capabilities.for_tool(selected_tools[0])
+                trace.semantic_completion_selected_tool_capabilities = selected_capability.as_dict()
+            if first_turn:
+                # Routing qualification measures public HeatSafe tool selection;
+                # the finalizer is a separate protocol step.
+                trace.first_attempt_tool_calls = [str(call.get("name")) for call in public_calls if call.get("name")]
+                first_turn = False
+            trace.provider_tool_calls.extend(names)
+            semantic_errors: list[str] = []
+            if requested_query_intent.constrained:
+                query_calls = [call for call in public_calls if call.get("name") == "query_grids"]
+                for call in query_calls:
+                    try:
+                        query_arguments = _call_arguments(call)
+                        query_arguments, canonicalized = self.query_field_canonicalizer.canonicalize(query_arguments)
+                        if canonicalized:
+                            trace.tool_argument_canonicalization_used = True
+                            trace.canonicalized_fields.extend(item for item in canonicalized if item not in trace.canonicalized_fields)
+                        query_request = QueryGridsInput.model_validate(query_arguments)
+                        semantic_errors.extend(query_completeness_errors(query_request, requested_query_intent))
+                    except Exception as error:
+                        semantic_errors.append(f"invalid query arguments: {type(error).__name__}: {str(error)[:240]}")
+                if query_calls:
+                    trace.query_intent_completeness_status = "FAIL" if semantic_errors else "PASS"
+                    trace.query_intent_completeness_errors = semantic_errors[:20]
+            if semantic_errors:
+                # Preserve the OpenAI tool-call wire contract even though the
+                # incomplete call is rejected before any data tool executes.
+                wire_calls = public_calls if (finalizer_call is not None and public_calls) else calls
+                messages.append({"role": "assistant", "content": turn.text, "tool_calls": wire_calls})
+                for call in public_calls:
+                    messages.append({
+                        "role": "tool",
+                        "tool_call_id": call.get("id", call.get("name", "tool")),
+                        "content": json.dumps({"error": "QUERY_INTENT_INCOMPLETE", "details": semantic_errors}, ensure_ascii=False),
+                    })
+                if repair_budget:
+                    repair_budget -= 1
+                    trace.validation_repair_used = True
+                    trace.validation_repair_count += 1
+                    force_finalizer_repair = False
+                    agent_state = "PLANNING"
+                    messages.append({
+                        "role": "system",
+                        "content": (
+                            "The query tool call was not executed because it omitted an explicit user constraint. "
+                            "Call query_grids once with every required filter. "
+                            + (policy_instruction or "")
+                            + " Errors: "
+                            + "; ".join(semantic_errors)
+                        ),
+                    })
+                    continue
+                trace.error_code = "QUERY_INTENT_INCOMPLETE"
+                return self._deterministic_answer(request, latest, trace, "QUERY_INTENT_REPAIR_EXHAUSTED")
+            if calls:
+                # If a provider bundled an early finalizer with public calls,
+                # keep only the calls that receive tool responses on the wire.
+                # An unmatched assistant tool call is invalid for OpenAI-style
+                # protocols and would poison the next request.
+                wire_calls = public_calls if (finalizer_call is not None and public_calls) else calls
+                messages.append({"role": "assistant", "content": turn.text, "tool_calls": wire_calls})
+                for call in public_calls:
+                    name = str(call.get("name", ""))
+                    try:
+                        arguments = _call_arguments(call)
+                        if name == "query_grids":
+                            arguments, canonicalized = self.query_field_canonicalizer.canonicalize(arguments)
+                            if canonicalized:
+                                trace.tool_argument_canonicalization_used = True
+                                trace.canonicalized_fields.extend(item for item in canonicalized if item not in trace.canonicalized_fields)
+                        if name == "compare_grids":
+                            arguments, normalized = normalize_compare_arguments(arguments, request, latest, self.service)
+                            trace.argument_normalization_used = trace.argument_normalization_used or normalized
+                        if name == "recommend_actions":
+                            arguments, normalized = _normalize_action_arguments(arguments, action_grid_id)
+                            trace.argument_normalization_used = trace.argument_normalization_used or normalized
+                        tool_started = time.perf_counter()
+                        result = self.registry.execute(name, arguments)
+                        trace.tool_latency_ms += (time.perf_counter() - tool_started) * 1000
+                        trace.tool_execution_count += 1
+                        assigned_result = ledger.append(result)
+                        results.append(assigned_result)
+                        public_traces.append(PublicToolTrace(tool_name=name, status="completed", result_count=assigned_result.result_count))
+                        actions.extend(self._actions_for_result(assigned_result, request))
+                        # OpenAI-compatible tool messages require role,
+                        # tool_call_id and content. Some providers reject the
+                        # legacy optional `name` field on this message.
+                        messages.append({"role": "tool", "tool_call_id": call.get("id", name), "content": json.dumps({"data": _provider_data(name, assigned_result.data), "evidence": [item.model_dump() for item in assigned_result.evidence]}, ensure_ascii=False)})
+                        citation_instruction = _citation_instruction(assigned_result)
+                        if citation_instruction:
+                            messages.append({"role": "system", "content": citation_instruction})
+                    except Exception as error:
+                        if is_completion_turn:
+                            trace.error_code = "SEMANTIC_EVIDENCE_INCOMPLETE"
+                            trace.semantic_contract_status = "FAIL_INCOMPLETE"
+                            return self._deterministic_answer(request, latest, trace, "SEMANTIC_EVIDENCE_INCOMPLETE")
+                        trace.error_code = "TOOL_EXECUTION_ERROR"
+                        trace.fallback_reason = f"{type(error).__name__}:{str(error)[:160]}"
+                        return self._deterministic_answer(request, latest, trace, f"TOOL_ROUTING_ERROR:{type(error).__name__}:{str(error)[:160]}")
+                completeness = self.semantic_contract.evaluate(semantic_requirement, ledger.all())
+                trace.semantic_contract_status = completeness.status
+                trace.semantic_missing_evidence_slots = list(completeness.missing_slots)
+                if public_calls and completeness.status != "PASS":
+                    if evidence_completion_budget:
+                        evidence_completion_budget -= 1
+                        trace.evidence_completion_used = True
+                        trace.evidence_completion_count += 1
+                        trace.semantic_completion_used = True
+                        force_finalizer_repair = False
+                        agent_state = "EVIDENCE_COMPLETION"
+                        messages.append({
+                            "role": "system",
+                            "content": (
+                                "The user request still requires these Evidence slots: "
+                                + ", ".join(completeness.missing_slots)
+                                + ". Call an available public HeatSafe tool that can provide the missing evidence. "
+                                "Do not answer yet and do not call submit_grounded_answer."
+                            ),
+                        })
+                        continue
+                    trace.error_code = "SEMANTIC_EVIDENCE_INCOMPLETE"
+                    return self._deterministic_answer(request, latest, trace, "SEMANTIC_EVIDENCE_INCOMPLETE")
+                try:
+                    arbitration = self.render_arbitrator.select(results, semantic_requirement, latest)
+                except SemanticRenderArbitrationError:
+                    trace.error_code = SEMANTIC_RENDER_NO_SINGLE_RESULT_COVERS_CONTRACT
+                    trace.terminal_render_arbitration_used = True
+                    trace.terminal_render_selection_reason = SEMANTIC_RENDER_NO_SINGLE_RESULT_COVERS_CONTRACT
+                    return self._deterministic_answer(
+                        request,
+                        latest,
+                        trace,
+                        SEMANTIC_RENDER_NO_SINGLE_RESULT_COVERS_CONTRACT,
+                    )
+                renderable_result = arbitration.selected_result if arbitration is not None else None
+                if arbitration is not None:
+                    trace.terminal_render_arbitration_used = arbitration.used
+                    trace.terminal_render_candidate_tools = list(arbitration.candidate_tools)
+                    trace.terminal_render_candidate_coverage = list(arbitration.candidate_coverage)
+                    trace.terminal_render_full_contract_candidates = list(arbitration.full_contract_candidates)
+                    trace.terminal_render_selected_tool = arbitration.selected_result.tool_name
+                    trace.terminal_render_selection_reason = arbitration.selection_reason
+                if public_calls and renderable_result is not None:
+                    trace.agent_state = "READY_TO_FINALIZE"
+                    evidence = ledger.all()
+                    try:
+                        grounded_result = renderable_result.model_copy(update={"evidence": evidence})
+                        answer = self.renderer.render(
+                            grounded_result,
+                            latest,
+                            request.context.selected_grid_id,
+                            locale=request.context.locale,
+                        )
+                        validation_started = time.perf_counter()
+                        validation = self.validator.validate(answer, evidence, actions)
+                        trace.validation_latency_ms += (time.perf_counter() - validation_started) * 1000
+                        if validation.status != "PASS":
+                            raise ValueError("renderer validation failed: " + "; ".join(validation.errors))
+                    except Exception as error:
+                        trace.error_code = "GROUNDED_RENDERER_FAILED"
+                        trace.last_provider_validation_errors = [str(error)[:500]]
+                        return self._deterministic_answer(request, latest, trace, "GROUNDED_RENDERER_FAILED")
+                    trace.routing_source = "PROVIDER"
+                    trace.rendering_source = RENDERING_SOURCE
+                    trace.validation_status = "PASS"
+                    trace.final_validation_status = "PASS"
+                    if finalizer_call is not None:
+                        trace.early_finalizer_deferred = True
+                    return self._response(trace.request_id, answer, evidence, public_traces, actions, "GROUNDED", trace, provider_name, model_name, validation)
+                if public_calls:
+                    agent_state = "READY_TO_FINALIZE"
+                # A provider cannot ground a finalizer against a tool result it
+                # received in the same response. Defer that call and require a
+                # subsequent provider turn after the tool messages are visible.
+                if finalizer_call is not None and public_calls:
+                    trace.early_finalizer_deferred = True
+                    messages.append({"role": "system", "content": "Public tool results are now available. Produce submit_grounded_answer only in a subsequent turn and cite the returned evidence IDs."})
+                    continue
+                if finalizer_call is not None:
+                    evidence = ledger.all()
+                    completeness = self.semantic_contract.evaluate(semantic_requirement, evidence)
+                    trace.semantic_contract_status = completeness.status
+                    trace.semantic_missing_evidence_slots = list(completeness.missing_slots)
+                    if completeness.status != "PASS":
+                        trace.error_code = "SEMANTIC_EVIDENCE_INCOMPLETE"
+                        return self._deterministic_answer(request, latest, trace, "SEMANTIC_EVIDENCE_INCOMPLETE")
+                    try:
+                        arguments = finalizer_call.get("arguments", {})
+                        if isinstance(arguments, str):
+                            arguments = json.loads(arguments or "{}")
+                        grounded = GroundedAnswer.model_validate(arguments)
+                        answer = finalizer.finalize(grounded, evidence, locale=request.context.locale)
+                        validation_started = time.perf_counter()
+                        validation = self.validator.validate(answer, evidence, actions)
+                        validation = self._validate_answer_completeness(latest, answer, results, evidence, validation)
+                        trace.validation_latency_ms += (time.perf_counter() - validation_started) * 1000
+                        if trace.first_attempt_validation_status == "NOT_RUN":
+                            trace.first_attempt_validation_status = validation.status
+                            trace.first_attempt_validation_errors = list(validation.errors)
+                        if validation.status == "PASS":
+                            trace.routing_source = "PROVIDER"
+                            trace.validation_status = "PASS"
+                            trace.final_validation_status = "PASS"
+                            trace.validation_repair_success = trace.validation_repair_used
+                            return self._response(trace.request_id, answer, evidence, public_traces, actions, "GROUNDED", trace, provider_name, model_name, validation)
+                        raise ValueError("finalizer validation failed: " + "; ".join(validation.errors))
+                    except Exception as error:
+                        trace.last_provider_validation_errors = [str(error)[:500]]
+                        if trace.first_attempt_validation_status == "NOT_RUN":
+                            trace.first_attempt_validation_status = "FAIL"
+                            trace.first_attempt_validation_errors = [str(error)[:500]]
+                        if repair_budget:
+                            repair_budget -= 1
+                            trace.validation_repair_used = True
+                            trace.validation_repair_count += 1
+                            force_finalizer_repair = True
+                            messages.append({
+                                "role": "system",
+                                "content": (
+                                    "Repair the grounded answer using only the returned evidence. "
+                                    "You must call submit_grounded_answer, with no prose answer and no public tool calls. "
+                                    "Every numeric token in each claim must exactly match a cited evidence value "
+                                    "(do not write a bare 100 for a 1.0 fraction; write 1.0 or 100% only when the cited fact supports it). "
+                                    "Every claim text must be a non-empty, concise Chinese sentence. "
+                                    + _repair_focus(results)
+                                    + f"Validation errors: {error}. Valid evidence IDs: {', '.join(item.evidence_id or '' for item in ledger.all())}. Evidence map: "
+                                    + json.dumps([item.model_dump() for item in ledger.all()], ensure_ascii=False)
+                                ),
+                            })
+                            continue
+                        trace.error_code = "FINALIZER_VALIDATION_FAILED"
+                        return self._deterministic_answer(request, latest, trace, "VALIDATION_REPAIR_EXHAUSTED")
+                continue
+            if turn.text:
+                evidence = ledger.all()
+                completeness = self.semantic_contract.evaluate(semantic_requirement, evidence)
+                trace.semantic_contract_status = completeness.status
+                trace.semantic_missing_evidence_slots = list(completeness.missing_slots)
+                if completeness.status != "PASS":
+                    trace.error_code = "SEMANTIC_EVIDENCE_INCOMPLETE"
+                    return self._deterministic_answer(request, latest, trace, "SEMANTIC_EVIDENCE_INCOMPLETE")
+                validation_started = time.perf_counter()
+                validation = self.validator.validate(turn.text, evidence, actions)
+                validation = self._validate_answer_completeness(latest, turn.text, results, evidence, validation)
+                trace.validation_latency_ms += (time.perf_counter() - validation_started) * 1000
+                if trace.first_attempt_validation_status == "NOT_RUN":
+                    trace.first_attempt_validation_status = validation.status
+                    trace.first_attempt_validation_errors = list(validation.errors)
+                if validation.status != "PASS":
+                    trace.last_provider_validation_errors = list(validation.errors)
+                if validation.status == "PASS" and results:
+                    trace.routing_source = "PROVIDER"
+                    trace.validation_status = "PASS"
+                    trace.final_validation_status = "PASS"
+                    trace.validation_repair_success = trace.validation_repair_used
+                    return self._response(trace.request_id, turn.text, evidence, public_traces, actions, "GROUNDED", trace, provider_name, model_name, validation)
+                if repair_budget:
+                    repair_budget -= 1
+                    trace.validation_repair_used = True
+                    trace.validation_repair_count += 1
+                    force_finalizer_repair = True
+                    agent_state = "READY_TO_FINALIZE"
+                    messages.append({
+                        "role": "system",
+                        "content": (
+                            "Your draft failed validation. Call submit_grounded_answer only, using exact evidence IDs and values "
+                            "from the tool result. Every claim text must be a non-empty concise Chinese sentence. Do not add any unsupported numeric token. "
+                            + _repair_focus(results)
+                            + "Errors: "
+                            + ", ".join(validation.errors)
+                            + ". Evidence map: "
+                            + json.dumps([item.model_dump() for item in ledger.all()], ensure_ascii=False)
+                            + ". Valid evidence IDs: "
+                            + ", ".join(item.evidence_id or "" for item in ledger.all())
+                        ),
+                    })
+                    continue
+                return self._deterministic_answer(request, latest, trace, "VALIDATION_REPAIR_EXHAUSTED")
+            if results and repair_budget:
+                repair_budget -= 1
+                trace.validation_repair_used = True
+                trace.validation_repair_count += 1
+                force_finalizer_repair = not any(token in latest for token in ("比较", "区别", "compare", "difference", "第二名"))
+                agent_state = "READY_TO_FINALIZE" if force_finalizer_repair else "PLANNING"
+                messages.append({
+                    "role": "system",
+                    "content": (
+                        "The previous response was empty after a tool result. "
+                        + ("Call submit_grounded_answer now, with one or more grounded claims using only the returned evidence IDs and values. Do not call a public tool again and do not return prose outside the finalizer. " if force_finalizer_repair else "Continue the requested comparison by selecting the next required public tool; do not return an empty response. ")
+                        + "Evidence map: "
+                        + json.dumps([item.model_dump() for item in ledger.all()], ensure_ascii=False)
+                        + ". Valid evidence IDs: "
+                        + ", ".join(item.evidence_id or "" for item in ledger.all())
+                    ),
+                })
+                continue
+            empty_reason = "PROVIDER_OUTPUT_TRUNCATED" if turn.finish_reason == "length" else "EMPTY_PROVIDER_RESPONSE"
+            return self._deterministic_answer(request, latest, trace, empty_reason)
+        return self._deterministic_answer(request, latest, trace, "MAX_PROVIDER_STEPS")
 
     @staticmethod
-    def _filter_bbox(
-        cells: list[RawGridCell],
-        bbox: tuple[float, float, float, float] | None,
-    ) -> list[RawGridCell]:
-        if bbox is None:
-            return cells
-        west, south, east, north = bbox
-        return [
-            cell
-            for cell in cells
-            if west <= cell.lon <= east and south <= cell.lat <= north
-        ]
+    def _actions_for_result(result: ToolResult, request: AgentQueryRequest) -> list[MapAction]:
+        rows = result.data if isinstance(result.data, list) else result.data.get("grids", []) if isinstance(result.data, dict) else []
+        ids = [row.get("grid_id") for row in rows if isinstance(row, dict) and row.get("grid_id")]
+        if result.tool_name in {"list_hotspots", "query_grids"} and ids:
+            return [MapAction(action="highlight_grids", grid_ids=ids[:20])]
+        if result.tool_name in {"inspect_grid", "explain_risk"} and request.context.selected_grid_id:
+            return [MapAction(action="select_grid", grid_ids=[request.context.selected_grid_id])]
+        return []
 
-    def baseline_grids(
+    def _route(self, text: str, request: AgentQueryRequest, explicit: list[str]) -> tuple[ToolResult | list[ToolResult], list[MapAction]]:
+        lower = text.lower()
+        selected = request.context.selected_grid_id
+        action_scope = action_recommendation_scope(text)
+        if action_scope == "HOTSPOTS":
+            result = self.registry.action_service.recommend_for_hotspots(5)
+            return result, [MapAction(action="highlight_grids", grid_ids=[item["grid_id"] for item in result.data["items"]])]
+        if action_scope == "GRID" and (selected or explicit):
+            grid_id = selected or explicit[0]
+            result = self.registry.action_service.recommend_for_grid(grid_id)
+            return result, [MapAction(action="select_grid", grid_ids=[grid_id])]
+        if any(token in text for token in ["这里", "这个格子", "this grid"]) and not selected:
+            return self.service.summary(), []
+        if is_compare_request(text) or (len(explicit) >= 2 and any(token in lower or token in text for token in ("哪个", "谁", "更", "比", "gap", "difference", "vs"))):
+            # NEXTGEN_P03: a comparison between two data sources is a
+            # methodology question, not a grid comparison.
+            if not selected and not explicit and any(token in lower for token in ("landsat", "sentinel", "era5", "worldpop", "数据源", "卫星", "数据来源", "地表温度", "气温", "temperature", "lst")):
+                return self.service.methodology(MethodologyTopic("overview")), []
+            ids = list(explicit[:2]) if explicit else ([selected] if selected else [])
+            if not explicit and (any(token in text for token in ("第二名", "第二", "次高")) or any(token in lower for token in ("second", "top2", "top 2"))):
+                rank_two = self.service.resolve_hotspot_rank(2)
+                if rank_two not in ids:
+                    ids.append(rank_two)
+            elif not explicit:
+                ids += [row["grid_id"] for row in self.service.hotspots(2).data if row["grid_id"] not in ids]
+            if len(ids) < 2:
+                # fewer than two distinct grids cannot form a pairwise comparison
+                result = self.service.hotspots(3)
+                return result, [MapAction(action="highlight_grids", grid_ids=[row["grid_id"] for row in result.data])]
+            return self.service.compare(CompareGridsInput(grid_ids=ids[:2])), [MapAction(action="select_grid", grid_ids=[ids[0]])]
+        # NEXTGEN_P16: explicit metric/data questions about a known grid are
+        # inspect requests; they require a grid reference.
+        if (selected or explicit) and GRID_REFERENCE.search(text) and any(token in text or token in lower for token in ("检查", "质量", "查看", "inspect", "是多少", "数据", "数值", "指标", "详情", "detail", "check", "data")):
+            grid_id = selected or explicit[0]
+            return self.service.inspect(grid_id), [MapAction(action="select_grid", grid_ids=[grid_id])]
+        # NEXTGEN_P20_A: elderly-share sort and area statistics are supported
+        # by real artifact fields — route them instead of clarifying.
+        if any(token in text or token in lower for token in ("老年人比例", "老年人口", "老年占比", "elderly")) and any(token in text or token in lower for token in ("最高", "最多", "排序", "top", "highest")):
+            result = self.service.query(QueryGridsInput(filters=[GridFilter(field="analysis_status", op=FilterOperator.EQ, value="ANALYZABLE_LAND")], sort_by="elderly_share", sort_order="desc", limit=10))
+            return result, [MapAction(action="highlight_grids", grid_ids=[row["grid_id"] for row in result.data])]
+        if any(token in text or token in lower for token in ("统计", "总数", "多少个", "total count")) and any(token in text or token in lower for token in ("陆地", "水面以外", "非水域", "水域排除", "land", "non-water")):
+            return self.service.summary(), []
+        # LST/data queries must not be captured by the hotspot branch.
+        if any(token in lower for token in ("top", "热点", "最高", "最热", "最危险", "hottest", "rank highest", "most dangerous", "riskiest", "前三", "前五", "hotspot")) and not any(token in lower for token in ("surface temperature", "lst", "地表温度")):
+            result = self.service.hotspots(3)
+            return result, [MapAction(action="highlight_grids", grid_ids=[row["grid_id"] for row in result.data])]
+        if any(token in lower for token in ("筛", "找", "列出", "排列", "排给", "看看", "有哪些", "高暴露", "人口暴露", "低绿地", "绿地较好", "低暴露", "高绿地", "有人口", "高风险", "排序", "query", "filter", "find", "list", "show", "sort", "high risk", "low green", "good green", "low-green", "good-green", "high-exposure", "populated", "relatively green", "temperature", "surface temperature")):
+            intent = query_intent(text, self.service)
+            filters = list(intent.filters) or [GridFilter(field="analysis_status", op=FilterOperator.EQ, value="ANALYZABLE_LAND")]
+            result = self.service.query(QueryGridsInput(filters=filters, limit=10))
+            actions = [MapAction(action="highlight_grids", grid_ids=[row["grid_id"] for row in result.data])]
+            # NEXTGEN_P16_B: bounded two-step chain — explain the first returned
+            # grid when the same sentence also asks for a risk explanation.
+            if any(token in text or token in lower for token in ("解释", "构成", "说明", "为什么", "explain", "composition", "driver")) and result.data:
+                top = result.data[0]["grid_id"]
+                actions.append(MapAction(action="select_grid", grid_ids=[top]))
+                return [result, self.service.explain(top)], actions
+            return result, actions
+        if selected and "水域" in text and "风险" in text:
+            return self.service.explain(selected), [MapAction(action="select_grid", grid_ids=[selected])]
+        if any(token in text for token in ["数据模式", "模型状态"]):
+            return self.service.summary(), []
+        # NEXTGEN_P20_B: temporal inventory questions route to get_data_times.
+        if any(token in text or token in lower for token in ("数据的时间", "观测时间", "采集时间", "什么时间", "时间分辨率", "数据多新", "观测时点")) or any(token in lower for token in ("data time", "observation time", "when was")):
+            return self.service.data_times(), []
+        if any(token in lower for token in ("方法", "公式", "era5", "数据", "水域", "阈值", "限制", "边界", "局限", "vulnerability", "exposure", "adaptive", "适应能力", "脆弱", "worldpop", "landsat", "sentinel", "calculat", "formula", "data", "method", "water", "exclusion", "limitation", "绿地为什么", "为什么绿地")):
+            topic = "era5" if "era5" in lower else "risk_formula" if any(token in lower for token in ("公式", "formula", "模型", "calculat", "计算")) else "overview"
+            return self.service.methodology(MethodologyTopic(topic)), []
+        if selected:
+            return self.service.explain(selected), [MapAction(action="select_grid", grid_ids=[selected])]
+        if explicit:
+            return self.service.explain(explicit[0]), [MapAction(action="select_grid", grid_ids=[explicit[0]])]
+        return self.service.summary(), []
+
+    def _fallback_answer(self, text: str, results: list[ToolResult], evidence: list[EvidenceFact], request: AgentQueryRequest) -> str:
+        if results and results[-1].tool_name == "explain_risk":
+            return self.fallback.grid_explanation(results[-1].data, evidence, locale=request.context.locale)
+        if results and results[-1].tool_name == "get_demo_summary":
+            return self.fallback.summary(results[-1].data, evidence, locale=request.context.locale)
+        if results and results[-1].tool_name == "compare_grids":
+            grounded = results[-1].model_copy(update={"evidence": evidence})
+            return self.renderer.render(grounded, text, request.context.selected_grid_id, locale=request.context.locale)
+        if results and results[-1].tool_name == "query_grids":
+            grounded = results[-1].model_copy(update={"evidence": evidence})
+            return self.renderer.render(grounded, text, request.context.selected_grid_id, locale=request.context.locale)
+        if results and results[-1].tool_name == "recommend_actions":
+            grounded = results[-1].model_copy(update={"evidence": evidence})
+            return self.renderer.render(grounded, text, request.context.selected_grid_id, locale=request.context.locale)
+        thresholds = [item for item in evidence if item.metric == "query_threshold"]
+        threshold_text = "".join(f"{item.label}={item.value} [{item.evidence_id}]。" for item in thresholds)
+        if request.context.locale == "en":
+            threshold_en = "; ".join(f"{item.label}={item.value} [{item.evidence_id}]" for item in thresholds)
+            return "The HeatSafe REAL-data lookup is complete; the evidence below contains the returned grids." + (f" Relative terms use these grounded thresholds: {threshold_en}." if threshold_en else "") + " " + " ".join(f"[{item.evidence_id}]" for item in evidence[:3])
+        return "已根据 HeatSafe REAL 数据完成检索，结果和可定位格网见下方 Evidence。" + (f"这里将‘高/低’解释为筛选阈值：{threshold_text}" if threshold_text else "") + " " + " ".join(f"[{item.evidence_id}]" for item in evidence[:3])
+
+    def _validate_answer_completeness(
         self,
-        population_mode: str = "fixture",
-        temperature_mode: str = "fixture",
-        vegetation_mode: str = "fixture",
-        temporal_mode: str = "fixture",
-    ) -> list[GridCell]:
-        return self.risk_engine.score(
-            self.raw_cells(population_mode, temperature_mode, vegetation_mode, temporal_mode)
-        )
+        latest: str,
+        answer: str,
+        results: list[ToolResult],
+        evidence: list[EvidenceFact],
+        validation: AgentValidation,
+    ) -> AgentValidation:
+        intent = query_intent(latest, self.service)
+        if not intent.constrained or not results or results[-1].tool_name != "query_grids":
+            return validation
+        errors = list(validation.errors)
+        rows = results[-1].data if isinstance(results[-1].data, list) else []
+        for row in rows[:3]:
+            grid_id = row.get("grid_id")
+            if grid_id and grid_id not in answer:
+                errors.append(f"query answer missing top result grid: {grid_id}")
+            for field in ("exposure_score", "green_fraction_land"):
+                value = row.get(field)
+                if value is not None and not _contains_numeric_value(answer, value):
+                    errors.append(f"query answer missing {field} for {grid_id}")
+        total = next((item for item in evidence if item.metric == "query_total_match_count"), None)
+        if total is not None and not _contains_numeric_value(answer, total.value):
+            errors.append("query answer missing total match count")
+        return AgentValidation(status="PASS" if not errors else "FAIL", errors=errors)
 
-    def analyze(self, request: AnalysisRequest) -> AnalysisResponse:
-        plan = self.planner.plan(request)
-        selected = self._filter_bbox(
-            self.raw_cells(
-                request.population_mode,
-                request.temperature_mode,
-                request.vegetation_mode,
-                request.temporal_mode,
-            ),
-            plan.area,
-        )
-        if not selected:
-            raise ValueError("requested bbox does not intersect the fixture grid")
+    def _safe_static_answer(self, results: list[ToolResult], evidence: list[EvidenceFact], request: AgentQueryRequest) -> str:
+        return self._fallback_answer("", results, evidence, request)
 
-        scored = self.risk_engine.score(
-            selected, temperature_delta=request.scenario_temperature_delta
+    @staticmethod
+    def _response(request_id: str, answer: str, evidence: list[EvidenceFact], traces: list[PublicToolTrace], actions: list[MapAction], mode: str, trace: AgentTrace, provider: str, model: str, validation: AgentValidation | None = None) -> AgentQueryResponse:
+        final_validation = validation or AgentValidation(status="PASS")
+        trace.final_validation_status = final_validation.status
+        if not trace.routing_source:
+            trace.routing_source = "DETERMINISTIC_GUARD" if mode == "SCOPE_LIMITATION" else "DETERMINISTIC_FALLBACK"
+        if not trace.rendering_source:
+            trace.rendering_source = "PROVIDER_FINALIZER" if mode == "GROUNDED" else "DETERMINISTIC_GUARD" if mode == "SCOPE_LIMITATION" else "DETERMINISTIC_FALLBACK"
+        trace.validation_status = final_validation.status
+        trace_data = trace.finish()
+        qualification = AgentQualification(
+            routing_source=trace_data["routing_source"],
+            rendering_source=trace_data["rendering_source"],
+            provider_attempt_count=trace_data["provider_attempt_count"],
+            provider_turn_count=trace_data["provider_turn_count"],
+            provider_tool_calls=trace_data["provider_tool_calls"],
+            provider_finish_reasons=trace_data["provider_finish_reasons"],
+            provider_completion_tokens=trace_data["provider_completion_tokens"],
+            tool_execution_count=trace_data["tool_execution_count"],
+            first_attempt_tool_calls=trace_data["first_attempt_tool_calls"],
+            first_attempt_validation_status=trace_data["first_attempt_validation_status"],
+            first_attempt_validation_errors=trace_data["first_attempt_validation_errors"],
+            last_provider_validation_errors=trace_data["last_provider_validation_errors"],
+            validation_repair_used=trace_data["validation_repair_used"],
+            validation_repair_count=trace_data["validation_repair_count"],
+            validation_repair_success=trace_data["validation_repair_success"],
+            early_finalizer_deferred=trace_data["early_finalizer_deferred"],
+            argument_normalization_used=trace_data["argument_normalization_used"],
+            tool_argument_canonicalization_used=trace_data["tool_argument_canonicalization_used"],
+            canonicalized_fields=trace_data["canonicalized_fields"],
+            semantic_intent=trace_data["semantic_intent"],
+            semantic_contract_status=trace_data["semantic_contract_status"],
+            semantic_missing_evidence_slots=trace_data["semantic_missing_evidence_slots"],
+            evidence_completion_used=trace_data["evidence_completion_used"],
+            evidence_completion_count=trace_data["evidence_completion_count"],
+            semantic_completion_used=trace_data["semantic_completion_used"],
+            semantic_completion_provider_attempts=trace_data["semantic_completion_provider_attempts"],
+            terminal_action_gated=trace_data["terminal_action_gated"],
+            terminal_action_gate_reason=trace_data["terminal_action_gate_reason"],
+            agent_state=trace_data["agent_state"],
+            semantic_completion_tool_required=trace_data["semantic_completion_tool_required"],
+            semantic_completion_tool_choice_mode=trace_data["semantic_completion_tool_choice_mode"],
+            semantic_completion_public_tool_called=trace_data["semantic_completion_public_tool_called"],
+            semantic_completion_selected_tool=trace_data["semantic_completion_selected_tool"],
+            semantic_completion_missing_slots=trace_data["semantic_completion_missing_slots"],
+            semantic_completion_candidate_tools=trace_data["semantic_completion_candidate_tools"],
+            semantic_completion_candidate_count=trace_data["semantic_completion_candidate_count"],
+            semantic_completion_capability_filter_used=trace_data["semantic_completion_capability_filter_used"],
+            semantic_completion_selected_tool_capabilities=trace_data["semantic_completion_selected_tool_capabilities"],
+            terminal_render_arbitration_used=trace_data["terminal_render_arbitration_used"],
+            terminal_render_candidate_tools=trace_data["terminal_render_candidate_tools"],
+            terminal_render_candidate_coverage=trace_data["terminal_render_candidate_coverage"],
+            terminal_render_full_contract_candidates=trace_data["terminal_render_full_contract_candidates"],
+            terminal_render_selected_tool=trace_data["terminal_render_selected_tool"],
+            terminal_render_selection_reason=trace_data["terminal_render_selection_reason"],
+            compare_mode=trace_data["compare_mode"],
+            query_intent_completeness_status=trace_data["query_intent_completeness_status"],
+            query_intent_completeness_errors=trace_data["query_intent_completeness_errors"],
+            fallback_used=trace_data["fallback_used"],
+            fallback_reason=trace_data["fallback_reason"],
+            error_code=trace_data["error_code"],
+            final_validation_status=trace_data["final_validation_status"],
+            provider_latency_ms=trace_data["provider_latency_ms"],
+            tool_latency_ms=trace_data["tool_latency_ms"],
+            validation_latency_ms=trace_data["validation_latency_ms"],
+            total_latency_ms=trace_data["total_latency_ms"],
+            provider_result="PASS" if mode == "GROUNDED" else "FAIL" if trace.provider_attempt_count else "NOT_RUN",
+            user_visible_result="GROUNDED" if mode == "GROUNDED" else "SAFE_FALLBACK" if mode == "DETERMINISTIC_FALLBACK" else "SCOPE_LIMITATION",
         )
-        ordered = sorted(scored, key=lambda cell: cell.risk_score, reverse=True)
-        high_risk = [cell for cell in scored if cell.risk_score >= HIGH_RISK_THRESHOLD]
-        risk_values = np.array([cell.risk_score for cell in scored], dtype=float)
-        population_values = np.array(
-            [cell.population_total for cell in selected], dtype=float
-        )
-        vulnerability_values, _, _, _ = age_composition_raw(
-            population_values,
-            np.array([cell.population_age_0_14 for cell in selected], dtype=float),
-            np.array([cell.population_age_65_plus for cell in selected], dtype=float),
-        )
-        provenance_records = self.provenance()
-        provenance = [record.model_dump(mode="json") for record in provenance_records]
-        if request.population_mode == "real":
-            real_artifact = WorldPopArtifact.model_validate_json(
-                self.worldpop_artifact_path.read_text(encoding="utf-8")
-            )
-            api_data_sources = sorted(
-                {grid.data_source for grid in real_artifact.grids}
-            )
-            provenance.append(
-                {
-                    "dataset": ", ".join(api_data_sources),
-                    "provider": "WorldPop",
-                    "source_url": "https://api.worldpop.org/v2",
-                    "license": "CC BY 4.0",
-                    "data_mode": "REAL",
-                    "artifact_path": str(self.worldpop_artifact_path),
-                    "note": "API-returned source string retained; no asserted Hub ID/version/DOI mapping. Per-grid sidecars are stored on disk.",
-                }
-            )
-        if request.temperature_mode == "real":
-            artifact = LandsatArtifact.model_validate_json(
-                self.landsat_artifact_path.read_text(encoding="utf-8")
-            )
-            provenance.append(
-                {
-                    "dataset": "Landsat Collection 2 Level-2 Surface Temperature",
-                    "provider": "U.S. Geological Survey",
-                    "access_service": "Microsoft Planetary Computer",
-                    "data_mode": "REAL",
-                    "artifact_path": str(self.landsat_artifact_path),
-                    "scene_id": artifact.scene_id,
-                    "note": "Single-scene LST aggregated to the 250 m HeatSafe grid; not a complete temporal heat hazard.",
-                }
-            )
-        if request.vegetation_mode == "real":
-            artifact = SentinelVegetationArtifact.model_validate_json(
-                self.sentinel_artifact_path.read_text(encoding="utf-8")
-            )
-            provenance.append(
-                {
-                    "dataset": "Sentinel-2 Level-2A Surface Reflectance",
-                    "provider": "ESA / Copernicus",
-                    "access_service": "Microsoft Planetary Computer",
-                    "data_mode": "REAL",
-                    "artifact_path": str(self.sentinel_artifact_path),
-                    "scene_ids": artifact.scene_ids,
-                    "method": "VEGETATION_PROXY_HEURISTIC",
-                    "note": "REAL vegetation observations feed a preliminary adaptive-capacity proxy; this is not a validated complete capacity model.",
-                }
-            )
-        temporal_context = None
-        if request.temporal_mode == "real":
-            temporal_context = ERA5TemporalContext.model_validate_json(
-                self.era5_temporal_context_path.read_text(encoding="utf-8")
-            )
-            provenance.append(
-                {
-                    "dataset": "ERA5-Land hourly time-series data on single levels",
-                    "provider": "Copernicus Climate Change Service / ECMWF",
-                    "access_service": "Copernicus Climate Data Store",
-                    "data_mode": "REAL",
-                    "artifact_path": str(self.era5_temporal_context_path),
-                    "temporal_context_id": temporal_context.temporal_context_id,
-                    "note": "One shared nearest-grid temporal context; no 250 m ERA5 spatial field is implied.",
-                }
-            )
-        has_real_component = "real" in {
-            request.population_mode,
-            request.temperature_mode,
-            request.vegetation_mode,
-            request.temporal_mode,
-        }
-        component_modes = selected[0].component_modes
-        analysis_mode = derive_data_mode(component_modes)
-        if analysis_mode == DataMode.REAL:
-            provenance = [
-                record for record in provenance if record.get("data_mode") != "FIXTURE"
-            ]
-        claims = [
-            EvidenceClaim(
-                claim="Grid risk values were calculated by the deterministic M0 engine.",
-                source_ids=[record.dataset for record in provenance_records],
-                is_scenario_estimate=request.scenario_temperature_delta > 0,
-                causal_language=False,
-            )
-        ]
-        verification = self.verifier.verify(claims)
+        return AgentQueryResponse(request_id=request_id, answer=answer, evidence=[item.model_dump() for item in evidence], tool_trace=traces, map_actions=actions, validation=final_validation, answer_mode=mode, provider=provider, model=model, latency_ms=trace_data["total_latency_ms"], qualification=qualification)
 
-        return AnalysisResponse(
-            data_mode=analysis_mode,
-            component_modes=component_modes,
-            summary=AnalysisSummary(
-                area_label=(
-                    "pilot_v1 engineering AOI (MIXED real and fixture inputs)"
-                    if analysis_mode == DataMode.MIXED
-                    else "pilot_v1 engineering AOI (all source observations REAL)"
-                    if analysis_mode == DataMode.REAL
-                    else "Hangzhou pilot bbox (synthetic fixture)"
-                ),
-                data_mode=analysis_mode,
-                grid_count=len(scored),
-                scenario_temperature_delta=request.scenario_temperature_delta,
-                high_risk_grid_count=len(high_risk),
-                exposed_population_in_high_risk_grids=round(
-                    sum(cell.population_total for cell in high_risk)
-                ),
-                disclaimer=SCENARIO_DISCLAIMER,
-            ),
-            top_risk_grids=ordered[: request.top_n],
-            statistics={
-                "risk_score_min": round(float(risk_values.min()), 3),
-                "risk_score_mean": round(float(risk_values.mean()), 3),
-                "risk_score_max": round(float(risk_values.max()), 3),
-                "high_risk_threshold": HIGH_RISK_THRESHOLD,
-                "verification": verification.model_dump(),
-                "analysis_plan": plan.model_dump(mode="json"),
-                "normalization": {
-                    "method": "robust percentile scaling with clipping",
-                    "lower_percentile": 5,
-                    "upper_percentile": 95,
-                    "reference_population": f"{len(selected)} selected pilot grids",
-                    "exposure_raw_bounds": {
-                        "p05_log1p_population": round(
-                            float(np.percentile(np.log1p(population_values), 5)), 6
-                        ),
-                        "p95_log1p_population": round(
-                            float(np.percentile(np.log1p(population_values), 95)), 6
-                        ),
-                    },
-                    "vulnerability_raw_bounds": {
-                        "method": "AGE_COMPOSITION_VULNERABILITY_HEURISTIC",
-                        "p05_weighted_age_share": round(
-                            float(np.percentile(vulnerability_values, 5)), 6
-                        ),
-                        "p95_weighted_age_share": round(
-                            float(np.percentile(vulnerability_values, 95)), 6
-                        ),
-                    },
-                },
-            },
-            provenance=provenance,
-            temporal_context=temporal_context,
-            methods={
-                "vulnerability": "AGE_COMPOSITION_VULNERABILITY_HEURISTIC",
-                "adaptive_capacity": "VEGETATION_PROXY_HEURISTIC",
-                "temporal_heat": "TEMPORAL_HEAT_CONTEXT_HEURISTIC",
-                "hazard": "SPATIOTEMPORAL_HEAT_HAZARD_HEURISTIC",
-                "risk": "TRANSPARENT_WEIGHTED_RISK_HEURISTIC",
-            },
+
+def _assign_ids(items: list[EvidenceFact]) -> list[EvidenceFact]:
+    return [item.model_copy(update={"evidence_id": f"E{index}"}) for index, item in enumerate(items, start=1)]
+
+
+def _with_call_id(call: dict[str, Any], index: int) -> dict[str, Any]:
+    """Ensure every tool call has a stable non-null ID for the next wire turn."""
+    normalized = dict(call)
+    normalized["id"] = call.get("id") or f"tool-call-{index}"
+    return normalized
+
+
+def _call_arguments(call: dict[str, Any]) -> dict[str, Any]:
+    arguments = call.get("arguments", {})
+    if isinstance(arguments, str):
+        arguments = json.loads(arguments or "{}")
+    if not isinstance(arguments, dict):
+        raise ValueError("tool arguments must be an object")
+    return arguments
+
+
+def _comparison_answer(result: ToolResult, evidence: list[EvidenceFact]) -> str:
+    data = result.data if isinstance(result.data, dict) else {}
+    grids = data.get("grids", [])
+    if len(grids) < 2:
+        return "没有足够的真实格网证据完成比较。"
+    reference, compared = grids[0], grids[1]
+    delta = next((item for item in evidence if item.metric == "risk_delta" and item.grid_id == compared.get("grid_id")), None)
+    scores = {item.grid_id: item for item in evidence if item.metric == "risk_score" and item.grid_id}
+    parts = [f"已比较格网 {reference['grid_id']} 与 {compared['grid_id']}。"]
+    if delta is not None:
+        parts.append(f"第二个格网相对当前格网的风险分差为 {delta.value} [{delta.evidence_id}]。")
+    for grid in (reference, compared):
+        score = scores.get(grid.get("grid_id"))
+        if score is not None:
+            parts.append(f"格网 {grid['grid_id']} 的分析区域内相对风险为 {score.value} [{score.evidence_id}]。")
+    return "".join(parts)
+
+
+def _query_answer(result: ToolResult, evidence: list[EvidenceFact]) -> str:
+    rows = result.data if isinstance(result.data, list) else []
+    returned = next((item for item in evidence if item.metric == "query_result_count"), None)
+    total = next((item for item in evidence if item.metric == "query_total_match_count"), None)
+    parts: list[str] = []
+    if total is not None and returned is not None:
+        parts.append(f"共找到 {total.value} 个满足条件的格网 [{total.evidence_id}]，本次返回 {returned.value} 个 [{returned.evidence_id}]。")
+    thresholds = [item for item in evidence if item.metric == "query_threshold"]
+    if thresholds:
+        parts.append("筛选阈值为" + "、".join(f"{item.label} {item.value} [{item.evidence_id}]" for item in thresholds) + "。")
+    for row in rows[:3]:
+        grid_id = row.get("grid_id")
+        grid_fact = next((item for item in evidence if item.metric == "grid_result" and item.grid_id == grid_id), None)
+        exposure = next((item for item in evidence if item.metric == "exposure_score" and item.grid_id == grid_id), None)
+        green = next((item for item in evidence if item.metric == "green_fraction_land" and item.grid_id == grid_id), None)
+        citations = " ".join(f"[{item.evidence_id}]" for item in (grid_fact, exposure, green) if item is not None)
+        parts.append(
+            f"格网 {grid_id}：暴露分数 {exposure.value if exposure else '无数据'}，"
+            f"绿地比例 {green.value if green else '无数据'} {citations}。"
         )
+    return "".join(parts) if parts else "未找到满足全部筛选条件的可分析陆地格网。"
+
+
+def _contains_numeric_value(answer: str, expected: Any) -> bool:
+    if not isinstance(expected, (int, float)):
+        return str(expected) in answer
+    scrubbed = re.sub(r"\[E\d+\]|M4B-[A-Z0-9-]+", " ", answer)
+    for token in re.findall(r"(?<![A-Za-z])[-+]?\d+(?:\.\d+)?", scrubbed):
+        if abs(float(token) - float(expected)) <= max(0.005, abs(float(expected)) * 0.005):
+            return True
+    return False
+
+
+def _explicit_grid_id(text: str) -> str | None:
+    match = re.search(r"M4B-R-[A-Z0-9-]+", text, re.I)
+    return match.group(0).upper() if match else None
+
+
+def _has_unresolvable_grid_reference(text: str, repository: Any) -> bool:
+    """A mentioned grid that does not exist (full ID or short R##-C## form)
+    must fail the request instead of being silently ignored."""
+    for match in re.finditer(r"M4B-R-[A-Z0-9-]+", text, re.I):
+        if not repository.has_grid(match.group(0).upper()):
+            return True
+    suffixes = set()
+    for grid in repository.iter_grids():
+        suffix_match = re.search(r"(R\d{1,2}-C\d{1,2})$", str(grid["grid_id"]))
+        if suffix_match:
+            suffixes.add(suffix_match.group(1))
+    for match in re.finditer(r"\bR(\d{1,2})-C(\d{1,2})\b", text):
+        if f"R{match.group(1)}-C{match.group(2)}" not in suffixes:
+            return True
+    return False
+
+
+def _normalize_action_arguments(
+    arguments: dict[str, Any],
+    action_grid_id: str | None,
+) -> tuple[dict[str, Any], bool]:
+    normalized = dict(arguments)
+    scope = normalized.get("scope")
+    if scope in {"selected_grid", "grid"} and not normalized.get("grid_id"):
+        if not action_grid_id:
+            raise ValueError("grid action request requires selected_grid_id or explicit grid_id")
+        normalized["grid_id"] = action_grid_id
+        return normalized, True
+    return normalized, False
+
+
+def _provider_data(tool_name: str, data: Any) -> Any:
+    """Keep provider context compact while API responses retain full data."""
+    if tool_name == "query_grids" and isinstance(data, list):
+        fields = ("grid_id", "analysis_status", "risk_score", "population_total", "exposure_score", "green_fraction_land")
+        return [{key: row.get(key) for key in fields} for row in data if isinstance(row, dict)]
+    if tool_name == "compare_grids" and isinstance(data, dict):
+        rows = data.get("grids", [])
+        fields = ("grid_id", "risk_score", "population_total", "lst_median_c", "green_fraction_land")
+        return {"grids": [{key: row.get(key) for key in fields} for row in rows if isinstance(row, dict)], "deltas": data.get("deltas", [])}
+    return data
+
+
+def _citation_instruction(result: ToolResult) -> str | None:
+    """Give the provider an explicit metric-to-ID hint without changing facts."""
+    if result.tool_name == "compare_grids":
+        risk_delta = next((item for item in result.evidence if item.metric == "risk_delta"), None)
+        if risk_delta is not None:
+            return (
+                "Citation contract for this comparison: if you state the risk difference "
+                f"{risk_delta.value}, cite exactly [{risk_delta.evidence_id}]. Do not cite an individual risk-score fact for that delta. "
+                "Do not mention a rank number, percentile, or bare 100 unless that same claim cites the exact supporting fact. "
+                "The safest finalizer is one concise claim containing only the risk difference."
+            )
+    if result.tool_name == "query_grids":
+        return (
+            "Query finalizer contract: summarize the first three returned grids with exact exposure_score and "
+            "green_fraction_land values, then state query_total_match_count. Do not number the list with digits "
+            "or write ordinal digits such as 1, 2, or 3; those presentation numbers are not measurements."
+        )
+    return None
+
+
+def _repair_focus(results: list[ToolResult]) -> str:
+    if not results:
+        return ""
+    if results[-1].tool_name == "compare_grids":
+        return (
+            "For this comparison repair, return one concise claim containing only the exact risk_delta and its Evidence ID. "
+            "Do not mention percentile, rank, 100, or any additional number. "
+        )
+    if results[-1].tool_name == "query_grids":
+        return (
+            "For this query repair, do not use numbered-list markers or ordinal digits. Name each grid directly, "
+            "copy its exact exposure_score and green_fraction_land with their Evidence IDs, and cite query_total_match_count. "
+        )
+    return ""

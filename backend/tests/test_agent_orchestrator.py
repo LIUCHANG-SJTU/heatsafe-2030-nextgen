@@ -10,7 +10,7 @@ import pytest
 from app.agent.evidence import EvidenceFact, ToolResult
 from app.agent.evidence_ledger import EvidenceLedger
 from app.agent.finalizer import GroundedAnswer, GroundedClaim, GroundedFinalizer
-from app.agent.orchestrator_v1 import GroundedAgent
+from app.agent.orchestrator import GroundedAgent
 from app.agent.providers.base import ProviderTurn, ToolChoiceMode
 from app.agent.providers.mock import MockProvider
 from app.agent.providers.qualification import qualify_provider_protocol, qualify_required_tool_choice
@@ -299,7 +299,7 @@ def test_water_contract_rejects_methodology_only_and_accepts_complete_evidence()
 
 
 def test_semantic_rubric_preserves_equivalent_and_exact_tool_contracts() -> None:
-    rubric = json.loads((PROJECT / "backend/tests/agent/evals/semantic_qualification_v1.json").read_text())
+    rubric = json.loads((PROJECT / "backend/tests/agent/evals/semantic_qualification.json").read_text())
     contracts = {item["case_id"]: item for item in rubric["contracts"]}
     assert contracts["grid-03"]["exact_tool_required"] is False
     assert ["inspect_grid"] in contracts["grid-03"]["accepted_public_tool_paths"]
@@ -1425,7 +1425,7 @@ def test_openai_wire_assigns_non_null_tool_call_ids() -> None:
 
 
 def test_tool_result_wire_uses_standard_fields() -> None:
-    from app.agent.orchestrator_v1 import _with_call_id
+    from app.agent.orchestrator import _with_call_id
 
     call = _with_call_id({"name": "inspect_grid", "arguments": {}}, 1)
     message = {"role": "tool", "tool_call_id": call["id"], "content": "{}"}
@@ -1433,14 +1433,14 @@ def test_tool_result_wire_uses_standard_fields() -> None:
 
 
 def test_provider_data_compacts_query_rows_only_for_model_context() -> None:
-    from app.agent.orchestrator_v1 import _provider_data
+    from app.agent.orchestrator import _provider_data
 
     compact = _provider_data("query_grids", [{"grid_id": "G1", "population_total": 4, "unrelated": "hidden"}])
     assert compact == [{"grid_id": "G1", "analysis_status": None, "risk_score": None, "population_total": 4, "exposure_score": None, "green_fraction_land": None}]
 
 
 def test_compare_citation_instruction_names_exact_delta_evidence() -> None:
-    from app.agent.orchestrator_v1 import _citation_instruction
+    from app.agent.orchestrator import _citation_instruction
 
     ids = [row["grid_id"] for row in service().hotspots(2).data]
     result = service().compare(CompareGridsInput(grid_ids=ids))
@@ -1452,7 +1452,7 @@ def test_compare_citation_instruction_names_exact_delta_evidence() -> None:
 
 
 def test_query_citation_instruction_forbids_unsupported_list_ordinals() -> None:
-    from app.agent.orchestrator_v1 import _citation_instruction
+    from app.agent.orchestrator import _citation_instruction
 
     query_service = service()
     intent = query_intent("找出高暴露但绿地条件较好的区域。", query_service)

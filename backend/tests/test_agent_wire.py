@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from app.agent.orchestrator_v1 import GroundedAgent
+from app.agent.orchestrator import GroundedAgent
 from app.agent.providers.openai_compatible import OpenAICompatibleProvider
 from app.agent.providers.base import ToolChoiceMode
 from app.agent.query_service import HeatSafeQueryService

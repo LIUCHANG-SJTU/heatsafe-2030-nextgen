@@ -9,7 +9,7 @@ from collections.abc import AsyncIterator
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
-from app.agent.orchestrator_v1 import GroundedAgent
+from app.agent.orchestrator import GroundedAgent
 from app.agent.config import agent_settings
 from app.agent.evidence import EvidenceFact
 from app.agent.schemas import AgentQueryRequest, AgentQueryResponse
