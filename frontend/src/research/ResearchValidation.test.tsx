@@ -77,6 +77,7 @@ describe("validateDashboard", () => {
 describe("ResearchValidation page", () => {
   afterEach(() => cleanup());
   beforeEach(() => {
+    localStorage.setItem("heatsafe-locale", "zh-CN");
     vi.stubGlobal("fetch", vi.fn(async () => ({
       ok: true,
       json: async () => sampleData(),

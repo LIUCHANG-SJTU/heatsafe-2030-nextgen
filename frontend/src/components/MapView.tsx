@@ -18,13 +18,14 @@ export function MapView({ grids, metric, selectedId, agentHighlightIds = [], onS
   const localeRef = useRef(locale); localeRef.current = locale;
   useEffect(() => {
     if (!ref.current || mapRef.current) return;
-    const map = new maplibregl.Map({ container: ref.current, style: { version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#dfe6eb" } }] }, attributionControl: false });
+    // V4.0: dark climate-tech basemap — deep navy canvas, cyan selection.
+    const map = new maplibregl.Map({ container: ref.current, style: { version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#0d1a2e" } }] }, attributionControl: false });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
     map.on("load", () => {
       map.addSource("demo-grids", { type: "geojson", data: grids });
-      map.addLayer({ id: "risk-grid-fill", type: "fill", source: "demo-grids", paint: { "fill-color": fillColorExpression("risk_score") as any, "fill-opacity": 0.88 } });
-      map.addLayer({ id: "grid-outline", type: "line", source: "demo-grids", paint: { "line-color": "#ffffff", "line-width": 0.45, "line-opacity": 0.75 } });
-      map.addLayer({ id: "selected-grid-outline", type: "line", source: "demo-grids", filter: ["==", ["get", "grid_id"], ""], paint: { "line-color": "#102039", "line-width": 3 } });
+      map.addLayer({ id: "risk-grid-fill", type: "fill", source: "demo-grids", paint: { "fill-color": fillColorExpression("risk_score") as any, "fill-opacity": 0.9 } });
+      map.addLayer({ id: "grid-outline", type: "line", source: "demo-grids", paint: { "line-color": "#0d1a2e", "line-width": 0.6, "line-opacity": 0.9 } });
+      map.addLayer({ id: "selected-grid-outline", type: "line", source: "demo-grids", filter: ["==", ["get", "grid_id"], ""], paint: { "line-color": "#3fc6d8", "line-width": 3 } });
       map.addLayer({ id: "agent-highlight-outline", type: "line", source: "demo-grids", filter: ["==", ["get", "grid_id"], ""], paint: { "line-color": "#16a6b6", "line-width": 2.2, "line-dasharray": [2, 1] } });
       map.setFilter("selected-grid-outline", ["==", ["get", "grid_id"], selectedRef.current || ""]);
       map.on("click", "risk-grid-fill", (event) => { const feature = event.features?.[0]; const id = feature?.properties?.grid_id; if (id) onSelectRef.current(String(id)); });

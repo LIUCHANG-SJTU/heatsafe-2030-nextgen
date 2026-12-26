@@ -18,7 +18,15 @@ describe("I18nProvider", () => {
     document.documentElement.lang = "";
   });
 
-  it("defaults to zh-CN and updates the document language", () => {
+  it("defaults to English (V4.0 competition edition) and updates the document language", () => {
+    render(<I18nProvider><Probe /></I18nProvider>);
+    expect(screen.getByText("en")).toBeInTheDocument();
+    expect(screen.getByText("400 production grids")).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe("en");
+  });
+
+  it("renders Chinese when zh-CN is selected and updates the document language", () => {
+    localStorage.setItem("heatsafe-locale", "zh-CN");
     render(<I18nProvider><Probe /></I18nProvider>);
     expect(screen.getByText("zh-CN")).toBeInTheDocument();
     expect(screen.getByText("400 个生产格网")).toBeInTheDocument();

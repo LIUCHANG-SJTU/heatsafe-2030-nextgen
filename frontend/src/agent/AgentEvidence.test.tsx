@@ -1,9 +1,13 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AgentEvidence } from "./AgentEvidence";
 import { I18nProvider } from "../i18n/I18nProvider";
 
 describe("AgentEvidence", () => {
+  // V4.0: the app default is now English; these tests assert Chinese copy
+  // explicitly. 竞赛版默认英文，断言中文文案的测试显式选择 zh-CN。
+  beforeEach(() => localStorage.setItem("heatsafe-locale", "zh-CN"));
+
   it("renders grounded source cards and map action", async () => {
     const onGridClick = vi.fn();
     render(<I18nProvider><AgentEvidence items={[{ evidence_id: "E1", metric: "risk_score", label: "Risk score", value: 77.4727, unit: "/100", grid_id: "GRID-1", source_component: "RISK_MODEL", source_ref: "heatsafe_demo_v1_2026", data_mode: "REAL" }]} onGridClick={onGridClick} /></I18nProvider>);

@@ -11,6 +11,7 @@ vi.mock("./agentStream", () => ({ streamAgent: vi.fn() }));
 describe("AgentDrawer streaming contract", () => {
   beforeEach(() => {
     localStorage.clear();
+    localStorage.setItem("heatsafe-locale", "zh-CN");
     vi.mocked(getAgentStatus).mockResolvedValue({ enabled: true } as never);
     vi.mocked(streamAgent).mockImplementation(async (_messages, _context, onEvent) => {
       onEvent({ type: "token", data: { text: "ABC " } });

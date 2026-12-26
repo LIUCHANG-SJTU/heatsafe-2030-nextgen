@@ -17,6 +17,14 @@ export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focuse
   const [draft, setDraft] = useState("");
   const [providerEnabled, setProviderEnabled] = useState(false);
   const previousLocale = useRef(locale);
+  // Heat Action Planner hand-off: the planner dispatches a preset question;
+  // the drawer stores it and sends it once it becomes visible.
+  const pendingQuestion = useRef<string | null>(null);
+  useEffect(() => {
+    const ask = (event: Event) => { pendingQuestion.current = (event as CustomEvent<string>).detail || null; };
+    window.addEventListener("heatsafe:agent-question", ask);
+    return () => window.removeEventListener("heatsafe:agent-question", ask);
+  }, []);
   useEffect(() => { if (!open) return; getAgentStatus().then((status) => setProviderEnabled(status.enabled)).catch(() => setProviderEnabled(false)); }, [open]);
   useEffect(() => {
     if (previousLocale.current === locale) return;
@@ -27,6 +35,16 @@ export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focuse
   const suggestions = useMemo(() => selectedGridId
     ? [t("agent.suggestionGridAction"), t("agent.suggestionGridWhy"), t("agent.suggestionGridCompare"), t("agent.suggestionEffect")]
     : [t("agent.suggestionHotspotAction"), t("agent.suggestionHotspots"), t("agent.suggestionQuery"), t("agent.suggestionMethod")], [selectedGridId, t]);
+  // Fire the queued planner question once the drawer is visible. send is
+  // declared below; the callback only runs after render completes.
+  const sendRef = useRef<(text?: string) => Promise<void>>();
+  useEffect(() => {
+    if (!open) return;
+    const question = pendingQuestion.current;
+    if (!question) return;
+    pendingQuestion.current = null;
+    void sendRef.current?.(question);
+  }, [open]);
   if (!open) return null;
   const send = async (text = input) => {
     const content = text.trim(); if (!content || streaming) return;
@@ -44,5 +62,6 @@ export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focuse
       setAnswer({ request_id: "", answer: t("agent.unavailable"), evidence: [], tool_trace: [], map_actions: [], validation: { status: "FAIL", errors: [] }, answer_mode: "DETERMINISTIC_FALLBACK", provider: "error", model: "", latency_ms: 0 });
     } finally { setStreaming(false); }
   };
+  sendRef.current = send;
   return <aside className="agent-drawer" role="dialog" aria-label={t("agent.title")}><div className="agent-drawer-header"><div><span className="eyebrow">{t("agent.eyebrow")}</span><h2><Bot size={19} />{t("agent.title")}</h2><span className="agent-badge">{providerEnabled ? t("agent.realProvider") : t("agent.fallbackProvider")}</span></div><button className="icon-button" aria-label={t("agent.close")} onClick={onClose}><X size={18} /></button></div><div className="agent-context"><span>{t("agent.selectedGrid")}<b>{selectedGridId || t("agent.noGrid")}</b></span><span>{t("agent.layer")}<b>{t(`layers.${activeLayer}` as Parameters<typeof t>[0])}</b></span></div><div className="agent-suggestions">{suggestions.map((suggestion) => <button key={suggestion} onClick={() => send(suggestion)} disabled={streaming}>{suggestion}</button>)}</div><div className="agent-conversation">{messages.map((message, index) => <div className={`agent-message ${message.role}`} key={`${message.role}-${index}`}>{message.content}</div>)}{streaming && <div className="agent-message assistant" role="status">{draft || t("agent.loading")}</div>}{answer && !streaming && <EvidenceCards items={answer.evidence as AgentEvidence[]} citedEvidenceIds={evidenceIdsInText(answer.answer)} onGridClick={(id) => onMapAction({ action: "select_grid", grid_ids: [id] })} />}</div><form className="agent-composer" onSubmit={(event) => { event.preventDefault(); void send(); }}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder={t("agent.placeholder")} aria-label={t("agent.ask")} maxLength={4000} /><button type="submit" aria-label={t("agent.send")} disabled={!input.trim() || streaming}><Send size={17} /></button></form><button className="agent-clear" onClick={() => { setMessages([]); setAnswer(null); setDraft(""); }}>{t("agent.clear")}</button></aside>;
 }

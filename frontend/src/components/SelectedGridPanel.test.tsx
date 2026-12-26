@@ -11,6 +11,7 @@ const actionPlan = { scope: "grid", grid_id: "GRID-1", risk_score: 90.2, risk_sc
 describe("SelectedGridPanel", () => {
   beforeEach(() => {
     localStorage.clear();
+    localStorage.setItem("heatsafe-locale", "zh-CN");
     HTMLElement.prototype.scrollIntoView = vi.fn();
   });
   it("renders water risk as N/A rather than zero", () => {

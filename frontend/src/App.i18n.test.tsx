@@ -31,7 +31,10 @@ vi.mock("./hooks/useDemo", () => ({
 describe("application localization", () => {
   beforeEach(() => localStorage.clear());
 
-  it("renders Chinese navigation, hero, and KPI copy by default", () => {
+  it("renders Chinese navigation, hero, and KPI copy when zh-CN is selected", () => {
+    // V4.0 competition edition defaults to English; Chinese remains a
+    // first-class switch. 竞赛版默认英文，中文为一等切换项。
+    localStorage.setItem("heatsafe-locale", "zh-CN");
     render(<App />);
     expect(screen.getByRole("link", { name: "总览" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "看见热风险，行动有依据。" })).toBeInTheDocument();

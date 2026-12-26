@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import type { GridActionPlan } from "../api/types";
 import { I18nProvider } from "../i18n/I18nProvider";
 import { ActionPlanPanel } from "./ActionPlanPanel";
@@ -61,6 +61,8 @@ const plan: GridActionPlan = {
 
 
 describe("ActionPlanPanel", () => {
+  // V4.0: app default locale is English; Chinese-copy assertions pick zh explicitly.
+  beforeEach(() => localStorage.setItem("heatsafe-locale", "zh-CN"));
   const renderPanel = (ui: React.ReactNode) => render(<I18nProvider>{ui}</I18nProvider>);
 
   it("renders priority cards in deterministic rank order", () => {
