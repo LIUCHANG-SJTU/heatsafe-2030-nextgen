@@ -1,5 +1,43 @@
+# HeatSafe 2030 | Urban Climate Intelligence
+
+**Detect. Explain. Protect.** — Evidence-driven AI for heat-resilient cities (V4.0 · Climate Intelligence Edition).
+
+Live: <https://heatsafe-2030.pages.dev/> · Research studio: `/#/research/validation` · Competition materials: [`competition/forgehacks-2026/`](competition/forgehacks-2026/)
+
+## What this is
+
+A production-deployed urban heat intelligence platform for a real 5 km × 5 km Hangzhou (Xiaoshan) analysis area:
+
+- **Urban Heat Command Center** — 400 production grids at 250 m from Landsat 9 thermal, Sentinel-2 optical, and WorldPop 2026 demographics; 9 map layers; per-grid diagnosis decomposed into hazard / exposure / vulnerability / adaptive-capacity gap with guidance-bound priority actions.
+- **Heat Action Planner** — deterministic work-window planning from *frozen* station observations (2023–2026 summers): window ranking, paired-day contrasts, relatively cooler alternatives, explicit limitations (no WBGT, no forecasts, site-specific).
+- **HeatSafe Copilot** — a grounded AI agent over the same API: streaming answers with structured evidence cards and map actions; fail-closed when evidence is missing.
+- **Research Validation Studio** — the four-year GHCNh × ERA5-Land calibration study behind the product, including the disclosed 2024 negative-transfer failure. See [`competition/forgehacks-2026/SCIENTIFIC_EVIDENCE.md`](competition/forgehacks-2026/SCIENTIFIC_EVIDENCE.md).
+
+## Quickstart
+
+```bash
+# frontend (the deployed product)
+cd frontend && npm install
+npm run dev                # dev server on :5173; set VITE_DEV_API_PROXY_TARGET for a local backend
+npm test                   # 69 unit/component tests (vitest)
+npm run build              # strict tsc + production build
+
+# offline competition demo (bundled fixtures, no backend needed)
+cd frontend && VITE_USE_FIXTURE=true npm run build && npm run preview
+
+# browser E2E (uses system Chrome via playwright-core; self-managed server)
+node scripts/forgehacks/e2e_v4.cjs
+```
+
+Backend (full API + agent): `cd backend && ../.venv/bin/uvicorn app.main:app --reload --port 8000`. Research pipeline reproduction: `docs/next-gen/` and `scripts/phase26/build_research_dashboard_v11.py` (writes only with `HEATSAFE_WRITE_STAC_CONTRACT=1`).
+
+Honesty contract: risk scores are **relative within the analysis area**, the planner shows **historical case studies, not forecasts**, and every research number must exist in the frozen, contract-validated artifact — the UI cannot invent data.
+
+---
+
 # HeatSafe 2030
 
+## Run Dashboard
 ## Run Dashboard
 
 Start the API from `backend/` with `../.venv/bin/uvicorn app.main:app --reload --port 8000`, then start the frontend from `frontend/` with `npm install && npm run dev`. Open the Vite URL shown in the terminal. The dashboard consumes the frozen API v1 production artifact; it does not recompute M4C analysis in the browser.

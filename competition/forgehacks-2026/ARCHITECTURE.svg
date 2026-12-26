@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="680" viewBox="0 0 980 680" font-family="Helvetica,Arial,sans-serif">
+  <!-- HeatSafe 2030 V4.0 — real system architecture (dark climate-tech) -->
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3fc6d8"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ff6a45"/>
+    </marker>
+  </defs>
+  <rect width="980" height="680" fill="#0a1422"/>
+  <text x="32" y="44" fill="#e6edf6" font-size="22" font-weight="bold">HeatSafe 2030 | Urban Climate Intelligence — System Architecture</text>
+  <text x="32" y="66" fill="#8fa1b5" font-size="12">V4.0 · Climate Intelligence Edition (ForgeHacks December 2026) · every runtime arrow is the deployed system</text>
+
+  <!-- Client -->
+  <rect x="32" y="92" width="400" height="196" rx="6" fill="#101d31" stroke="#22344d"/>
+  <text x="48" y="118" fill="#3fc6d8" font-size="14" font-weight="bold">BROWSER — React 18 SPA</text>
+  <text x="48" y="140" fill="#e6edf6" font-size="12">Urban Heat Command Center · maplibre-gl 250 m choropleth (9 layers)</text>
+  <text x="48" y="158" fill="#e6edf6" font-size="12">Heat Action Planner — deterministic reads of frozen statistics</text>
+  <text x="48" y="176" fill="#e6edf6" font-size="12">HeatSafe Copilot drawer — evidence cards · map actions</text>
+  <text x="48" y="194" fill="#e6edf6" font-size="12">Research Validation Studio — 4-year study · failure case</text>
+  <text x="48" y="220" fill="#8fa1b5" font-size="11">Contract gate: research/types.ts validateDashboard — the UI cannot</text>
+  <text x="48" y="236" fill="#8fa1b5" font-size="11">render a number the frozen artifact does not contain.</text>
+  <text x="48" y="262" fill="#ff6a45" font-size="11" font-weight="bold">i18n: EN default · ZH switch · dark climate-tech tokens</text>
+
+  <!-- Pages -->
+  <rect x="548" y="92" width="400" height="120" rx="6" fill="#101d31" stroke="#22344d"/>
+  <text x="564" y="118" fill="#3fc6d8" font-size="14" font-weight="bold">CLOUDFLARE PAGES — heatsafe-2030.pages.dev</text>
+  <text x="564" y="140" fill="#e6edf6" font-size="12">Static Assets: SPA + /assets/* + frozen research JSON</text>
+  <text x="564" y="158" fill="#e6edf6" font-size="12">_routes.json: /health and /api/* → Pages Function</text>
+  <text x="564" y="182" fill="#8fa1b5" font-size="11">Production deployment de7ef484 · rollback point af116c8b</text>
+
+  <!-- Worker -->
+  <rect x="548" y="252" width="400" height="150" rx="6" fill="#101d31" stroke="#22344d"/>
+  <text x="564" y="278" fill="#3fc6d8" font-size="14" font-weight="bold">FROZEN WORKER (Service Binding “HEATSAFE”)</text>
+  <text x="564" y="300" fill="#e6edf6" font-size="12">GET /api/v1/demo · /demo/grids · /demo/grids/:id</text>
+  <text x="564" y="318" fill="#e6edf6" font-size="12">GET /actions/grid/:id — guidance-bound action engine</text>
+  <text x="564" y="336" fill="#e6edf6" font-size="12">POST /api/v1/agent/query — streaming agent endpoint</text>
+  <text x="564" y="360" fill="#8fa1b5" font-size="11">validation.status gate · tool_trace · evidence arrays</text>
+  <text x="564" y="376" fill="#8fa1b5" font-size="11">fail-closed: no evidence → no grounded answer</text>
+
+  <!-- LLM -->
+  <rect x="548" y="442" width="400" height="76" rx="6" fill="#1a1416" stroke="#5a3527"/>
+  <text x="564" y="468" fill="#ff6a45" font-size="13" font-weight="bold">UPSTREAM LLM PROVIDER (agent path only)</text>
+  <text x="564" y="490" fill="#e6edf6" font-size="12">Reasoning over verified tool outputs; risk path stays deterministic.</text>
+
+  <!-- Research pipeline -->
+  <rect x="32" y="332" width="400" height="186" rx="6" fill="#101d31" stroke="#22344d"/>
+  <text x="48" y="358" fill="#3fc6d8" font-size="14" font-weight="bold">RESEARCH PIPELINE (Python · frozen artifacts)</text>
+  <text x="48" y="380" fill="#e6edf6" font-size="12">GHCNh Xiaoshan station × ERA5-Land cell (4.38 km)</text>
+  <text x="48" y="398" fill="#e6edf6" font-size="12">4 summers 2023–2026 · hourly pairs · UTC window discipline</text>
+  <text x="48" y="416" fill="#e6edf6" font-size="12">build_research_dashboard_v11.py — 19 SHA-pinned sources</text>
+  <text x="48" y="434" fill="#e6edf6" font-size="12">Models A/B/C · bootstrap CI · 2024 failure kept visible</text>
+  <text x="48" y="458" fill="#8fa1b5" font-size="11">→ research_dashboard_v1.1.json (occupational windows ·</text>
+  <text x="48" y="474" fill="#8fa1b5" font-size="11">truth_source = station observations, no reanalysis values)</text>
+  <text x="48" y="498" fill="#ff6a45" font-size="11" font-weight="bold">Planner reads ONLY this frozen section — no live/forecast path.</text>
+
+  <!-- Offline demo -->
+  <rect x="32" y="558" width="400" height="86" rx="6" fill="#101d31" stroke="#22344d"/>
+  <text x="48" y="584" fill="#3fc6d8" font-size="13" font-weight="bold">OFFLINE DEMO MODE (VITE_USE_FIXTURE)</text>
+  <text x="48" y="606" fill="#e6edf6" font-size="12">Captured contract fixtures · honest unavailability states</text>
+  <text x="48" y="624" fill="#e6edf6" font-size="12">23-check Chromium E2E: 19 PASS / 0 FAIL / 3 offline-expected</text>
+
+  <!-- Arrows -->
+  <line x1="432" y1="152" x2="548" y2="152" stroke="#3fc6d8" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="448" y="144" fill="#8fa1b5" font-size="11">HTTPS</text>
+  <line x1="748" y1="212" x2="748" y2="252" stroke="#3fc6d8" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="756" y="236" fill="#8fa1b5" font-size="11">/api/*, /health</text>
+  <line x1="748" y1="402" x2="748" y2="442" stroke="#ff6a45" stroke-width="2" marker-end="url(#arrO)"/>
+  <text x="756" y="426" fill="#8fa1b5" font-size="11">grounded agent stream</text>
+  <line x1="432" y1="425" x2="548" y2="330" stroke="#3fc6d8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="446" y="368" fill="#8fa1b5" font-size="11">frozen artifact ships</text>
+  <text x="446" y="384" fill="#8fa1b5" font-size="11">with the static build</text>
+  <line x1="232" y1="518" x2="232" y2="558" stroke="#3fc6d8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="240" y="542" fill="#8fa1b5" font-size="11">captured contracts</text>
+  <line x1="232" y1="332" x2="232" y2="288" stroke="#3fc6d8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="240" y="314" fill="#8fa1b5" font-size="11">same API contract</text>
+
+  <!-- Footer note -->
+  <text x="548" y="560" fill="#8fa1b5" font-size="11">Trust properties: deterministic risk core (no LLM in the scoring path) ·</text>
+  <text x="548" y="578" fill="#8fa1b5" font-size="11">agent fail-closed with visible fallback · frozen provenance (19 sources,</text>
+  <text x="548" y="596" fill="#8fa1b5" font-size="11">VERIFIED/KNOWN_MISMATCH/HASH_RECORDED_ONLY) · disclosed negative</text>
+  <text x="548" y="614" fill="#8fa1b5" font-size="11">results (2024 transfer) · explicit capability boundaries in the UI.</text>
+  <text x="548" y="648" fill="#5fd0a4" font-size="12" font-weight="bold">Detect. Explain. Protect.</text>
+</svg>
