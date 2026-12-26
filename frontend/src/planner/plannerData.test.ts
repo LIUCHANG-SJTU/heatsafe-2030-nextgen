@@ -57,6 +57,8 @@ describe("buildPlannerView", () => {
     expect(view.stats?.hours_ge35).toBe(182);
     expect(view.windowLabel).toBe("13:00–17:00");
     expect(view.extremeDays).toBe(51);
+    // honest denominator: 92 complete days × 4 h window length (V4.1 audit)
+    expect(view.windowHourDenominator).toBe(368);
     expect(view.unavailable).toEqual([]);
   });
 

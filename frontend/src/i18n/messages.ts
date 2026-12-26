@@ -141,6 +141,9 @@ const zhCN = {
   "planner.truthSource": "统计来源：{source}",
   "planner.askAgent": "让 AI 助手解释这个时段",
   "planner.agentQuestion": "请结合证据解释 {year} 年 {window}（北京时间）作业时段的高温情况：数据来自哪里、相对其他时段如何、有哪些局限？",
+  "planner.denominatorNote": "≥32/≥35°C 小时数的分母为 {days} 个完整日 × {hours} 小时窗口长度；不同窗口长度不同，直接比较超阈值总小时数会产生偏差。",
+  "planner.scenarioNote": "场景仅调整防护提示的重点，不改变统计数值本身。",
+  "planner.export": "导出决策简报",
 } as const;
 
 const en: Record<keyof typeof zhCN, string> = {
@@ -286,6 +289,9 @@ const en: Record<keyof typeof zhCN, string> = {
   "planner.truthSource": "Statistics source: {source}",
   "planner.askAgent": "Ask the Agent about this window",
   "planner.agentQuestion": "Explain the {window} (Beijing time) work window in {year} with evidence: where does the data come from, how does it compare with other windows, and what are the limitations?",
+  "planner.denominatorNote": "The denominator of the ≥32/≥35°C hour counts is {days} complete days × {hours} window hours; windows have different lengths, so comparing raw over-threshold hour totals across windows is biased.",
+  "planner.scenarioNote": "The scenario adjusts the emphasis of the protective guidance — it does not change any statistic.",
+  "planner.export": "Export Heat Action Brief",
 };
 
 export const messages = { "zh-CN": zhCN, en } as const;

@@ -4,6 +4,16 @@ import react from "@vitejs/plugin-react";
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, ".", "VITE_");
   return {
+    build: {
+      rollupOptions: {
+        output: {
+          // maplibre-gl is the one >500 kB dependency (BSD vendor code);
+          // isolating it keeps it cacheable across releases instead of
+          // inflating the application chunk. 业务代码与地图库分离缓存。
+          manualChunks: { maplibre: ["maplibre-gl"] },
+        },
+      },
+    },
     plugins: [
       react(),
       {

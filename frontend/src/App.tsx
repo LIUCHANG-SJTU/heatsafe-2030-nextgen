@@ -1,5 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
-import { ResearchValidation } from "./research/ResearchValidation";
+import { useEffect, useMemo, useState, Suspense, lazy } from "react";
+// V4.1 perf: the Research Studio (science charts, ~largest non-map module)
+// is code-split — it is not on the first-screen path. First paint ships the
+// Command Center only. 科研工作台非首屏路径，代码分割降低首屏 JS。
+const ResearchValidation = lazy(() => import("./research/ResearchValidation").then((m) => ({ default: m.ResearchValidation })));
 import { DemoTour } from "./research/DemoTour";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Bot, Download, ExternalLink, FlaskConical, Layers3, Menu, X } from "lucide-react";
@@ -89,7 +92,7 @@ function Topbar({ view, navOpen, setNavOpen, onOpenResearch, onOpenDashboard }: 
 }) {
   const { locale, setLocale, t } = useI18n();
   const dashboardLinks: [string, string][] = [["overview", "nav.overview"], ["map", "nav.map"], ["hotspots", "nav.hotspots"], ["planner", "nav.planner"], ["drivers", "nav.drivers"], ["methodology", "nav.methodology"]];
-  return <header className={`topbar ${view === "research" ? "research-view" : ""}`}><div className="brand"><div className="brand-mark">HS</div><div><h1>HeatSafe 2030</h1><p>{t("brand.subtitle")}</p></div></div><nav className={navOpen ? "mobile-nav open" : "mobile-nav"}>{dashboardLinks.map(([id, key]) => view === "dashboard"
+  return <header className={`topbar ${view === "research" ? "research-view" : ""}`}><div className="brand"><img className="brand-mark-img" src="/brand/logo-192.png" alt="HeatSafe 2030 logo — a shield combining cool-data cyan and heat orange" /><div><h1>HeatSafe 2030</h1><p>{t("brand.subtitle")}</p></div></div><nav className={navOpen ? "mobile-nav open" : "mobile-nav"}>{dashboardLinks.map(([id, key]) => view === "dashboard"
     ? <a href={`#${id}`} key={id} onClick={() => setNavOpen(false)}>{t(key as Parameters<typeof t>[0])}</a>
     : <a href={`#/${id}`} key={id} onClick={(e) => { e.preventDefault(); setNavOpen(false); onOpenDashboard(); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 80); }}>{t(key as Parameters<typeof t>[0])}</a>)}
     <a href="#/research/validation" className={`research-nav-link ${view === "research" ? "active" : ""}`} aria-current={view === "research" ? "page" : undefined} onClick={(e) => { e.preventDefault(); setNavOpen(false); if (view !== "research") onOpenResearch(); }}><FlaskConical size={13} aria-hidden /> {t("nav.research")}</a></nav><div className="top-actions">{view === "dashboard"
@@ -125,7 +128,9 @@ export default function App() {
         {view === "research"
           ? <>
             <Topbar view="research" navOpen={navOpen} setNavOpen={setNavOpen} onOpenResearch={() => {}} onOpenDashboard={() => { window.location.hash = ""; }} />
-            <ResearchValidation />
+            <Suspense fallback={<main className="app-shell research-shell"><div className="loading-map">{(document.documentElement.lang === "en" ? "Loading research studio…" : "科研工作台加载中…")}</div></main>}>
+              <ResearchValidation />
+            </Suspense>
           </>
           : <Dashboard onOpenResearch={() => navigate("research")} />}
         <DemoTour />

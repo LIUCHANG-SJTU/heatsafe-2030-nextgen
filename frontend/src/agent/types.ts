@@ -41,4 +41,7 @@ export interface AgentContext {
   active_layer?: string | null;
   focused_hotspot_id?: string | null;
   agent_highlighted_grid_ids?: string[];
+  /** Structured Heat Action Planner context (V4.1) — routes planner questions
+      to the frozen occupational contract without string guessing. */
+  planner?: { year: string; window: string; scenario?: string | null } | null;
 }

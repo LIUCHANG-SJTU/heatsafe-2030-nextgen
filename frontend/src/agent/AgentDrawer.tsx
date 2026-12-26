@@ -3,6 +3,7 @@ import { Bot, Send, X } from "lucide-react";
 import { streamAgent } from "./agentStream";
 import { getAgentStatus } from "./agentApi";
 import type { AgentContext, AgentEvidence, AgentMapAction, AgentMessage, AgentResponse } from "./types";
+// (AgentContext["planner"] is used for the Heat Action Planner hand-off.)
 import { AgentEvidence as EvidenceCards, evidenceIdsInText } from "./AgentEvidence";
 import { useI18n } from "../i18n/useI18n";
 
@@ -17,11 +18,23 @@ export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focuse
   const [draft, setDraft] = useState("");
   const [providerEnabled, setProviderEnabled] = useState(false);
   const previousLocale = useRef(locale);
-  // Heat Action Planner hand-off: the planner dispatches a preset question;
-  // the drawer stores it and sends it once it becomes visible.
+  // Heat Action Planner hand-off: the planner dispatches a preset question
+  // plus structured context; the drawer stores both and sends them once
+  // visible. detail may be a legacy plain string or {question, planner}.
   const pendingQuestion = useRef<string | null>(null);
+  const pendingPlanner = useRef<{ year: string; window: string; scenario?: string | null } | null>(null);
+  // Planner context persists for the drawer session so follow-up questions
+  // ("what about the early window?") keep routing to the frozen contract.
+  const [plannerContext, setPlannerContext] = useState<AgentContext["planner"]>(null);
   useEffect(() => {
-    const ask = (event: Event) => { pendingQuestion.current = (event as CustomEvent<string>).detail || null; };
+    const ask = (event: Event) => {
+      const detail = (event as CustomEvent).detail;
+      if (typeof detail === "string") { pendingQuestion.current = detail; pendingPlanner.current = null; }
+      else if (detail && typeof detail === "object") {
+        pendingQuestion.current = detail.question || null;
+        pendingPlanner.current = detail.planner || null;
+      }
+    };
     window.addEventListener("heatsafe:agent-question", ask);
     return () => window.removeEventListener("heatsafe:agent-question", ask);
   }, []);
@@ -43,6 +56,7 @@ export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focuse
     const question = pendingQuestion.current;
     if (!question) return;
     pendingQuestion.current = null;
+    if (pendingPlanner.current) setPlannerContext(pendingPlanner.current);
     void sendRef.current?.(question);
   }, [open]);
   if (!open) return null;
@@ -52,7 +66,7 @@ export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focuse
     setMessages(next); setInput(""); setAnswer(null); setDraft(""); setStreaming(true);
     try {
       let tokenStarted = false;
-      const response = await streamAgent(next, { locale, selected_grid_id: selectedGridId, active_layer: activeLayer, focused_hotspot_id: focusedHotspotId, agent_highlighted_grid_ids: [] }, (event) => {
+      const response = await streamAgent(next, { locale, selected_grid_id: selectedGridId, active_layer: activeLayer, focused_hotspot_id: focusedHotspotId, agent_highlighted_grid_ids: [], planner: plannerContext }, (event) => {
         if (event.type === "status" && !tokenStarted) setDraft(event.data.message);
         if (event.type === "token") { setDraft((value) => tokenStarted ? value + event.data.text : event.data.text); tokenStarted = true; }
       });

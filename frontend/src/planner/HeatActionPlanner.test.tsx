@@ -48,16 +48,18 @@ describe("HeatActionPlanner", () => {
     expect(screen.getAllByText("06:00–10:00").length).toBeGreaterThan(0);
   });
 
-  it("hands a preset question to the agent via the heatsafe:agent-question event", async () => {
+  it("hands a preset question AND structured planner context to the agent", async () => {
     renderPlanner();
     await screen.findByText("Heat Action Planner");
     const handler = vi.fn();
     window.addEventListener("heatsafe:agent-question", handler);
     fireEvent.click(screen.getByRole("button", { name: /Ask the Agent about this window/ }));
     expect(handler).toHaveBeenCalledTimes(1);
-    const detail = (handler.mock.calls[0][0] as CustomEvent<string>).detail;
-    expect(detail).toContain("13:00–17:00"); // window label, not scenario name
-    expect(detail).toContain("2025");
+    const detail = (handler.mock.calls[0][0] as CustomEvent<{ question: string; planner: { year: string; window: string; scenario: string } }>).detail;
+    expect(detail.question).toContain("13:00–17:00"); // window label, not scenario name
+    expect(detail.question).toContain("2025");
+    // structured context for the agent guard — no string guessing
+    expect(detail.planner).toEqual({ year: "2025", window: "afternoon", scenario: "construction" });
     window.removeEventListener("heatsafe:agent-question", handler);
   });
 

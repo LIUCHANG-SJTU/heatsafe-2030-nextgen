@@ -72,6 +72,10 @@ export interface PlannerView {
   /** First ranked window that is cooler than the selected one, if any. */
   coolerAlternative: { key: WindowKey; label: string; deltaMeanC: number } | null;
   extremeDays: number | null;
+  /** Complete days × window length — the honest denominator for the ≥32/≥35
+      hour counts (V4.1 scientific-audit requirement). 完整日×窗口长度，
+      超阈值小时数的诚实分母。 */
+  windowHourDenominator: number | null;
   unavailable: string[];
 }
 
@@ -175,6 +179,10 @@ export function buildPlannerView(
     ? { key: cooler.key, label: cooler.label, deltaMeanC: Number((cooler.meanC as number - selectedMean).toFixed(2)) }
     : null;
 
+  const nDays = stats && numeric(stats.n_complete_days) != null ? (stats.n_complete_days as number) : null;
+  const winLen = Array.isArray(hours) ? hours.length : 0;
+  const windowHourDenominator = nDays != null && winLen > 0 ? nDays * winLen : null;
+
   return {
     year,
     windowKey,
@@ -184,6 +192,7 @@ export function buildPlannerView(
     ranking,
     coolerAlternative,
     extremeDays: numeric(yearBlock?.extreme_hot_days_station_ge35 as unknown),
+    windowHourDenominator,
     unavailable,
   };
 }
