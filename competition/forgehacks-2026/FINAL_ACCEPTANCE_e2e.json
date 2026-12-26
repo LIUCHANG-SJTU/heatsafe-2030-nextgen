@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:17:26.164Z",
+  "generatedAt": "2026-12-26T13:53:33.878Z",
   "target": "http://127.0.0.1:4200",
   "build": "vite preview of offline production build (VITE_USE_FIXTURE=true)",
   "branch": "competition/forgehacks-2026-heatsafe-v4",
@@ -15,7 +15,7 @@
     {
       "id": "02.light-default",
       "status": "PASS",
-      "evidence": "body bg rgb(244, 247, 246) (Climate Light default)"
+      "evidence": "body bg rgb(247, 249, 250) (Climate Light default)"
     },
     {
       "id": "03.html-lang",
