@@ -315,11 +315,113 @@ export async function plannerWindowResponse(year, windowKey, locale, deps) {
 }
 
 // ---------------------------------------------------------------------------
+// LLM interpretation layer (V4.2 dual-engine). The deterministic engine owns
+// ALL numbers and evidence; the LLM only REPHRASES/EXPLAINS a deterministic
+// result. A numeric-consistency validator rejects any answer that introduces
+// a number the deterministic engine did not produce — the model physically
+// cannot inject a fabricated statistic into the user-visible answer.
+// 双引擎：确定性引擎产出全部数值与证据；LLM 只负责把确定性结果解释给用户。
+// 数值一致性验证器拒绝任何引入新数字的回答——模型无法把编造统计注入答案。
+// ---------------------------------------------------------------------------
+const LLM_SYSTEM_PROMPT = {
+  en: `You are HeatSafe 2030's climate-intelligence assistant. You are given (1) a user question and (2) a VERIFIED deterministic analysis result produced by HeatSafe's scientific engine, including its evidence items with ids like [E1].
+Rules, all mandatory:
+- Explain and contextualize ONLY the provided result. Every number you write must already exist in the provided answer or evidence values, and must carry its evidence citation like [E2].
+- Never introduce new statistics, percentages, temperatures, forecasts, or probabilities. Never mention other cities, real-time conditions, or future dates as if covered.
+- If the data cannot answer the question, say exactly what is missing instead of improvising.
+- Keep it under 180 words, same language as the user's question (English for English, Chinese for Chinese). No preamble, no bullet headers, answer directly.`,
+  "zh-CN": `你是 HeatSafe 2030 的气候智能助手。系统会给你 (1) 用户问题与 (2) HeatSafe 科学引擎产出的经过验证的确定性分析结果（含 [E1] 形式的证据编号）。
+规则（全部强制）：
+- 只解释和延展所提供的结果。你写出的每个数字都必须已存在于所给答案或证据数值中，并带证据引用如 [E2]。
+- 绝不引入新的统计值、百分比、温度、预报或概率。绝不提及其他城市、实时状况或将来的日期。
+- 如果数据无法回答问题，明确说明缺少什么，不要即兴发挥。
+- 180 字以内，使用与用户问题相同的语言。不要开场白，直接回答。`,
+};
+
+function extractNumbers(text) {
+  // Strip [E#] citation markers, then ungroup thousands separators — LLMs
+  // naturally write "244,915.6", which must parse as one number (244915.6),
+  // not two (244 and 915.6).
+  const cleaned = String(text || "").replace(/\[E\d+\]/gi, " ").replace(/(\d),(\d{3})(?!\d)/g, "$1$2");
+  return (cleaned.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+}
+
+function numbersConsistent(llmAnswer, deterministicAnswer, evidence) {
+  const allowed = new Set(extractNumbers(deterministicAnswer));
+  for (const item of evidence || []) {
+    if (typeof item.value === "number") allowed.add(item.value);
+  }
+  const allowedArr = [...allowed];
+  for (const n of extractNumbers(llmAnswer)) {
+    const ok = allowedArr.some((a) => a === n || Math.abs(a - n) < 1e-9 || String(a) === String(n)
+      // Display rounding of an evidence value (e.g. 0.5239 → 0.5) is allowed;
+      // inventing a value of a different magnitude is not.
+      || [1, 2, 3, 4, 5, 6].some((k) => Number(a.toPrecision(k)) === n));
+    if (!ok) return false;
+  }
+  return true;
+}
+
+export async function answerWithLLM(payload, deterministic, llm) {
+  const locale = normalizeLocale({ locale: payload && payload.context && payload.context.locale });
+  const text = latestUserText(payload);
+  const evidence = deterministic.evidence || [];
+  const compact = {
+    question: text,
+    deterministic_answer: deterministic.answer,
+    tool: (deterministic.tool_trace || [])[0]?.tool_name || null,
+    evidence: evidence.map((item) => ({ id: item.evidence_id, metric: item.label || item.metric, value: item.value, unit: item.unit || undefined })),
+  };
+  const body = {
+    model: llm.model || "glm-5.3-flash",
+    max_tokens: 900,
+    system: (locale === "zh-CN" ? LLM_SYSTEM_PROMPT["zh-CN"] : LLM_SYSTEM_PROMPT.en) + "\nVERIFIED RESULT JSON:\n" + JSON.stringify(compact),
+    messages: [{ role: "user", content: text }],
+  };
+  // One retry per attempt with its own timeout: relay cold starts
+  // occasionally fail once; the numeric gate below still protects every
+  // accepted answer, so a retry is safe.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 45000);
+    try {
+      const response = await (llm.fetchImpl || fetch)(llm.baseUrl.replace(/\/$/, "") + "/v1/messages", {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: "Bearer " + llm.apiKey, "anthropic-version": "2023-06-01" },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+      if (!response.ok) continue;
+      const data = await response.json();
+      const textBlock = (data.content || []).find((b) => b.type === "text");
+      const llmAnswer = textBlock && typeof textBlock.text === "string" ? textBlock.text.trim() : "";
+      if (!llmAnswer || llmAnswer.length < 20) continue;
+      // Hard gate: any number not produced by the deterministic engine rejects
+      // the whole LLM answer — fail closed to the verified rendering.
+      if (!numbersConsistent(llmAnswer, deterministic.answer, evidence)) return null;
+      return Object.assign({}, deterministic, {
+        answer: llmAnswer,
+        answer_mode: "PROVIDER_GROUNDED",
+        provider: "llm",
+        model: data.model || llm.model || "llm",
+        latency_ms: 0,
+      });
+    } catch (error) {
+      // timeout/abort/network — fall to next attempt, then deterministic
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
 // Main entry: returns a guard response object, or null to pass through to the
 // underlying deterministic agent (which keeps handling hotspots, queries,
-// methodology, comparisons).
+// methodology, comparisons). options.passthrough supplies the underlying
+// deterministic result; options.llm enables the grounded interpretation layer.
 // ---------------------------------------------------------------------------
-export async function guardAgentQuery(payload, deps) {
+export async function guardAgentQuery(payload, deps, options) {
   const locale = normalizeLocale({ locale: payload && payload.context && payload.context.locale });
   const text = latestUserText(payload);
   if (!text) return null;
@@ -344,7 +446,16 @@ export async function guardAgentQuery(payload, deps) {
       } catch (error) {
         return null;
       }
-    default:
-      return null;
+    default: {
+      // Open questions: deterministic engine produces the verified result,
+      // then (if configured) the LLM rephrases it under a numeric gate.
+      const deterministic = options && typeof options.passthrough === "function" ? await options.passthrough(payload) : null;
+      if (!deterministic) return null;
+      if (options && options.llm && options.llm.apiKey && options.llm.baseUrl) {
+        const grounded = await answerWithLLM(payload, deterministic, options.llm);
+        if (grounded) return grounded;
+      }
+      return deterministic;
+    }
   }
 }

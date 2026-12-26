@@ -155,3 +155,70 @@ describe("honesty envelope", () => {
     expect(cited.every((id) => available.has(id))).toBe(true);
   });
 });
+
+describe("dual-engine LLM interpretation layer (V4.2)", () => {
+  const deterministic = {
+    request_id: "r", answer: "Grid G1 has relative risk 90.2 [E1], hazard 36.1 [E2], population 1389 [E3].",
+    evidence: [
+      { evidence_id: "E1", metric: "risk_score", label: "Risk", value: 90.2, grid_id: "G1" },
+      { evidence_id: "E2", metric: "hazard_contribution_points", label: "Hazard", value: 36.1, grid_id: "G1" },
+      { evidence_id: "E3", metric: "population_total", label: "Population", value: 1389, grid_id: "G1" },
+    ],
+    tool_trace: [{ tool_name: "explain_risk", status: "completed", duration_ms: 0, result_count: 1 }],
+    map_actions: [], validation: { status: "PASS", errors: [] },
+    answer_mode: "DETERMINISTIC_FALLBACK", provider: "deterministic", model: "intent-guard-v2", latency_ms: 0,
+  };
+  const llm = (blocks: any[], ok = true) => ({
+    apiKey: "k", baseUrl: "https://relay.test",
+    fetchImpl: (async () => ok
+      ? { ok: true, json: async () => ({ model: "glm-5.3-flash", content: blocks, usage: {} }) }
+      : { ok: false, json: async () => ({}) }) as unknown as typeof fetch,
+  });
+  const options = { passthrough: async () => deterministic, llm: undefined as any };
+  const askOpen = (llmCfg: any) => guardAgentQuery(
+    { messages: [{ role: "user", content: "Give me a summary of the situation" }], context: { locale: "en" } },
+    deps, { ...options, llm: llmCfg });
+
+  it("grounds a compliant LLM answer (only pre-existing numbers, cited)", async () => {
+    const res = await askOpen(llm([{ type: "thinking", signature: "x", thinking: "..." }, { type: "text", text: "Grid G1 currently carries a relative risk of 90.2 [E1], with hazard contributing 36.1 points [E2] for about 1389 residents [E3]. It is the dominant pressure on this cell." }]));
+    expect(res!.answer_mode).toBe("PROVIDER_GROUNDED");
+    expect(res!.provider).toBe("llm");
+    expect(res!.model).toBe("glm-5.3-flash");
+    expect(res!.evidence.length).toBe(3); // deterministic evidence travels with it
+  });
+  it("rejects an answer that introduces a fabricated number (fail closed)", async () => {
+    const res = await askOpen(llm([{ type: "text", text: "The grid risk is 90.2 [E1] and will reach 97.5 tomorrow [E1]." }]));
+    expect(res!.answer_mode).toBe("DETERMINISTIC_FALLBACK");
+    expect(res!.answer).toBe(deterministic.answer);
+  });
+  it("rejects when the relay returns an error or empty text", async () => {
+    expect((await askOpen(llm([], false)))!.answer_mode).toBe("DETERMINISTIC_FALLBACK");
+    expect((await askOpen(llm([{ type: "text", text: "" }])))!.answer_mode).toBe("DETERMINISTIC_FALLBACK");
+  });
+  it("passes the deterministic result through untouched when no LLM key is configured", async () => {
+    const res = await askOpen(null);
+    expect(res!.answer_mode).toBe("DETERMINISTIC_FALLBACK");
+    expect(res!.answer).toBe(deterministic.answer);
+  });
+  it("allows display rounding of evidence values (0.5239 → 0.5) but not new magnitudes", async () => {
+    const res = await askOpen(llm([{ type: "text", text: "Grid G1 carries a relative risk of about 90 [E1], with hazard contributing roughly 36 [E2] for some 1389 residents [E3]." }]));
+    // 90 = Number(90.2.toPrecision(2)), 36 = Number(36.1.toPrecision(2)) — display rounding of evidence values is allowed.
+    expect(res!.answer_mode).toBe("PROVIDER_GROUNDED");
+  });
+  it("parses thousands-separated LLM output as one number (244,915.6)", async () => {
+    const res = await askOpen(llm([{ type: "text", text: "The grid serves about 1,389 residents [E3], with risk at 90.2 [E1]." }]));
+    // "1,389" must parse as one number equal to the evidence value 1389.
+    expect(res!.answer_mode).toBe("PROVIDER_GROUNDED");
+  });
+  it("still rejects a different-magnitude invention like 91.0 for a 90.2 value", async () => {
+    const res = await askOpen(llm([{ type: "text", text: "Risk is 91.0 [E1] across the area." }]));
+    expect(res!.answer_mode).toBe("DETERMINISTIC_FALLBACK");
+  });
+  it("the guard still owns refusals even with an LLM configured (no model path to safety)", async () => {
+    const res = await guardAgentQuery(
+      { messages: [{ role: "user", content: "What will the weather be in Paris tomorrow?" }], context: { locale: "en" } },
+      deps, { passthrough: async () => deterministic, llm: llm([{ type: "text", text: "Paris will be sunny." }]) });
+    expect(res!.answer).toMatch(/outside HeatSafe's data coverage/);
+    expect(res!.provider).toBe("deterministic");
+  });
+});

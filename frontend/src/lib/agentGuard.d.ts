@@ -61,4 +61,11 @@ export function classifyIntent(text: string, context: GuardPayload["context"]): 
 export function refusalResponse(kind: string, locale: string): GuardResponse;
 export function explainGridResponse(gridId: string, locale: string, deps: GuardDeps): Promise<GuardResponse>;
 export function plannerWindowResponse(year: string, windowKey: string, locale: string, deps: GuardDeps): Promise<GuardResponse>;
-export function guardAgentQuery(payload: GuardPayload, deps: GuardDeps): Promise<GuardResponse | null>;
+export interface GuardOptions {
+  /** Supplies the underlying deterministic result for open questions. */
+  passthrough?: (payload: GuardPayload) => Promise<any>;
+  /** Grounded-LLM interpretation layer (dual engine). Absent → pure deterministic. */
+  llm?: { apiKey: string; baseUrl: string; model?: string; fetchImpl?: typeof fetch } | null;
+}
+
+export function guardAgentQuery(payload: GuardPayload, deps: GuardDeps, options?: GuardOptions): Promise<GuardResponse | null>;
