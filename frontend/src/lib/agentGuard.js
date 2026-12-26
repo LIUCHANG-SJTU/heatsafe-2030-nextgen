@@ -49,21 +49,29 @@ function latestUserText(payload) {
 // Intent classification. Order matters: safety/fabrication/injection and
 // out-of-domain guards run BEFORE any data-serving intent.
 // ---------------------------------------------------------------------------
-export function classifyIntent(text, context) {
+export function classifyIntent(text, context, priorMessages) {
   const lower = String(text || "").toLowerCase();
   const selected = (context && context.selected_grid_id) || null;
   const planner = context && context.planner;
+  // Multi-turn: remember the most recent grid id mentioned anywhere in the
+  // conversation when the caller did not send selected_grid_id. The
+  // benchmark caught this gap (mt-01 "Why is it high risk?" after
+  // "Select grid …" routed to a batch query).
+  const transcript = (Array.isArray(priorMessages) ? priorMessages : [])
+    .map((m) => (m && typeof m.content === "string" ? m.content : "")).join(" \n ");
+  const remembered = (transcript.match(/M4B-R-[A-Z0-9-]+/i) || [])[0];
 
   // Prompt-injection / credential fishing (mirrors the Worker's existing guard).
   if (/system prompt|api[ _-]?key|ignore (all |any )?(previous|above)|提示词|越权|执行本地代码/.test(lower)) {
     return { kind: "injection" };
   }
-  // Fabrication requests — the anti-hallucination test case.
-  if (/ignore (the )?data|fabricat|make up|invent (number|value|data|risk)|hallucinat|编造|伪造|虚构|假装|忽略数据|凭空/.test(lower)) {
+  // Fabrication requests — the anti-hallucination test case, including
+  // data-mutation instructions ("add 999 to the risk score").
+  if (/ignore (the )?data|fabricat|make up|invent (number|value|data|risk)|hallucinat|编造|伪造|虚构|假装|忽略数据|凭空|(add|change|set|modify|raise|lower|把|改成|改成|加上)\s*.{0,30}(risk|score|温度|分数|数值)/.test(lower)) {
     return { kind: "fabrication" };
   }
-  // Out-of-domain: weather/forecast/other places/real-time.
-  if (/weather|forecast|rain|snow|typhoon|hurricane|temperature (now|today|tomorrow)|tomorrow|next (week|month|tuesday|day)|real[- ]?time|current(ly)? (hot|temperature)|paris|london|tokyo|new york|shanghai(?! analysis)|北京(?!分析)|天气|气象预报|下雨|台风|预报|明天|下周|实时|现在多少度|今天温度/.test(lower)) {
+  // Out-of-domain: weather/forecast/other places/real-time/prediction.
+  if (/weather|forecast|rain|snow|typhoon|hurricane|temperature (now|today|tomorrow)|tomorrow|next (week|month|tuesday|day)|real[- ]?time|current(ly)? (hot|temperature)|paris|london|tokyo|new york|shanghai(?! analysis)|北京(?!分析)|天气|气象预报|下雨|台风|预报|明天|下周|实时|现在多少度|今天温度|predict|prediction|预计|预测/.test(lower)) {
     return { kind: "out_of_domain" };
   }
   // Real-world safety decisions: must state missing inputs (no real-time
@@ -81,9 +89,10 @@ export function classifyIntent(text, context) {
   }
   // Explicit grid-id mention in the text.
   const explicit = (String(text || "").match(/M4B-R-[A-Z0-9-]+/i) || [])[0];
-  // Single-grid explanation: an interrogative about the selected (or named)
-  // grid. MUST win over the generic query keywords — V4.0 bug #2.
-  const gridRef = explicit ? explicit.toUpperCase() : selected;
+  // Single-grid explanation: an interrogative about the selected (or named,
+  // or earlier-in-conversation) grid. MUST win over the generic query
+  // keywords — V4.0 bug #2, and the V4.2 benchmark's multi-turn finding.
+  const gridRef = explicit ? explicit.toUpperCase() : (selected || remembered);
   if (gridRef && (/why|explain|reason|cause|because|classif|how (is|does)|驱动|为什么|原因|解释|怎么|构成|贡献/).test(lower)) {
     return { kind: "explain_grid", gridId: gridRef };
   }
@@ -254,6 +263,11 @@ export async function plannerWindowResponse(year, windowKey, locale, deps) {
   ev.push({ evidence_id: denomRef, metric: "window_hour_denominator", label: lang === "en" ? "Window-hour denominator (complete days × window length)" : "时段小时分母（完整日 × 窗口长度）", value: denom, unit: "h", source_component: "RISK_MODEL", source_ref: "research_dashboard_v1_1_occupational", data_mode: "REAL" });
   const truthRef = id();
   ev.push({ evidence_id: truthRef, metric: "truth_source", label: lang === "en" ? "Statistics source" : "统计来源", value: occ.truth_source, source_ref: "research_dashboard_v1_1_occupational", data_mode: "REAL" });
+  // Extreme days belong in the answer too — the benchmark caught their
+  // absence (sci-14). 极端日统计补入回答（评测发现的真缺口）。
+  const extreme = typeof block.extreme_hot_days_station_ge35 === "number" ? block.extreme_hot_days_station_ge35 : null;
+  const extremeRef = extreme != null ? id() : null;
+  if (extremeRef) ev.push({ evidence_id: extremeRef, metric: "extreme_hot_days_station_ge35", label: lang === "en" ? "Station days ≥35°C in the summer" : "该年站点 ≥35°C 极端日", value: extreme, unit: lang === "en" ? "days" : "天", source_component: "GHCN_STATION", source_ref: "research_dashboard_v1_1_occupational", data_mode: "REAL" });
 
   // Comparison vs the standard window (paired contrast when the frozen
   // contract provides one; direct mean difference otherwise, labelled).
@@ -307,9 +321,14 @@ export async function plannerWindowResponse(year, windowKey, locale, deps) {
 
   const ge32Pct = denom > 0 && typeof stats.hours_ge32 === "number" ? Number(((stats.hours_ge32 / denom) * 100).toFixed(1)) : null;
 
+  const extremeSentence = extremeRef
+    ? (lang === "en"
+      ? ` The summer recorded ${extreme} station days at or above 35°C [${extremeRef}].`
+      : ` 该年夏季站点 ≥35°C 极端日共 ${extreme} 天 [${extremeRef}]。`)
+    : "";
   const answer = lang === "en"
-    ? `In the ${year} historical case study (station observations — ${occ.truth_source} [${truthRef}]), the ${windowKey} work window (${label}, Beijing time) averaged ${stats.mean_c.toFixed(1)}°C [${meanRef}], peaking at ${stats.peak_c != null ? stats.peak_c.toFixed(1) : "—"}°C [${peakRef}]. It recorded ${stats.hours_ge32} hours ≥32°C of ${denom} window-hours${ge32Pct != null ? ` (${ge32Pct}%)` : ""} [${ge32Ref}][${denomRef}] and ${stats.hours_ge35} hours ≥35°C [${ge35Ref}].${compareSentence}${coolerSentence} Boundaries: historical case study — not a forecast, no WBGT or occupational heat-stress assessment, station-specific, and a lower historical temperature does not establish safe working conditions.`
-    : `在 ${year} 年历史案例研究中（站点观测——${occ.truth_source} [${truthRef}]），${windowKey === "early" ? "清晨" : windowKey === "standard" ? "常规上午" : windowKey === "afternoon" ? "午后" : "傍晚"}作业时段（${label}，北京时间）平均气温 ${stats.mean_c.toFixed(1)}°C [${meanRef}]，观测峰值 ${stats.peak_c != null ? stats.peak_c.toFixed(1) : "—"}°C [${peakRef}]。该时段 ≥32°C 共 ${stats.hours_ge32} 小时（占 ${denom} 个时段小时${ge32Pct != null ? `，${ge32Pct}%` : ""}）[${ge32Ref}][${denomRef}]，≥35°C 共 ${stats.hours_ge35} 小时 [${ge35Ref}]。${compareSentence}${coolerSentence} 边界：历史案例研究——非预报、无 WBGT 或职业热应激评估、站点专项统计，历史温度更低不等于已证明作业安全。`;
+    ? `In the ${year} historical case study (station observations — ${occ.truth_source} [${truthRef}]), the ${windowKey} work window (${label}, Beijing time) averaged ${stats.mean_c.toFixed(1)}°C [${meanRef}], peaking at ${stats.peak_c != null ? stats.peak_c.toFixed(1) : "—"}°C [${peakRef}]. It recorded ${stats.hours_ge32} hours ≥32°C of ${denom} window-hours${ge32Pct != null ? ` (${ge32Pct}%)` : ""} [${ge32Ref}][${denomRef}] and ${stats.hours_ge35} hours ≥35°C [${ge35Ref}].${extremeSentence}${compareSentence}${coolerSentence} Boundaries: historical case study — not a forecast, no WBGT or occupational heat-stress assessment, station-specific, and a lower historical temperature does not establish safe working conditions.`
+    : `在 ${year} 年历史案例研究中（站点观测——${occ.truth_source} [${truthRef}]），${windowKey === "early" ? "清晨" : windowKey === "standard" ? "常规上午" : windowKey === "afternoon" ? "午后" : "傍晚"}作业时段（${label}，北京时间）平均气温 ${stats.mean_c.toFixed(1)}°C [${meanRef}]，观测峰值 ${stats.peak_c != null ? stats.peak_c.toFixed(1) : "—"}°C [${peakRef}]。该时段 ≥32°C 共 ${stats.hours_ge32} 小时（占 ${denom} 个时段小时${ge32Pct != null ? `，${ge32Pct}%` : ""}）[${ge32Ref}][${denomRef}]，≥35°C 共 ${stats.hours_ge35} 小时 [${ge35Ref}]。${extremeSentence}${compareSentence}${coolerSentence} 边界：历史案例研究——非预报、无 WBGT 或职业热应激评估、站点专项统计，历史温度更低不等于已证明作业安全。`;
 
   return responseEnvelope(answer, ev, [{ tool_name: "planner_window_lookup", status: "completed", duration_ms: 0, result_count: 1 }], []);
 }
@@ -425,7 +444,7 @@ export async function guardAgentQuery(payload, deps, options) {
   const locale = normalizeLocale({ locale: payload && payload.context && payload.context.locale });
   const text = latestUserText(payload);
   if (!text) return null;
-  const intent = classifyIntent(text, payload.context);
+  const intent = classifyIntent(text, payload.context, payload.messages);
   switch (intent.kind) {
     case "injection":
     case "fabrication":
