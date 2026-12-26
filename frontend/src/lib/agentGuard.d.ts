@@ -1,9 +1,10 @@
-// Type declarations for the intentionally-JS guard module (single source of
-// truth; this exact file is synced into the Pages Functions bundle).
+// Type declarations for the dual-engine agent guard module.
 export interface GuardIntent {
   kind:
     | "explain_grid"
     | "planner_window"
+    | "live_weather"
+    | "weight_sim"
     | "out_of_domain"
     | "safety_assessment"
     | "fabrication"
@@ -37,8 +38,8 @@ export interface GuardResponse {
   tool_trace: Array<{ tool_name: string; status: string; duration_ms: number; result_count: number }>;
   map_actions: Array<{ action: string; grid_ids: string[] }>;
   validation: { status: string; errors: unknown[] };
-  answer_mode: "DETERMINISTIC_FALLBACK";
-  provider: "deterministic";
+  answer_mode: "DETERMINISTIC_FALLBACK" | "PROVIDER_GROUNDED";
+  provider: "deterministic" | "llm";
   model: string;
   latency_ms: number;
 }
@@ -54,18 +55,25 @@ export interface GuardPayload {
     locale?: string;
     selected_grid_id?: string | null;
     planner?: { year?: string; window?: string; scenario?: string | null } | null;
+    weights?: Record<string, any> | null;
+    live_weather?: Record<string, any> | null;
   };
 }
 
-export function classifyIntent(text: string, context: GuardPayload["context"]): GuardIntent;
+export function classifyIntent(text: string, context: GuardPayload["context"], priorMessages?: GuardPayload["messages"]): GuardIntent;
 export function refusalResponse(kind: string, locale: string): GuardResponse;
 export function explainGridResponse(gridId: string, locale: string, deps: GuardDeps): Promise<GuardResponse>;
 export function plannerWindowResponse(year: string, windowKey: string, locale: string, deps: GuardDeps): Promise<GuardResponse>;
 export interface GuardOptions {
-  /** Supplies the underlying deterministic result for open questions. */
   passthrough?: (payload: GuardPayload) => Promise<any>;
-  /** Grounded-LLM interpretation layer (dual engine). Absent → pure deterministic. */
-  llm?: { apiKey: string; baseUrl: string; model?: string; fetchImpl?: typeof fetch } | null;
+  llm?: {
+    apiKey: string;
+    baseUrl: string;
+    model?: string;
+    protocol?: "anthropic" | "openai";
+    timeoutMs?: number;
+    fetchImpl?: typeof fetch;
+  } | null;
 }
 
 export function guardAgentQuery(payload: GuardPayload, deps: GuardDeps, options?: GuardOptions): Promise<GuardResponse | null>;

@@ -1,6 +1,8 @@
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
 .cdsapirc
 **/.cdsapirc
 .venv/
@@ -13,8 +15,14 @@ __pycache__/
 htmlcov/
 .venv/
 node_modules/
+.wrangler/
+**/.wrangler/
 frontend/dist/
 dist/
+deployment/pages-frontdoor/public/assets/
+deployment/pages-frontdoor/public/brand/
+deployment/pages-frontdoor/public/research/
+deployment/pages-frontdoor/public/index.html
 data/cache/
 data/manual/worldpop/m4c/*
 !data/manual/worldpop/m4c/README.md

@@ -9,7 +9,7 @@ import { HeatActionPlanner } from "./HeatActionPlanner";
 // Component test against the REAL frozen artifact — the planner UI must
 // render true frozen numbers (2025 afternoon mean 33.1°C) and honest
 // limitation copy, never invented values.
-const artifact = JSON.parse(readFileSync(resolve(__dirname, "../../public/research/research_dashboard_v1_1.json"), "utf8"));
+const artifact = JSON.parse(readFileSync(resolve(__dirname, "../../public/research/calibration.json"), "utf8"));
 
 const renderPlanner = () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -25,48 +25,47 @@ describe("HeatActionPlanner", () => {
 
   it("renders the frozen 2025 afternoon statistics with the historical-case-study flag", async () => {
     renderPlanner();
-    expect(await screen.findByText("Heat Action Planner")).toBeInTheDocument();
-    expect(screen.getByText("Historical case study · Not a forecast")).toBeInTheDocument();
-    expect(screen.getAllByText("33.1°C").length).toBeGreaterThan(0); // frozen occupational mean (stat tile + ranking)
-    expect(screen.getByText("39.2°C")).toBeInTheDocument(); // observed peak
-    expect(screen.getByText("182")).toBeInTheDocument();    // hours ≥35°C
+    expect(await screen.findByText("Heat Action & Commute Planner")).toBeInTheDocument();
+    expect(screen.getByText("Historical study · Not a forecast")).toBeInTheDocument();
+    expect(screen.getAllByText("33.1°C").length).toBeGreaterThan(0);
+    expect(screen.getByText("39.2°C")).toBeInTheDocument();
+    expect(screen.getByText("182")).toBeInTheDocument();
   });
 
   it("shows the cooler-alternative recommendation and the paired-day comparison", async () => {
     renderPlanner();
-    await screen.findByText("Heat Action Planner");
-    expect(screen.getByText(/Relatively cooler alternative/)).toBeInTheDocument();
+    await screen.findByText("Heat Action & Commute Planner");
+    expect(screen.getByText(/Cooler historical option/)).toBeInTheDocument();
     expect(screen.getByText(/paired days/)).toBeInTheDocument();
   });
 
   it("switches year and window and recomputes from the frozen contract", async () => {
     renderPlanner();
-    await screen.findByText("Heat Action Planner");
+    await screen.findByText("Heat Action & Commute Planner");
     fireEvent.click(screen.getByRole("button", { name: "2023" }));
     fireEvent.click(screen.getByRole("button", { name: "Early morning" }));
-    await waitFor(() => expect(screen.getAllByText("27.9°C").length).toBeGreaterThan(0)); // 2023 early mean (tile + ranking)
+    await waitFor(() => expect(screen.getAllByText("27.9°C").length).toBeGreaterThan(0));
     expect(screen.getAllByText("06:00–10:00").length).toBeGreaterThan(0);
   });
 
   it("hands a preset question AND structured planner context to the agent", async () => {
     renderPlanner();
-    await screen.findByText("Heat Action Planner");
+    await screen.findByText("Heat Action & Commute Planner");
     const handler = vi.fn();
     window.addEventListener("heatsafe:agent-question", handler);
-    fireEvent.click(screen.getByRole("button", { name: /Ask the Agent about this window/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Explain this window with AI/ }));
     expect(handler).toHaveBeenCalledTimes(1);
     const detail = (handler.mock.calls[0][0] as CustomEvent<{ question: string; planner: { year: string; window: string; scenario: string } }>).detail;
-    expect(detail.question).toContain("13:00–17:00"); // window label, not scenario name
+    expect(detail.question).toContain("13:00–17:00");
     expect(detail.question).toContain("2025");
-    // structured context for the agent guard — no string guessing
     expect(detail.planner).toEqual({ year: "2025", window: "afternoon", scenario: "construction" });
     window.removeEventListener("heatsafe:agent-question", handler);
   });
 
   it("discloses the frozen restrictions and station truth source", async () => {
     renderPlanner();
-    await screen.findByText("Heat Action Planner");
-    expect(screen.getByText(/No WBGT or any heat-stress index/)).toBeInTheDocument();
+    await screen.findByText("Heat Action & Commute Planner");
+    expect(screen.getByText(/No WBGT or wet-bulb\/globe heat-stress index/)).toBeInTheDocument();
     expect(screen.getByText(/Statistics source: station observations/)).toBeInTheDocument();
   });
 });

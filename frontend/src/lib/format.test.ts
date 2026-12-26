@@ -10,7 +10,7 @@ describe("format helpers", () => {
   });
   it("maps only supported drivers", () => {
     expect(driverLabel("hazard", "zh-CN")).toBe("热危险度主导");
-    expect(driverLabel("hazard", "en")).toBe("Hazard dominant");
+    expect(driverLabel("hazard", "en")).toBe("Thermal hazard dominant");
     expect(driverLabel("Composite")).toBe("—");
   });
   it("formats population using the requested locale", () => {

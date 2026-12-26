@@ -18,10 +18,10 @@ describe("I18nProvider", () => {
     document.documentElement.lang = "";
   });
 
-  it("defaults to English (V4.0 competition edition) and updates the document language", () => {
+  it("defaults to English and updates the document language", () => {
     render(<I18nProvider><Probe /></I18nProvider>);
     expect(screen.getByText("en")).toBeInTheDocument();
-    expect(screen.getByText("400 production grids")).toBeInTheDocument();
+    expect(screen.getByText("400 spatial cells")).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("en");
   });
 
@@ -29,7 +29,7 @@ describe("I18nProvider", () => {
     localStorage.setItem("heatsafe-locale", "zh-CN");
     render(<I18nProvider><Probe /></I18nProvider>);
     expect(screen.getByText("zh-CN")).toBeInTheDocument();
-    expect(screen.getByText("400 个生产格网")).toBeInTheDocument();
+    expect(screen.getByText("400 个空间格网")).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("zh-CN");
   });
 
@@ -37,7 +37,7 @@ describe("I18nProvider", () => {
     render(<I18nProvider><Probe /></I18nProvider>);
     fireEvent.click(screen.getByRole("button", { name: "EN" }));
     expect(screen.getByText("en")).toBeInTheDocument();
-    expect(screen.getByText("400 production grids")).toBeInTheDocument();
+    expect(screen.getByText("400 spatial cells")).toBeInTheDocument();
     expect(localStorage.getItem("heatsafe-locale")).toBe("en");
     expect(document.documentElement.lang).toBe("en");
   });

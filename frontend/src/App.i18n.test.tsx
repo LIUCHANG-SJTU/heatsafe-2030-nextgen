@@ -4,6 +4,11 @@ import App from "./App";
 
 vi.mock("./components/MapView", () => ({ MapView: () => <div data-testid="map" /> }));
 vi.mock("./research/StationMap", () => ({ StationMap: () => <div data-testid="station-map" /> }));
+vi.mock("./lib/liveWeather", () => ({
+  fetchLiveWeather: () => new Promise(() => {}),
+  weatherCodeLabel: () => "Clear",
+  heatComfortLevel: () => ({ tone: "mild", label: "Comfortable" }),
+}));
 vi.mock("./hooks/useDemo", () => ({
   useDemo: () => ({
     data: {
@@ -32,18 +37,17 @@ describe("application localization", () => {
   beforeEach(() => localStorage.clear());
 
   it("renders Chinese navigation, hero, and KPI copy when zh-CN is selected", () => {
-    // V4.0 competition edition defaults to English; Chinese remains a
-    // first-class switch. 竞赛版默认英文，中文为一等切换项。
     localStorage.setItem("heatsafe-locale", "zh-CN");
     render(<App />);
     expect(screen.getByRole("link", { name: "总览" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "看见热风险，行动有依据。" })).toBeInTheDocument();
-    expect(screen.getByText("生产格网总数")).toBeInTheDocument();
+    expect(screen.getByText("格网总数")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "HeatSafe 智能决策助手" })).toHaveAttribute("title", "HeatSafe 智能决策助手");
     expect(document.body.textContent).not.toMatch(/Demo(?: AOI)?/i);
     expect(document.body.textContent).not.toContain("Map Analysis");
     expect(document.body.textContent).not.toContain("Recommended Actions");
     expect(document.body.textContent).not.toContain("Data & Methodology");
+    expect(document.body.textContent).not.toContain("M4C1_CANONICAL_QA_V1");
   });
 
   it("renders representative competition UI in English without ordinary Chinese copy", () => {
@@ -51,10 +55,11 @@ describe("application localization", () => {
     render(<App />);
     expect(screen.getByRole("link", { name: "Overview" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "See the heat risk. Act on evidence." })).toBeInTheDocument();
-    expect(screen.getByText("Total Grids")).toBeInTheDocument();
+    expect(screen.getByText("Total Cells")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "ZH" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "HeatSafe Decision Agent" })).toHaveAttribute("title", "HeatSafe Decision Agent");
     expect(document.body.textContent).not.toMatch(/\bDemo(?: AOI)?\b/i);
+    expect(document.body.textContent).not.toContain("M4C1_CANONICAL_QA_V1");
     expect(document.body.textContent).not.toMatch(/[\u4e00-\u9fff]/);
   });
 });

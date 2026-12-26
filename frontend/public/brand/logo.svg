@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="HeatSafe 2030">
+  <defs>
+    <linearGradient id="hs-cool" x1="16" y1="16" x2="68" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E8C8E"/>
+      <stop offset="100%" stop-color="#0E565B"/>
+    </linearGradient>
+    <linearGradient id="hs-warm" x1="60" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EE8B47"/>
+      <stop offset="100%" stop-color="#C24322"/>
+    </linearGradient>
+    <clipPath id="hs-shield">
+      <path d="M64 8L18 25v31c0 31.5 19.6 54.4 46 64 26.4-9.6 46-32.5 46-64V25L64 8z"/>
+    </clipPath>
+  </defs>
+  <path d="M64 8L18 25v31c0 31.5 19.6 54.4 46 64 26.4-9.6 46-32.5 46-64V25L64 8z" fill="#F6FAF9"/>
+  <g clip-path="url(#hs-shield)">
+    <path d="M64 8H18v112h46C49 98 46 78 55 62c7-12 17-22 9-54z" fill="url(#hs-cool)" opacity="0.1"/>
+    <path d="M64 8h46v112H64c-8-32 2-42 9-54 9-16 6-36-9-58z" fill="url(#hs-warm)" opacity="0.1"/>
+    <path d="M60 12C34 26 26 48 34 69c5 13 13 24 18 40" stroke="url(#hs-cool)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M56 26C38 38 34 56 42 73c4 8 10 17 14 29" stroke="url(#hs-cool)" stroke-width="5" stroke-linecap="round" opacity="0.88"/>
+    <path d="M54 41C44 49 43 62 50 75c3 6 6 12 8 19" stroke="url(#hs-cool)" stroke-width="4.5" stroke-linecap="round" opacity="0.72"/>
+    <path d="M68 12c26 14 34 36 26 57-5 13-13 24-18 40" stroke="url(#hs-warm)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M72 26c18 12 22 30 14 47-4 8-10 17-14 29" stroke="url(#hs-warm)" stroke-width="5" stroke-linecap="round" opacity="0.88"/>
+    <path d="M74 41c10 8 11 21 4 34-3 6-6 12-8 19" stroke="url(#hs-warm)" stroke-width="4.5" stroke-linecap="round" opacity="0.72"/>
+  </g>
+  <path d="M64 8L18 25v31c0 31.5 19.6 54.4 46 64 26.4-9.6 46-32.5 46-64V25L64 8z" stroke="url(#hs-cool)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M64 8l46 17v31c0 31.5-19.6 54.4-46 64" stroke="url(#hs-warm)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="57" y="53" width="14" height="14" rx="3" transform="rotate(45 64 60)" fill="#136B6E" stroke="#F6FAF9" stroke-width="3"/>
+</svg>

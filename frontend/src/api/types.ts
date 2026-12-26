@@ -15,9 +15,9 @@ export type Driver = "hazard" | "exposure" | "vulnerability" | "adaptive_capacit
 
 export interface DemoSummary {
   demo_id: string;
-  api_version: string;
-  demo_revision: string;
-  qa_contract_version: string;
+  api_version?: string;
+  demo_revision?: string;
+  qa_contract_version?: string;
   data_mode: "REAL" | "MIXED" | "FIXTURE";
   model_status: string;
   risk_scope: string;

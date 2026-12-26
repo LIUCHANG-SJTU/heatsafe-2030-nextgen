@@ -1,5 +1,13 @@
 import type { AgentEvidence } from "./types";
-import { evidenceMetricLabel, formatFraction, formatPercent, formatPopulation, formatScore, formatTemperature, sourceComponentLabel } from "../lib/format";
+import {
+  evidenceMetricLabel,
+  formatFraction,
+  formatPercent,
+  formatPopulation,
+  formatScore,
+  formatTemperature,
+  sourceComponentLabel,
+} from "../lib/format";
 import { useI18n } from "../i18n/useI18n";
 import type { Locale } from "../i18n/types";
 
@@ -18,12 +26,42 @@ export function evidenceIdsInText(text: string): string[] {
   return [...new Set([...text.matchAll(/\[(E\d+)\]/g)].map((match) => match[1]))];
 }
 
-export function AgentEvidence({ items, citedEvidenceIds = [], onGridClick }: { items: AgentEvidence[]; citedEvidenceIds?: string[]; onGridClick: (gridId: string) => void }) {
+export function AgentEvidence({
+  items,
+  citedEvidenceIds = [],
+  onGridClick,
+}: {
+  items: AgentEvidence[];
+  citedEvidenceIds?: string[];
+  onGridClick: (gridId: string) => void;
+}) {
   const { locale, t } = useI18n();
   if (!items.length) return null;
   const cited = new Set(citedEvidenceIds);
   const citedItems = items.filter((item) => cited.has(item.evidence_id));
   const uncitedItems = items.filter((item) => !cited.has(item.evidence_id));
   const visibleItems = [...citedItems, ...uncitedItems.slice(0, Math.max(0, 12 - citedItems.length))];
-  return <div className="agent-evidence"><div className="agent-evidence-title">{t("evidence.title")}</div><div className="agent-evidence-grid">{visibleItems.map((item) => <button className="agent-evidence-card" key={item.evidence_id} onClick={() => item.grid_id && onGridClick(item.grid_id)} disabled={!item.grid_id} title={item.grid_id ? t("evidence.gridAction") : undefined}><span>{evidenceMetricLabel(item.metric, item.label, locale)} <small>[{item.evidence_id}]</small></span><strong>{valueLabel(item, locale)}</strong><em>{sourceComponentLabel(item.source_component, locale)}</em></button>)}</div></div>;
+  return (
+    <div className="agent-evidence">
+      <div className="agent-evidence-title">{t("evidence.title")}</div>
+      <div className="agent-evidence-grid">
+        {visibleItems.map((item) => (
+          <button
+            type="button"
+            className="agent-evidence-card"
+            key={item.evidence_id}
+            onClick={() => item.grid_id && onGridClick(item.grid_id)}
+            disabled={!item.grid_id}
+            title={item.grid_id ? t("evidence.gridAction") : undefined}
+          >
+            <span>
+              {evidenceMetricLabel(item.metric, item.label, locale)} <small>[{item.evidence_id}]</small>
+            </span>
+            <strong>{valueLabel(item, locale)}</strong>
+            <em>{sourceComponentLabel(item.source_component, locale)}</em>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }

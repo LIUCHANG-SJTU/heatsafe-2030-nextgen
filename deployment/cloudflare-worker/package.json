@@ -1,0 +1,16 @@
+{
+  "name": "heatsafe-2030-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "sync:guard": "node ../../scripts/sync_cloudflare_guard.mjs",
+    "deploy": "npm run sync:guard && npx wrangler deploy",
+    "dry-run": "npm run sync:guard && npx wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250917.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^4.38.0"
+  }
+}

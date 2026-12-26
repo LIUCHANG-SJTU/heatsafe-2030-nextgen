@@ -34,8 +34,8 @@ describe("AgentDrawer streaming contract", () => {
   it("localizes suggestions, context, placeholder, and request locale", async () => {
     localStorage.setItem("heatsafe-locale", "en");
     render(<I18nProvider><AgentDrawer open onClose={vi.fn()} selectedGridId="GRID-1" activeLayer="risk_score" onMapAction={vi.fn()} /></I18nProvider>);
-    expect(screen.getByText("What actions should be prioritized for this grid?")).toBeInTheDocument();
-    expect(screen.getByText("SELECTED GRID")).toBeInTheDocument();
+    expect(screen.getByText("What actions should be prioritized for this cell?")).toBeInTheDocument();
+    expect(screen.getByText("SELECTED CELL")).toBeInTheDocument();
     expect(screen.getByText("Heat Risk")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Ask HeatSafe"), { target: { value: "What should we do?" } });
     fireEvent.click(screen.getByLabelText("Send question"));

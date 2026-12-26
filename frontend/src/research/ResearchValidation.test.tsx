@@ -92,20 +92,20 @@ describe("ResearchValidation page", () => {
     expect(maeTexts.length).toBeGreaterThan(0); // A MAE visible (KPI + chart)
   });
 
-  it("switching year to 2026 shows QC-UNLABELLED pill", async () => {
+  it("switching year to 2026 shows unlabelled quality pill", async () => {
     const user = userEvent.setup();
     renderPage();
     await waitFor(() => expect(screen.getAllByRole("button", { name: /^2026/ }).length).toBeGreaterThan(0));
     await user.click(screen.getAllByRole("button", { name: /^2026/ })[0]);
     await waitFor(() => expect(document.querySelector(".research-pill.qc-bad")).toBeTruthy());
-    expect(document.querySelector(".research-pill.qc-bad")!.textContent).toBe("QC-UNLABELLED");
+    expect(document.querySelector(".research-pill.qc-bad")!.textContent).toBe("待人工核验");
   });
 
   it("failure tab shows August worsening and 46/93 days", async () => {
     const user = userEvent.setup();
     renderPage();
-    await waitFor(() => expect(screen.getByText(/校准失败案例|Calibration Failure/)).toBeInTheDocument());
-    await user.click(screen.getByText(/校准失败案例|Calibration Failure/));
+    await waitFor(() => expect(screen.getByRole("button", { name: /失败案例|Failure Case/ })).toBeInTheDocument());
+    await user.click(screen.getByRole("button", { name: /失败案例|Failure Case/ }));
     expect(await screen.findByText(/2024 UTC 夏季窗口的 93 个本地日中，46 天/)).toBeInTheDocument();
     expect(screen.getByText(/1\.71/)).toBeInTheDocument();
   });
@@ -113,14 +113,14 @@ describe("ResearchValidation page", () => {
   it("evidence tab discloses the known manifest mismatch", async () => {
     const user = userEvent.setup();
     renderPage();
-    await waitFor(() => expect(screen.getByRole("button", { name: /证据与QC|Evidence & QC/ })).toBeInTheDocument());
-    await user.click(screen.getByRole("button", { name: /证据与QC|Evidence & QC/ }));
-    expect(await screen.findByText("seasonal_v1_manifest_mismatch")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("button", { name: /证据核验|Provenance/ })).toBeInTheDocument());
+    await user.click(screen.getByRole("button", { name: /证据核验|Provenance/ }));
+    expect(await screen.findByText(/历史校验清单版本差异|Historical manifest version note/)).toBeInTheDocument();
   });
 
   it("renders contract failure screen on invalid payload", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => ({}) }) as unknown as Response));
     renderPage();
-    expect(await screen.findByText(/契约校验失败|validation failed/i)).toBeInTheDocument();
+    expect(await screen.findByText(/完整性校验未通过|integrity check failed/i)).toBeInTheDocument();
   });
 });

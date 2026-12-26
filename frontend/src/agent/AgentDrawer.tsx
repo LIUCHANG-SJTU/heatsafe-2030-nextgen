@@ -1,15 +1,41 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bot, Send, X } from "lucide-react";
+import { Send, Sparkles, X } from "lucide-react";
 import { streamAgent } from "./agentStream";
 import { getAgentStatus } from "./agentApi";
-import type { AgentContext, AgentEvidence, AgentMapAction, AgentMessage, AgentResponse } from "./types";
-// (AgentContext["planner"] is used for the Heat Action Planner hand-off.)
+import type {
+  AgentContext,
+  AgentEvidence,
+  AgentLiveWeatherContext,
+  AgentMapAction,
+  AgentMessage,
+  AgentResponse,
+  AgentWeightsContext,
+} from "./types";
 import { AgentEvidence as EvidenceCards, evidenceIdsInText } from "./AgentEvidence";
 import { useI18n } from "../i18n/useI18n";
+import { displayGridCode } from "../lib/format";
 
-type Props = { open: boolean; onClose: () => void; selectedGridId: string | null; activeLayer: string; focusedHotspotId?: string | null; onMapAction: (action: AgentMapAction) => void };
+type Props = {
+  open: boolean;
+  onClose: () => void;
+  selectedGridId: string | null;
+  activeLayer: string;
+  focusedHotspotId?: string | null;
+  weightsContext?: AgentWeightsContext | null;
+  liveWeather?: AgentLiveWeatherContext | null;
+  onMapAction: (action: AgentMapAction) => void;
+};
 
-export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focusedHotspotId, onMapAction }: Props) {
+export function AgentDrawer({
+  open,
+  onClose,
+  selectedGridId,
+  activeLayer,
+  focusedHotspotId,
+  weightsContext = null,
+  liveWeather = null,
+  onMapAction,
+}: Props) {
   const { locale, t } = useI18n();
   const [messages, setMessages] = useState<AgentMessage[]>([]);
   const [input, setInput] = useState("");
@@ -18,19 +44,17 @@ export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focuse
   const [draft, setDraft] = useState("");
   const [providerEnabled, setProviderEnabled] = useState(false);
   const previousLocale = useRef(locale);
-  // Heat Action Planner hand-off: the planner dispatches a preset question
-  // plus structured context; the drawer stores both and sends them once
-  // visible. detail may be a legacy plain string or {question, planner}.
   const pendingQuestion = useRef<string | null>(null);
   const pendingPlanner = useRef<{ year: string; window: string; scenario?: string | null } | null>(null);
-  // Planner context persists for the drawer session so follow-up questions
-  // ("what about the early window?") keep routing to the frozen contract.
   const [plannerContext, setPlannerContext] = useState<AgentContext["planner"]>(null);
+
   useEffect(() => {
     const ask = (event: Event) => {
       const detail = (event as CustomEvent).detail;
-      if (typeof detail === "string") { pendingQuestion.current = detail; pendingPlanner.current = null; }
-      else if (detail && typeof detail === "object") {
+      if (typeof detail === "string") {
+        pendingQuestion.current = detail;
+        pendingPlanner.current = null;
+      } else if (detail && typeof detail === "object") {
         pendingQuestion.current = detail.question || null;
         pendingPlanner.current = detail.planner || null;
       }
@@ -38,21 +62,41 @@ export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focuse
     window.addEventListener("heatsafe:agent-question", ask);
     return () => window.removeEventListener("heatsafe:agent-question", ask);
   }, []);
-  useEffect(() => { if (!open) return; getAgentStatus().then((status) => setProviderEnabled(status.enabled)).catch(() => setProviderEnabled(false)); }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    getAgentStatus()
+      .then((status) => setProviderEnabled(Boolean(status.enabled)))
+      .catch(() => setProviderEnabled(false));
+  }, [open]);
+
   useEffect(() => {
     if (previousLocale.current === locale) return;
     previousLocale.current = locale;
     setMessages([{ role: "assistant", content: t("agent.languageChanged") }]);
-    setAnswer(null); setDraft(""); setInput("");
+    setAnswer(null);
+    setDraft("");
+    setInput("");
   }, [locale, t]);
-  const suggestions = useMemo(() => selectedGridId
-    ? [t("agent.suggestionGridAction"), t("agent.suggestionGridWhy"), t("agent.suggestionGridCompare"), t("agent.suggestionEffect")]
-    : [t("agent.suggestionHotspotAction"), t("agent.suggestionHotspots"), t("agent.suggestionQuery"), t("agent.suggestionMethod")], [selectedGridId, t]);
-  // Fire the queued planner question once the drawer is visible. The planner
-  // context is passed DIRECTLY to send — relying on setPlannerContext state
-  // here would race the send (state updates land on the NEXT render, so the
-  // first send went out with planner:null and pure-text routing mis-fired).
-  // send is declared below; the callback only runs after render completes.
+
+  const suggestions = useMemo(
+    () =>
+      selectedGridId
+        ? [
+            t("agent.suggestionGridAction"),
+            t("agent.suggestionGridWhy"),
+            t("agent.suggestionGridCompare"),
+            t("agent.suggestionEffect"),
+          ]
+        : [
+            t("agent.suggestionHotspotAction"),
+            t("agent.suggestionHotspots"),
+            t("agent.suggestionQuery"),
+            t("agent.suggestionMethod"),
+          ],
+    [selectedGridId, t],
+  );
+
   const sendRef = useRef<(text?: string, planner?: AgentContext["planner"]) => Promise<void>>();
   useEffect(() => {
     if (!open) return;
@@ -64,28 +108,153 @@ export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focuse
     if (planner) setPlannerContext(planner);
     void sendRef.current?.(question, planner ?? undefined);
   }, [open]);
+
   if (!open) return null;
+
   const send = async (text = input, plannerOverride?: AgentContext["planner"]) => {
-    const content = text.trim(); if (!content || streaming) return;
+    const content = text.trim();
+    if (!content || streaming) return;
     const next = [...messages, { role: "user" as const, content }].slice(-12);
-    setMessages(next); setInput(""); setAnswer(null); setDraft(""); setStreaming(true);
+    setMessages(next);
+    setInput("");
+    setAnswer(null);
+    setDraft("");
+    setStreaming(true);
     try {
       let tokenStarted = false;
-      const response = await streamAgent(next, { locale, selected_grid_id: selectedGridId, active_layer: activeLayer, focused_hotspot_id: focusedHotspotId, agent_highlighted_grid_ids: [], planner: plannerOverride ?? plannerContext }, (event) => {
-        if (event.type === "status" && !tokenStarted) setDraft(event.data.message);
-        if (event.type === "token") { setDraft((value) => tokenStarted ? value + event.data.text : event.data.text); tokenStarted = true; }
-      });
-      setDraft(""); setAnswer(response); setMessages((current) => [...current, { role: "assistant" as const, content: response.answer }].slice(-12));
+      const response = await streamAgent(
+        next,
+        {
+          locale,
+          selected_grid_id: selectedGridId,
+          active_layer: activeLayer,
+          focused_hotspot_id: focusedHotspotId,
+          agent_highlighted_grid_ids: [],
+          planner: plannerOverride ?? plannerContext,
+          weights: weightsContext,
+          live_weather: liveWeather,
+        },
+        (event) => {
+          if (event.type === "status" && !tokenStarted) setDraft(event.data.message);
+          if (event.type === "token") {
+            setDraft((value) => (tokenStarted ? value + event.data.text : event.data.text));
+            tokenStarted = true;
+          }
+        },
+      );
+      setDraft("");
+      setAnswer(response);
+      setMessages((current) => [...current, { role: "assistant" as const, content: response.answer }].slice(-12));
       response.map_actions.forEach(onMapAction);
-    } catch (error) {
-      // Fail-closed must be VISIBLE: the fallback text goes into the
-      // conversation, not only into an answer object that renders as
-      // evidence cards (which are empty on error). 离线/失败时诚实展示降级文案。
+    } catch {
       const fallback = t("agent.unavailable");
       setMessages((current) => [...current, { role: "assistant" as const, content: fallback }].slice(-12));
-      setAnswer({ request_id: "", answer: fallback, evidence: [], tool_trace: [], map_actions: [], validation: { status: "FAIL", errors: [] }, answer_mode: "DETERMINISTIC_FALLBACK", provider: "error", model: "", latency_ms: 0 });
-    } finally { setStreaming(false); }
+      setAnswer({
+        request_id: "",
+        answer: fallback,
+        evidence: [],
+        tool_trace: [],
+        map_actions: [],
+        validation: { status: "FAIL", errors: [] },
+        answer_mode: "DETERMINISTIC_FALLBACK",
+        provider: "error",
+        model: "",
+        latency_ms: 0,
+      });
+    } finally {
+      setStreaming(false);
+    }
   };
   sendRef.current = send;
-  return <aside className="agent-drawer" role="dialog" aria-label={t("agent.title")}><div className="agent-drawer-header"><div><span className="eyebrow">{t("agent.eyebrow")}</span><h2><Bot size={19} />{t("agent.title")}</h2><span className="agent-badge">{providerEnabled ? t("agent.realProvider") : t("agent.fallbackProvider")}</span></div><button className="icon-button" aria-label={t("agent.close")} onClick={onClose}><X size={18} /></button></div><div className="agent-context"><span>{t("agent.selectedGrid")}<b>{selectedGridId || t("agent.noGrid")}</b></span><span>{t("agent.layer")}<b>{t(`layers.${activeLayer}` as Parameters<typeof t>[0])}</b></span></div><div className="agent-suggestions">{suggestions.map((suggestion) => <button key={suggestion} onClick={() => send(suggestion)} disabled={streaming}>{suggestion}</button>)}</div><div className="agent-conversation">{messages.map((message, index) => <div className={`agent-message ${message.role}`} key={`${message.role}-${index}`}>{message.content}</div>)}{streaming && <div className="agent-message assistant" role="status">{draft || t("agent.loading")}</div>}{answer && !streaming && <EvidenceCards items={answer.evidence as AgentEvidence[]} citedEvidenceIds={evidenceIdsInText(answer.answer)} onGridClick={(id) => onMapAction({ action: "select_grid", grid_ids: [id] })} />}</div><form className="agent-composer" onSubmit={(event) => { event.preventDefault(); void send(); }}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder={t("agent.placeholder")} aria-label={t("agent.ask")} maxLength={4000} /><button type="submit" aria-label={t("agent.send")} disabled={!input.trim() || streaming}><Send size={17} /></button></form><button className="agent-clear" onClick={() => { setMessages([]); setAnswer(null); setDraft(""); }}>{t("agent.clear")}</button></aside>;
+
+  const activeProviderLabel =
+    answer?.answer_mode === "PROVIDER_GROUNDED" || providerEnabled
+      ? t("agent.realProvider")
+      : t("agent.fallbackProvider");
+
+  return (
+    <aside className="agent-drawer" role="dialog" aria-label={t("agent.title")}>
+      <div className="agent-drawer-header">
+        <div>
+          <h2>
+            <Sparkles size={18} aria-hidden="true" />
+            {t("agent.title")}
+          </h2>
+          <span className="agent-badge">{activeProviderLabel}</span>
+        </div>
+        <button type="button" className="icon-button" aria-label={t("agent.close")} onClick={onClose}>
+          <X size={18} />
+        </button>
+      </div>
+
+      <div className="agent-context">
+        <span>
+          {t("agent.selectedGrid")}
+          <b title={selectedGridId || undefined}>{selectedGridId ? displayGridCode(selectedGridId) : t("agent.noGrid")}</b>
+        </span>
+        <span>
+          {t("agent.layer")}
+          <b>{t(`layers.${activeLayer}` as Parameters<typeof t>[0])}</b>
+        </span>
+      </div>
+
+      <div className="agent-suggestions">
+        {suggestions.map((suggestion) => (
+          <button key={suggestion} type="button" onClick={() => send(suggestion)} disabled={streaming}>
+            {suggestion}
+          </button>
+        ))}
+      </div>
+
+      <div className="agent-conversation">
+        {messages.map((message, index) => (
+          <div className={`agent-message ${message.role}`} key={`${message.role}-${index}`}>
+            {message.content}
+          </div>
+        ))}
+        {streaming && (
+          <div className="agent-message assistant" role="status">
+            {draft || t("agent.loading")}
+          </div>
+        )}
+        {answer && !streaming && (
+          <EvidenceCards
+            items={answer.evidence as AgentEvidence[]}
+            citedEvidenceIds={evidenceIdsInText(answer.answer)}
+            onGridClick={(id) => onMapAction({ action: "select_grid", grid_ids: [id] })}
+          />
+        )}
+      </div>
+
+      <form
+        className="agent-composer"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void send();
+        }}
+      >
+        <input
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          placeholder={t("agent.placeholder")}
+          aria-label={t("agent.ask")}
+          maxLength={4000}
+        />
+        <button type="submit" aria-label={t("agent.send")} disabled={!input.trim() || streaming}>
+          <Send size={17} />
+        </button>
+      </form>
+      <button
+        type="button"
+        className="agent-clear"
+        onClick={() => {
+          setMessages([]);
+          setAnswer(null);
+          setDraft("");
+        }}
+      >
+        {t("agent.clear")}
+      </button>
+    </aside>
+  );
 }

@@ -1,5 +1,5 @@
 // Heat Action Planner — deterministic computation over the FROZEN research
-// artifact (research_dashboard_v1_1.json → occupational section).
+// artifact (calibration.json → occupational section).
 // 高温行动规划器 — 全部计算只读冻结科研制品的 occupational 段；
 // 没有实时数据、没有预报、没有 WBGT；缺数据时必须诚实显示不可用。
 //

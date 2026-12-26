@@ -100,8 +100,8 @@ describe("buildPlannerView", () => {
 describe("frozen artifact integration", () => {
   // Guard against contract drift: the planner must keep working against the
   // actual shipped research artifact, not only the inline fixture.
-  it("builds a complete 2025 afternoon view from the real research_dashboard_v1_1.json", () => {
-    const artifact = JSON.parse(readFileSync(resolve(__dirname, "../../public/research/research_dashboard_v1_1.json"), "utf8"));
+  it("builds a complete 2025 afternoon view from the real calibration.json", () => {
+    const artifact = JSON.parse(readFileSync(resolve(__dirname, "../../public/research/calibration.json"), "utf8"));
     const contract = asOccupational(artifact.occupational);
     expect(contract).not.toBeNull();
     const view = buildPlannerView(contract!, "2025", "afternoon");

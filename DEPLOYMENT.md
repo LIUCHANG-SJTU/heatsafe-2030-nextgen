@@ -1,94 +1,89 @@
-# HeatSafe 2030 Deployment
+# HeatSafe 2030 · Deployment Guide
 
-## Recommended architecture
+## Production Architecture
 
-Deploy the repository root `Dockerfile` as one stateless service. FastAPI serves
-both `/api/v1/...` and the production React build, so the public application uses
-one origin and does not require cross-origin access.
+HeatSafe 2030 runs on **Cloudflare Workers + Pages** as a single unified, zero-database edge deployment:
 
-```text
-Internet -> Cloudflare DNS/HTTPS -> container host -> FastAPI + React
-                                             -> frozen local artifacts
-                                             -> optional GLM provider
+```mermaid
+flowchart LR
+  User["Browser / Municipal Client"] --> Pages["Cloudflare Pages<br/>(heatsafe-2030.pages.dev)"]
+  Pages -- "Service Binding: HEATSAFE<br/>(/health, /api/*)" --> Worker["Cloudflare Worker<br/>(heatsafe-2030.cyrus-ai-lab.workers.dev)"]
+  Worker --> Data["Bundled Open Spatial Archive<br/>(400 × 250 m cells)"]
+  Worker --> Assets["Static Calibration Archive<br/>(/research/calibration.json)"]
+  Worker --> LLM["Dual-Protocol LLM Gateway<br/>(Anthropic Messages / OpenAI Chat)"]
+  User -. "Direct public telemetry" .-> Meteo["Open-Meteo Live Feed"]
 ```
 
-No database is needed: the competition service is read-only, has no accounts or
-collaborative writes, and does not require persistent chat sessions.
+- **Frontend (Pages)**: Serves the production React + MapLibre GL bundle (`deployment/pages-frontdoor/public/`, built from `frontend/dist/`) with `_routes.json` routing `/health` and `/api/*` directly to the Worker via Service Binding `HEATSAFE`.
+- **Backend (Worker)**: `deployment/cloudflare-worker/` exposes REST/GeoJSON endpoints, the server-side policy simulator (`POST /api/simulate`), and the dual-engine grounded decision agent with a hard numeric-consistency gate.
+- **Observability**: `observability.enabled` and `traces.enabled` are turned on in `wrangler.jsonc`, emitting structured JSON request logs with `x-request-id`.
+- **Secrets**: Upstream LLM credentials are stored exclusively as encrypted Cloudflare Worker secrets — never in Git or frontend bundles.
 
-## Build and run
+## Live Endpoints
+
+| Surface | URL |
+| :--- | :--- |
+| Public web platform | https://heatsafe-2030.pages.dev/ |
+| Research Validation Studio | https://heatsafe-2030.pages.dev/#/research/validation |
+| Worker API origin | https://heatsafe-2030.cyrus-ai-lab.workers.dev |
+| Health check | `GET /health` |
+| Machine-readable capabilities | `GET /api/capabilities` |
+| Study summary | `GET /api/summary` |
+| 250 m grid GeoJSON | `GET /api/grids` |
+| Single-cell diagnostics | `GET /api/grids/:id` |
+| Cell & hotspot action plans | `GET /api/actions/grid/:id` · `GET /api/actions/hotspots` |
+| Policy weight simulation | `POST /api/simulate` |
+| GeoJSON export | `GET /api/export/geojson` |
+| Decision agent | `GET /api/agent/status` · `POST /api/agent/query` · `POST /api/agent/stream` |
+
+## Deploy to Cloudflare
 
 ```bash
-docker build -t heatsafe-2030:competition .
-docker run --rm -p 8010:8010 --env-file deployment/.env heatsafe-2030:competition
+# 1. Verify tests & build frontend
+cd frontend
+npm ci
+npm test
+npm run build
+
+# 2. Sync guard & verify Worker bundle
+cd ../deployment/cloudflare-worker
+npm ci
+npm run sync:guard
+npm run typecheck
+npm run dry-run
+
+# 3. Configure encrypted secrets (one-time)
+npx wrangler secret put HEATSAFE_LLM_API_KEY
+npx wrangler secret put HEATSAFE_LLM_BASE_URL
+npx wrangler secret put HEATSAFE_LLM_MODEL
+npx wrangler secret put HEATSAFE_LLM_PROTOCOL
+
+# 4. Deploy Worker
+npm run deploy
+
+# 5. Stage frontend dist and deploy Pages frontdoor
+cd ../pages-frontdoor
+# Copy ../../frontend/dist/* into ./public/ (preserving ./public/_routes.json)
+../cloudflare-worker/node_modules/.bin/wrangler pages deploy public \
+  --project-name heatsafe-2030 --branch main
 ```
 
-Copy `deployment/.env.example` to a host-managed secret configuration. Do not add
-the resulting file to Git or to the competition ZIP.
+See [deployment/cloudflare/README_DEPLOY.md](deployment/cloudflare/README_DEPLOY.md) for account-switching and secret-rotation details.
 
-Verify these paths after deployment:
+## Optional Container Fallback
 
-```text
-GET  /health
-GET  /api/v1/demo
-GET  /api/v1/demo/grids
-GET  /api/v1/agent/status
-POST /api/v1/agent/query
-POST /api/v1/agent/stream
-GET  /api/v1/actions/grid/{grid_id}
-GET  /api/v1/actions/hotspots
+A standalone FastAPI + React container build remains available via the root `Dockerfile`:
+
+```bash
+docker build -t heatsafe-2030 .
+docker run --rm -p 8010:8010 --env-file deployment/.env heatsafe-2030
 ```
 
-The application does not expose `/api/v1/grids`; the current, tested route is
-`/api/v1/demo/grids`.
+## Production Verification Checklist
 
-## Hosting choices
-
-Use any persistent container host such as Railway, Render, Fly.io, Cloud Run, or
-a VPS. Configure its health check as `/health`, expose the platform-provided
-`PORT`, and store the GLM API key in the platform secret manager.
-
-### Render Web Service
-
-The Render Dashboard values are:
-
-```text
-Service type: Web Service
-Runtime: Docker
-Dockerfile path: ./Dockerfile
-Health check path: /health
-Persistent disk: none
-Database: none
-```
-
-Connect the private GitHub repository and select the reviewed deployment branch.
-Render builds the root Dockerfile and injects `PORT`; no port value should be
-hard-coded in the service settings. Add the optional Agent variables as Render
-Secrets, especially `HEATSAFE_AGENT_API_KEY`. A `render.yaml` was intentionally
-not added because the dashboard configuration is sufficient and its Blueprint
-schema was not needed for this single service.
-
-Cloudflare can provide the custom domain, HTTPS, Web Application Firewall and
-per-IP rate limiting. A Cloudflare Tunnel is suitable when the container runs on
-a persistent VPS. Do not make the competition URL depend on a personal laptop
-remaining online.
-
-Do not port this backend to Cloudflare Python Workers for the submission. The
-existing container is the verified deployment boundary and avoids introducing a
-new Python/Wasm compatibility surface.
-
-## GitHub and competition delivery
-
-GitHub remains source control, preferably as a private repository. Freeze a
-submission commit or tag, then build the clean source snapshot with
-`scripts/build_submission_rehearsal.py`. Judges should receive the ZIP and a
-working URL; they should not need Git history or a repository account.
-
-## Production checklist
-
-- Keep the provider key server-side.
-- Restrict direct access to the origin when Cloudflare proxies the service.
-- Configure an Agent rate limit at the edge.
-- Keep one warm instance during judging to avoid cold-start delays.
-- Confirm SSE is not buffered by the hosting proxy.
-- Verify Chinese and English queries from an external network.
-- Rehearse deterministic fallback by temporarily omitting the provider variables.
+- Confirm `/health` returns `{"status":"ok","llm_enabled":true,...}`.
+- Confirm `/api/capabilities`, `/api/summary`, and `/api/grids` respond `200` with clean JSON.
+- Confirm `POST /api/simulate` returns `spearman_rho`, `top10_overlap`, and ranked cells (and `422` on malformed JSON).
+- Confirm `POST /api/agent/query` passes numeric validation (`PASS`) and deterministically refuses injection/fabrication prompts.
+- Confirm `POST /api/agent/stream` emits SSE frames ending with `event: done`.
+- Confirm zero API keys exist in tracked files (`git grep` check).

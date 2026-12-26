@@ -5,7 +5,7 @@ const base = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 export type AgentStreamEvent = { type: "request" | "status" | "tool" | "evidence" | "token" | "done" | "error"; data: any };
 
 export async function streamAgent(messages: AgentMessage[], context: AgentContext, onEvent: (event: AgentStreamEvent) => void, signal?: AbortSignal): Promise<AgentResponse> {
-  const response = await fetch(`${base}/api/v1/agent/stream`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "text/event-stream" }, body: JSON.stringify({ messages, context }), signal });
+  const response = await fetch(`${base}/api/agent/stream`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "text/event-stream" }, body: JSON.stringify({ messages, context }), signal });
   if (!response.ok || !response.body) throw new Error(`Agent stream failed (${response.status})`);
   const reader = response.body.getReader();
   const decoder = new TextDecoder();

@@ -87,7 +87,7 @@ describe("ActionPlanPanel", () => {
 
   it("renders bounded loading and error states", () => {
     const { rerender } = renderPanel(<ActionPlanPanel plan={null} loading />);
-    expect(screen.getByText("正在读取行动优先级…")).toBeInTheDocument();
+    expect(screen.getByText("正在载入行动建议…")).toBeInTheDocument();
     rerender(<I18nProvider><ActionPlanPanel plan={null} error="Action plan unavailable" /></I18nProvider>);
     expect(screen.getByText("行动建议暂不可用")).toBeInTheDocument();
   });

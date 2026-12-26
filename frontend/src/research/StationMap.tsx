@@ -1,6 +1,6 @@
 // Phase 2.6 — spatial provenance mini-map: GHCNh station, ERA5-Land grid
 // point, and the frozen AOI rectangle. Coordinates come exclusively from
-// the research_dashboard_v1 contract (no hand-typed geography).
+// the calibration research contract (no hand-typed geography).
 import { useEffect, useRef } from "react";
 import maplibregl from "maplibre-gl";
 import type { SpatialInfo } from "./types";

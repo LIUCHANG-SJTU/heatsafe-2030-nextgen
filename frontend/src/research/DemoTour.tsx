@@ -1,12 +1,12 @@
-// Phase 2.7 Task G — evaluator demo tour. Non-intrusive: a single
-// position-fixed card with step/next/prev/skip; every step links to a
-// REAL implemented view. No fabricated predictions — each step's copy
-// states what the data actually shows.
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { useI18n } from "../i18n/useI18n";
 
-interface Step { zh: string; en: string; go: () => void }
+interface Step {
+  zh: string;
+  en: string;
+  go: () => void;
+}
 
 export function DemoTour() {
   const { locale } = useI18n();
@@ -14,50 +14,124 @@ export function DemoTour() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    // Phase 2.7 visual pass: the tour NEVER auto-expands — first-time
-    // visitors see only the small "Demo Tour" entry pill, so the page is
-    // never dimmed or covered on arrival.
     const dismissed = window.localStorage.getItem("heatsafe-tour-done") === "1";
     if (dismissed) setOpen(false);
   }, []);
 
-  const close = () => { setOpen(false); window.localStorage.setItem("heatsafe-tour-done", "1"); };
+  const close = () => {
+    setOpen(false);
+    window.localStorage.setItem("heatsafe-tour-done", "1");
+  };
+
+  const scrollTo = (id: string) => {
+    window.location.hash = "";
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 60);
+  };
+
   const steps: Step[] = [
-    { zh: "城市高温问题与真实数据：本平台全部基于公开可溯源数据（WorldPop / Landsat / Sentinel-2 / ERA5-Land / GHCNh）。", en: "Urban heat, real data only: WorldPop, Landsat, Sentinel-2, ERA5-Land, GHCNh — every number traceable.", go: () => { window.location.hash = ""; } },
-    { zh: "杭州 5×5 km 研究区：400 个 250 m 格网，315 个可分析陆地 + 85 个水域排除。", en: "Hangzhou 5×5 km AOI: 400 grids of 250 m — 315 analyzable land, 85 water-excluded.", go: () => { window.location.hash = ""; } },
-    { zh: "点击任一高风险格网查看详情（默认选中风险第一名 R16-C13）。", en: "Click any high-risk grid (top-1 R16-C13 selected by default).", go: () => { window.location.hash = ""; window.dispatchEvent(new CustomEvent("tour:focus-map")); } },
-    { zh: "评分构成与 Evidence：H/E/V/A 四维贡献点与数据来源在右侧面板可查。", en: "Score contributions (H/E/V/A) and Evidence are in the side panel.", go: () => { window.location.hash = ""; } },
-    { zh: "进入科研验证工作台：2023–2026 四年观测 × ERA5-Land。", en: "Enter the Research Validation Studio: 2023–2026 observations × ERA5-Land.", go: () => { window.location.hash = "#/research/validation"; } },
-    { zh: "校准改善：2023 训练的常数偏差使 2025/2026 完整夏季 MAE 下降约 35%（1.66→1.07 / 1.65→1.06）。", en: "Calibration gain: a 2023-trained constant bias cuts full-summer MAE ~35% on 2025/2026 (1.66→1.07 / 1.65→1.06).", go: () => { window.location.hash = "#/research/validation"; } },
-    { zh: "失败案例同级展示：2024 年 8 月校准后 MAE 反升（1.22→1.71），46/93 天变差。", en: "Failure shown as first-class: Aug 2024 worsens after calibration (1.22→1.71), 46/93 days worse.", go: () => { window.location.hash = "#/research/validation"; } },
-    { zh: "空间边界：结论仅适用于萧山机场站与其 4.38 km 的 ERA5 格点，不可外推城区。", en: "Spatial boundary: results apply ONLY to the airport station and its 4.38 km grid cell — not the urban area.", go: () => { window.location.hash = "#/research/validation"; } },
-    { zh: "职业作业时段：研究情景，仅有环境气温分布；无个体暴露、无 WBGT、无健康结局。", en: "Work-window analysis: research scenario, ambient temperature only — no WBGT, no health outcomes.", go: () => { window.location.hash = "#/research/validation"; } },
-    { zh: "治理价值：确定性 Agent、九项只读工具、fail-closed 证据校验——下一步是城区独立站点验证。", en: "Governance: deterministic agent, nine read-only tools, fail-closed evidence. Next: an independent urban station.", go: () => { window.location.hash = ""; } },
+    {
+      zh: "融合公开多源数据：Landsat 9 热红外、Sentinel-2 光学植被、WorldPop 2026 人口结构、ERA5-Land 与地面实测站点。",
+      en: "Grounded in open sources: Landsat 9 thermal, Sentinel-2 canopy, WorldPop 2026 demographics, ERA5-Land, and ground station records.",
+      go: () => {
+        window.location.hash = "";
+      },
+    },
+    {
+      zh: "5×5 km 空间地图：400 个 250 m 格网（315 陆地可分析，85 水域排除），右上角提供独立实时气象。",
+      en: "Hangzhou Xiaoshan 5×5 km atlas: 400 cells of 250 m (315 land, 85 excluded water), paired with an independent live weather feed.",
+      go: () => scrollTo("map"),
+    },
+    {
+      zh: "多元人群权重推演：一键切换银发关怀、童护友好、通勤劳动者或城市更新视角，实时查看地图重绘与热点排序敏感度。",
+      en: "Policy Weight Lab: switch between Senior Care, Child Zones, Commuters, and Urban Canopy to watch rankings update live with Spearman ρ stability.",
+      go: () => scrollTo("simulator"),
+    },
+    {
+      zh: "城市结构解析：绿地覆盖率与地表温度（LST）散点回归，点击任一圆点即可在地图定位对应街区。",
+      en: "Urban Form diagnostics: green cover vs surface temperature across all 315 land cells. Click any dot to focus it on the map.",
+      go: () => scrollTo("structure"),
+    },
+    {
+      zh: "高温行动规划：覆盖施工、配送、职场通勤、赛事与校园训练，对比四个实测北京时间窗口并可一键导出精美行动简报。",
+      en: "Heat Action Planner: compares four observed Beijing-time windows across construction, delivery, commuting, events, and youth training.",
+      go: () => scrollTo("planner"),
+    },
+    {
+      zh: "科研验证工作台：公开四年跨年校准增益（约 35% MAE 下降），也坦诚呈现 2024 年 8 月负迁移失败案例与空间边界。",
+      en: "Research Validation Studio: shares ~35% cross-year calibration gains alongside the honest August 2024 negative-transfer failure.",
+      go: () => {
+        window.location.hash = "#/research/validation";
+      },
+    },
+    {
+      zh: "双引擎循证助手：确定性科学引擎产出全部数值与依据，大语言模型在严格数值一致性校验下提供清晰解读。",
+      en: "Dual-engine AI Agent: deterministic tools supply every number and citation while the LLM interprets results under a hard numeric gate.",
+      go: () => {
+        window.location.hash = "";
+        window.dispatchEvent(new CustomEvent("heatsafe:open-agent"));
+      },
+    },
   ];
+
+  useEffect(() => {
+    const onOpen = () => {
+      setStep(0);
+      setOpen(true);
+    };
+    window.addEventListener("heatsafe:open-tour", onOpen);
+    return () => window.removeEventListener("heatsafe:open-tour", onOpen);
+  }, []);
+
   if (!open) {
-    return (
-      <button className="tour-reopen" onClick={() => { setStep(0); setOpen(true); }} aria-label="Demo Tour">
-        {locale === "zh-CN" ? "演示导览" : "Demo Tour"}
-      </button>
-    );
+    return null;
   }
+
   const current = steps[step];
   const text = locale === "zh-CN" ? current.zh : current.en;
   return (
-    <aside className="tour-card" role="dialog" aria-label={locale === "zh-CN" ? "演示导览" : "Demo tour"} aria-live="polite">
+    <aside
+      className="tour-card"
+      role="dialog"
+      aria-label={locale === "zh-CN" ? "快速导览" : "Guided tour"}
+      aria-live="polite"
+    >
       <div className="tour-head">
-        <span className="tour-step">{step + 1} / {steps.length}</span>
-        <button className="tour-close" onClick={close} aria-label={locale === "zh-CN" ? "退出导览" : "Exit tour"}><X size={14} /></button>
+        <span className="tour-step">
+          {step + 1} / {steps.length}
+        </span>
+        <button
+          type="button"
+          className="tour-close"
+          onClick={close}
+          aria-label={locale === "zh-CN" ? "退出导览" : "Exit tour"}
+        >
+          <X size={15} />
+        </button>
       </div>
       <p className="tour-text">{text}</p>
       <div className="tour-actions">
-        <button onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>{locale === "zh-CN" ? "上一步" : "Prev"}</button>
+        <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
+          {locale === "zh-CN" ? "上一步" : "Prev"}
+        </button>
         {step < steps.length - 1 ? (
-          <button className="tour-primary" onClick={() => { current.go(); setStep((s) => s + 1); }}>{locale === "zh-CN" ? "下一步" : "Next"}</button>
+          <button
+            type="button"
+            className="tour-primary"
+            onClick={() => {
+              current.go();
+              setStep((s) => s + 1);
+            }}
+          >
+            {locale === "zh-CN" ? "下一步" : "Next"}
+          </button>
         ) : (
-          <button className="tour-primary" onClick={close}>{locale === "zh-CN" ? "完成" : "Done"}</button>
+          <button type="button" className="tour-primary" onClick={close}>
+            {locale === "zh-CN" ? "完成" : "Done"}
+          </button>
         )}
-        <button onClick={close}>{locale === "zh-CN" ? "跳过" : "Skip"}</button>
+        <button type="button" onClick={close}>
+          {locale === "zh-CN" ? "跳过" : "Skip"}
+        </button>
       </div>
     </aside>
   );

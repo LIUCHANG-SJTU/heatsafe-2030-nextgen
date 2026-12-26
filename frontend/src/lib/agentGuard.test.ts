@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { classifyIntent, guardAgentQuery, explainGridResponse, plannerWindowResponse } from "./agentGuard";
 
 // The real frozen research artifact — planner answers must quote it exactly.
-const RESEARCH = JSON.parse(readFileSync(resolve(__dirname, "../../public/research/research_dashboard_v1_1.json"), "utf8"));
+const RESEARCH = JSON.parse(readFileSync(resolve(__dirname, "../../public/research/calibration.json"), "utf8"));
 
 // A realistic DemoGridDetail for the top-risk grid (from the live API shape).
 const TOP_GRID = {
@@ -86,7 +86,7 @@ describe("explain_grid answers the SELECTED grid (V4.0 bug #2 fix)", () => {
   });
   it("answers in Chinese under locale=zh-CN (V4.0 bug #3 fix)", async () => {
     const res = (await ask("这个格网为什么风险高？", { locale: "zh-CN", selected_grid_id: TOP_GRID.grid_id }))!;
-    expect(res.answer).toContain("格网 M4B-R");
+    expect(res.answer).toContain("街区 R16-C13");
     expect(res.answer).toContain("主导驱动项是热危险度");
     expect(res.answer).toContain("相对空间风险");
     expect(res.answer).not.toMatch(/dominant driver|relative risk of/);
@@ -197,7 +197,7 @@ describe("dual-engine LLM interpretation layer (V4.2)", () => {
     ],
     tool_trace: [{ tool_name: "explain_risk", status: "completed", duration_ms: 0, result_count: 1 }],
     map_actions: [], validation: { status: "PASS", errors: [] },
-    answer_mode: "DETERMINISTIC_FALLBACK", provider: "deterministic", model: "intent-guard-v2", latency_ms: 0,
+    answer_mode: "DETERMINISTIC_FALLBACK", provider: "deterministic", model: "intent-guard", latency_ms: 0,
   };
   const llm = (blocks: any[], ok = true) => ({
     apiKey: "k", baseUrl: "https://relay.test",
@@ -251,5 +251,66 @@ describe("dual-engine LLM interpretation layer (V4.2)", () => {
       deps, { passthrough: async () => deterministic, llm: llm([{ type: "text", text: "Paris will be sunny." }]) });
     expect(res!.answer).toMatch(/outside HeatSafe's data coverage/);
     expect(res!.provider).toBe("deterministic");
+  });
+  it("answers live temperature honestly when context.live_weather is supplied", async () => {
+    const res = await guardAgentQuery(
+      {
+        messages: [{ role: "user", content: "现在杭州实时气温是多少？" }],
+        context: {
+          locale: "zh-CN",
+          live_weather: {
+            temperature_c: 29.4,
+            apparent_temperature_c: 31.2,
+            relative_humidity_pct: 62,
+            wind_speed_kmh: 9.8,
+            uv_index: 3.1,
+            observed_at: "2026-07-31T14:00",
+            peak_next_24h_c: 33.0,
+            peak_hour_label: "15:00",
+            source: "Open-Meteo",
+          },
+        },
+      },
+      deps,
+    );
+    expect(res!.answer).toContain("29.4°C");
+    expect(res!.answer).toContain("Open-Meteo");
+    expect(res!.evidence.length).toBeGreaterThanOrEqual(4);
+  });
+  it("explains active Policy Lab weights when context.weights is present", async () => {
+    const res = await guardAgentQuery(
+      {
+        messages: [{ role: "user", content: "How do priorities shift for seniors vs commuters?" }],
+        context: {
+          locale: "en",
+          weights: { persona: "seniors", hazard: 28, exposure: 18, vulnerability: 36, adaptive: 18, spearman_rho: 0.912, top10_overlap: 7 },
+        },
+      },
+      deps,
+    );
+    expect(res!.answer).toContain("Senior Care");
+    expect(res!.answer).toContain("0.912");
+    expect(res!.answer).toContain("7/10");
+  });
+  it("allows LLM replies citing clean short cell codes like R16-C13 without false rejection", async () => {
+    const res = await askOpen(llm([{ type: "text", text: "Cell R16-C13 carries a relative risk of 90.2 [E1], with hazard at 36.1 points [E2] and 1389 residents [E3]." }]));
+    expect(res!.answer_mode).toBe("PROVIDER_GROUNDED");
+  });
+  it("supports OpenAI-compatible protocol cleanly", async () => {
+    const res = await askOpen({
+      protocol: "openai",
+      apiKey: "k",
+      baseUrl: "https://relay.test/v1",
+      model: "glm-5.3-flash",
+      fetchImpl: (async () => ({
+        ok: true,
+        json: async () => ({
+          model: "glm-5.3-flash",
+          choices: [{ message: { content: "Grid G1 reaches 90.2 [E1] with hazard 36.1 [E2] across 1389 residents [E3]." } }],
+        }),
+      })) as unknown as typeof fetch,
+    });
+    expect(res!.answer_mode).toBe("PROVIDER_GROUNDED");
+    expect(res!.provider).toBe("llm");
   });
 });

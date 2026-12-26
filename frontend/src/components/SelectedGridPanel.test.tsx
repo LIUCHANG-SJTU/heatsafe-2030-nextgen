@@ -17,11 +17,11 @@ describe("SelectedGridPanel", () => {
   it("renders water risk as N/A rather than zero", () => {
     render(<I18nProvider><SelectedGridPanel grid={waterGrid} /></I18nProvider>);
     expect(screen.getByText("N/A")).toBeInTheDocument();
-    expect(screen.getByText(/水域占比/)).toBeInTheDocument();
+    expect(screen.getAllByText(/水体占比/).length).toBeGreaterThan(0);
   });
   it("keeps risk details visible when the action request fails", () => {
     render(<I18nProvider><SelectedGridPanel grid={landGrid} actionPlan={null} actionError="Action plan unavailable" /></I18nProvider>);
-    expect(screen.getByText("相对风险")).toBeInTheDocument();
+    expect(screen.getByText("区域分位")).toBeInTheDocument();
     expect(screen.getByText("90.2")).toBeInTheDocument();
     expect(screen.getByText("行动建议暂不可用")).toBeInTheDocument();
   });
@@ -36,6 +36,6 @@ describe("SelectedGridPanel", () => {
   it("localizes the action shortcut in English", () => {
     localStorage.setItem("heatsafe-locale", "en");
     render(<I18nProvider><SelectedGridPanel grid={landGrid} actionPlan={actionPlan} /></I18nProvider>);
-    expect(screen.getByRole("button", { name: "View Priority Actions" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "View priority actions" })).toBeInTheDocument();
   });
 });

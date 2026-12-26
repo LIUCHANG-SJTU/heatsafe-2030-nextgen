@@ -1,120 +1,184 @@
-# HeatSafe 2030
-
-**Evidence-driven Climate Intelligence Platform**
-
-*An evidence-grounded AI platform for urban heat-risk intelligence, spatial analysis, and actionable climate adaptation planning.*
-
-Live deployment: <https://heatsafe-2030.pages.dev/> · Research Validation Studio: `/#/research/validation`
+<div align="center">
+  <img src="frontend/public/brand/logo.svg" alt="HeatSafe 2030 Logo" width="88" />
+  <h1>HeatSafe 2030 · 热韧智行</h1>
+  <p><strong>Evidence-Driven Urban Heat Resilience &amp; Decision Intelligence</strong><br />循证城市高温韧性诊断、多元人群政策推演与实时热环境监测平台</p>
+  <p>
+    <a href="https://heatsafe-2030.pages.dev/">Live Platform</a> ·
+    <a href="https://heatsafe-2030.pages.dev/#/research/validation">Research Validation</a> ·
+    <a href="https://heatsafe-2030.cyrus-ai-lab.workers.dev/api/capabilities">Open API Spec</a> ·
+    <a href="DEPLOYMENT.md">Deployment Guide</a>
+  </p>
+</div>
 
 ---
 
-## 1. Overview
+## Why HeatSafe 2030 (First Principles)
 
-HeatSafe 2030 is a production-deployed climate intelligence platform that turns public Earth-observation data, station observations, and reanalysis records into explained, evidence-bound decisions for one real 5 km × 5 km urban analysis area in Hangzhou (Xiaoshan, China).
+Urban heat management fails when cities treat temperature as a single city-wide number, hide model uncertainty, or let unverified chatbots improvise policy advice. **From first principles**, trustworthy heat governance requires four non-negotiable properties:
 
-The platform is built on one engineering thesis: **climate decisions deserve evidence, and trust is engineered, not asserted.** Every number shown in the interface must exist in a frozen, contract-validated data artifact; every AI answer must trace to verifiable records; every claim of capability is paired with a statement of its boundary — including published negative results.
+| Industry Pain Point | How HeatSafe 2030 Solves It |
+| :--- | :--- |
+| **Averages hide micro-inequity** | 250 m spatial grid separating **seniors (65+)**, **children (0–14)**, **working-age commuters (15–64 proxy)**, and impervious vs. vegetated cells — never one blunt citywide average. |
+| **Black-box risk weights** | **Policy Weight & Equity Lab** exposes every weight interactively, repainting the map live and computing **Spearman ρ**, Top-10 overlap, and exposed-population deltas via both UI and `POST /api/simulate`. |
+| **AI hallucinations in public policy** | **Dual-Engine Grounded Agent**: deterministic tools own every number and `[E#]` citation; `glm-5.3-flash` only synthesizes verified results under a hard numeric-consistency gate, while safety/injection/fabrication queries refuse deterministically. |
+| **Cherry-picked validation** | **Research Validation Studio** publishes 2025/2026 held-out calibration gains (~35% MAE reduction) **alongside the August 2024 negative-transfer failure**, bootstrap CIs, and time-zone corrections. |
 
-## 2. Capabilities
+> **Engineering rule:** Every displayed risk score traces to public Earth-observation data, every live weather reading stays isolated from the frozen archive, and every AI sentence passes programmatic numeric verification.
 
-| Module | Function |
-| --- | --- |
-| **Urban Heat Command Center** | A 400-grid map at 250 m resolution built from Landsat 9 thermal imagery, Sentinel-2 optical observations, and WorldPop 2026 demographics. Nine switchable analytical layers; per-grid diagnosis decomposed into hazard, exposure, vulnerability, and adaptive-capacity gap; priority actions bound to WHO and UN-Habitat public guidance. |
-| **Heat Action Planner** | Deterministic work-window planning from frozen station observations (2023–2026 summers): window ranking, day-paired contrasts, historically cooler alternatives, and explicit boundaries — no WBGT, no forecasts, site-specific. Exports a self-contained Heat Action Brief. |
-| **HeatSafe Copilot** | A dual-engine decision assistant: a deterministic engine produces every number and evidence item; an LLM layer only interprets verified results under a numeric-consistency gate and is refused the safety-critical paths. Out-of-domain questions, real-time requests, data-mutation instructions, and credential fishing are refused with coverage statements. |
-| **Research Validation Studio** | The four-year GHCNh × ERA5-Land hourly calibration study behind the product: model comparison, bootstrap confidence intervals, day/night error structure, and the disclosed 2024 negative-transfer failure. |
+<p align="center">
+  <a href="LICENSE">MIT License</a> ·
+  <a href="SECURITY.md">Security Policy</a> ·
+  <a href=".github/workflows/ci.yml">CI Pipeline</a>
+</p>
 
-## 3. Who it serves
+---
 
-- **City resilience and public-health officers** — a defensible, decomposable heat-risk picture with provenance on every figure.
-- **Outdoor-work organizers and safety supervisors** (construction, delivery, events, training) — historical work-window evidence for scheduling, with boundaries stated in the same breath as the numbers.
-- **Researchers and students** — a reproducible calibration study, frozen data contracts, and an honest failure case as teaching material.
-- **Residents planning outdoor activity** — relative heat-risk context for one analyzed area, with clear statements of what the platform does not know.
+## Core Capabilities
 
-## 4. Research use and reproducibility
+| Module | What It Solves | Key Evidence & Output |
+| :--- | :--- | :--- |
+| **Urban Heat Risk Atlas** | Unobstructed 400-cell MapLibre atlas (315 land, 85 water excluded) with 9 switchable analytical layers. | Landsat 9 thermal, Sentinel-2 canopy/water, WorldPop 2026 demographics, ERA5-Land context; GeoJSON export. |
+| **Policy Weight & Equity Lab** | Lets city officers test priorities across **Balanced**, **Senior Care (65+)**, **Child Zones (0–14)**, **Commuters & Workers (15–64 proxy)**, and **Urban Canopy**. | Live map repaint, Spearman ρ rank stability, Top-10 overlap, exposed-population delta, printable **Policy Sensitivity Brief**. |
+| **Urban Form Cooling Diagnostics** | Interactive scatter regression of green canopy cover vs. land surface temperature (LST) across all 315 land cells. | Live Pearson r, OLS slope per +10% green cover, morphology-tier comparison, click-to-locate on map. |
+| **Live Weather Pulse** | Independent real-time Hangzhou Xiaoshan point telemetry via Open-Meteo (no key required) with graceful offline baseline fallback. | Air temperature, apparent temperature, humidity, wind, UV index, 24-hour outlook sparkline — strictly isolated from frozen archives. |
+| **Heat Action & Commute Planner** | Compares four observed Beijing-time windows (2023–2026 summers) across **construction, delivery, commuting, events, and youth training**. | 32°C / 35°C threshold chart, day-paired contrasts, cooler alternatives, extreme-day counts, printable **Heat Action Brief**. |
+| **Dual-Engine Grounded Agent** | Bilingual (`zh-CN` / `en`) decision copilot supporting Anthropic Messages API (`glm-5.3-flash`) and OpenAI Chat Completions. | Hard numeric-consistency gate, cell-code aware (`R16-C13`), clickable `[E#]` evidence pills, deterministic safety/fabrication refusals. |
+| **Research Validation Studio** | Four-summer (2023–2026) GHCNh × ERA5-Land hourly calibration study publishing successes **and** failures side by side. | Held-out MAE drops (~35% in 2025/2026), bootstrap 95% CIs, Beijing-time day/night audit, and the disclosed **August 2024 negative transfer**. |
 
-- Calibration study: GHCNh Xiaoshan station × ERA5-Land, four summers (2023–2026), hourly pairs; 2023-trained constant-bias calibration reduces held-out summer MAE by 35.4 % (2025) and 35.7 % (2026); the 2024 negative-transfer result is published as a first-class failure case. Bootstrap CI95 on the 2025 advantage: [0.552, 0.604] °C.
-- All research numbers are served from a frozen artifact (`frontend/public/research/research_dashboard_v1_1.json`) with SHA-pinned sources; the client validates the contract before rendering — the UI cannot display a number the artifact does not contain.
-- Regeneration pipeline: `scripts/phase26/build_research_dashboard_v11.py` (artifact writes gated by `HEATSAFE_WRITE_STAC_CONTRACT=1`). Methodology: [docs/RISK_MODEL.md](docs/RISK_MODEL.md), [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-- Decision workflow evaluation: an 80-case frozen benchmark with SHA-pinned cases and programmatic assertions ([`scripts/forgehacks/trust_benchmark.mjs`](scripts/forgehacks/trust_benchmark.mjs)); results committed with raw outputs.
+---
 
-## 5. Architecture
+## Architecture
 
+```mermaid
+flowchart LR
+  subgraph Client["React 18 + MapLibre GL Frontend"]
+    UI["Atlas · Policy Lab · Urban Form · Planner · Research"]
+    LW["Live Weather Pulse (Open-Meteo)"]
+    AG["Agent Side Dock"]
+  end
+
+  subgraph Edge["Cloudflare Pages + Worker Edge Layer"]
+    PAGES["Pages Frontdoor (heatsafe-2030.pages.dev)"]
+    API["REST & GeoJSON API (/api/*)"]
+    SIM["Policy Weight Simulator (/api/simulate)"]
+    GUARD["Deterministic Intent Guard + Numeric Gate"]
+    LLM["Dual-Protocol LLM Layer (Anthropic / OpenAI)"]
+  end
+
+  subgraph Data["Open & Audited Data"]
+    SAT["Landsat 9 · Sentinel-2 · WorldPop 2026 · ERA5-Land"]
+    STN["GHCNh Hourly Station Records (2023–2026)"]
+  end
+
+  UI --> PAGES
+  PAGES --> API
+  PAGES --> SIM
+  AG --> GUARD
+  GUARD --> LLM
+  LLM -. "Numeric-consistency check" .-> GUARD
+  API --> SAT
+  UI --> STN
+  LW -. "Independent live feed" .-> UI
 ```
-Browser (React 18 + MapLibre GL)
-  ├─ Urban Heat Command Center · Heat Action Planner · Copilot drawer
-  ├─ Research Validation Studio (lazy-loaded)
-  └─ contract gate: validateDashboard() on the frozen research artifact
-        │ HTTPS
-Cloudflare Pages (static assets + per-branch Functions)
-  └─ /api/* → guarded Function layer → Service Binding → Worker
-        ├─ read-only demo/actions/agent endpoints (deterministic engine)
-        └─ grounded-LLM interpretation (numeric-consistency gated)
-Research pipeline (Python: xarray · pandas · GHCNh/ERA5-Land ingestion)
-  └─ frozen artifact → shipped with the static build
-```
 
-The deterministic engine owns all scientific numbers; the LLM is never in the risk-scoring path; refusals and evidence-carrying answers render identically in both engines.
+---
 
-## 6. Getting started
+## Open API
 
-Requirements: Node.js ≥ 20, Python ≥ 3.11 (backend), optionally a local Chrome for browser tests.
+The Cloudflare Worker exposes read-only municipal integration endpoints alongside the frontend:
+
+| Method | Path | Description |
+| :--- | :--- | :--- |
+| `GET` | `/health` | Service status, dataset mode, grid count, and LLM availability. |
+| `GET` | `/api/capabilities` | Machine-readable coverage, sources, licenses, and scientific boundaries. |
+| `GET` | `/api/summary` | Study-area summary, weights, and temporal context. |
+| `GET` | `/api/grids` | GeoJSON FeatureCollection with risk scores, H/E/V/A, canopy, LST, and age shares. |
+| `GET` | `/api/grids/:id` | Full diagnostic payload for a single 250 m cell. |
+| `GET` | `/api/actions/grid/:id` | Prioritized WHO / UN-Habitat-referenced actions for a cell. |
+| `POST` | `/api/simulate` | Server-side sensitivity simulation returning Spearman ρ, overlap, and ranked cells. |
+| `GET` | `/api/export/geojson` | Downloadable GeoJSON attachment. |
+| `GET` | `/api/agent/status` | Live dual-engine status and registered tool list. |
+| `POST` | `/api/agent/query` / `/stream` | Grounded JSON or SSE streaming decision agent. |
+
+Example policy simulation request:
 
 ```bash
-# Frontend (the deployed product)
-cd frontend && npm install
-npm run dev                 # dev server on :5173
-npm test                    # 117 unit/component tests (vitest)
-npm run build               # strict TypeScript + production build
-
-# Offline mode (bundled fixtures, no backend required)
-VITE_USE_FIXTURE=true npm run build && npm run preview
-
-# Backend (full API + agent)
-cd backend && ../.venv/bin/uvicorn app.main:app --reload --port 8000
-
-# Browser end-to-end tests (system Chrome via playwright-core)
-node scripts/forgehacks/e2e_v4.cjs
+curl -X POST https://<your-worker-url>/api/simulate \
+  -H "Content-Type: application/json" \
+  -d '{"hazard":28,"exposure":18,"vulnerability":36,"adaptive":18,"elderly":80,"children":15,"working":5,"limit":10}'
 ```
-
-The deployed site reads the same frozen artifacts and APIs as this repository; `VITE_USE_FIXTURE=true` builds an offline-capable bundle for demonstration without network access.
-
-## 7. Data sources and attribution
-
-| Source | Role | Terms |
-| --- | --- | --- |
-| Landsat 9 (USGS) | Land surface temperature | public domain |
-| Sentinel-2 (Copernicus) | NDVI, green fraction, water | free/open, Copernicus terms |
-| WorldPop 2026 | Population and age structure | CC-BY 4.0 |
-| ERA5-Land (Copernicus CDS) | Temporal heat context | Copernicus license, attribution |
-| GHCNh station observations (NOAA NCEI) | Calibration truth source | U.S. Government work, public domain |
-
-## 8. Scientific boundaries
-
-Stated plainly, in the product as well as here:
-
-- Risk scores are **relative within the analyzed area** — not mortality probabilities, health-outcome probabilities, or citywide absolute risk.
-- The planner presents **historical case studies, not forecasts**; a historically cooler window does not establish safe working conditions.
-- No WBGT or any occupational heat-stress index is computed; no worker-level exposure data exists in the system.
-- Risk-model weights are documented design choices of the QA contract; sensitivity analysis is not claimed.
-- The 2024 calibration failure (negative transfer) is disclosed, not hidden.
-- Station statistics are site-specific (Xiaoshan) and not transferable to other urban areas.
-
-## 9. Repository structure
-
-```
-frontend/        React application (src/{components,planner,agent,research,lib,i18n})
-backend/         FastAPI service and deterministic scoring core
-scripts/         Research pipeline, acquisition runners, benchmark and E2E harnesses
-docs/            Methodology, data contracts, engineering notes
-competition/     Public submission materials (evidence, disclosures, licenses, screenshots)
-deliverables/    Packaged offline demonstration builds
-data_derived/    Frozen derived datasets and manifests
-```
-
-## 10. License and contribution
-
-Source code license: MIT (see [LICENSE](LICENSE) if present, or the repository default). Data licenses are listed in §7 and must be respected in any redistribution. Historical branches are preserved for research provenance; development starts from `main`.
 
 ---
 
-*Maintained as the final release of the HeatSafe 2030 research program. For questions about the calibration methodology or the frozen artifacts, open an issue referencing `research_dashboard_v1_1.json`.*
+## Scientific Boundaries
+
+Stated openly inside both the interface and API:
+
+- Risk scores represent **relative spatial ranking inside the analyzed 5 km × 5 km area** — never mortality probabilities, morbidity forecasts, or citywide absolute risk.
+- Working-age share (`15–64`) in the Policy Lab is the **residential WorldPop demographic complement**, not measured daytime commuter inflow.
+- Live Open-Meteo telemetry is an **independent point reference** — separate from the frozen satellite and station calibration archive.
+- Work-window statistics reflect **historical observations, not forecasts**, with no WBGT, humidity, or radiation stress index and no worker-level exposure data.
+- Green-cover vs. surface-temperature trends report **observational correlation**, not guaranteed cooling effects after planting.
+- The **August 2024 calibration negative transfer** is retained and analyzed openly alongside the 2025/2026 held-out gains.
+
+---
+
+## Quick Start
+
+```bash
+# 1. Frontend development & tests
+cd frontend
+npm install
+npm test                  # 124 unit & component tests (Vitest)
+npm run build             # Strict TypeScript check + production bundle
+
+# 2. Offline demo build (bundled Hangzhou data, no backend needed)
+VITE_USE_FIXTURE=true npm run build && npm run preview
+
+# 3. Unified Cloudflare Worker + Frontend deployment
+cd ../deployment/cloudflare-worker
+npm install
+npm run typecheck
+npm run dry-run
+# Configure encrypted secrets (never commit keys):
+#   npx wrangler secret put HEATSAFE_LLM_API_KEY
+#   npx wrangler secret put HEATSAFE_LLM_BASE_URL
+#   npx wrangler secret put HEATSAFE_LLM_MODEL
+#   npx wrangler secret put HEATSAFE_LLM_PROTOCOL
+npm run deploy
+```
+
+See [deployment/cloudflare/README_DEPLOY.md](deployment/cloudflare/README_DEPLOY.md) for full account-switching and secret-rotation guidance.
+
+---
+
+## Data Sources & Attribution
+
+| Source | Role | Terms |
+| :--- | :--- | :--- |
+| **Landsat 9** (USGS) | Land surface temperature | Public domain |
+| **Sentinel-2** (Copernicus) | NDVI, green fraction, water mask | Free & open (Copernicus terms) |
+| **WorldPop 2026** | Population counts & age structure | CC-BY 4.0 |
+| **ERA5-Land** (Copernicus CDS) | Regional temporal heat severity | Copernicus license |
+| **GHCNh** (NOAA NCEI) | Hourly validation station records | Public domain |
+| **Open-Meteo** | Optional live ambient point reference | Open weather API |
+
+---
+
+## Repository Layout
+
+```text
+frontend/                     React 18 + MapLibre GL web application (tests, brand assets, UI)
+backend/                      FastAPI service & scientific risk engine (Anthropic/OpenAI adapters)
+deployment/cloudflare-worker/ Production Cloudflare Worker (API, policy simulator, LLM guard)
+deployment/pages-frontdoor/   Cloudflare Pages Service Binding frontdoor (_routes.json)
+deployment/cloudflare/        Deployment guide & secret setup checklist
+scripts/                      Data pipelines, guard sync helper (sync_cloudflare_guard.mjs), benchmarks
+docs/                         Methodology, architecture, and data-source references
+competition/                  Submission evidence, disclosures, and pitch materials
+.github/workflows/ci.yml      Automated CI (frontend tests/build + Worker typecheck/dry-run)
+```
+
+---
+
+*Built for equitable, evidence-grounded urban climate adaptation. Source code licensed under MIT; upstream Earth-observation datasets retain their respective licenses above.*

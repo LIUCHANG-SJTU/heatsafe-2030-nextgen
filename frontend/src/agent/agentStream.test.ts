@@ -4,7 +4,7 @@ import { streamAgent } from "./agentStream";
 describe("agent stream parser", () => {
   it("parses event frames split across chunks", async () => {
     const encoder = new TextEncoder();
-    const chunks = ["event: request\ndata: {\"request_id\":\"r1\"}\n\n", "event: done\ndata: {\"request_id\":\"r1\",\"answer\":\"ok\",\"evidence\":[],\"tool_trace\":[],\"map_actions\":[],\"validation\":{\"status\":\"PASS\",\"errors\":[]},\"answer_mode\":\"DETERMINISTIC_FALLBACK\",\"provider\":\"deterministic\",\"model\":\"fallback-v1\",\"latency_ms\":1}\n\n"];
+    const chunks = ["event: request\ndata: {\"request_id\":\"r1\"}\n\n", "event: done\ndata: {\"request_id\":\"r1\",\"answer\":\"ok\",\"evidence\":[],\"tool_trace\":[],\"map_actions\":[],\"validation\":{\"status\":\"PASS\",\"errors\":[]},\"answer_mode\":\"DETERMINISTIC_FALLBACK\",\"provider\":\"deterministic\",\"model\":\"deterministic\",\"latency_ms\":1}\n\n"];
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, status: 200, body: { getReader: () => { let index = 0; return { read: async () => index < chunks.length ? { done: false, value: encoder.encode(chunks[index++]) } : { done: true, value: undefined } }; } } }));
     const events: string[] = [];
     const result = await streamAgent([{ role: "user", content: "hello" }], { locale: "zh-CN" }, (event) => events.push(event.type));
