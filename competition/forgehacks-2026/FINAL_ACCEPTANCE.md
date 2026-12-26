@@ -11,7 +11,7 @@
 | Production build (online) | `npm run build` | ✓ built in ~2.5 s |
 | Production build (offline fixtures) | `VITE_USE_FIXTURE=true npm run build` | ✓ + fixtures copied to dist |
 | Browser E2E (offline build, system Chrome) | `node scripts/forgehacks/e2e_v4.cjs` | **19 PASS / 0 FAIL / 3 PARTIAL** (offline-expected: no external net, agent/status 404, agent/query 404) — `FINAL_ACCEPTANCE_e2e.json` |
-| Python regression (prior phases) | not re-run this sprint — no backend/science code touched in the window (diff `fcf8240..HEAD` touches frontend + docs + scripts only) | — |
+| Python regression (prior phases) | not re-run this sprint — no backend/science code touched in the window (diff `99dcf23..HEAD` touches frontend + competition docs + scripts only) | — |
 | Secrets scan | tracked diff + history audited (previous push) | no credentials |
 | License audit | node_modules metadata scan | permissive only — `LICENSE_AUDIT.md` |
 
