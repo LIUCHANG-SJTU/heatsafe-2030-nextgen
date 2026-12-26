@@ -217,7 +217,7 @@ const zhCN = {
 
   "agent.eyebrow": "",
   "agent.title": "循证决策助手",
-  "agent.realProvider": "GLM 智能解读 · 证据核验",
+  "agent.realProvider": "AI 自动分析 · 证据核验",
   "agent.fallbackProvider": "确定性引擎 · 实测数据",
   "agent.selectedGrid": "当前街区",
   "agent.noGrid": "未选中",
@@ -610,7 +610,7 @@ const en: Record<keyof typeof zhCN, string> = {
 
   "agent.eyebrow": "",
   "agent.title": "Decision Agent",
-  "agent.realProvider": "GLM Grounded · Evidence-Checked",
+  "agent.realProvider": "AI Analysis · Evidence-Checked",
   "agent.fallbackProvider": "Deterministic Engine · Real Data",
   "agent.selectedGrid": "SELECTED CELL",
   "agent.noGrid": "None",

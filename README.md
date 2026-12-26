@@ -20,7 +20,7 @@ Urban heat management fails when cities treat temperature as a single city-wide 
 | :--- | :--- |
 | **Averages hide micro-inequity** | 250 m spatial grid separating **seniors (65+)**, **children (0–14)**, **working-age commuters (15–64 proxy)**, and impervious vs. vegetated cells — never one blunt citywide average. |
 | **Black-box risk weights** | **Policy Weight & Equity Lab** exposes every weight interactively, repainting the map live and computing **Spearman ρ**, Top-10 overlap, and exposed-population deltas via both UI and `POST /api/simulate`. |
-| **AI hallucinations in public policy** | **Dual-Engine Grounded Agent**: deterministic tools own every number and `[E#]` citation; `glm-5.3-flash` only synthesizes verified results under a hard numeric-consistency gate, while safety/injection/fabrication queries refuse deterministically. |
+| **AI hallucinations in public policy** | **Dual-Engine Grounded Agent**: deterministic tools own every number and `[E#]` citation; the AI layer only synthesizes verified results under a hard numeric-consistency gate, while safety/injection/fabrication queries refuse deterministically. |
 | **Cherry-picked validation** | **Research Validation Studio** publishes 2025/2026 held-out calibration gains (~35% MAE reduction) **alongside the August 2024 negative-transfer failure**, bootstrap CIs, and time-zone corrections. |
 
 > **Engineering rule:** Every displayed risk score traces to public Earth-observation data, every live weather reading stays isolated from the frozen archive, and every AI sentence passes programmatic numeric verification.
@@ -42,7 +42,7 @@ Urban heat management fails when cities treat temperature as a single city-wide 
 | **Urban Form Cooling Diagnostics** | Interactive scatter regression of green canopy cover vs. land surface temperature (LST) across all 315 land cells. | Live Pearson r, OLS slope per +10% green cover, morphology-tier comparison, click-to-locate on map. |
 | **Live Weather Pulse** | Independent real-time Hangzhou Xiaoshan point telemetry via Open-Meteo (no key required) with graceful offline baseline fallback. | Air temperature, apparent temperature, humidity, wind, UV index, 24-hour outlook sparkline — strictly isolated from frozen archives. |
 | **Heat Action & Commute Planner** | Compares four observed Beijing-time windows (2023–2026 summers) across **construction, delivery, commuting, events, and youth training**. | 32°C / 35°C threshold chart, day-paired contrasts, cooler alternatives, extreme-day counts, printable **Heat Action Brief**. |
-| **Dual-Engine Grounded Agent** | Bilingual (`zh-CN` / `en`) decision copilot supporting Anthropic Messages API (`glm-5.3-flash`) and OpenAI Chat Completions. | Hard numeric-consistency gate, cell-code aware (`R16-C13`), clickable `[E#]` evidence pills, deterministic safety/fabrication refusals. |
+| **Dual-Engine Grounded Agent** | Bilingual (`zh-CN` / `en`) decision copilot supporting Anthropic Messages API and OpenAI Chat Completions compatible AI models. | Hard numeric-consistency gate, cell-code aware (`R16-C13`), clickable `[E#]` evidence pills, deterministic safety/fabrication refusals. |
 | **Research Validation Studio** | Four-summer (2023–2026) GHCNh × ERA5-Land hourly calibration study publishing successes **and** failures side by side. | Held-out MAE drops (~35% in 2025/2026), bootstrap 95% CIs, Beijing-time day/night audit, and the disclosed **August 2024 negative transfer**. |
 
 ---

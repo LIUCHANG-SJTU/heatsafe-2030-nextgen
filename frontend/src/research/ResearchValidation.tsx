@@ -320,8 +320,28 @@ function DayNightTab({ data }: { data: ResearchDashboard }) {
   );
 }
 
+function spatialFlagLabel(flag: string, isZh: boolean): string {
+  if (flag.startsWith("SITE_SPECIFIC")) {
+    return isZh
+      ? "站点专属：校准结果仅适用于萧山站及相距 4.38 km 的对应再分析格点。"
+      : "Site-specific: results apply only to the Xiaoshan station and its 4.38 km grid point.";
+  }
+  if (flag.startsWith("NOT_TRANSFERRED")) {
+    return isZh
+      ? "迁移未验：公开站网缺少杭州市区业务站，暂未验证向城区 315 个格网（H-E-V-A）的直接迁移。"
+      : "Transfer unverified: no operational urban Hangzhou station exists in GHCNh to verify 315-cell transfer.";
+  }
+  if (flag.startsWith("SPATIAL_SCALE_MISMATCH")) {
+    return isZh
+      ? "尺度差异：单点气象站观测与约 9 km 再分析格网存在空间尺度不匹配。"
+      : "Scale mismatch: compares point station observations with an ~9 km reanalysis grid cell.";
+  }
+  return flag;
+}
+
 function SpatialTab({ data }: { data: ResearchDashboard }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const isZh = locale === "zh-CN";
   return (
     <section className="research-section">
       <h3>{t("research.spatial.title")}</h3>
@@ -330,7 +350,7 @@ function SpatialTab({ data }: { data: ResearchDashboard }) {
         {data.spatial.limitation_flags.map((flag) => (
           <li key={flag}>
             <AlertTriangle size={14} aria-hidden />
-            {flag}
+            {spatialFlagLabel(flag, isZh)}
           </li>
         ))}
       </ul>
