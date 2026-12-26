@@ -59,7 +59,12 @@ export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focuse
       setDraft(""); setAnswer(response); setMessages((current) => [...current, { role: "assistant" as const, content: response.answer }].slice(-12));
       response.map_actions.forEach(onMapAction);
     } catch (error) {
-      setAnswer({ request_id: "", answer: t("agent.unavailable"), evidence: [], tool_trace: [], map_actions: [], validation: { status: "FAIL", errors: [] }, answer_mode: "DETERMINISTIC_FALLBACK", provider: "error", model: "", latency_ms: 0 });
+      // Fail-closed must be VISIBLE: the fallback text goes into the
+      // conversation, not only into an answer object that renders as
+      // evidence cards (which are empty on error). 离线/失败时诚实展示降级文案。
+      const fallback = t("agent.unavailable");
+      setMessages((current) => [...current, { role: "assistant" as const, content: fallback }].slice(-12));
+      setAnswer({ request_id: "", answer: fallback, evidence: [], tool_trace: [], map_actions: [], validation: { status: "FAIL", errors: [] }, answer_mode: "DETERMINISTIC_FALLBACK", provider: "error", model: "", latency_ms: 0 });
     } finally { setStreaming(false); }
   };
   sendRef.current = send;

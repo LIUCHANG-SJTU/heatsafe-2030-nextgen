@@ -25,11 +25,15 @@ function Dashboard({ onOpenResearch }: { onOpenResearch: () => void }) {
   const [metric, setMetric] = useState<MetricKey>("risk_score"); const [selected, setSelected] = useState<string | null>(null); const [navOpen, setNavOpen] = useState(false); const [agentOpen, setAgentOpen] = useState(false); const [agentHighlights, setAgentHighlights] = useState<string[]>([]);
   useEffect(() => {
     // Two entry points: a plain open request, and one carrying a preset
-    // question from the Heat Action Planner. The drawer consumes the
-    // question itself; the Dashboard only owns visibility.
+    // question from the Heat Action Planner (the drawer consumes the
+    // question itself; the Dashboard only owns visibility).
     const open = () => setAgentOpen(true);
     window.addEventListener("heatsafe:open-agent", open);
-    return () => window.removeEventListener("heatsafe:open-agent", open);
+    window.addEventListener("heatsafe:agent-question", open);
+    return () => {
+      window.removeEventListener("heatsafe:open-agent", open);
+      window.removeEventListener("heatsafe:agent-question", open);
+    };
   }, []);
   const firstHotspot = demo.data?.summary.top_10_hotspots[0]?.grid_id || null;
   const selectedId = selected || firstHotspot;
