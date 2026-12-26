@@ -35,5 +35,8 @@ jobs:
       - run: npm --prefix frontend ci
       - run: npm --prefix frontend run build
       - run: npm --prefix deployment/cloudflare-worker ci --no-audit --no-fund
+      - run: cmp -s frontend/src/lib/agentGuard.js deployment/cloudflare-worker/src/agentGuard.js && cmp -s frontend/src/lib/agentGuard.d.ts deployment/cloudflare-worker/src/agentGuard.d.ts
+      - run: node -e "const fs=require('fs'); const r=JSON.parse(fs.readFileSync('deployment/pages-frontdoor/public/_routes.json','utf8')); if(!Array.isArray(r.include)||!r.include.includes('/api/*')) process.exit(1);"
+      - run: "! git grep -qE 'cpk_[A-Za-z0-9]{12,}'"
       - run: npm --prefix deployment/cloudflare-worker run typecheck
       - run: npm --prefix deployment/cloudflare-worker run dry-run

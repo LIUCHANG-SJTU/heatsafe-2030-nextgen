@@ -43,6 +43,7 @@ export function AgentDrawer({
   const [streaming, setStreaming] = useState(false);
   const [draft, setDraft] = useState("");
   const [providerEnabled, setProviderEnabled] = useState(false);
+  const [lastPrompt, setLastPrompt] = useState<string | null>(null);
   const previousLocale = useRef(locale);
   const pendingQuestion = useRef<string | null>(null);
   const pendingPlanner = useRef<{ year: string; window: string; scenario?: string | null } | null>(null);
@@ -117,6 +118,7 @@ export function AgentDrawer({
     const next = [...messages, { role: "user" as const, content }].slice(-12);
     setMessages(next);
     setInput("");
+    setLastPrompt(content);
     setAnswer(null);
     setDraft("");
     setStreaming(true);
@@ -215,6 +217,46 @@ export function AgentDrawer({
         {streaming && (
           <div className="agent-message assistant" role="status">
             {draft || t("agent.loading")}
+          </div>
+        )}
+        {answer && !streaming && (
+          <div className="agent-verify-row" aria-live="polite">
+            <span
+              className={`agent-verify-pill ${
+                answer.provider === "error"
+                  ? "is-error"
+                  : answer.answer_mode === "SCOPE_LIMITATION"
+                    ? "is-guard"
+                    : answer.validation.status === "PASS"
+                      ? "is-ok"
+                      : "is-fallback"
+              }`}
+            >
+              {answer.provider === "error"
+                ? locale === "zh-CN"
+                  ? "请求未完成"
+                  : "Request failed"
+                : answer.answer_mode === "SCOPE_LIMITATION"
+                  ? locale === "zh-CN"
+                    ? "边界拒答 · 安全守卫"
+                    : "Boundary guard"
+                  : answer.validation.status === "PASS"
+                    ? locale === "zh-CN"
+                      ? answer.answer_mode === "PROVIDER_GROUNDED"
+                        ? "数值校验通过"
+                        : "实测数据摘要 · 已核验"
+                      : answer.answer_mode === "PROVIDER_GROUNDED"
+                        ? "Numeric check passed"
+                        : "Verified data summary"
+                    : locale === "zh-CN"
+                      ? "离线摘要"
+                      : "Fallback summary"}
+            </span>
+            {answer.provider === "error" && lastPrompt && (
+              <button type="button" className="agent-retry-btn" onClick={() => void send(lastPrompt)}>
+                {locale === "zh-CN" ? "重试" : "Retry"}
+              </button>
+            )}
           </div>
         )}
         {answer && !streaming && (

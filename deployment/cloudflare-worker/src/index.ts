@@ -74,6 +74,50 @@ function sseEvent(event: string, data: unknown): string {
   return `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
 }
 
+const MAX_BODY_BYTES = 128 * 1024;
+const AGENT_TIMEOUT_MS = 16000;
+const MAX_AGENT_CONCURRENCY = 4;
+let activeAgentCalls = 0;
+
+class PayloadTooLargeError extends Error {
+  constructor() {
+    super(`Request body exceeds ${MAX_BODY_BYTES} bytes limit.`);
+  }
+}
+
+async function readJsonWithLimit(request: Request, maxBytes = MAX_BODY_BYTES): Promise<any> {
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+    throw new PayloadTooLargeError();
+  }
+  if (!request.body) {
+    throw new Error("Request body is required.");
+  }
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (!value) continue;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel().catch(() => {});
+      throw new PayloadTooLargeError();
+    }
+    chunks.push(value);
+  }
+  const combined = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  const text = new TextDecoder().decode(combined);
+  if (!text.trim()) throw new Error("Request body must be valid JSON.");
+  return JSON.parse(text);
+}
+
 function llmFromEnv(env: Env) {
   if (!env.HEATSAFE_LLM_API_KEY || !env.HEATSAFE_LLM_BASE_URL) return null;
   return {
@@ -81,7 +125,7 @@ function llmFromEnv(env: Env) {
     baseUrl: env.HEATSAFE_LLM_BASE_URL,
     model: env.HEATSAFE_LLM_MODEL || "glm-5.3-flash",
     protocol: (env.HEATSAFE_LLM_PROTOCOL === "openai" ? "openai" : "anthropic") as "anthropic" | "openai",
-    timeoutMs: 16000,
+    timeoutMs: AGENT_TIMEOUT_MS,
   };
 }
 
@@ -130,20 +174,39 @@ function gridDetailPayload(id: string) {
 }
 
 async function runAgent(payload: any, env: Env, origin: string) {
-  const llm = llmFromEnv(env);
-  const deps = {
-    getGridDetail: async (gridId: string) => gridDetailPayload(gridId),
-    getResearchJson: async () => {
-      if (!env.ASSETS) return null;
-      const res = await env.ASSETS.fetch(new Request(`${origin}/research/calibration.json`));
-      return res.ok ? res.json() : null;
-    },
-  };
-  const guarded = await guardAgentQuery(payload, deps, {
-    llm,
-    passthrough: async (p: any) => answerAgent(p),
-  });
-  return guarded ?? answerAgent(payload);
+  const started = Date.now();
+  const saturated = activeAgentCalls >= MAX_AGENT_CONCURRENCY;
+  const llm = saturated ? null : llmFromEnv(env);
+  if (llm) activeAgentCalls += 1;
+  try {
+    const deps = {
+      getGridDetail: async (gridId: string) => gridDetailPayload(gridId),
+      getResearchJson: async () => {
+        if (!env.ASSETS) return null;
+        const res = await env.ASSETS.fetch(new Request(`${origin}/research/calibration.json`));
+        return res.ok ? res.json() : null;
+      },
+    };
+    const guarded = await guardAgentQuery(payload, deps, {
+      llm,
+      passthrough: async (p: any) => answerAgent(p),
+    });
+    const out = guarded ?? answerAgent(payload);
+    const totalElapsed = Date.now() - started;
+    // Strip internal upstream model name from public response payloads while keeping mode & validation transparent.
+    return {
+      ...out,
+      model: out.answer_mode === "PROVIDER_GROUNDED" ? "ai-grounded" : out.answer_mode === "SCOPE_LIMITATION" ? "boundary-guard" : "deterministic",
+      telemetry: {
+        budget_ms: AGENT_TIMEOUT_MS,
+        total_elapsed_ms: totalElapsed,
+        budget_exceeded: totalElapsed > AGENT_TIMEOUT_MS,
+        concurrency_fallback: saturated,
+      },
+    };
+  } finally {
+    if (llm) activeAgentCalls = Math.max(0, activeAgentCalls - 1);
+  }
 }
 
 async function handleStream(payload: any, env: Env, origin: string, requestId: string): Promise<Response> {
@@ -202,14 +265,20 @@ async function fetchHandler(request: Request, env: Env): Promise<Response> {
 
   try {
     if (path === "/health") {
+      const aiEnabled = Boolean(llmFromEnv(env));
       return buildJson(
         {
           status: "ok",
           service: "heatsafe-2030",
           data_mode: "REAL",
-          llm_enabled: Boolean(llmFromEnv(env)),
-          llm_model: llmFromEnv(env)?.model || null,
+          llm_enabled: aiEnabled,
+          engine: aiEnabled ? "ai-grounded" : "deterministic",
           grid_count: grids.length,
+          limits: {
+            body_bytes: MAX_BODY_BYTES,
+            agent_timeout_ms: AGENT_TIMEOUT_MS,
+            max_agent_concurrency: MAX_AGENT_CONCURRENCY,
+          },
         },
         200,
         { "cache-control": "no-store", ...reqHeader },
@@ -220,12 +289,18 @@ async function fetchHandler(request: Request, env: Env): Promise<Response> {
       return buildJson(
         {
           service: "HeatSafe 2030",
+          scientific_status: "PRELIMINARY_HEURISTIC",
           coverage: {
             area: "Hangzhou Xiaoshan 5 km x 5 km",
             resolution_m: 250,
             total_cells: grids.length,
             analyzable_land: artifact.summary.analyzable_land_grid_count,
             excluded_water: artifact.summary.water_excluded_grid_count,
+          },
+          limits: {
+            body_bytes: MAX_BODY_BYTES,
+            agent_timeout_ms: AGENT_TIMEOUT_MS,
+            max_agent_concurrency: MAX_AGENT_CONCURRENCY,
           },
           sources: [
             { name: "Landsat 9", role: "Land surface temperature", license: "Public domain (USGS)" },
@@ -252,10 +327,17 @@ async function fetchHandler(request: Request, env: Env): Promise<Response> {
             llm_enabled: Boolean(llmFromEnv(env)),
             tools: PUBLIC_TOOLS,
           },
+          disclosures: {
+            site_specific_calibration: true,
+            urban_transfer_unverified: true,
+            spatial_scale_mismatch: true,
+            august_2024_negative_transfer_disclosed: true,
+          },
           scientific_boundaries: [
             "Relative spatial risk within the analyzed 5 km x 5 km area — not mortality or morbidity probabilities.",
             "Historical work-window statistics are not forecasts and exclude WBGT / humidity / radiation.",
             "Working-age share (15-64) reflects residential demographics rather than daytime commuter inflow.",
+            "Station calibration applies only to Xiaoshan station and its 4.38 km ERA5-Land grid cell; transfer to 315 urban cells is unverified.",
           ],
         },
         200,
@@ -312,7 +394,7 @@ async function fetchHandler(request: Request, env: Env): Promise<Response> {
     }
 
     if (path === "/api/simulate" && request.method === "POST") {
-      const body = (await request.json()) as SimulateInput;
+      const body = (await readJsonWithLimit(request)) as SimulateInput;
       const result = simulatePolicyWeights(grids, body || {});
       logEvent({ level: "info", request_id: requestId, path, rho: result.metrics.spearman_rho, ms: Date.now() - started });
       return buildJson(result, 200, { "cache-control": "no-store", ...reqHeader });
@@ -338,8 +420,13 @@ async function fetchHandler(request: Request, env: Env): Promise<Response> {
         {
           ...base,
           enabled: Boolean(llm),
-          provider_kind: llm ? llm.protocol : "deterministic",
-          model: llm ? llm.model : "",
+          provider_kind: llm ? "ai-gateway" : "deterministic",
+          model: "",
+          limits: {
+            body_bytes: MAX_BODY_BYTES,
+            agent_timeout_ms: AGENT_TIMEOUT_MS,
+            max_agent_concurrency: MAX_AGENT_CONCURRENCY,
+          },
           tools: [...PUBLIC_TOOLS, "live_weather_feed", "policy_weight_summary", "planner_window_lookup"],
         },
         200,
@@ -348,7 +435,7 @@ async function fetchHandler(request: Request, env: Env): Promise<Response> {
     }
 
     if (path === "/api/agent/query" && request.method === "POST") {
-      const payload = await request.json();
+      const payload = await readJsonWithLimit(request);
       const result = await runAgent(payload, env, url.origin);
       logEvent({
         level: "info",
@@ -356,13 +443,14 @@ async function fetchHandler(request: Request, env: Env): Promise<Response> {
         path,
         mode: result.answer_mode,
         provider: result.provider,
+        budget_ms: result.telemetry?.budget_ms,
         ms: Date.now() - started,
       });
       return buildJson(result, 200, { "cache-control": "no-store", ...reqHeader });
     }
 
     if (path === "/api/agent/stream" && request.method === "POST") {
-      const payload = await request.json();
+      const payload = await readJsonWithLimit(request);
       return await handleStream(payload, env, url.origin, requestId);
     }
 
@@ -375,6 +463,10 @@ async function fetchHandler(request: Request, env: Env): Promise<Response> {
     }
     return new Response("Not Found", { status: 404, headers: { ...SECURITY_HEADERS, ...reqHeader } });
   } catch (err: any) {
+    if (err instanceof PayloadTooLargeError) {
+      logEvent({ level: "warn", request_id: requestId, path, status: 413, message: err.message });
+      return buildJson({ detail: err.message }, 413, reqHeader);
+    }
     logEvent({ level: "error", request_id: requestId, path, message: err?.message ?? String(err) });
     return buildJson({ detail: err?.message ?? "Request failed" }, 422, reqHeader);
   }

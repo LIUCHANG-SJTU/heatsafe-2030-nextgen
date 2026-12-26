@@ -743,7 +743,18 @@ function extractNumbers(text) {
   return (cleaned.match(/\d+(?:\.\d+)?/g) || []).map(Number);
 }
 
+function citationsConsistent(llmAnswer, evidence) {
+  const validIds = new Set((evidence || []).map((item) => String(item.evidence_id || "").toUpperCase()).filter(Boolean));
+  const cited = String(llmAnswer || "").match(/\[E\d+\]/gi) || [];
+  for (const raw of cited) {
+    const id = raw.slice(1, -1).toUpperCase();
+    if (!validIds.has(id)) return false;
+  }
+  return true;
+}
+
 function numbersConsistent(llmAnswer, deterministicAnswer, evidence) {
+  if (!citationsConsistent(llmAnswer, evidence)) return false;
   const allowed = new Set(extractNumbers(deterministicAnswer));
   for (const item of evidence || []) {
     if (typeof item.value === "number" && Number.isFinite(item.value)) allowed.add(item.value);
@@ -814,9 +825,12 @@ export async function answerWithLLM(payload, deterministic, llm) {
           messages: [{ role: "user", content: text }],
         };
 
+  const deadline = Date.now() + (llm.timeoutMs || 15000);
   for (let attempt = 0; attempt < 2; attempt++) {
+    const remaining = deadline - Date.now();
+    if (remaining <= 200) break;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), llm.timeoutMs || 15000);
+    const timer = setTimeout(() => controller.abort(), remaining);
     try {
       const response = await (llm.fetchImpl || fetch)(endpoint, {
         method: "POST",
