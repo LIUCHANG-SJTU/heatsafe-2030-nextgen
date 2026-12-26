@@ -302,16 +302,10 @@ class HeatSafeQueryService:
 
 
     def data_times(self) -> ToolResult:
-        """NEXTGEN_P21_A: temporal inventory driven by the versioned artifact
-        temporal_inventory_v1.json, generated from real provenance metadata by
-        scripts/phase21/build_temporal_inventory.py. No hardcoded dates: a
-        missing time field surfaces as quality_flag=TEMPORAL_METADATA_INCOMPLETE
-        (TEMPORAL_INVENTORY_V2). Mirrors the Cloudflare worker."""
-        # NEXTGEN_P21_A1: consume the derived inventory from the Next-Gen tree
-        # (same file the Worker bundles); fall back to artifact-adjacent for
-        # alternative deployments. Missing → controlled degraded response.
-        derived_inventory = Path(__file__).resolve().parents[3] / "data_derived" / "temporal_inventory_v1.json"
-        adjacent_inventory = self.repository.artifact_path.parent / "temporal_inventory_v1.json"
+        """Temporal inventory driven by data/derived/temporal_inventory.json,
+        built from source provenance metadata with no hardcoded dates."""
+        derived_inventory = Path(__file__).resolve().parents[3] / "data" / "derived" / "temporal_inventory.json"
+        adjacent_inventory = self.repository.artifact_path.parent / "temporal_inventory.json"
         inventory_path = derived_inventory if derived_inventory.exists() else adjacent_inventory
         if not inventory_path.exists():
             return ToolResult(

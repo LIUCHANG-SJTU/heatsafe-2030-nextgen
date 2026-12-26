@@ -168,15 +168,16 @@ See [deployment/cloudflare/README_DEPLOY.md](deployment/cloudflare/README_DEPLOY
 ## Repository Layout
 
 ```text
-frontend/                     React 18 + MapLibre GL web application (tests, brand assets, UI)
+.github/workflows/ci.yml      Automated CI (frontend tests/build + Worker typecheck/dry-run)
 backend/                      FastAPI service & scientific risk engine (Anthropic/OpenAI adapters)
-deployment/cloudflare-worker/ Production Cloudflare Worker (API, policy simulator, LLM guard)
+data/                         Canonical data layout (raw, interim, derived, processed, provenance, manual)
+deployment/cloudflare-worker/ Production Cloudflare Worker (API, policy simulator, AI guard)
 deployment/pages-frontdoor/   Cloudflare Pages Service Binding frontdoor (_routes.json)
 deployment/cloudflare/        Deployment guide & secret setup checklist
-scripts/                      Data pipelines, guard sync helper (sync_cloudflare_guard.mjs), benchmarks
-docs/                         Methodology, architecture, and data-source references
-competition/                  Submission evidence, disclosures, and pitch materials
-.github/workflows/ci.yml      Automated CI (frontend tests/build + Worker typecheck/dry-run)
+docs/                         Architecture, Open API reference, risk model & data-source contracts
+frontend/                     React 18 + MapLibre GL web application (tests, brand assets, UI)
+research/                     Reproducible station × ERA5-Land hourly calibration package
+scripts/                      Guard sync helper, fixture builder, local launcher & smoke probe
 ```
 
 ---

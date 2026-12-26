@@ -12,9 +12,8 @@ export type I18nContextValue = {
 
 export const I18nContext = createContext<I18nContextValue | null>(null);
 
-// V4.0 competition edition: English is the default demo language
-// (ForgeHacks judges are international). Chinese stays fully available via
-// the persisted switch. 此前默认 zh-CN；竞赛版默认英文，中文仍可一键切回。
+// Default to English for international accessibility; Chinese stays one click away
+// via the persisted language switch.
 function initialLocale(): Locale {
   if (typeof window === "undefined") return "en";
   return window.localStorage.getItem(STORAGE_KEY) === "zh-CN" ? "zh-CN" : "en";

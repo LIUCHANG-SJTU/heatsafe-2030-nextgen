@@ -24,8 +24,8 @@ deployment/pages-frontdoor/public/brand/
 deployment/pages-frontdoor/public/research/
 deployment/pages-frontdoor/public/index.html
 data/cache/
-data/manual/worldpop/m4c/*
-!data/manual/worldpop/m4c/README.md
+data/manual/worldpop/*
+!data/manual/worldpop/README.md
 *.tif
 *.tiff
 *.nc
