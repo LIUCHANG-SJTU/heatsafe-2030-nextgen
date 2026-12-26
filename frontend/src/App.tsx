@@ -5,9 +5,10 @@ import { useEffect, useMemo, useState, Suspense, lazy } from "react";
 const ResearchValidation = lazy(() => import("./research/ResearchValidation").then((m) => ({ default: m.ResearchValidation })));
 import { DemoTour } from "./research/DemoTour";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Bot, Download, ExternalLink, FlaskConical, Layers3, Menu, X } from "lucide-react";
+import { Bot, Download, ExternalLink, FlaskConical, Layers3, Menu, Moon, Sun, X } from "lucide-react";
 import type { MetricKey } from "./api/types";
 import { useDemo, useDemoGrids, useGridActions, useGridDetail } from "./hooks/useDemo";
+import { useTheme } from "./hooks/useTheme";
 import { useFixture } from "./api/demoApi";
 import { formatPercent, formatPopulation, formatScore, formatTemperature, driverLabel } from "./lib/format";
 import { MapView } from "./components/MapView";
@@ -91,6 +92,7 @@ function Topbar({ view, navOpen, setNavOpen, onOpenResearch, onOpenDashboard }: 
   onOpenDashboard: () => void;
 }) {
   const { locale, setLocale, t } = useI18n();
+  const { theme, toggle } = useTheme();
   const dashboardLinks: [string, string][] = [["overview", "nav.overview"], ["map", "nav.map"], ["hotspots", "nav.hotspots"], ["planner", "nav.planner"], ["drivers", "nav.drivers"], ["methodology", "nav.methodology"]];
   return <header className={`topbar ${view === "research" ? "research-view" : ""}`}><div className="brand"><img className="brand-mark-img" src="/brand/logo-192.png" alt="HeatSafe 2030 logo — a shield combining cool-data cyan and heat orange" /><div><h1>HeatSafe 2030</h1><p>{t("brand.subtitle")}</p></div></div><nav className={navOpen ? "mobile-nav open" : "mobile-nav"}>{dashboardLinks.map(([id, key]) => view === "dashboard"
     ? <a href={`#${id}`} key={id} onClick={() => setNavOpen(false)}>{t(key as Parameters<typeof t>[0])}</a>
@@ -98,7 +100,7 @@ function Topbar({ view, navOpen, setNavOpen, onOpenResearch, onOpenDashboard }: 
     <a href="#/research/validation" className={`research-nav-link ${view === "research" ? "active" : ""}`} aria-current={view === "research" ? "page" : undefined} onClick={(e) => { e.preventDefault(); setNavOpen(false); if (view !== "research") onOpenResearch(); }}><FlaskConical size={13} aria-hidden /> {t("nav.research")}</a></nav><div className="top-actions">{view === "dashboard"
       ? <><span className="badge real">{t("status.realData")}</span><span className="badge dark">{t("status.hangzhouDemo")}</span></>
       : <><span className="badge research-only">RESEARCH ONLY</span><span className="badge dark">Historical · Site-specific</span></>}
-    <div className="locale-switch" role="group" aria-label={t("aria.language")}><button aria-pressed={locale === "zh-CN"} onClick={() => setLocale("zh-CN")}>{t("language.zh")}</button><button aria-pressed={locale === "en"} onClick={() => setLocale("en")}>{t("language.en")}</button></div>{view === "dashboard" && <button className="icon-button agent-open-button" aria-label={t("aria.openAgent")} title={t("aria.openAgent")} onClick={() => window.dispatchEvent(new CustomEvent("heatsafe:open-agent"))}><Bot size={18} /><span className="agent-entry-label">{t("agent.entry")}</span></button>}<button className="icon-button menu-button" aria-label={t("aria.toggleNav")} onClick={() => setNavOpen(!navOpen)}>{navOpen ? <X size={20} /> : <Menu size={20} />}</button></div></header>;
+    <div className="locale-switch" role="group" aria-label={t("aria.language")}><button aria-pressed={locale === "zh-CN"} onClick={() => setLocale("zh-CN")}>{t("language.zh")}</button><button aria-pressed={locale === "en"} onClick={() => setLocale("en")}>{t("language.en")}</button></div><button className="icon-button theme-toggle" aria-label={t("aria.toggleTheme")} title={t("aria.toggleTheme")} aria-pressed={theme === "dark"} onClick={toggle}>{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}</button>{view === "dashboard" && <button className="icon-button agent-open-button" aria-label={t("aria.openAgent")} title={t("aria.openAgent")} onClick={() => window.dispatchEvent(new CustomEvent("heatsafe:open-agent"))}><Bot size={18} /><span className="agent-entry-label">{t("agent.entry")}</span></button>}<button className="icon-button menu-button" aria-label={t("aria.toggleNav")} onClick={() => setNavOpen(!navOpen)}>{navOpen ? <X size={20} /> : <Menu size={20} />}</button></div></header>;
 }
 
 // Phase 2.6: hash-based view switch keeps the production dashboard and the

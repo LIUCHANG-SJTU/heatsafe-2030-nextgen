@@ -399,12 +399,14 @@ export async function answerWithLLM(payload, deterministic, llm) {
     system: (locale === "zh-CN" ? LLM_SYSTEM_PROMPT["zh-CN"] : LLM_SYSTEM_PROMPT.en) + "\nVERIFIED RESULT JSON:\n" + JSON.stringify(compact),
     messages: [{ role: "user", content: text }],
   };
-  // One retry per attempt with its own timeout: relay cold starts
-  // occasionally fail once; the numeric gate below still protects every
-  // accepted answer, so a retry is safe.
+  // One retry per attempt with its own timeout. 12 s keeps the P95 user
+  // experience snappy: a cold/slow relay degrades to the instant
+  // deterministic answer instead of stalling the judge for half a minute
+  // (operator review flagged the 30 s tail). 每次尝试独立 12 秒超时，
+  // 冷启动中转不再拖慢体验——确定性回答即时兜底。
   for (let attempt = 0; attempt < 2; attempt++) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45000);
+    const timer = setTimeout(() => controller.abort(), 12000);
     try {
       const response = await (llm.fetchImpl || fetch)(llm.baseUrl.replace(/\/$/, "") + "/v1/messages", {
         method: "POST",

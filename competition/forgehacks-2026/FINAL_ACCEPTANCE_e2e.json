@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T10:16:55.494Z",
+  "generatedAt": "2026-12-26T13:17:26.164Z",
   "target": "http://127.0.0.1:4200",
   "build": "vite preview of offline production build (VITE_USE_FIXTURE=true)",
   "branch": "competition/forgehacks-2026-heatsafe-v4",
-  "pass": 19,
+  "pass": 20,
   "fail": 0,
   "partial": 3,
   "results": [
@@ -13,14 +13,19 @@
       "evidence": "hero: \"See the heat risk. Act on evidence.\""
     },
     {
-      "id": "02.dark-theme",
+      "id": "02.light-default",
       "status": "PASS",
-      "evidence": "body bg rgb(10, 20, 34)"
+      "evidence": "body bg rgb(244, 247, 246) (Climate Light default)"
     },
     {
       "id": "03.html-lang",
       "status": "PASS",
       "evidence": "lang=en"
+    },
+    {
+      "id": "02b.theme-switch",
+      "status": "PASS",
+      "evidence": "dark bg rgb(10, 20, 34), attr dark→light"
     },
     {
       "id": "04.planner-flag",

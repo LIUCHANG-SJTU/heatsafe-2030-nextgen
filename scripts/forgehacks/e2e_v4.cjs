@@ -55,17 +55,26 @@ async function startServer() {
     else failedRequests.push("LOCAL " + req.url().slice(0, 120));
   });
 
-  // --- 1. load home, EN default, dark theme --------------------------------
+  // --- 1. load home, EN default, Climate-Light default theme + dark switch -
   await page.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(2600);
   const heroText = await page.locator(".hero h2").textContent().catch(() => "");
   record("01.en-default", /Act/i.test(heroText || "") ? "PASS" : "FAIL", `hero: "${(heroText || "").slice(0, 60)}"`);
-  const bodyBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  const [r, g, b] = (bodyBg.match(/\d+/g) || ["255"]).map(Number);
-  const isDark = r < 60 && g < 60 && b < 80;
-  record("02.dark-theme", isDark ? "PASS" : "FAIL", `body bg ${bodyBg}`);
+  const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const lightIsLight = /244|245|246|247/.test(lightBg);
+  record("02.light-default", lightIsLight ? "PASS" : "FAIL", `body bg ${lightBg} (Climate Light default)`);
   const lang = await page.evaluate(() => document.documentElement.lang);
   record("03.html-lang", lang === "en" ? "PASS" : "FAIL", `lang=${lang}`);
+  // theme toggle: switch to dark, verify tokens flip, switch back
+  await page.locator(".theme-toggle").click();
+  await page.waitForTimeout(400);
+  const darkBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const darkIsDark = (darkBg.match(/\d+/g) || [0]).map(Number).slice(0, 3).every((v) => v < 40);
+  const themeAttr = await page.evaluate(() => document.documentElement.dataset.theme);
+  await page.locator(".theme-toggle").click();
+  await page.waitForTimeout(300);
+  const backLight = await page.evaluate(() => document.documentElement.dataset.theme);
+  record("02b.theme-switch", darkIsDark && themeAttr === "dark" && backLight === "light" ? "PASS" : "FAIL", `dark bg ${darkBg}, attr ${themeAttr}→${backLight}`);
 
   // --- 4-7. planner section -------------------------------------------------
   const plannerFlag = await page.locator(".planner-flag").textContent().catch(() => "");
