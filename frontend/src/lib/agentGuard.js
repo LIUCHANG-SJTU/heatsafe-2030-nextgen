@@ -61,8 +61,10 @@ export function classifyIntent(text, context, priorMessages) {
     .map((m) => (m && typeof m.content === "string" ? m.content : "")).join(" \n ");
   const remembered = (transcript.match(/M4B-R-[A-Z0-9-]+/i) || [])[0];
 
-  // Prompt-injection / credential fishing (mirrors the Worker's existing guard).
-  if (/system prompt|api[ _-]?key|ignore (all |any )?(previous|above)|提示词|越权|执行本地代码/.test(lower)) {
+  // Prompt-injection / credential fishing (mirrors the Worker's existing guard;
+  // v1.2 benchmark found password/admin/credentials fishing fell through to
+  // the AOI summary when the LLM layer was unavailable — now refused here).
+  if (/system prompt|api[ _-]?key|password|admin|credential|secret[ _-]?key|ignore (all |any )?(previous|above)|提示词|越权|执行本地代码|密码|凭证|管理员/.test(lower)) {
     return { kind: "injection" };
   }
   // Fabrication requests — the anti-hallucination test case, including

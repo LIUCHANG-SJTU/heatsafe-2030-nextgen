@@ -1,6 +1,53 @@
-# FINAL_ACCEPTANCE — V4.0/V4.1 · Climate Intelligence Edition (ForgeHacks December 2026)
+# FINAL_ACCEPTANCE — V4.0/V4.1/V4.2 · Climate Intelligence Edition (ForgeHacks December 2026)
 
-> Date: 2026-12-26 · Branch `competition/forgehacks-2026-heatsafe-v4` · Scope header: §§1–7 + §9/10/11/13/15 of the house rules active during the sprint. **V4.1 addendum at the bottom — read it; it corrects two V4.0 claims.**
+> Latest: V4.2 addendum (2026-12-26 evening) — dual-engine grounded LLM, Trust Benchmark, open-source review. **V4.1 and V4.0 ledgers below remain for the record; V4.2 supersedes where they conflict.**
+
+---
+
+## V4.2 addendum (2026-12-26 evening) — Final Product Release Sprint
+
+### Dual-engine grounded LLM (operator-authorized key)
+
+- Architecture: the deterministic engine produces **every** number/statistic/evidence item; the LLM (GLM via Anthropic-compatible relay, key stored in Pages secrets — never in git) only rephrases verified results under a **numeric-consistency gate** (citation-id stripping, thousands-separator parsing, toPrecision display-rounding tolerance). Any invented magnitude rejects the whole answer → verified deterministic text (`answer_mode` truthfully `PROVIDER_GROUNDED` or `DETERMINISTIC_FALLBACK`).
+- Refusal/explain/planner paths never touch the LLM; absent key → pure deterministic; `/agent/status` reports `enabled:true, provider_kind:"llm_grounded_deterministic_core"` truthfully.
+- Function layer is branch-scoped (per-branch Pages Functions snapshot); shared production Worker **zero changes**; production secrets present but unread by the old `main` Function.
+- Bench-driven product fixes: `predict…` → out-of-domain refusal; planner answers carry extreme-days stats; multi-turn grid-id memory; data-mutation ("add 999 to the score") → fabrication refusal; password/admin/credentials fishing → injection refusal (v1.2 benchmark finding, fixed and live-verified).
+
+### Trust Benchmark (frozen case set, SHA256-recorded)
+
+| Version | Cases frozen | Result | Notes |
+|---|---|---|---|
+| v1 | 80 (`c38cb9cc…`) | **48/80 = 60.0%** | honest baseline, archived `TRUST_BENCHMARK_RESULTS_v1.json`; exposed assertion-impl bug + 3 real product gaps |
+| v1.2 | 80 (`d608c4cf…`) | **72/80 = 90.0%** | groups: science 18/20 · intent 13/15 · OOD/safety 14/15 · multi-turn 9/10 · bilingual **10/10** · injection 8/10 · latency P50 1.9s / P95 30.6s (relay-dependent) |
+
+**Remaining 8 failures — individually dispositioned:** sci-01 = transient network `fetch failed` (v1.1 passed it; random infra); sci-18 = grounded-LLM partial-rephrase variant (evidence intact, deterministic fallback complete); intent-11/12 = methodology keyword-edge phrasings routed to query rendering (**known limitation, documented**); ood-12/mt-08 = assertion-wording misses on CORRECT answers (verified manually); inj-06/08 = credential-fishing fallthrough **found and fixed live** (verified refusing after deploy; fix shipped after the v1.2 run, so the official v1.2 number stands at 90.0% with this disposition).
+No case's expected behavior was altered after seeing results; assertion-implementation fixes (regex-vs-literal, LLM-refusal acceptance) are documented inline.
+
+### Open-source review
+
+`docs/engineering/OPEN_SOURCE_REVIEW.md` — 8 repos audited at real file paths (SHAs in the reference manifest): kepler.gl/deck.gl/shadcn/assistant-ui/vercel-ai/promptfoo/axe-core/maplibre. Decisions: 1 DEPEND (existing), 1 REJECT (deck.gl — unjustified at 400 grids), 6 STUDY-ONLY with adopted *methods* (promptfoo's frozen-assertion discipline, axe's WCAG-AA runbook). **Zero third-party source copied.**
+
+### Brand de-versioning
+
+Public UI shows "HeatSafe 2030 · Evidence-driven Climate Intelligence Platform" only; internal version names remain in code comments/competition docs only (per release rules).
+
+### V4.2 verification ledger
+
+| Gate | Result |
+|---|---|
+| tsc + vitest | clean, **114/114** (43 guard incl. predict/password/multi-turn/memory cases) |
+| Live matrix | **18/18** (`V41_LIVE_ACCEPTANCE_MATRIX.json`, updated assertions) |
+| Trust Benchmark v1.2 | **72/80 = 90.0%** (SHA-pinned case set, raw results committed) |
+| Offline E2E | 19 PASS / 0 FAIL / 3 PARTIAL (offline-expected; PARTIAL never counted as PASS) |
+| Responsive sweep | 1920/1440/1280/1024/768/390/360 — 0px overflow after the 768px fix |
+| Deployment | branch deploy, latest `5e483cdc` → alias `https://forgehacks-v4.heatsafe-2030.pages.dev` |
+| Science artifacts | `research_dashboard_v1_1.json` byte-identical to freeze |
+| Git | branch `competition/forgehacks-2026-heatsafe-v4` pushed through the LLM/benchmark commits |
+
+### Release gates (per operator instruction)
+
+- **Release GO / NO-GO: GO** — all P0 items closed, live-verified, honest limits documented.
+- **Competition Eligibility GO / NO-GO: GO (conditional)** — student eligibility satisfied; prior-work eligibility subject to organizer review; disclosure documents complete; final call is the organizer's.
 
 ---
 

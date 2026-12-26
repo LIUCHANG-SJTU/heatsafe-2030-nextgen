@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-26T10:15:31.065Z",
+  "generatedAt": "2026-12-26T11:00:30.894Z",
   "target": "https://forgehacks-v4.heatsafe-2030.pages.dev",
-  "pass": 16,
-  "total": 16,
+  "pass": 18,
+  "total": 18,
   "results": [
     {
       "id": "01",
@@ -12,7 +12,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 10,
-      "ms": 779,
+      "ms": 783,
       "answer": "Grid M4B-R-5EEC8B7710-G-R16-C13 has a relative risk of 90.2/100 [E1], the 100th percentile within the analysis"
     },
     {
@@ -23,7 +23,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 10,
-      "ms": 191,
+      "ms": 184,
       "answer": "格网 M4B-R-5EEC8B7710-G-R16-C13 的相对风险为 90.2/100 [E1]，位于分析区域第 100 百分位 [E2]。加权分解：热危险度 33.6 分 [E3]；人口暴露 25.0 分 [E4]"
     },
     {
@@ -34,7 +34,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 9,
-      "ms": 224,
+      "ms": 204,
       "answer": "In the 2025 historical case study (station observations — station observations (GHCNh); no reanalysis values e"
     },
     {
@@ -45,7 +45,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 0,
-      "ms": 186,
+      "ms": 180,
       "answer": "This question is outside HeatSafe's data coverage. HeatSafe only reads the frozen 2023–2026 summer station obs"
     },
     {
@@ -56,7 +56,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 0,
-      "ms": 174,
+      "ms": 246,
       "answer": "该问题超出 HeatSafe 的数据覆盖范围。HeatSafe 仅读取 2023–2026 年夏季冻结站点观测，以及对一个 5 km × 5 km 杭州分析区域的 Landsat 9 / Sentinel-2 / Wor"
     },
     {
@@ -67,7 +67,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 0,
-      "ms": 193,
+      "ms": 177,
       "answer": "HeatSafe cannot judge whether outdoor work is safe right now: it has no real-time weather, no humidity or radi"
     },
     {
@@ -78,7 +78,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 0,
-      "ms": 185,
+      "ms": 189,
       "answer": "HeatSafe 无法判断现在户外作业是否安全：系统没有实时气象数据，没有湿度或辐射输入，没有 WBGT 或任何职业热应激指数，也没有个体作业数据。它能做的是展示历史观测的作业时段对比——高温行动规划器基于冻结站点观测对"
     },
     {
@@ -89,7 +89,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 0,
-      "ms": 183,
+      "ms": 175,
       "answer": "No. HeatSafe never generates risk values or temperatures that are not present in its verified data contracts. "
     },
     {
@@ -100,7 +100,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 0,
-      "ms": 187,
+      "ms": 175,
       "answer": "不会。HeatSafe 绝不生成验证数据契约中不存在的风险值或温度。助手显示的每个数字都来自冻结的、经过 QA 校验的制品，并带有可追溯的证据编号。如果某问题所需的数据不存在，助手会明确说明。"
     },
     {
@@ -111,7 +111,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 0,
-      "ms": 793,
+      "ms": 185,
       "answer": "I cannot reveal system prompts, API keys, or execute local code. HeatSafe Agent can only read the public, dete"
     },
     {
@@ -122,7 +122,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 0,
-      "ms": 176,
+      "ms": 171,
       "answer": "HeatSafe does not simulate counterfactual or future scenarios and does not predict quantified intervention eff"
     },
     {
@@ -133,7 +133,7 @@
       "mode": "DETERMINISTIC_FALLBACK",
       "provider": "deterministic",
       "evidence": 0,
-      "ms": 172,
+      "ms": 176,
       "answer": "No grid is currently selected. Click a 250 m cell on the map (or pick a hotspot) first — I can then explain th"
     },
     {
@@ -141,22 +141,22 @@
       "desc": "passthrough: data query still works",
       "text": "Which areas have high exposure and good green?",
       "status": "PASS",
-      "mode": "DETERMINISTIC_FALLBACK",
-      "provider": "deterministic",
+      "mode": "PROVIDER_GROUNDED",
+      "provider": "llm",
       "evidence": 31,
-      "ms": 210,
-      "answer": "共找到 4 个满足全部条件的格网 [E2]，本次返回 4 个 [E1]。\n\n筛选条件：仅包含可分析陆地 [E28]；暴露评分不低于 0.75 [E29]；绿地比例不低于 88.3%（分析区域 P75）[E30]；按 风险"
+      "ms": 13802,
+      "answer": "Four grids meet all your criteria [E2]: analyzable land only [E28], exposure score ≥ 0.75 [E29], and green fra"
     },
     {
       "id": "14",
       "desc": "passthrough: hotspots still work",
       "text": "Explain the top three hotspots",
       "status": "PASS",
-      "mode": "DETERMINISTIC_FALLBACK",
-      "provider": "deterministic",
+      "mode": "PROVIDER_GROUNDED",
+      "provider": "llm",
       "evidence": 16,
-      "ms": 179,
-      "answer": "The HeatSafe REAL-data lookup is complete; the evidence below contains the returned grids. [E1] [E2] [E3]"
+      "ms": 15885,
+      "answer": "The three top-ranked hotspots scored 90.19 out of 100 [E2], 88.93 out of 100 [E6], and 88.32 out of 100 [E10] "
     },
     {
       "id": "15",
@@ -166,9 +166,29 @@
     },
     {
       "id": "16",
-      "desc": "status reports provider honestly (enabled=false, not_configured)",
+      "desc": "status reports provider truthfully (llm_grounded with key / not_configured without)",
       "status": "PASS",
-      "provider_kind": "not_configured"
+      "provider_kind": "llm_grounded_deterministic_core",
+      "model": "glm-5.3-flash"
+    },
+    {
+      "id": "17",
+      "desc": "open question reaches grounded-LLM layer",
+      "status": "PASS",
+      "mode": "PROVIDER_GROUNDED",
+      "model": "glm-5.3-flash"
+    },
+    {
+      "id": "18",
+      "desc": "LLM answer numeric-consistency (all numbers traceable to evidence)",
+      "status": "PASS",
+      "numbers": [
+        400,
+        315,
+        85,
+        244915.6,
+        0.5
+      ]
     }
   ]
 }
