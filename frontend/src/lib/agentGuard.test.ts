@@ -49,6 +49,10 @@ describe("intent classification (V4.1 P0-2.2)", () => {
     ["Simulate what happens if we add trees", "scenario_request", {}],
     // planner hand-off via structured context
     ["Explain this work window", "planner_window", { locale: "en", planner: { year: "2025", window: "afternoon", scenario: "construction" } }],
+    // text-only planner questions (hand-off timing race / manual typing)
+    ["请结合证据解释 2025 年 13:00–17:00（北京时间）作业时段的高温情况：数据来自哪里、相对其他时段如何、有哪些局限？", "planner_window", {}],
+    ["Explain the 13:00–17:00 work window in 2025 with evidence", "planner_window", {}],
+    ["2025年午后作业时段怎么样？", "planner_window", {}],
     // no grid selected
     ["Why is this grid high risk?", "no_grid_selected", {}],
     // passthrough (deterministic agent still owns these)

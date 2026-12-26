@@ -48,25 +48,30 @@ export function AgentDrawer({ open, onClose, selectedGridId, activeLayer, focuse
   const suggestions = useMemo(() => selectedGridId
     ? [t("agent.suggestionGridAction"), t("agent.suggestionGridWhy"), t("agent.suggestionGridCompare"), t("agent.suggestionEffect")]
     : [t("agent.suggestionHotspotAction"), t("agent.suggestionHotspots"), t("agent.suggestionQuery"), t("agent.suggestionMethod")], [selectedGridId, t]);
-  // Fire the queued planner question once the drawer is visible. send is
-  // declared below; the callback only runs after render completes.
-  const sendRef = useRef<(text?: string) => Promise<void>>();
+  // Fire the queued planner question once the drawer is visible. The planner
+  // context is passed DIRECTLY to send — relying on setPlannerContext state
+  // here would race the send (state updates land on the NEXT render, so the
+  // first send went out with planner:null and pure-text routing mis-fired).
+  // send is declared below; the callback only runs after render completes.
+  const sendRef = useRef<(text?: string, planner?: AgentContext["planner"]) => Promise<void>>();
   useEffect(() => {
     if (!open) return;
     const question = pendingQuestion.current;
     if (!question) return;
     pendingQuestion.current = null;
-    if (pendingPlanner.current) setPlannerContext(pendingPlanner.current);
-    void sendRef.current?.(question);
+    const planner = pendingPlanner.current;
+    pendingPlanner.current = null;
+    if (planner) setPlannerContext(planner);
+    void sendRef.current?.(question, planner ?? undefined);
   }, [open]);
   if (!open) return null;
-  const send = async (text = input) => {
+  const send = async (text = input, plannerOverride?: AgentContext["planner"]) => {
     const content = text.trim(); if (!content || streaming) return;
     const next = [...messages, { role: "user" as const, content }].slice(-12);
     setMessages(next); setInput(""); setAnswer(null); setDraft(""); setStreaming(true);
     try {
       let tokenStarted = false;
-      const response = await streamAgent(next, { locale, selected_grid_id: selectedGridId, active_layer: activeLayer, focused_hotspot_id: focusedHotspotId, agent_highlighted_grid_ids: [], planner: plannerContext }, (event) => {
+      const response = await streamAgent(next, { locale, selected_grid_id: selectedGridId, active_layer: activeLayer, focused_hotspot_id: focusedHotspotId, agent_highlighted_grid_ids: [], planner: plannerOverride ?? plannerContext }, (event) => {
         if (event.type === "status" && !tokenStarted) setDraft(event.data.message);
         if (event.type === "token") { setDraft((value) => tokenStarted ? value + event.data.text : event.data.text); tokenStarted = true; }
       });

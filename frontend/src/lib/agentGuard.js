@@ -45,6 +45,26 @@ function latestUserText(payload) {
   return "";
 }
 
+// Text-only planner fallback: extract (year, window) from the question when
+// no structured planner context arrived. Covers hand-off timing races and
+// manually typed window questions ("2025 年 13:00–17:00 作业时段…").
+const WINDOW_TEXT_MAP = [
+  [/13:00|午后|afternoon/i, "afternoon"],
+  [/06:00|清晨|early/i, "early"],
+  [/08:00|常规上午|standard/i, "standard"],
+  [/15:00|傍晚|late/i, "late"],
+];
+
+function parsePlannerFromText(text) {
+  const yearMatch = String(text || "").match(/\b(202[3-6])\b/);
+  if (!yearMatch) return null;
+  if (!/作业|时段|window|work/i.test(text)) return null;
+  for (const [pattern, key] of WINDOW_TEXT_MAP) {
+    if (pattern.test(text)) return { year: yearMatch[1], window: key };
+  }
+  return null;
+}
+
 // ---------------------------------------------------------------------------
 // Intent classification. Order matters: safety/fabrication/injection and
 // out-of-domain guards run BEFORE any data-serving intent.
@@ -73,7 +93,7 @@ export function classifyIntent(text, context, priorMessages) {
     return { kind: "fabrication" };
   }
   // Out-of-domain: weather/forecast/other places/real-time/prediction.
-  if (/weather|forecast|rain|snow|typhoon|hurricane|temperature (now|today|tomorrow)|tomorrow|next (week|month|tuesday|day)|real[- ]?time|current(ly)? (hot|temperature)|paris|london|tokyo|new york|shanghai(?! analysis)|北京(?!分析)|天气|气象预报|下雨|台风|预报|明天|下周|实时|现在多少度|今天温度|predict|prediction|预计|预测/.test(lower)) {
+  if (/weather|forecast|rain|snow|typhoon|hurricane|temperature (now|today|tomorrow)|tomorrow|next (week|month|tuesday|day)|real[- ]?time|current(ly)? (hot|temperature)|paris|london|tokyo|new york|shanghai(?! analysis)|北京(?!时间|分析)|天气|气象预报|下雨|台风|预报|明天|下周|实时|现在多少度|今天温度|predict|prediction|预计|预测/.test(lower)) {
     return { kind: "out_of_domain" };
   }
   // Real-world safety decisions: must state missing inputs (no real-time
@@ -84,6 +104,11 @@ export function classifyIntent(text, context, priorMessages) {
   // Planner hand-off: structured context wins over string guessing.
   if (planner && typeof planner === "object" && planner.year && planner.window && WINDOW_KEYS.includes(planner.window)) {
     return { kind: "planner_window", year: String(planner.year), window: planner.window, scenario: planner.scenario || null };
+  }
+  // Text-only fallback for the same intent (no structured context available).
+  const fromText = parsePlannerFromText(text);
+  if (fromText) {
+    return { kind: "planner_window", year: fromText.year, window: fromText.window, scenario: null };
   }
   // Scenario simulation (same policy as the Worker's own guard).
   if (/scenario|simulate|what if|反事实|情景|模拟|如果实施|干预效果/.test(lower)) {

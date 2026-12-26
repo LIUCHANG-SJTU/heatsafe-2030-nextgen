@@ -143,7 +143,7 @@ ${isEn ? "Disclosed restrictions" : "已披露限制"}: ${esc(occupational.restr
             <StatTile label={t("planner.stat.ge35")} value={stats!.hours_ge35 != null ? String(stats!.hours_ge35) : "—"} warn={(stats!.hours_ge35 ?? 0) > 0} />
             <StatTile label={t("planner.stat.days")} value={stats!.n_complete_days != null ? String(stats!.n_complete_days) : "—"} />
           </div>
-          <p className="planner-denominator-note">{t("planner.denominatorNote", { days: stats!.n_complete_days ?? "—", hours: view.windowHourDenominator ?? "—" })}</p>
+          <p className="planner-denominator-note">{t("planner.denominatorNote", { days: stats!.n_complete_days ?? "—", hours: view.ranking.find((r) => r.key === windowKey)?.hours.length ?? "—", total: view.windowHourDenominator ?? "—" })}</p>
           <div className="planner-compare">
             {view.comparison.paired && view.comparison.deltaMeanC != null
               ? <p>{t("planner.comparePaired", {
@@ -185,7 +185,13 @@ ${isEn ? "Disclosed restrictions" : "已披露限制"}: ${esc(occupational.restr
         <div className="planner-note planner-note-limits">
           <h3><ShieldAlert size={15} />{t("planner.limitTitle")}</h3>
           <ul>
-            {occupational.restrictions.map((restriction, index) => <li key={index}>{restriction}</li>)}
+            {occupational.restrictions.map((restriction, index) => {
+              // Frozen contract strings are English; render the UI-language
+              // equivalent via fixed-index i18n keys, keep originals in the
+              // provenance line below. 冻结契约原文英文，界面按语言渲染。
+              const localized = t(`planner.restriction.${index}` as Parameters<typeof t>[0]);
+              return <li key={index}>{typeof localized === "string" && !localized.startsWith("planner.restriction.") ? localized : restriction}</li>;
+            })}
             <li>{t("planner.limitForecast")}</li>
             <li>{t("planner.limitSite")}</li>
           </ul>

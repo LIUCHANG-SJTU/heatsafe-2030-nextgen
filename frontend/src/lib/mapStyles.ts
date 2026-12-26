@@ -14,7 +14,7 @@ export const metricExpression = (metric: MetricKey): ExpressionSpecification => 
 // domains, excluded-water #8496aa — anchored in mapStyles.test.ts) are
 // identical in both themes; only the low-end neutral changes so the ramp
 // reads on its basemap. 主题仅改变低端中性色，色阶顺序/域/排除水域色不变。
-const LIGHT = { low: "#fdf6e3", popMid: "#6474a2", popHigh: "#18294c", greenMid: "#8dbb76", greenHigh: "#1c6b4b", brandLine: "#102039" };
+const LIGHT = { low: "#f5f1e6", popMid: "#6474a2", popHigh: "#18294c", greenMid: "#8dbb76", greenHigh: "#1c6b4b", brandLine: "#102039" };
 const DARK = { low: "#16324f", popMid: "#4a5f95", popHigh: "#9db4e8", greenMid: "#3f8a5f", greenHigh: "#58d19a", brandLine: "#3fc6d8" };
 
 const withExcludedWater = (expression: ExpressionSpecification): ExpressionSpecification => [
