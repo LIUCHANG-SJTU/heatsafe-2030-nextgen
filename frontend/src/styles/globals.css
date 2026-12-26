@@ -1,7 +1,7 @@
 /* ============================================================================
    HeatSafe 2030 — Civic Climate Atlas Design System
    Two-family typography:
-     Display (--font-display): LXGW WenKai / STKaiti / KaiTi / Noto Serif SC
+     Display (--font-display): KaiTi / STKaiti / Kaiti SC (authentic calligraphy KaiTi)
      UI & Data (--font-sans):  Plus Jakarta Sans / PingFang SC / Microsoft YaHei UI
    Strict color harmony:
      Light default: cool mist-porcelain #F2F6F5, celadon teal #0F6A6E, terracotta #C84A27
@@ -9,7 +9,7 @@
    ============================================================================ */
 
 :root {
-  --font-display: 'LXGW WenKai', 'STKaiti', 'Kaiti SC', 'KaiTi', 'KaiTi_GB2312', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-display: 'KaiTi', 'STKaiti', 'Kaiti SC', 'KaiTi_GB2312', 'DFKai-SB', 'AR PL UKai CN', 'Songti SC', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei UI', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
 
   --bg: #f2f6f5;
@@ -223,6 +223,7 @@ section[id] { scroll-margin-top: 86px; }
   transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .mobile-nav a:hover { color: var(--ink); }
+.mobile-nav a.active,
 .research-nav-link.active {
   color: var(--brand);
   border-bottom-color: var(--brand);
@@ -309,10 +310,10 @@ html[data-theme="dark"] .agent-open-button { color: #052224; }
 }
 .hero h2 {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 3.6vw, 3.35rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: 0.015em;
   margin: 0 0 14px;
   color: var(--ink);
 }

@@ -62,6 +62,40 @@ function Dashboard({ onOpenResearch }: { onOpenResearch: () => void }) {
   const [navOpen, setNavOpen] = useState(false);
   const [agentOpen, setAgentOpen] = useState(false);
   const [agentHighlights, setAgentHighlights] = useState<string[]>([]);
+  const [activeSection, setActiveSection] = useState<string>("overview");
+
+  useEffect(() => {
+    const ids = ["overview", "map", "simulator", "hotspots", "planner", "methodology"];
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight > window.innerHeight + 80 && scrollBottom >= docHeight - 60) {
+        setActiveSection("methodology");
+        return;
+      }
+      const marker = 140;
+      let current = "overview";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= marker) current = id;
+      }
+      setActiveSection(current);
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   // Interactive Policy Weight Simulator state (real-time over frozen H/E/V/A scores)
   const [activePersona, setActivePersona] = useState<PersonaKey | "custom">("balanced");
@@ -218,6 +252,8 @@ function Dashboard({ onOpenResearch }: { onOpenResearch: () => void }) {
     <main className="app-shell">
       <Topbar
         view="dashboard"
+        activeSection={activeSection}
+        onSelectSection={setActiveSection}
         navOpen={navOpen}
         setNavOpen={setNavOpen}
         onOpenResearch={onOpenResearch}
@@ -570,12 +606,16 @@ function Source({ title, role, detail }: { title: string; role: string; detail: 
 
 function Topbar({
   view,
+  activeSection,
+  onSelectSection,
   navOpen,
   setNavOpen,
   onOpenResearch,
   onOpenDashboard,
 }: {
   view: "dashboard" | "research";
+  activeSection?: string;
+  onSelectSection?: (id: string) => void;
   navOpen: boolean;
   setNavOpen: (open: boolean) => void;
   onOpenResearch: () => void;
@@ -613,7 +653,16 @@ function Topbar({
       <nav className={navOpen ? "mobile-nav open" : "mobile-nav"} aria-label="Primary">
         {dashboardLinks.map(([id, key]) =>
           view === "dashboard" ? (
-            <a href={`#${id}`} key={id} onClick={() => setNavOpen(false)}>
+            <a
+              href={`#${id}`}
+              key={id}
+              className={activeSection === id ? "active" : ""}
+              aria-current={activeSection === id ? "location" : undefined}
+              onClick={() => {
+                onSelectSection?.(id);
+                setNavOpen(false);
+              }}
+            >
               {t(key as Parameters<typeof t>[0])}
             </a>
           ) : (
