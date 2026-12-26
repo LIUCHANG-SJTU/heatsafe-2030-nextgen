@@ -7,8 +7,10 @@
 | Commit | Date | Content |
 |---|---|---|
 | `802767c` | 2026-12-26 17:01 | **feat(v4.0): Heat Action Planner, dark climate-tech theme, English default** — 19 files, +1012 lines: planner data layer + UI + 12 tests; dark override CSS; dark basemap palette; en-default i18n; Command Center hero CTAs; ELIGIBILITY_CHECK |
-| `b99b168` | 2026-12-26 17:09 | **fix(v4.0): visible fail-closed agent fallback, V4 E2E + screenshots** — 11 files, +319: offline fallback now visible in conversation; `scripts/forgehacks/e2e_v4.cjs` (23 checks); 7 submission screenshots; E2E JSON 19 PASS / 0 FAIL / 3 PARTIAL |
-| docs commit | 2026-12-26 | SUBMISSION / PITCH / DEMO_SCRIPT_120S / DEMO_SCRIPT_180S / SCIENTIFIC_EVIDENCE / PRIOR_WORK_DISCLOSURE / COMPETITION_DELTA / LICENSE_AUDIT / ARCHITECTURE.svg / EN README |
+| `b99b168` | 2026-12-26 17:09 | **fix(v4.0): visible fail-closed agent correctness layer** — 11 files, +319: offline fallback visible in conversation; E2E 23 checks; 7 screenshots |
+| `880c493` | 2026-12-26 18:1x | **feat(v4.1): agent intent guard, logo, planner scientific audit, code split** — 18 files, +784: 32-case guard matrix; guarded Pages Function (branch-scoped); operator logo; tokens to the specified design system; planner denominators + Export Heat Action Brief; lazy Research Studio (main chunk 500→289 kB); V41_TECHNICAL_AUDIT |
+| `2362c9dc`… | 2026-12-26 18:2x | breakpoint fix deploy (768px overflow), docs corrections (AI wording, eligibility phrasing) — see FINAL_ACCEPTANCE V4.1 addendum |
+| docs commits | 2026-12-26 | SUBMISSION / PITCH / DEMO_SCRIPT_120S / DEMO_SCRIPT_180S / SCIENTIFIC_EVIDENCE / PRIOR_WORK_DISCLOSURE / COMPETITION_DELTA / LICENSE_AUDIT / ARCHITECTURE.svg / ELIGIBILITY_CHECK / FINAL_ACCEPTANCE / V41_TECHNICAL_AUDIT / EN README |
 
 Cumulative in-window diff vs the pre-window head `99dcf23`: **39 files changed, +1760 / −21** (planner module, i18n, styles, map palette, agent drawer, tests, E2E, competition docs). Verify with:
 

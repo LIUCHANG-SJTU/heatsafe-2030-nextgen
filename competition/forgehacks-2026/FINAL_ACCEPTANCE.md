@@ -1,6 +1,28 @@
-# FINAL_ACCEPTANCE — V4.0 · Climate Intelligence Edition (ForgeHacks December 2026)
+# FINAL_ACCEPTANCE — V4.0/V4.1 · Climate Intelligence Edition (ForgeHacks December 2026)
 
-> Date: 2026-12-26 · Branch `competition/forgehacks-2026-heatsafe-v4` · Scope header: §§1–7 + §9/10/11/13/15 of the house rules active during the sprint.
+> Date: 2026-12-26 · Branch `competition/forgehacks-2026-heatsafe-v4` · Scope header: §§1–7 + §9/10/11/13/15 of the house rules active during the sprint. **V4.1 addendum at the bottom — read it; it corrects two V4.0 claims.**
+
+---
+
+## V4.1 addendum (2026-12-26 evening) — Precision & Experience fixes
+
+| Gate | Command | Result |
+|---|---|---|
+| Agent intent guard | 32-case unit matrix (`agentGuard.test.ts`) | **32/32 PASS** |
+| Agent live matrix | `node /tmp/acceptance_matrix.mjs` → saved as `V41_LIVE_ACCEPTANCE_MATRIX.json` | **16/16 PASS on the deployed preview** (explain EN/ZH, planner window, out-of-domain refusal, safety, fabrication, injection, passthrough intact, SSE stream guarded, status honest) |
+| Offline regression | `node scripts/forgehacks/e2e_v4.cjs` | 19 PASS / 0 FAIL / 3 PARTIAL (offline-expected; 21 now shows a 500 from the un-backed stream endpoint in fixture mode — honest offline behavior, counted as PARTIAL not PASS) |
+| Responsive audit | real-browser viewport sweep 1920/1440/1280/1024/768/390/360 | **found + fixed a real defect**: 760–920px band kept the desktop nav inline → 216px overflow at 768px; fold breakpoint raised to 920px; re-verified **0px overflow at 768/390/360/1920** |
+| Bundle | `npm run build` | main chunk 500→**289 kB** (maplibre isolated 803 kB vendor chunk, cacheable; Research Studio lazy 31.9 kB) |
+| Scientific audit | planner denominators, scenario note, Export Heat Action Brief | shipped (see `V41_TECHNICAL_AUDIT.md` for the honest problem list) |
+| Logo | operator-provided mark extracted to transparent PNGs, topbar + favicon | live |
+
+**Corrections of V4.0 claims (also in V41_TECHNICAL_AUDIT.md):** (1) the live-agent PASS in V4.0 demonstrated deterministic evidence-bound behavior, not real LLM reasoning — `provider_kind:"not_configured"` is the truthful state; (2) the 768px overflow existed and was missed by the 390px-only check. Both are fixed and re-verified; no PASS is claimed for anything not run.
+
+**Remaining known limits (disclosed):** the agent is a deterministic intent-guarded engine — real LLM enablement needs an operator key or Workers-AI authorization (architecture keeps it out of the risk path either way); the 80-case Trust Benchmark is deferred per operator instruction; weight-sensitivity analysis not performed (weights documented as design choices in the QA contract); eligibility wording everywhere: "Student eligibility satisfied; prior-work eligibility subject to organizer review."
+
+---
+
+## V4.0 ledger (unchanged below; superseded where V4.1 says otherwise)
 
 ## Verification ledger (real commands, real exits)
 
