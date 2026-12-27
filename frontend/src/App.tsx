@@ -27,6 +27,7 @@ import { LiveWeatherPulse } from "./components/LiveWeatherPulse";
 import { MapView } from "./components/MapView";
 import { SelectedGridPanel } from "./components/SelectedGridPanel";
 import { WeightSimulator } from "./components/WeightSimulator";
+import { CoolingPlannerCard } from "./components/CoolingPlannerCard";
 import { UrbanStructurePanel } from "./components/UrbanStructurePanel";
 import { AgentDrawer } from "./agent/AgentDrawer";
 import { HeatActionPlanner } from "./planner/HeatActionPlanner";
@@ -389,6 +390,15 @@ function Dashboard({ onOpenResearch }: { onOpenResearch: () => void }) {
             setMetric("risk_score");
           }}
           onReset={handleReset}
+        />
+
+        <CoolingPlannerCard
+          grids={grids.data}
+          sim={simulation}
+          onSelect={(id) => {
+            setSelected(id);
+            document.getElementById("map")?.scrollIntoView({ behavior: "smooth" });
+          }}
         />
 
         <UrbanStructurePanel grids={grids.data} selectedId={selectedId} onSelect={(id) => { setSelected(id); document.getElementById("map")?.scrollIntoView({ behavior: "smooth" }); }} />

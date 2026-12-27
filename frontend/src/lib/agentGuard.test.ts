@@ -71,7 +71,9 @@ describe("explain_grid answers the SELECTED grid (V4.0 bug #2 fix)", () => {
     expect(res).not.toBeNull();
     expect(res.answer_mode).toBe("DETERMINISTIC_FALLBACK");
     expect(res.provider).toBe("deterministic");
-    expect(res.answer).toContain("M4B-R-5EEC8B7710-G-R16-C13");
+    expect(res.answer).toContain("Cell R16-C13");
+    expect(res.answer).not.toContain("M4B-R-");
+    expect(res.answer).toContain("1,389 residents");
     expect(res.answer).toContain("90.2/100");
     expect(res.answer).toContain("hazard 36.1");
     expect(res.answer).toContain("dominant driver is hazard");

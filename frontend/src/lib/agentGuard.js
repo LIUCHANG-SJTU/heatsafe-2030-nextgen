@@ -462,19 +462,23 @@ export async function explainGridResponse(gridId, locale, deps) {
   );
 
   const cellName = shortCode(gridId);
+  const popRounded =
+    typeof grid.population_total === "number" && Number.isFinite(grid.population_total)
+      ? Math.round(grid.population_total).toLocaleString("en-US")
+      : String(grid.population_total ?? "—");
   let answer;
   if (lang === "en") {
     const rank = parts.map(([c, p]) => `${labels[c]} ${p.toFixed(1)} [${partRefs[c]}]`);
     answer =
-      `Cell ${cellName} (${gridId}) has a relative risk of ${Number(risk).toFixed(1)}/100 [${riskRef}]` +
+      `Cell ${cellName} has a relative risk of ${Number(risk).toFixed(1)}/100 [${riskRef}]` +
       (pct != null ? `, the ${Number((pct * 100).toFixed(1))}th percentile within the analysis area [${pctRef}]` : "") +
-      `. The weighted decomposition: ${rank.join("; ")}. The dominant driver is ${labels[parts[0][0]]} — ranking surface heat relative to the area combined with shared ERA5-Land temporal severity. Population context: ${grid.population_total} residents [${popRef}], median surface temp ${Number(grid.lst_median_c).toFixed(1)}°C [${lstRef}], green cover ${Number(grid.green_fraction_land * 100).toFixed(1)}% [${greenRef}]. These are relative spatial-risk scores [${scopeRef}] — not a probability of harm.`;
+      `. The weighted decomposition: ${rank.join("; ")}. The dominant driver is ${labels[parts[0][0]]} — ranking surface heat relative to the area combined with shared ERA5-Land temporal severity. Population context: ${popRounded} residents [${popRef}], median surface temp ${Number(grid.lst_median_c).toFixed(1)}°C [${lstRef}], green cover ${Number(grid.green_fraction_land * 100).toFixed(1)}% [${greenRef}]. These are relative spatial-risk scores [${scopeRef}] — not a probability of harm.`;
   } else {
     const rank = parts.map(([c, p]) => `${labels[c]} ${p.toFixed(1)} 分 [${partRefs[c]}]`);
     answer =
-      `街区 ${cellName}（${gridId}）的相对风险为 ${Number(risk).toFixed(1)}/100 [${riskRef}]` +
+      `街区 ${cellName} 的相对风险为 ${Number(risk).toFixed(1)}/100 [${riskRef}]` +
       (pct != null ? `，位于分析区第 ${Number((pct * 100).toFixed(1))} 百分位 [${pctRef}]` : "") +
-      `。加权分解：${rank.join("；")}。主导驱动项是${labels[parts[0][0]]}——危险度结合研究区内相对地表温度排序与共享 ERA5-Land 时间热强度。人口与结构：常住 ${grid.population_total} 人 [${popRef}]，地表温度中位数 ${Number(grid.lst_median_c).toFixed(1)}°C [${lstRef}]，绿地覆盖率 ${Number(grid.green_fraction_land * 100).toFixed(1)}% [${greenRef}]。以上均为相对空间风险 [${scopeRef}]，并非伤害概率。`;
+      `。加权分解：${rank.join("；")}。主导驱动项是${labels[parts[0][0]]}——危险度结合研究区内相对地表温度排序与共享 ERA5-Land 时间热强度。人口与结构：常住 ${popRounded} 人 [${popRef}]，地表温度中位数 ${Number(grid.lst_median_c).toFixed(1)}°C [${lstRef}]，绿地覆盖率 ${Number(grid.green_fraction_land * 100).toFixed(1)}% [${greenRef}]。以上均为相对空间风险 [${scopeRef}]，并非伤害概率。`;
   }
   return responseEnvelope(
     answer,

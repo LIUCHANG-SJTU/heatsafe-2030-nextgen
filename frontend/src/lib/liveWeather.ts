@@ -10,6 +10,7 @@ export interface LiveWeatherSnapshot {
   wind_speed_kmh: number;
   uv_index: number | null;
   weather_code: number;
+  ghi_wm2: number | null;
   observed_at: string;
   peak_next_24h_c: number | null;
   peak_hour_label: string;
@@ -18,7 +19,7 @@ export interface LiveWeatherSnapshot {
 }
 
 const ENDPOINT =
-  "https://api.open-meteo.com/v1/forecast?latitude=30.2283&longitude=120.4317&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,uv_index&forecast_days=2&timezone=Asia%2FShanghai";
+  "https://api.open-meteo.com/v1/forecast?latitude=30.2283&longitude=120.4317&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,shortwave_radiation,direct_radiation,diffuse_radiation,surface_pressure&hourly=temperature_2m,uv_index&forecast_days=2&timezone=Asia%2FShanghai";
 
 export function weatherCodeLabel(code: number, locale: Locale): string {
   const isZh = locale === "zh-CN";
@@ -72,6 +73,7 @@ export async function fetchLiveWeather(signal?: AbortSignal): Promise<LiveWeathe
       wind_speed_kmh: typeof cur.wind_speed_10m === "number" ? cur.wind_speed_10m : 0,
       uv_index: uvVal,
       weather_code: typeof cur.weather_code === "number" ? cur.weather_code : 0,
+      ghi_wm2: typeof cur.shortwave_radiation === "number" && Number.isFinite(cur.shortwave_radiation) ? cur.shortwave_radiation : null,
       observed_at: String(cur.time || ""),
       peak_next_24h_c: peakTemp,
       peak_hour_label: peakHourLabel,

@@ -1,0 +1,12 @@
+{
+  "name": "heatsafe_2030",
+  "protocol": "neuro-san-json",
+  "description": "Read-only urban heat resilience analysis network linking to Optimind for exact MCLP shelter optimization.",
+  "sly_data_isolation": true,
+  "tools": [
+    { "name": "explain_grid", "endpoint": "/api/grids", "method": "GET", "read_only": true },
+    { "name": "simulate_weights", "endpoint": "/api/simulate", "method": "POST", "read_only": true },
+    { "name": "agent_grounded_qa", "endpoint": "/api/agent/query", "method": "POST", "read_only": true }
+  ],
+  "linked_agents": ["mclp_optimizer"]
+}

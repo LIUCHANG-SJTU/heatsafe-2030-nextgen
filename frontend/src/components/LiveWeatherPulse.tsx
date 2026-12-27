@@ -1,6 +1,8 @@
-import { Droplets, RefreshCw, Sun, Wind, WifiOff } from "lucide-react";
+import { Compass, Droplets, RefreshCw, Sun, Wind, WifiOff } from "lucide-react";
 import { useI18n } from "../i18n/useI18n";
 import { heatComfortLevel, weatherCodeLabel, type LiveWeatherSnapshot } from "../lib/liveWeather";
+import { getActiveSolarTerm } from "../lib/solarTerms";
+import { compareSunVsShade } from "../lib/thermalPhysics";
 
 interface Props {
   weather: LiveWeatherSnapshot | null;
@@ -45,10 +47,20 @@ function TempSparkline({ points }: { points: Array<{ time: string; temp: number 
 export function LiveWeatherPulse({ weather, loading, error, onRefresh, baselineTempC, baselineDate }: Props) {
   const { locale, t } = useI18n();
   const isZh = locale === "zh-CN";
+  const term = getActiveSolarTerm();
+
+  const ribbon = (
+    <div className="solar-ribbon" aria-label={isZh ? "二十四节气天文坐标" : "24 Solar Terms marker"}>
+      <Compass size={13} aria-hidden="true" />
+      <strong className="solar-term-name">{isZh ? `${term.zh}` : term.en}</strong>
+      <span className="solar-deg">{term.pinyin} · {term.longitudeDeg}°</span>
+    </div>
+  );
 
   if (loading && !weather) {
     return (
       <div className="pulse-card" aria-live="polite">
+        {ribbon}
         <div className="pulse-head">
           <span className="pulse-title">{t("pulse.title")}</span>
         </div>
@@ -60,6 +72,7 @@ export function LiveWeatherPulse({ weather, loading, error, onRefresh, baselineT
   if (error || !weather) {
     return (
       <div className="pulse-card pulse-offline" aria-live="polite">
+        {ribbon}
         <div className="pulse-head">
           <div>
             <span className="pulse-title">{t("pulse.title")}</span>
@@ -95,9 +108,16 @@ export function LiveWeatherPulse({ weather, loading, error, onRefresh, baselineT
 
   const comfort = heatComfortLevel(weather.apparent_temperature_c, locale);
   const timeShort = weather.observed_at.slice(11, 16) || "—";
+  const thermal = compareSunVsShade(
+    weather.temperature_c,
+    weather.relative_humidity_pct,
+    weather.wind_speed_kmh,
+    weather.ghi_wm2,
+  );
 
   return (
     <div className="pulse-card" aria-live="polite">
+      {ribbon}
       <div className="pulse-head">
         <div>
           <span className="pulse-title">{t("pulse.title")}</span>
@@ -121,6 +141,21 @@ export function LiveWeatherPulse({ weather, loading, error, onRefresh, baselineT
 
       <TempSparkline points={weather.hourly} />
 
+      <div className="wbgt-strip">
+        <div>
+          <span>{isZh ? "日晒 WBGT 推演" : "Sun WBGT proxy"}</span>
+          <strong>{thermal.sun.wbgtSunC.toFixed(1)}°C</strong>
+        </div>
+        <div>
+          <span>{isZh ? "树荫 WBGT 推演" : "Shade WBGT proxy"}</span>
+          <strong className="shade-ok">{thermal.shade.wbgtShadeC.toFixed(1)}°C</strong>
+        </div>
+        <div>
+          <span>{isZh ? "辐射温 Tmrt 差" : "Shade ΔTmrt"}</span>
+          <strong>{thermal.deltaTmrtC.toFixed(1)}°C</strong>
+        </div>
+      </div>
+
       <div className="pulse-metrics">
         <span>
           <Droplets size={13} aria-hidden="true" />
@@ -141,7 +176,11 @@ export function LiveWeatherPulse({ weather, loading, error, onRefresh, baselineT
         )}
       </div>
 
-      <p className="pulse-foot">{t("pulse.separation")}</p>
+      <p className="pulse-foot">
+        {isZh
+          ? `WBGT/Tmrt 为基于 Open-Meteo 辐射输入的物理情景推演（非实测微气象站），建议户外补水参考 ${thermal.hydrationLph} L/h。`
+          : `WBGT/Tmrt are physical scenario proxies from Open-Meteo irradiance (not calibrated micro-stations). Hydration ref: ${thermal.hydrationLph} L/h.`}
+      </p>
     </div>
   );
 }

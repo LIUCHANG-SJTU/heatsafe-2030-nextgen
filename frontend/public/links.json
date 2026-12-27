@@ -1,0 +1,12 @@
+{
+  "links": [
+    {
+      "alias": "mclp_optimizer",
+      "target_manifest": "https://optimind-studio.pages.dev/agent-manifest.json",
+      "target_network": "https://optimind-studio.pages.dev/optimind.network.json",
+      "purpose": "Exact MCLP & combinatorial verification for municipal cooling-shelter placement.",
+      "requires_user_consent": true,
+      "forward_user_keys": false
+    }
+  ]
+}

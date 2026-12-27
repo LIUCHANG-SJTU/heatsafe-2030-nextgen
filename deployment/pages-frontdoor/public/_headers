@@ -1,0 +1,9 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/heatsafe.network.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/links.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300

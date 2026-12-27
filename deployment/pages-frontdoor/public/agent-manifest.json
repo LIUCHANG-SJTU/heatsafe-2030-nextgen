@@ -1,0 +1,15 @@
+{
+  "profile": "open-agentic-web/0.3",
+  "name": "HeatSafe 2030",
+  "description": "Evidence-grounded urban heat-resilience diagnostic & cooling-shelter planning agent for Hangzhou Xiaoshan (250 m H-E-V-A grid, UNESCO 24 Solar Terms, radiation-aware WBGT/Tmrt proxy, MCLP shelter siting).",
+  "url": "https://heatsafe-2030.pages.dev/",
+  "networks": ["/heatsafe.network.json"],
+  "links": "/links.json",
+  "capabilities": ["heat_risk_explain", "policy_weight_sensitivity", "live_thermal_proxy", "cooling_mclp_planning"],
+  "cors": "public-get",
+  "auth": {
+    "byok_supported": true,
+    "third_party_key_forwarding": false
+  },
+  "contact": "https://heatsafe-2030.pages.dev/"
+}
