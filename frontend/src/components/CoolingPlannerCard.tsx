@@ -93,7 +93,7 @@ export function CoolingPlannerCard({ grids, sim, onSelect }: Props) {
                 {isZh ? "精确 MCLP 最大覆盖" : "Exact MCLP Placement"}
                 {result.gainDemand > 0 && (
                   <em className="mclp-gain">
-                    +{result.gainDemand.toLocaleString("en-US")} (+{result.gainPct.toFixed(1)}%)
+                    +{result.gainDemand.toLocaleString("en-US")} (+{result.gainPct.toFixed(1)} pp)
                   </em>
                 )}
               </strong>
